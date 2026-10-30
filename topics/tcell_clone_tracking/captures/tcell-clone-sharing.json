@@ -1,0 +1,477 @@
+{
+  "name": "tcell-clone-sharing",
+  "file": "tcell-clone-sharing.png",
+  "sha256": "c1ef09b200d09c972a60406e50f228cb74a7e36ef8bb3aeebe2e3b08b90545ad",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 239.5,
+      "y": 452.5,
+      "w": 173.25,
+      "h": 14,
+      "px": 14,
+      "text": "Toggle navigation"
+    },
+    {
+      "x": 183.4688,
+      "y": 46.8594,
+      "w": 24.5312,
+      "h": 10,
+      "px": 9,
+      "text": "v6.0.0"
+    },
+    {
+      "x": 14,
+      "y": 65.8594,
+      "w": 50.5938,
+      "h": 16,
+      "px": 14,
+      "text": "Dataset"
+    },
+    {
+      "x": 27,
+      "y": 102.8594,
+      "w": 282.0938,
+      "h": 16,
+      "px": 14,
+      "text": "Zheng et al. pan-cancer T cells (398K + TCR)"
+    },
+    {
+      "x": 60.8906,
+      "y": 168.8594,
+      "w": 56.0469,
+      "h": 16,
+      "px": 14,
+      "text": "Data info"
+    },
+    {
+      "x": 60.8906,
+      "y": 209.8594,
+      "w": 62.2656,
+      "h": 16,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 60.8906,
+      "y": 250.8594,
+      "w": 80.1562,
+      "h": 16,
+      "px": 14,
+      "text": "Linked views"
+    },
+    {
+      "x": 60.8906,
+      "y": 291.8594,
+      "w": 45.9219,
+      "h": 16,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 60.8906,
+      "y": 332.8594,
+      "w": 86.3594,
+      "h": 16,
+      "px": 14,
+      "text": "Extra material"
+    },
+    {
+      "x": 60.8906,
+      "y": 373.8594,
+      "w": 122.9375,
+      "h": 16,
+      "px": 14,
+      "text": "Immune repertoire"
+    },
+    {
+      "x": 60.6406,
+      "y": 414.8594,
+      "w": 61.7188,
+      "h": 16,
+      "px": 14,
+      "text": "Trajectory"
+    },
+    {
+      "x": 60.8906,
+      "y": 455.8594,
+      "w": 113.3281,
+      "h": 16,
+      "px": 14,
+      "text": "HLA & TCR Motifs"
+    },
+    {
+      "x": 60.8906,
+      "y": 496.8594,
+      "w": 105.8438,
+      "h": 16,
+      "px": 14,
+      "text": "Gene expression"
+    },
+    {
+      "x": 60.8906,
+      "y": 537.8594,
+      "w": 123.7344,
+      "h": 16,
+      "px": 14,
+      "text": "Gene ID conversion"
+    },
+    {
+      "x": 60.8906,
+      "y": 578.8594,
+      "w": 126.8594,
+      "h": 16,
+      "px": 14,
+      "text": "Colour management"
+    },
+    {
+      "x": 60.125,
+      "y": 619.8594,
+      "w": 36.5938,
+      "h": 16,
+      "px": 14,
+      "text": "About"
+    },
+    {
+      "x": 14,
+      "y": 795,
+      "w": 68.7188,
+      "h": 14,
+      "px": 12,
+      "text": "Preferences"
+    },
+    {
+      "x": 14,
+      "y": 827.25,
+      "w": 101.8906,
+      "h": 15,
+      "px": 13,
+      "text": "GPU acceleration"
+    },
+    {
+      "x": 13,
+      "y": 853,
+      "w": 1001.7188,
+      "h": 16,
+      "px": 14,
+      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+    },
+    {
+      "x": 14,
+      "y": 861.25,
+      "w": 67.2031,
+      "h": 15,
+      "px": 13,
+      "text": "Cell tooltips"
+    },
+    {
+      "x": 13,
+      "y": 887,
+      "w": 1232.0781,
+      "h": 16,
+      "px": 14,
+      "text": "Show brief information on hover in all cell views and the HL"
+    },
+    {
+      "x": 256,
+      "y": 40.75,
+      "w": 154.6875,
+      "h": 20,
+      "px": 18,
+      "text": "Immune repertoire"
+    },
+    {
+      "x": 419.6875,
+      "y": 43.625,
+      "w": 384.0156,
+      "h": 14,
+      "px": 12.5,
+      "text": "Explore clonotype abundance, diversity, overlap, and clonal "
+    },
+    {
+      "x": 1361.3438,
+      "y": 43,
+      "w": 25.6562,
+      "h": 16,
+      "px": 14,
+      "text": "Info"
+    },
+    {
+      "x": 269,
+      "y": 88,
+      "w": 43.5625,
+      "h": 16,
+      "px": 14,
+      "text": "Chain:"
+    },
+    {
+      "x": 552.1719,
+      "y": 88,
+      "w": 116.6875,
+      "h": 16,
+      "px": 14,
+      "text": "Group results by:"
+    },
+    {
+      "x": 833.3438,
+      "y": 88,
+      "w": 86.3281,
+      "h": 16,
+      "px": 14,
+      "text": "Sharing unit:"
+    },
+    {
+      "x": 1315.7031,
+      "y": 121.25,
+      "w": 51.2969,
+      "h": 15,
+      "px": 13,
+      "text": "Settings"
+    },
+    {
+      "x": 281.0469,
+      "y": 172.125,
+      "w": 140.625,
+      "h": 12,
+      "px": 10.5,
+      "text": "Selection workspace"
+    },
+    {
+      "x": 429.6719,
+      "y": 172.375,
+      "w": 211.5938,
+      "h": 12,
+      "px": 11.5,
+      "text": "Selection is available in Clonal projection."
+    },
+    {
+      "x": 267,
+      "y": 218,
+      "w": 484.5469,
+      "h": 12,
+      "px": 11.5,
+      "text": "Classifies each clonotype as private to one unit, public wit"
+    },
+    {
+      "x": 1330.2969,
+      "y": 225,
+      "w": 52.7031,
+      "h": 14,
+      "px": 12,
+      "text": "Example"
+    },
+    {
+      "x": 271,
+      "y": 267,
+      "w": 104.2969,
+      "h": 16,
+      "px": 14,
+      "text": "Clonal projection"
+    },
+    {
+      "x": 407.2969,
+      "y": 267,
+      "w": 70.8438,
+      "h": 16,
+      "px": 14,
+      "text": "Abundance"
+    },
+    {
+      "x": 510.1406,
+      "y": 267,
+      "w": 53.6719,
+      "h": 16,
+      "px": 14,
+      "text": "Diversity"
+    },
+    {
+      "x": 595.8125,
+      "y": 267,
+      "w": 80.9219,
+      "h": 16,
+      "px": 14,
+      "text": "Homeostasis"
+    },
+    {
+      "x": 708.7344,
+      "y": 267,
+      "w": 45.1406,
+      "h": 16,
+      "px": 14,
+      "text": "Isotype"
+    },
+    {
+      "x": 785.875,
+      "y": 267,
+      "w": 88.7188,
+      "h": 16,
+      "px": 14,
+      "text": "Paired Scatter"
+    },
+    {
+      "x": 906.5938,
+      "y": 267,
+      "w": 94.9062,
+      "h": 16,
+      "px": 14,
+      "text": "Clone Sharing"
+    },
+    {
+      "x": 1033.5,
+      "y": 267,
+      "w": 57.5938,
+      "h": 16,
+      "px": 14,
+      "text": "Compare"
+    },
+    {
+      "x": 1123.0938,
+      "y": 267,
+      "w": 51.3594,
+      "h": 16,
+      "px": 14,
+      "text": "SizeDist"
+    },
+    {
+      "x": 479.8828,
+      "y": 418.5236,
+      "w": 79.2344,
+      "h": 14,
+      "px": 12.0945,
+      "text": "13577 (95.3%)"
+    },
+    {
+      "x": 827.4531,
+      "y": 791.6237,
+      "w": 59.0938,
+      "h": 14,
+      "px": 12.0945,
+      "text": "649 (4.6%)"
+    },
+    {
+      "x": 1168.3125,
+      "y": 809.7437,
+      "w": 52.375,
+      "h": 14,
+      "px": 12.0945,
+      "text": "21 (0.1%)"
+    },
+    {
+      "x": 472.1484,
+      "y": 842.6804,
+      "w": 94.7031,
+      "h": 13,
+      "px": 11.6895,
+      "text": "Private (1 sample)"
+    },
+    {
+      "x": 805.0859,
+      "y": 842.6804,
+      "w": 103.8281,
+      "h": 13,
+      "px": 11.6895,
+      "text": "Shared within group"
+    },
+    {
+      "x": 1137.3984,
+      "y": 842.6804,
+      "w": 114.2031,
+      "h": 13,
+      "px": 11.6895,
+      "text": "Shared across groups"
+    },
+    {
+      "x": 303.5091,
+      "y": 828.0913,
+      "w": 6.5,
+      "h": 13,
+      "px": 11.6895,
+      "text": "0"
+    },
+    {
+      "x": 284.0404,
+      "y": 712.6514,
+      "w": 25.9688,
+      "h": 13,
+      "px": 11.6895,
+      "text": "4000"
+    },
+    {
+      "x": 284.0404,
+      "y": 597.2113,
+      "w": 25.9688,
+      "h": 13,
+      "px": 11.6895,
+      "text": "8000"
+    },
+    {
+      "x": 277.5404,
+      "y": 481.7713,
+      "w": 32.4688,
+      "h": 13,
+      "px": 11.6895,
+      "text": "12000"
+    },
+    {
+      "x": 277.5404,
+      "y": 366.3413,
+      "w": 32.4688,
+      "h": 13,
+      "px": 11.6895,
+      "text": "16000"
+    },
+    {
+      "x": 317,
+      "y": 308.5,
+      "w": 141.1875,
+      "h": 20,
+      "px": 17.53,
+      "text": "Clonotype sharing"
+    },
+    {
+      "x": 265.7762,
+      "y": 518.4453,
+      "w": 16,
+      "h": 142.1094,
+      "px": 14.61,
+      "text": "Number of clonotypes"
+    }
+  ],
+  "surfaces": [
+    {
+      "tag": "svg",
+      "id": "",
+      "cls": "main-svg",
+      "x": 256,
+      "y": 304,
+      "w": 1148,
+      "h": 574,
+      "pixel_width": {}
+    },
+    {
+      "tag": "svg",
+      "id": "",
+      "cls": "main-svg",
+      "x": 256,
+      "y": 304,
+      "w": 1148,
+      "h": 574,
+      "pixel_width": {}
+    },
+    {
+      "tag": "svg",
+      "id": "",
+      "cls": "main-svg",
+      "x": 256,
+      "y": 304,
+      "w": 1148,
+      "h": 574,
+      "pixel_width": {}
+    }
+  ],
+  "page_text": "Skip to main content\nToggle navigation\nv6.0.0\nDataset\nZheng et al. pan-cancer T cells (398K + TCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n Trajectory\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: SVG.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nImmune repertoire\nExplore clonotype abundance, diversity, overlap, and clonal structure.\nInfo\nChain:\nAll chains\nTRA\nTRB\nGroup results by:\nNone\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ntissue_site\npatient\ndataset\ntechnology\ndata_source\ntcr_status\ncell_cycle_phase\ngender\nclinical_stage\nSharing unit:\nsample\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ncancer_name\ntissue_site\npatient\ngender\nage\nclinical_stage\ndataset\ntechnology\ntcr_status\ncell_cycle_phase\nSettings\nSELECTION WORKSPACE\nSelection is available in Clonal projection.\n\nClassifies each clonotype as private to one unit, public within a group, or shared across groups.\n\n Example\nClonal projection\nAbundance\nDiversity\nHomeostasis\nIsotype\nPaired Scatter\nClone Sharing\nCompare\nSizeDist\n13577 (95.3%)\n649 (4.6%)\n21 (0.1%)\nPrivate (1 sample)\nShared within group\nShared across groups\n0\n4000\n8000\n12000\n16000\nClonotype sharing\nNumber of clonotypes\nSelect…"
+}

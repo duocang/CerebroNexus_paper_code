@@ -1,0 +1,645 @@
+{
+  "name": "tcell-compare",
+  "file": "tcell-compare.png",
+  "sha256": "49922542e863b41248f81123d702d71a8ef1278f513904f5c0a8cb32b9c84ec5",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 239.5,
+      "y": 452.5,
+      "w": 173.25,
+      "h": 14,
+      "px": 14,
+      "text": "Toggle navigation"
+    },
+    {
+      "x": 183.4688,
+      "y": 46.8594,
+      "w": 24.5312,
+      "h": 10,
+      "px": 9,
+      "text": "v6.0.0"
+    },
+    {
+      "x": 14,
+      "y": 65.8594,
+      "w": 50.5938,
+      "h": 16,
+      "px": 14,
+      "text": "Dataset"
+    },
+    {
+      "x": 27,
+      "y": 102.8594,
+      "w": 282.0938,
+      "h": 16,
+      "px": 14,
+      "text": "Zheng et al. pan-cancer T cells (398K + TCR)"
+    },
+    {
+      "x": 60.8906,
+      "y": 168.8594,
+      "w": 56.0469,
+      "h": 16,
+      "px": 14,
+      "text": "Data info"
+    },
+    {
+      "x": 60.8906,
+      "y": 209.8594,
+      "w": 62.2656,
+      "h": 16,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 60.8906,
+      "y": 250.8594,
+      "w": 80.1562,
+      "h": 16,
+      "px": 14,
+      "text": "Linked views"
+    },
+    {
+      "x": 60.8906,
+      "y": 291.8594,
+      "w": 45.9219,
+      "h": 16,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 60.8906,
+      "y": 332.8594,
+      "w": 86.3594,
+      "h": 16,
+      "px": 14,
+      "text": "Extra material"
+    },
+    {
+      "x": 60.8906,
+      "y": 373.8594,
+      "w": 122.9375,
+      "h": 16,
+      "px": 14,
+      "text": "Immune repertoire"
+    },
+    {
+      "x": 60.6406,
+      "y": 414.8594,
+      "w": 61.7188,
+      "h": 16,
+      "px": 14,
+      "text": "Trajectory"
+    },
+    {
+      "x": 60.8906,
+      "y": 455.8594,
+      "w": 113.3281,
+      "h": 16,
+      "px": 14,
+      "text": "HLA & TCR Motifs"
+    },
+    {
+      "x": 60.8906,
+      "y": 496.8594,
+      "w": 105.8438,
+      "h": 16,
+      "px": 14,
+      "text": "Gene expression"
+    },
+    {
+      "x": 60.8906,
+      "y": 537.8594,
+      "w": 123.7344,
+      "h": 16,
+      "px": 14,
+      "text": "Gene ID conversion"
+    },
+    {
+      "x": 60.8906,
+      "y": 578.8594,
+      "w": 126.8594,
+      "h": 16,
+      "px": 14,
+      "text": "Colour management"
+    },
+    {
+      "x": 60.125,
+      "y": 619.8594,
+      "w": 36.5938,
+      "h": 16,
+      "px": 14,
+      "text": "About"
+    },
+    {
+      "x": 14,
+      "y": 795,
+      "w": 68.7188,
+      "h": 14,
+      "px": 12,
+      "text": "Preferences"
+    },
+    {
+      "x": 14,
+      "y": 827.25,
+      "w": 101.8906,
+      "h": 15,
+      "px": 13,
+      "text": "GPU acceleration"
+    },
+    {
+      "x": 13,
+      "y": 853,
+      "w": 1001.7188,
+      "h": 16,
+      "px": 14,
+      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+    },
+    {
+      "x": 14,
+      "y": 861.25,
+      "w": 67.2031,
+      "h": 15,
+      "px": 13,
+      "text": "Cell tooltips"
+    },
+    {
+      "x": 13,
+      "y": 887,
+      "w": 1232.0781,
+      "h": 16,
+      "px": 14,
+      "text": "Show brief information on hover in all cell views and the HL"
+    },
+    {
+      "x": 256,
+      "y": 40.75,
+      "w": 154.6875,
+      "h": 20,
+      "px": 18,
+      "text": "Immune repertoire"
+    },
+    {
+      "x": 419.6875,
+      "y": 43.625,
+      "w": 384.0156,
+      "h": 14,
+      "px": 12.5,
+      "text": "Explore clonotype abundance, diversity, overlap, and clonal "
+    },
+    {
+      "x": 1361.3438,
+      "y": 43,
+      "w": 25.6562,
+      "h": 16,
+      "px": 14,
+      "text": "Info"
+    },
+    {
+      "x": 269,
+      "y": 154,
+      "w": 70.7969,
+      "h": 16,
+      "px": 14,
+      "text": "Clone call:"
+    },
+    {
+      "x": 495.375,
+      "y": 154,
+      "w": 43.5625,
+      "h": 16,
+      "px": 14,
+      "text": "Chain:"
+    },
+    {
+      "x": 269,
+      "y": 214,
+      "w": 85.5781,
+      "h": 16,
+      "px": 14,
+      "text": "Compare by:"
+    },
+    {
+      "x": 739.7656,
+      "y": 183,
+      "w": 140.8438,
+      "h": 16,
+      "px": 14,
+      "text": "Proportion (vs counts):"
+    },
+    {
+      "x": 719.7656,
+      "y": 214,
+      "w": 77.5312,
+      "h": 16,
+      "px": 14,
+      "text": "Top clones:"
+    },
+    {
+      "x": 1036.9219,
+      "y": 88,
+      "w": 209.9531,
+      "h": 16,
+      "px": 14,
+      "text": "Groups to compare (select ≥ 2):"
+    },
+    {
+      "x": 1058.9219,
+      "y": 121,
+      "w": 187.8906,
+      "h": 35,
+      "px": 13,
+      "text": "CRC.LeiZhang2018.CRC.P0215 (T)"
+    },
+    {
+      "x": 1058.9219,
+      "y": 163,
+      "w": 187.8906,
+      "h": 35,
+      "px": 13,
+      "text": "CRC.LeiZhang2018.CRC.P0215 (N)"
+    },
+    {
+      "x": 1058.9219,
+      "y": 205,
+      "w": 187.8906,
+      "h": 35,
+      "px": 13,
+      "text": "CRC.LeiZhang2018.CRC.P0215 (P)"
+    },
+    {
+      "x": 1315.7031,
+      "y": 247.25,
+      "w": 51.2969,
+      "h": 15,
+      "px": 13,
+      "text": "Settings"
+    },
+    {
+      "x": 281.0469,
+      "y": 298.125,
+      "w": 140.625,
+      "h": 12,
+      "px": 10.5,
+      "text": "Selection workspace"
+    },
+    {
+      "x": 429.6719,
+      "y": 298.375,
+      "w": 211.5938,
+      "h": 12,
+      "px": 11.5,
+      "text": "Selection is available in Clonal projection."
+    },
+    {
+      "x": 267,
+      "y": 344,
+      "w": 560.5938,
+      "h": 12,
+      "px": 11.5,
+      "text": "Alluvial diagram tracking top clonotypes across samples. Sha"
+    },
+    {
+      "x": 1330.2969,
+      "y": 351,
+      "w": 52.7031,
+      "h": 14,
+      "px": 12,
+      "text": "Example"
+    },
+    {
+      "x": 271,
+      "y": 393,
+      "w": 104.2969,
+      "h": 16,
+      "px": 14,
+      "text": "Clonal projection"
+    },
+    {
+      "x": 407.2969,
+      "y": 393,
+      "w": 70.8438,
+      "h": 16,
+      "px": 14,
+      "text": "Abundance"
+    },
+    {
+      "x": 510.1406,
+      "y": 393,
+      "w": 53.6719,
+      "h": 16,
+      "px": 14,
+      "text": "Diversity"
+    },
+    {
+      "x": 595.8125,
+      "y": 393,
+      "w": 80.9219,
+      "h": 16,
+      "px": 14,
+      "text": "Homeostasis"
+    },
+    {
+      "x": 708.7344,
+      "y": 393,
+      "w": 45.1406,
+      "h": 16,
+      "px": 14,
+      "text": "Isotype"
+    },
+    {
+      "x": 785.875,
+      "y": 393,
+      "w": 88.7188,
+      "h": 16,
+      "px": 14,
+      "text": "Paired Scatter"
+    },
+    {
+      "x": 906.5938,
+      "y": 393,
+      "w": 88.7344,
+      "h": 16,
+      "px": 14,
+      "text": "Clone Sharing"
+    },
+    {
+      "x": 1027.3281,
+      "y": 393,
+      "w": 60.6875,
+      "h": 16,
+      "px": 14,
+      "text": "Compare"
+    },
+    {
+      "x": 1120.0156,
+      "y": 393,
+      "w": 51.3594,
+      "h": 16,
+      "px": 14,
+      "text": "SizeDist"
+    },
+    {
+      "x": 267.8131,
+      "y": 840.4,
+      "w": 192.0938,
+      "h": 14,
+      "px": 12,
+      "text": "CRC.LeiZhang2018.CRC.P0215 (T)"
+    },
+    {
+      "x": 566.2812,
+      "y": 840.4,
+      "w": 193.4375,
+      "h": 14,
+      "px": 12,
+      "text": "CRC.LeiZhang2018.CRC.P0215 (N)"
+    },
+    {
+      "x": 865.7572,
+      "y": 840.4,
+      "w": 192.7656,
+      "h": 14,
+      "px": 12,
+      "text": "CRC.LeiZhang2018.CRC.P0215 (P)"
+    },
+    {
+      "x": 305.9125,
+      "y": 829.2,
+      "w": 6.6875,
+      "h": 14,
+      "px": 12,
+      "text": "0"
+    },
+    {
+      "x": 289.2406,
+      "y": 777.02,
+      "w": 23.3594,
+      "h": 14,
+      "px": 12,
+      "text": "0.05"
+    },
+    {
+      "x": 295.9125,
+      "y": 724.85,
+      "w": 16.6875,
+      "h": 14,
+      "px": 12,
+      "text": "0.1"
+    },
+    {
+      "x": 289.2406,
+      "y": 672.67,
+      "w": 23.3594,
+      "h": 14.0001,
+      "px": 12,
+      "text": "0.15"
+    },
+    {
+      "x": 295.9125,
+      "y": 620.49,
+      "w": 16.6875,
+      "h": 14,
+      "px": 12,
+      "text": "0.2"
+    },
+    {
+      "x": 289.2406,
+      "y": 568.31,
+      "w": 23.3594,
+      "h": 14,
+      "px": 12,
+      "text": "0.25"
+    },
+    {
+      "x": 295.9125,
+      "y": 516.14,
+      "w": 16.6875,
+      "h": 14,
+      "px": 12,
+      "text": "0.3"
+    },
+    {
+      "x": 289.2406,
+      "y": 463.96,
+      "w": 23.3594,
+      "h": 14,
+      "px": 12,
+      "text": "0.35"
+    },
+    {
+      "x": 1063.88,
+      "y": 463.18,
+      "w": 267.4062,
+      "h": 14,
+      "px": 12,
+      "text": "CAASVGETGANNLFF_CASSKTGDTQYF (0.169)"
+    },
+    {
+      "x": 1063.88,
+      "y": 492.18,
+      "w": 260.5156,
+      "h": 14,
+      "px": 12,
+      "text": "CIVRVSTGKLIF_CASSSTRGSSGNTIYF (0.128)"
+    },
+    {
+      "x": 1063.88,
+      "y": 521.18,
+      "w": 271.6406,
+      "h": 14,
+      "px": 12,
+      "text": "CAVRGDSGYALNF_CASSSAGGGNTIYF (0.0678)"
+    },
+    {
+      "x": 1063.88,
+      "y": 550.18,
+      "w": 290.5469,
+      "h": 14,
+      "px": 12,
+      "text": "CIVRVERGGTYKYIF_CASSLPGTGVYEQYF (0.0407)"
+    },
+    {
+      "x": 1063.88,
+      "y": 579.18,
+      "w": 254.2969,
+      "h": 14,
+      "px": 12,
+      "text": "CAVGLDDYKLSF_CATEPGQDTEAFF (0.0393)"
+    },
+    {
+      "x": 1063.88,
+      "y": 608.18,
+      "w": 292.4062,
+      "h": 14,
+      "px": 12,
+      "text": "Couldn't find FGXG_CASSQGSAGAQETQYF (0.0385)"
+    },
+    {
+      "x": 1063.88,
+      "y": 637.18,
+      "w": 284.9531,
+      "h": 14,
+      "px": 12,
+      "text": "CVVNEAGGGATNKLIF_CATEPGQDTEAFF (0.0363)"
+    },
+    {
+      "x": 1063.88,
+      "y": 666.18,
+      "w": 237.4219,
+      "h": 14,
+      "px": 12,
+      "text": "CALSGGYNKLIF_CASGVSYEQYF (0.0348)"
+    },
+    {
+      "x": 1063.88,
+      "y": 695.18,
+      "w": 262.5,
+      "h": 14,
+      "px": 12,
+      "text": "CAVSMSARLMF_CASSNGGPWTEAFF (0.0348)"
+    },
+    {
+      "x": 1063.88,
+      "y": 724.18,
+      "w": 273.875,
+      "h": 14,
+      "px": 12,
+      "text": "CAEARYSSASKIIF_CSHDLAGGPDEQFF (0.0231)"
+    },
+    {
+      "x": 1063.88,
+      "y": 753.18,
+      "w": 271.1719,
+      "h": 14,
+      "px": 12,
+      "text": "CAVYNYGQNFVF_CASSSTQGWKTQYF (0.0231)"
+    },
+    {
+      "x": 1063.88,
+      "y": 782.18,
+      "w": 324.7656,
+      "h": 14,
+      "px": 12,
+      "text": "CAASATLYQGGSEKLVF_CASSQDVRGSNQPQHF (0.0194)"
+    },
+    {
+      "x": 1063.88,
+      "y": 811.18,
+      "w": 284.75,
+      "h": 14,
+      "px": 12,
+      "text": "CAQTGANNLFF_CASSFDRGGSSSYEQYF (0.0163)"
+    },
+    {
+      "x": 1063.88,
+      "y": 840.18,
+      "w": 277.2031,
+      "h": 14,
+      "px": 12,
+      "text": "CAAKSGGSNYKLTF_CAISGGGPHEKLFF (0.0154)"
+    },
+    {
+      "x": 1063.88,
+      "y": 869.18,
+      "w": 291.4062,
+      "h": 14,
+      "px": 12,
+      "text": "CAASEGGSQGNLIF_CASSPAWGGGTEAFF (0.0154)"
+    },
+    {
+      "x": 1063.88,
+      "y": 898.18,
+      "w": 261.4219,
+      "h": 14,
+      "px": 12,
+      "text": "CAESMSDKLIF_CASSLPGTGVYEQYF (0.0122)"
+    },
+    {
+      "x": 265,
+      "y": 529.5469,
+      "w": 16,
+      "h": 231.9062,
+      "px": 14,
+      "text": "Proportion of repertoire (block height)"
+    }
+  ],
+  "surfaces": [
+    {
+      "tag": "svg",
+      "id": "",
+      "cls": "main-svg",
+      "x": 256,
+      "y": 430,
+      "w": 1148,
+      "h": 448,
+      "pixel_width": {}
+    },
+    {
+      "tag": "svg",
+      "id": "",
+      "cls": "main-svg",
+      "x": 256,
+      "y": 430,
+      "w": 1148,
+      "h": 448,
+      "pixel_width": {}
+    },
+    {
+      "tag": "svg",
+      "id": "",
+      "cls": "main-svg",
+      "x": 256,
+      "y": 430,
+      "w": 1148,
+      "h": 448,
+      "pixel_width": {}
+    }
+  ],
+  "page_text": "Skip to main content\nToggle navigation\nv6.0.0\nDataset\nZheng et al. pan-cancer T cells (398K + TCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n Trajectory\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: SVG.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nImmune repertoire\nExplore clonotype abundance, diversity, overlap, and clonal structure.\nInfo\nClone call:\ngene\nnt\naa\nstrict\nChain:\nAll chains\nTRA\nTRB\nCompare by:\nNone\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ntissue_site\npatient\ndataset\ntechnology\ndata_source\ntcr_status\ncell_cycle_phase\ngender\nclinical_stage\nProportion (vs counts):\nTop clones:\nGroups to compare (select ≥ 2):\nCRC.LeiZhang2018.CRC.P0215 (T)CRC.LeiZhang2018.CRC.P0215 (N)CRC.LeiZhang2018.CRC.P0215 (P)\nSettings\nSELECTION WORKSPACE\nSelection is available in Clonal projection.\n\nAlluvial diagram tracking top clonotypes across samples. Shared ribbons represent public or persistent clones.\n\n Example\nClonal projection\nAbundance\nDiversity\nHomeostasis\nIsotype\nPaired Scatter\nClone Sharing\nCompare\nSizeDist\nCRC.LeiZhang2018.CRC.P0215 (T)\nCRC.LeiZhang2018.CRC.P0215 (N)\nCRC.LeiZhang2018.CRC.P0215 (P)\n0\n0.05\n0.1\n0.15\n0.2\n0.25\n0.3\n0.35\nCAASVGETGANNLFF_CASSKTGDTQYF (0.169)\nCIVRVSTGKLIF_CASSSTRGSSGNTIYF (0.128)\nCAVRGDSGYALNF_CASSSAGGGNTIYF (0.0678)\nCIVRVERGGTYKYIF_CASSLPGTGVYEQYF (0.0407)\nCAVGLDDYKLSF_CATEPGQDTEAFF (0.0393)\nCouldn't find FGXG_CASSQGSAGAQETQYF (0.0385)\nCVVNEAGGGATNKLIF_CATEPGQDTEAFF (0.0363)\nCALSGGYNKLIF_CASGVSYEQYF (0.0348)\nCAVSMSARLMF_CASSNGGPWTEAFF (0.0348)\nCAEARYSSASKIIF_CSHDLAGGPDEQFF (0.0231)\nCAVYNYGQNFVF_CASSSTQGWKTQYF (0.0231)\nCAASATLYQGGSEKLVF_CASSQDVRGSNQPQHF (0.0194)\nCAQTGANNLFF_CASSFDRGGSSSYEQYF (0.0163)\nCAAKSGGSNYKLTF_CAISGGGPHEKLFF (0.0154)\nCAASEGGSQGNLIF_CASSPAWGGGTEAFF (0.0154)\nCAESMSDKLIF_CASSLPGTGVYEQYF (0.0122)\nCAVTPSGGYNKLIF_CASTPDYQETQYF (0.0122)\nCAASTRAAGNKLTF_CASSDRGARNTGELFF (0.00813)\nCAAYYPNDYKLSF_CAILDRQNYGYTF (0.00813)\nCAEKGTGTASKLTF_CSARDGGGTQETQYF (0.00813)\nCAAFQGNMLTF_CASSLGTSIYNEQFF (0.00704)\nCAAIFGNEKLTF_CASGGPAGSSYNEQFF (0.00704)\nCAALGPGTYKYIF_CASARGVDEQYF (0.00704)\nCAANTGTASKLTF_CASNPERLAGVTGELFF (0.00704)\nCAARAAGNKLTF_CATSDAGTGSTGANVLTF (0.00704)\nCAARGWNTGNQFYF_CSAGEGEQFF (0.00704)\nCAARTGGATNKLIF_CASSLARGSSTEAFF (0.00704)\nProportion of repertoire (block height)\nSelect…"
+}

@@ -1,0 +1,19 @@
+"patient","lineage","sites","clones"
+"CRC.LeiZhang2018.CRC.P0215","CD8","N",22
+"CRC.LeiZhang2018.CRC.P0215","CD8","P",34
+"CRC.LeiZhang2018.CRC.P0215","CD8","T",22
+"CRC.LeiZhang2018.CRC.P0215","CD8","T+N",12
+"CRC.LeiZhang2018.CRC.P0215","CD8","T+N+P",2
+"CRC.LeiZhang2018.CRC.P0215","CD8","T+P",6
+"CRC.LeiZhang2018.CRC.P0215","CD8","private (one site)",78
+"CRC.LeiZhang2018.CRC.P0215","CD8","shared (two or more sites)",20
+"CRC.LeiZhang2018.CRC.P0215","CD8","shared by T, N and P",2
+"CRC.LeiZhang2018.CRC.P0215","all","N",76
+"CRC.LeiZhang2018.CRC.P0215","all","P",120
+"CRC.LeiZhang2018.CRC.P0215","all","T",158
+"CRC.LeiZhang2018.CRC.P0215","all","T+N",16
+"CRC.LeiZhang2018.CRC.P0215","all","T+N+P",2
+"CRC.LeiZhang2018.CRC.P0215","all","T+P",6
+"CRC.LeiZhang2018.CRC.P0215","all","private (one site)",354
+"CRC.LeiZhang2018.CRC.P0215","all","shared (two or more sites)",24
+"CRC.LeiZhang2018.CRC.P0215","all","shared by T, N and P",2

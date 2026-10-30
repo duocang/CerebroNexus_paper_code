@@ -1,0 +1,5 @@
+# CerebroNexus release this topic builds the T-cell data set with and runs the Viewer from.
+# tag v6.0.0 (branch builder/03_builder); run.sh installs it into a separate library.
+repo=https://github.com/duocang/CerebroNexus.git
+tag=v6.0.0
+commit=33150d9d7a957607ccf43a0296903e073be2408f

@@ -1,0 +1,88 @@
+{
+  "schema": "cerebronexus-linked-view",
+  "version": 1,
+  "created_at": "2026-10-30T18:53:31Z",
+  "dataset": {
+    "cell_count": 397810,
+    "cell_fingerprint": "md5-cell-set-v1:3663dc3ccb17c3f62e1a115ac0af3b4d"
+  },
+  "selection": {
+    "cells": [
+      "CRC.zhangLabSS2.CRC.TTC107-20170215",
+      "CRC.zhangLabSS2.CRC.TTC126-20170215",
+      "CRC.zhangLabSS2.CRC.TTC162-20170215",
+      "CRC.zhangLabSS2.CRC.TTC177-20170215",
+      "CRC.zhangLabSS2.CRC.TTC180-20170215",
+      "CRC.zhangLabSS2.CRC.TTC181-20170215",
+      "CRC.zhangLabSS2.CRC.TTC33-20170215",
+      "CRC.zhangLabSS2.CRC.TTC67-20170215",
+      "CRC.zhangLabSS2.CRC.TTC89-20170215",
+      "CRC.zhangLabSS2.CRC.TTC95-20170215"
+    ],
+    "source": "Reference barcode set (control clone)",
+    "geometry": null
+  },
+  "view": {
+    "colour": {
+      "mode": "tissue_site",
+      "genes": [],
+      "gene": null,
+      "rgb_genes": [],
+      "clip": 0.01
+    },
+    "projections": [
+      "harmony_umap"
+    ],
+    "spatial_sections": [],
+    "active_spatial": null,
+    "filters": {},
+    "hidden_levels": [],
+    "display": {
+      "percentage_cells": 100,
+      "point_size": 1,
+      "point_opacity": 0.5,
+      "group_labels": false,
+      "cell_borders": false,
+      "background_images": true,
+      "selection_mode": "lasso",
+      "clone_layout": "stack",
+      "keep_square": false
+    },
+    "focus_space": null,
+    "lenses": [
+      {
+        "space": "projection::harmony_umap",
+        "viewport": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "span": 1
+        },
+        "rotation": null
+      },
+      {
+        "space": "trajectory::published_pseudotime::CD8_T_exhaustion_continuum",
+        "viewport": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "span": 1
+        },
+        "rotation": null
+      },
+      {
+        "space": "clone",
+        "viewport": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "span": 1
+        },
+        "rotation": null
+      }
+    ],
+    "spatial_backgrounds": [],
+    "trekker": {
+      "dissolve_percentage": 0,
+      "evidence": false,
+      "niche_radius": 250
+    }
+  }
+}

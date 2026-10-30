@@ -1,0 +1,31 @@
+{
+  "linked-control": {
+    "selbar": "10\n/ 397,810 selected\nT · 100%\nFrom Reference barcode set (control clone)\nHARMONY_UMAP 10Trajectory 8TCR 10\n Focus\n Clear",
+    "selected": 10,
+    "umap": 10,
+    "trajectory": 8,
+    "tcr": 10,
+    "sites": 10
+  },
+  "linked-primary": {
+    "selbar": "34\n/ 397,810 selected\nT · 71%\nFrom Reference barcode set (primary clone)\nHARMONY_UMAP 34Trajectory 31TCR 34\n Focus\n Clear",
+    "selected": 34,
+    "umap": 34,
+    "trajectory": 31,
+    "tcr": 34,
+    "sites": [24, 8, 2]
+  },
+  "clone_sharing": "13577 (95.3%)\n649 (4.6%)\n21 (0.1%)\nPrivate (1 sample)\nShared within group\nShared across groups\n0\n4000\n8000\n12000\n16000\nClonotype sharing\nNumber of clonotypes",
+  "compare": ["CAASVGETGANNLFF_CASSKTGDTQYF (0.169)", "CIVRVSTGKLIF_CASSSTRGSSGNTIYF (0.128)", "CAVRGDSGYALNF_CASSSAGGGNTIYF (0.0678)", "CIVRVERGGTYKYIF_CASSLPGTGVYEQYF (0.0407)", "CAVGLDDYKLSF_CATEPGQDTEAFF (0.0393)", "Couldn't find FGXG_CASSQGSAGAQETQYF (0.0385)", "CVVNEAGGGATNKLIF_CATEPGQDTEAFF (0.0363)", "CALSGGYNKLIF_CASGVSYEQYF (0.0348)", "CAVSMSARLMF_CASSNGGPWTEAFF (0.0348)", "CAEARYSSASKIIF_CSHDLAGGPDEQFF (0.0231)", "CAVYNYGQNFVF_CASSSTQGWKTQYF (0.0231)", "CAASATLYQGGSEKLVF_CASSQDVRGSNQPQHF (0.0194)", "CAQTGANNLFF_CASSFDRGGSSSYEQYF (0.0163)", "CAAKSGGSNYKLTF_CAISGGGPHEKLFF (0.0154)", "CAASEGGSQGNLIF_CASSPAWGGGTEAFF (0.0154)", "CAESMSDKLIF_CASSLPGTGVYEQYF (0.0122)", "CAVTPSGGYNKLIF_CASTPDYQETQYF (0.0122)", "CAASTRAAGNKLTF_CASSDRGARNTGELFF (0.00813)", "CAAYYPNDYKLSF_CAILDRQNYGYTF (0.00813)", "CAEKGTGTASKLTF_CSARDGGGTQETQYF (0.00813)", "CAAFQGNMLTF_CASSLGTSIYNEQFF (0.00704)", "CAAIFGNEKLTF_CASGGPAGSSYNEQFF (0.00704)", "CAALGPGTYKYIF_CASARGVDEQYF (0.00704)", "CAANTGTASKLTF_CASNPERLAGVTGELFF (0.00704)", "CAARAAGNKLTF_CATSDAGTGSTGANVLTF (0.00704)", "CAARGWNTGNQFYF_CSAGEGEQFF (0.00704)", "CAARTGGATNKLIF_CASSLARGSSTEAFF (0.00704)"],
+  "trajectory": {
+    "active": "ACTIVE COHORT\nSelected 31 / 397,810 cells\nCD8.c06.Tem.GZMK · 48%\nSelected in CD8_T_exhaustion_continuum\n Focus\n Clear",
+    "fresh": 0,
+    "after_interaction": 31
+  },
+  "browser": {
+    "webgl2": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": false,
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36"
+  }
+}
