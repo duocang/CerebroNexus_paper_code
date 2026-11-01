@@ -1,7 +1,7 @@
 {
   "name": "tcell-clone-sharing",
   "file": "tcell-clone-sharing.png",
-  "sha256": "c1ef09b200d09c972a60406e50f228cb74a7e36ef8bb3aeebe2e3b08b90545ad",
+  "sha256": "5974945d11499e76ca372cb9b21bd13f5706ebbbf889737d5e3176586d6fc612",
   "viewport": {
     "width": 1440,
     "height": 900,
@@ -22,7 +22,7 @@
       "w": 24.5312,
       "h": 10,
       "px": 9,
-      "text": "v6.0.0"
+      "text": "v7.0.0"
     },
     {
       "x": 14,
@@ -473,5 +473,5 @@
       "pixel_width": {}
     }
   ],
-  "page_text": "Skip to main content\nToggle navigation\nv6.0.0\nDataset\nZheng et al. pan-cancer T cells (398K + TCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n Trajectory\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: SVG.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nImmune repertoire\nExplore clonotype abundance, diversity, overlap, and clonal structure.\nInfo\nChain:\nAll chains\nTRA\nTRB\nGroup results by:\nNone\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ntissue_site\npatient\ndataset\ntechnology\ndata_source\ntcr_status\ncell_cycle_phase\ngender\nclinical_stage\nSharing unit:\nsample\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ncancer_name\ntissue_site\npatient\ngender\nage\nclinical_stage\ndataset\ntechnology\ntcr_status\ncell_cycle_phase\nSettings\nSELECTION WORKSPACE\nSelection is available in Clonal projection.\n\nClassifies each clonotype as private to one unit, public within a group, or shared across groups.\n\n Example\nClonal projection\nAbundance\nDiversity\nHomeostasis\nIsotype\nPaired Scatter\nClone Sharing\nCompare\nSizeDist\n13577 (95.3%)\n649 (4.6%)\n21 (0.1%)\nPrivate (1 sample)\nShared within group\nShared across groups\n0\n4000\n8000\n12000\n16000\nClonotype sharing\nNumber of clonotypes\nSelect…"
+  "page_text": "Skip to main content\nToggle navigation\nv7.0.0\nDataset\nZheng et al. pan-cancer T cells (398K + TCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n Trajectory\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: SVG.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nImmune repertoire\nExplore clonotype abundance, diversity, overlap, and clonal structure.\nInfo\nChain:\nAll chains\nTRA\nTRB\nGroup results by:\nNone\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ntissue_site\npatient\ndataset\ntechnology\ndata_source\ntcr_status\ncell_cycle_phase\ngender\nclinical_stage\nSharing unit:\nsample\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ncancer_name\ntissue_site\npatient\ngender\nage\nclinical_stage\ndataset\ntechnology\ntcr_status\ncell_cycle_phase\nSettings\nSELECTION WORKSPACE\nSelection is available in Clonal projection.\n\nClassifies each clonotype as private to one unit, public within a group, or shared across groups.\n\n Example\nClonal projection\nAbundance\nDiversity\nHomeostasis\nIsotype\nPaired Scatter\nClone Sharing\nCompare\nSizeDist\n13577 (95.3%)\n649 (4.6%)\n21 (0.1%)\nPrivate (1 sample)\nShared within group\nShared across groups\n0\n4000\n8000\n12000\n16000\nClonotype sharing\nNumber of clonotypes\nSelect…"
 }

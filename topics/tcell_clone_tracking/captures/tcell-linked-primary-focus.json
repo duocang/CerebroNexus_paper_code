@@ -1,7 +1,7 @@
 {
   "name": "tcell-linked-primary-focus",
   "file": "tcell-linked-primary-focus.png",
-  "sha256": "3a3d17aa294c35736e2367ec16b07f1b3f8fea0f0b2be4312a264d1f9f68263e",
+  "sha256": "e24c4e7d5150a64ac484d861371f552c74cfe8cbb7577b5203df5c13769120c7",
   "viewport": {
     "width": 1440,
     "height": 900,
@@ -22,7 +22,7 @@
       "w": 24.5312,
       "h": 10,
       "px": 9,
-      "text": "v6.0.0"
+      "text": "v7.0.0"
     },
     {
       "x": 14,
@@ -481,7 +481,7 @@
       "text": "harmony_umap (expression)"
     },
     {
-      "x": 572.1406,
+      "x": 572.8125,
       "y": 298.375,
       "w": 42.1875,
       "h": 12,
@@ -489,7 +489,7 @@
       "text": "Enlarge"
     },
     {
-      "x": 264.1562,
+      "x": 264,
       "y": 864,
       "w": 414.0156,
       "h": 16,
@@ -497,7 +497,7 @@
       "text": "harmony_umap (expression) view with 397810 points; 34 select"
     },
     {
-      "x": 650.3281,
+      "x": 651,
       "y": 297.25,
       "w": 251.375,
       "h": 15,
@@ -505,7 +505,7 @@
       "text": "CD8 T exhaustion continuum (trajectory)"
     },
     {
-      "x": 957.4688,
+      "x": 957.8125,
       "y": 298.375,
       "w": 42.1875,
       "h": 12,
@@ -513,7 +513,7 @@
       "text": "Enlarge"
     },
     {
-      "x": 649.4844,
+      "x": 650,
       "y": 864,
       "w": 486.6406,
       "h": 16,
@@ -521,7 +521,7 @@
       "text": "CD8 T exhaustion continuum (trajectory) view with 397810 poi"
     },
     {
-      "x": 1035.6562,
+      "x": 1036,
       "y": 297.25,
       "w": 146.625,
       "h": 15,
@@ -529,7 +529,7 @@
       "text": "Clonal expansion (TCR)"
     },
     {
-      "x": 1342.7969,
+      "x": 1342.8125,
       "y": 298.375,
       "w": 42.1875,
       "h": 12,
@@ -537,7 +537,7 @@
       "text": "Enlarge"
     },
     {
-      "x": 1034.8125,
+      "x": 1035,
       "y": 864,
       "w": 385.2188,
       "h": 16,
@@ -582,37 +582,37 @@
       "tag": "canvas",
       "id": "cv-cv-a",
       "cls": "cv-layer-overlay",
-      "x": 265.1562,
+      "x": 265,
       "y": 331,
-      "w": 359,
+      "w": 360,
       "h": 532,
-      "pixel_width": 1077
+      "pixel_width": 1080
     },
     {
       "tag": "canvas",
       "id": "",
       "cls": "cv-interaction-layer",
-      "x": 265.1562,
+      "x": 265,
       "y": 331,
-      "w": 359,
+      "w": 360,
       "h": 532,
-      "pixel_width": 1077
+      "pixel_width": 1080
     },
     {
       "tag": "canvas",
       "id": "",
       "cls": "cv-gpu-layer",
-      "x": 265.1562,
+      "x": 265,
       "y": 331,
-      "w": 359,
+      "w": 360,
       "h": 532,
-      "pixel_width": 1077
+      "pixel_width": 1080
     },
     {
       "tag": "canvas",
       "id": "cv-cv-b",
       "cls": "cv-layer-overlay",
-      "x": 650.4844,
+      "x": 651,
       "y": 331,
       "w": 359,
       "h": 532,
@@ -622,7 +622,7 @@
       "tag": "canvas",
       "id": "",
       "cls": "cv-underlay-layer",
-      "x": 650.4844,
+      "x": 651,
       "y": 331,
       "w": 359,
       "h": 532,
@@ -632,7 +632,7 @@
       "tag": "canvas",
       "id": "",
       "cls": "cv-interaction-layer",
-      "x": 650.4844,
+      "x": 651,
       "y": 331,
       "w": 359,
       "h": 532,
@@ -642,7 +642,7 @@
       "tag": "canvas",
       "id": "",
       "cls": "cv-gpu-layer",
-      "x": 650.4844,
+      "x": 651,
       "y": 331,
       "w": 359,
       "h": 532,
@@ -652,7 +652,7 @@
       "tag": "canvas",
       "id": "cv-cv-c",
       "cls": "cv-layer-overlay",
-      "x": 1035.8125,
+      "x": 1036,
       "y": 331,
       "w": 359,
       "h": 532,
@@ -662,7 +662,7 @@
       "tag": "canvas",
       "id": "",
       "cls": "cv-interaction-layer",
-      "x": 1035.8125,
+      "x": 1036,
       "y": 331,
       "w": 359,
       "h": 532,
@@ -672,12 +672,12 @@
       "tag": "canvas",
       "id": "",
       "cls": "cv-gpu-layer",
-      "x": 1035.8125,
+      "x": 1036,
       "y": 331,
       "w": 359,
       "h": 532,
       "pixel_width": 1077
     }
   ],
-  "page_text": "Skip to main content\nToggle navigation\nv6.0.0\nDataset\nZheng et al. pan-cancer T cells (398K + TCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n Trajectory\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: WebGL2.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nLinked views\n397,810 cells · 3 linked spaces (harmony_umap (expression) · CD8 T exhaustion continuum (trajectory) · Clonal expansion (TCR)) · 20,176 receptor-bearing cells, 13,947 clonotypes\nInfo\nUMAP layout\nWide\nSquare\nColour by\ntissue_site\nProjection\nharmony_umap\n×\nClonal layout\nRank\nstack\nExpansion\nbands\nCross-view highlight \nBackground images \nShare\nSettings\n34\n/ 397,810 selected\nT · 71%\nFrom Reference barcode set (primary clone)\nHARMONY_UMAP 34Trajectory 31TCR 34\n Focus\n Clear\nL\n(898)\nN\n(86763)\nP\n(26673)\nT\n(283476)\nharmony_umap (expression)\nEnlarge\nharmony_umap (expression) view with 397810 points; 34 selected.\nCD8 T exhaustion continuum (trajectory)\nEnlarge\nCD8 T exhaustion continuum (trajectory) view with 397810 points; 34 selected.\nClonal expansion (TCR)\nEnlarge\nClonal expansion (TCR) view with 397810 points; 34 selected.\nComposition by tissue_site\nT\n24\nP\n8\nN\n2\nTop clonotypes in selection 34 of 34 carry a receptor\n#\tCLONOTYPE\tIN SEL.\tCLONE SIZE\t% OF SEL.\n1\tCAASVGETGANNLFF_CASSKTGDTQYF\t34\t34\t100.0%\nClick a clonotype row to select all its cells across every panel.\n\nPlot of selected cells\n\n info\nVariable to compare:\nmeta_cluster\nCD8.c01.Tn.MAL\nCD8.c02.Tm.IL7R\nCD8.c05.Tem.CXCR5\nCD8.c06.Tem.GZMK\nCD8.c07.Temra.CX3CR1\nCD8.c10.Trm.ZNF683\nCD8.c14.Tex.TCF7\nCD8.c15.ISG.IFIT1\n0\n2\n4\n6\n8\n10\n12\n14\nNumber of cells\n\nTable of selected cells\n\n info\nAutomatically format numbers: \n \nHighlight values with colours: \nColumn visibility\nDownload\ncell_barcode\tmeta_cluster\tmeta_cluster_coarse\tlineage\tcancer_type\tcancer_name\ttissue_site\tpatient\tgender\tage\tclinical_stage\tdataset\ttechnology\tdata_source\ttcr_status\tcell_cycle_phase\ts_score\tg2m_score\tpercent_mito\tnGene\tcd8_dpt\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\nCRC.zhangLabSS2.CRC.NTC43-20170215\tCD8.c06.Tem.GZMK\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tN\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG2M\t-0.512\t0.246\t\t3,947\t0.900\nCRC.zhangLabSS2.CRC.NTC61-20170215\tCD8.c05.Tem.CXCR5\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tN\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG1\t-0.739\t-0.224\t\t3,166\t0.858\nCRC.zhangLabSS2.CRC.PTC11-20170215\tCD8.c10.Trm.ZNF683\tCD8.c08.Trm.ZNF683\tCD8\tCRC\tColorectal Cancer\tP\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG2M\t-0.516\t0.0378\t\t3,701\t0.899\nCRC.zhangLabSS2.CRC.PTC28-20170215\tCD8.c06.Tem.GZMK\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tP\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tS\t0.167\t-0.304\t\t3,844\t0.896\nCRC.zhangLabSS2.CRC.PTC45-20170215\tCD8.c10.Trm.ZNF683\tCD8.c08.Trm.ZNF683\tCD8\tCRC\tColorectal Cancer\tP\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tS\t0.00738\t-0.134\t\t4,138\t0.899\nCRC.zhangLabSS2.CRC.PTC46-20170215\tCD8.c07.Temra.CX3CR1\tCD8.c06.Temra.CX3CR1\tCD8\tCRC\tColorectal Cancer\tP\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tS\t0.756\t0.253\t\t3,752\t\nCRC.zhangLabSS2.CRC.PTC49-20170215\tCD8.c06.Tem.GZMK\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tP\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG2M\t0.0196\t0.0969\t\t3,580\t0.896\nCRC.zhangLabSS2.CRC.PTC58-20170215\tCD8.c05.Tem.CXCR5\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tP\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG1\t-0.152\t-0.214\t\t3,016\t0.870\nCRC.zhangLabSS2.CRC.PTC60-20170215\tCD8.c06.Tem.GZMK\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tP\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG1\t-0.241\t-0.0275\t\t3,395\t0.873\nCRC.zhangLabSS2.CRC.PTC9-20170215\tCD8.c05.Tem.CXCR5\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tP\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tS\t1.34\t0.323\t\t3,881\t0.870\nCRC.zhangLabSS2.CRC.TTC103-20170215\tCD8.c02.Tm.IL7R\tCD8.c02.Tm.IL7R\tCD8\tCRC\tColorectal Cancer\tT\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG1\t-0.162\t-0.356\t\t4,087\t0.877\nCRC.zhangLabSS2.CRC.TTC104-20170215\tCD8.c06.Tem.GZMK\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tT\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG2M\t-0.395\t0.616\t\t4,083\t0.884\nCRC.zhangLabSS2.CRC.TTC124-20170215\tCD8.c06.Tem.GZMK\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tT\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG2M\t-0.219\t0.201\t\t3,072\t0.884\nCRC.zhangLabSS2.CRC.TTC131-20170215\tCD8.c10.Trm.ZNF683\tCD8.c08.Trm.ZNF683\tCD8\tCRC\tColorectal Cancer\tT\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG2M\t-0.503\t0.368\t\t4,213\t0.908\nCRC.zhangLabSS2.CRC.TTC140-20170215\tCD8.c06.Tem.GZMK\tCD8.c05.Tem.GZMK\tCD8\tCRC\tColorectal Cancer\tT\tCRC.LeiZhang2018.CRC.P0215\tMale\t75\tIV\tCRC.LeiZhang2018\tSmartSeq2\tzhangLab\tdiverse\tG2M\t-0.124\t0.116\t\t3,437\t0.869\nShow \n15\n30\n50\n100\n1,000\n entries\nShowing 1 to 15 of 34 entries\nPrevious\n1\n2\n3\nNext\nSelect…"
+  "page_text": "Skip to main content\nToggle navigation\nv7.0.0\nDataset\nZheng et al. pan-cancer T cells (398K + TCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n Trajectory\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: WebGL2.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nLinked views\n397,810 cells · 3 linked spaces (harmony_umap (expression) · CD8 T exhaustion continuum (trajectory) · Clonal expansion (TCR)) · 20,176 receptor-bearing cells, 13,947 clonotypes\nInfo\nUMAP layout\nWide\nSquare\nColour by\ntissue_site\nProjection\nharmony_umap\n×\nClonal layout\nRank\nstack\nExpansion\nbands\nCross-view highlight \nBackground images \nShare\nSettings\n34\n/ 397,810 selected\nT · 71%\nFrom Reference barcode set (primary clone)\nHARMONY_UMAP 34Trajectory 31TCR 34\n Focus\n Clear\nL\n(898)\nN\n(86763)\nP\n(26673)\nT\n(283476)\nharmony_umap (expression)\nEnlarge\nharmony_umap (expression) view with 397810 points; 34 selected.\nCD8 T exhaustion continuum (trajectory)\nEnlarge\nCD8 T exhaustion continuum (trajectory) view with 397810 points; 34 selected.\nClonal expansion (TCR)\nEnlarge\nClonal expansion (TCR) view with 397810 points; 34 selected.\nComposition by tissue_site\nT\n24\nP\n8\nN\n2\nTop clonotypes in selection 34 of 34 carry a receptor\n#\tCLONOTYPE\tIN SEL.\tCLONE SIZE\t% OF SEL.\n1\tCAASVGETGANNLFF_CASSKTGDTQYF\t34\t34\t100.0%\nClick a clonotype row to select all its cells across every panel.\n\nPlot of selected cells\n\n info\nVariable to compare:\nmeta_cluster\nSVG\nPNG\n0\n2\n4\n6\n8\n10\n12\n14\nNumber of cells\nCD8.c01.Tn.MAL\nCD8.c02.Tm.IL7R\nCD8.c05.Tem.CXCR5\nCD8.c06.Tem.GZMK\nCD8.c07.Temra.CX3CR1\nCD8.c10.Trm.ZNF683\nCD8.c14.Tex.TCF7\nCD8.c15.ISG.IFIT1\n\nTable of selected cells\n\n info\nAutomatically format numbers: \n \nHighlight values with colours: \n34 selected cells\nShow table\nSelect…"
 }

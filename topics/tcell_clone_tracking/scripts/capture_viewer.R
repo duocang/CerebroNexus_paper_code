@@ -30,6 +30,10 @@ source(file.path(topic, "..", "interface_figures", "scripts", "capture_lib.R"))
 WIDTH <- 1440
 HEIGHT <- 900
 DATASET <- "Zheng et al. pan-cancer T cells (398K + TCR)"
+# Outputs that stay marked "recalculating" while empty (Linked views' selected
+# cells panel before any selection, in 7.0.0), so they never let the page
+# look idle.
+STUCK_OUTPUTS <- "coordviews_selected_cells_UI"
 selected <- utils::read.csv(file.path(data_dir, "selected_clones.csv"), stringsAsFactors = FALSE)
 patient <- unique(selected$patient)
 reference <- lapply(stats::setNames(selected$role, selected$role), function(role) {
@@ -46,8 +50,8 @@ timing <- function(step, seconds, note = "") {
   message(sprintf("%-45s %8.2f s %s", step, seconds, note))
 }
 VERIFY <- list()
-# `required = FALSE` marks a recorded finding about the Viewer that does not
-# fail the run.
+# `required = FALSE` marks a recorded observation about the Viewer that does
+# not fail the run.
 verify <- function(check, clone, viewer, reference, ok = identical(viewer, reference), note = "",
                    required = TRUE) {
   VERIFY[[length(VERIFY) + 1L]] <<- data.frame(
@@ -82,12 +86,12 @@ open_dataset <- function() {
   start <- Sys.time()
   b$Page$navigate(url)
   wait_for(b, "document.getElementById('crb_file_selector')", what = "the data set menu")
-  wait_idle(b)
+  wait_idle(b, ignore = STUCK_OUTPUTS)
   timing("page load (default data set)", elapsed(start))
   start <- Sys.time()
   set_input(b, "crb_file_selector", DATASET)
   page_has(b, "/397,810/", 900)
-  wait_idle(b, timeout = 900)
+  wait_idle(b, ignore = STUCK_OUTPUTS, timeout = 900)
   timing("open the T-cell data set", elapsed(start) - 4, "until Shiny idle (minus the 4 s idle wait)")
   b
 }
@@ -171,11 +175,11 @@ show_tab(b, "coordinated_views")
 start <- Sys.time()
 wait_for(b, "document.getElementById('cv-config-download') && !document.getElementById('cv-config-download').disabled",
   timeout = 600, what = "the linked views to finish loading")
-wait_idle(b, 4, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 4, 600)
 timing("Linked views: first open (3 panels)", elapsed(start) - 4)
 start <- Sys.time()
 set_input(b, "cv-pick-color", "tissue_site")
-wait_idle(b, 4, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 4, 600)
 timing("Linked views: colour by tissue_site", elapsed(start) - 4)
 template <- download_config(b, "#cv-config-open")
 
@@ -190,7 +194,7 @@ for (role in rev(selected$role)) {
   to_status <- elapsed(opened$start)
   js(b, "new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
   to_frame <- elapsed(opened$start)
-  wait_idle(b, 4, 600)
+  wait_idle(b, ignore = STUCK_OUTPUTS, 4, 600)
   timing(sprintf("Linked views: open %d-cell reference set (%s)", length(cells), role), opened$seconds,
     "file input to 'Restored' message")
   timing(sprintf("Linked views: to status row and next frame (%s)", role), to_frame,
@@ -221,7 +225,7 @@ for (role in rev(selected$role)) {
 # Focus on the primary clone's cells: at 398K cells a 34-cell selection is
 # hard to see in the full views.
 click(b, "#cv-zsel")
-wait_idle(b, 4, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 4, 600)
 capture(b, "tcell-linked-primary-focus", out)
 errors_linked <- page_errors(b)
 b$close()
@@ -230,32 +234,32 @@ b$close()
 
 b <- open_dataset()
 show_tab(b, "immune_repertoire")
-wait_idle(b, 6, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 6, 600)
 show_tab(b, "Clone Sharing")
-wait_idle(b, 6, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 6, 600)
 start <- Sys.time()
 set_input(b, "ir_sharing_unit", "tissue_site")
-wait_idle(b, 4, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 4, 600)
 set_input(b, "ir_groupBy", "patient")
 page_has(b, "/Shared across groups/", 600)
-wait_idle(b, 6, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 6, 600)
 timing("Clone Sharing: unit tissue_site, group patient", elapsed(start) - 6)
 capture(b, "tcell-clone-sharing", out)
 PAGES$clone_sharing <- js(b, "document.getElementById('ir_plot_cloneSharing').innerText")
 # Clone Sharing has no sample filter in this version; Compare restricts the
 # samples to the patient's own (T, N, P) and follows the CTaa clones.
 show_tab(b, "Compare")
-wait_idle(b, 6, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 6, 600)
 start <- Sys.time()
 # The grouping is shared with Clone Sharing; Compare by samples needs none.
 set_input(b, "ir_groupBy", "")
-wait_idle(b, 4, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 4, 600)
 set_input(b, "ir_cloneCall", "aa")
 samples <- paste0(patient, " (", c("T", "N", "P"), ")")
 set_input(b, "ir_compare_samples", as.list(samples))
 wait_for(b, "document.querySelectorAll('#ir_plot_clonalCompare .legendtext').length > 0",
   timeout = 900, what = "the Compare plot")
-wait_idle(b, 6, 900)
+wait_idle(b, ignore = STUCK_OUTPUTS, 6, 900)
 timing("Compare: patient T/N/P, clone call aa", elapsed(start) - 6)
 chosen_samples <- unlist(js(b, "document.getElementById('ir_compare_samples').selectize.getValue()"))
 verify("Compare: samples shown", "primary", chosen_samples, samples, required = FALSE)
@@ -279,10 +283,10 @@ b <- open_dataset()
 show_tab(b, "trajectory")
 start <- Sys.time()
 page_has(b, "/view with 159858 points/", 900)
-wait_idle(b, 4, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 4, 600)
 timing("Trajectory page: first open", elapsed(start) - 4)
 set_input(b, "trajectory_point_color", "tissue_site")
-wait_idle(b, 4, 600)
+wait_idle(b, ignore = STUCK_OUTPUTS, 4, 600)
 traj_share <- js(b, paste0(
   "(function(){var s=Array.from(document.querySelectorAll('#shiny-tab-trajectory button')).filter(b=>/Share/.test(b.innerText));",
   "if(!s.length) return null; s[0].setAttribute('data-cn-share','1'); return true;})()"
@@ -299,14 +303,15 @@ traj_shown <- function() {
 open_on_trajectory <- function(label) {
   opened <- open_config(b, "[data-cn-share='1']", file)
   Sys.sleep(3)
-  wait_idle(b, 4, 600)
+  wait_idle(b, ignore = STUCK_OUTPUTS, 4, 600)
   shown <- traj_shown()
   timing(sprintf("Trajectory page: open %d-cell set (%s)", length(reference[[role]]), label),
     opened$seconds, sprintf("%s; page reports %d selected", opened$status, shown))
   list(shown = shown, status = opened$status)
 }
-# On a fresh Trajectory page the opened selection is reported as restored but
-# not shown (0 selected); recorded as a finding, not worked around silently.
+# v6.0.0 reported a selection opened on a fresh Trajectory page as restored but
+# showed none (0 selected); the fresh page is checked first and kept as its own
+# row, and only then retried after one drag on the plot.
 fresh <- open_on_trajectory("fresh page")
 fresh_again <- open_on_trajectory("fresh page, second try")
 verify("trajectory page, fresh: selected cells shown", role, fresh_again$shown, on_path,
@@ -320,10 +325,10 @@ if (fresh_again$shown != on_path) {
   b$Input$dispatchMouseEvent(type = "mousePressed", x = x0, y = y0, button = "left", clickCount = 1)
   for (k in 1:5) b$Input$dispatchMouseEvent(type = "mouseMoved", x = x0 + 8 * k, y = y0 + 6 * k, button = "left")
   b$Input$dispatchMouseEvent(type = "mouseReleased", x = x0 + 40, y = y0 + 30, button = "left", clickCount = 1)
-  wait_idle(b, 3, 300)
+  wait_idle(b, ignore = STUCK_OUTPUTS, 3, 300)
   dragged <- traj_shown()
   click(b, "#trajectory_projection_clear_selection")
-  wait_idle(b, 3, 300)
+  wait_idle(b, ignore = STUCK_OUTPUTS, 3, 300)
   after <- open_on_trajectory(sprintf("after a %d-cell drag selection and Clear", dragged))
 } else {
   after <- fresh_again

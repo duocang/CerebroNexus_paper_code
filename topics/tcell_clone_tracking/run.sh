@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Single-clone, single-patient tracking in the pan-cancer T-cell atlas
-# (Zheng et al. 2021) with CerebroNexus v6.0.0.
+# (Zheng et al. 2021) with the CerebroNexus commit in cerebronexus.lock.
 #
 #   bash topics/tcell_clone_tracking/run.sh [all|install|link|build|select|capture|figures]
 #
@@ -11,7 +11,7 @@
 #          that holds tcell/source and tcell/cerebro-v1); its files are
 #          hard-linked into $TCELL_WORK/cache so nothing in it is changed.
 #   build  instead builds the data set from the Zenodo archives with the
-#          locked commit (`run-demo.R --tcell-only --prepare-only`; about
+#          locked commit (`run-demo.R --data=tcell --prepare-only`; about
 #          14 GB download, 30 GB disk, 2.5 h). Not part of `all`.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -56,7 +56,7 @@ if is link; then
 fi
 
 if is build; then
-  (cd "$src" && Rscript run-demo.R --tcell-only --prepare-only) 2>&1 | tee "$work/build.log"
+  (cd "$src" && Rscript run-demo.R --data=tcell --prepare-only) 2>&1 | tee "$work/build.log"
 fi
 
 if is select; then
@@ -75,7 +75,8 @@ fi
 
 if is capture; then
   log="$work/viewer.log"
-  (cd "$src" && Rscript run-demo.R --tcell-only --no-browser) >"$log" 2>&1 &
+  # run-demo.R always asks for a browser; R_BROWSER=true makes that a no-op.
+  (cd "$src" && R_BROWSER=true Rscript run-demo.R --data=tcell) >"$log" 2>&1 &
   pid=$!
   trap '{ pkill -P "$pid"; kill "$pid"; } 2>/dev/null || true' EXIT
   until grep -qE 'Listening on http' "$log"; do
