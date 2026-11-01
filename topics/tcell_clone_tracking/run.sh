@@ -118,6 +118,13 @@ CONF
     # Nix R with Nix poppler: Nix libraries do not load into a system R.
     nix-shell -p poppler-utils R --run "Rscript '$here/../interface_figures/scripts/check_figures.R' '$here/figures'"
   fi
+  # Resolution of every raster in the PDF as placed (point clouds 300 ppi; the
+  # screenshot's ppi must equal the one in qa/screenshot-qa.csv).
+  if command -v pdfimages >/dev/null; then
+    pdfimages -list "$here/figures/fig-tcell-clone-tracking.pdf" >"$here/figures/qa/pdfimages.txt"
+  else
+    nix-shell -p poppler-utils --run "pdfimages -list '$here/figures/fig-tcell-clone-tracking.pdf'" >"$here/figures/qa/pdfimages.txt"
+  fi
 fi
 
 if [ "$step" = all ]; then

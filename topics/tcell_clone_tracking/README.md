@@ -99,13 +99,13 @@ Fixed in 7.0.0: with v6.0.0 (commit `33150d9d7`), opening a saved selection on a
 
 `figures/fig-tcell-clone-tracking.{pdf,png}` (170 mm wide), drawn by `scripts/figures.R` in the style of Figures 5 and 7 of `topics/interface_figures`: the Linked views status row is an unmodified crop of the Viewer capture; every scatter is redrawn from the CRB coordinates.
 
-- **a** all 397,810 cells on `harmony_umap`, coloured by the cell state named in the meta-cluster (Tn, Tm, Tem, Temra, Trm, Tex, Tk/MAIT, ISG, Treg, Tfh/Th17, Mix). 41 meta-clusters cannot be told apart by colour, so their states are coloured; this departs from "coloured by meta-cluster".
+- **a** all 397,810 cells on `harmony_umap`, coloured by the cell state named in the meta-cluster (Tn, Tm, Tem, Temra, Trm, Tex, Tk/MAIT, ISG, Treg, Tfh/Th17, Mix). 41 meta-clusters cannot be told apart by colour, so their states are coloured (Paul Tol's colour-blind-safe muted set plus black and grey); this departs from "coloured by meta-cluster". The sites in c–e use Okabe–Ito orange, green and blue.
 - **b** the patient's CD8 clones by the sites they are seen at.
 - **c** the primary clone's 34 cells by site over the grey atlas; below it the Viewer's status row for the same 34 cells.
 - **d** rank-scaled pseudotime of each primary-clone cell by site, shaped by meta-cluster; grey lines and labels are the medians of the meta-clusters of the continuum; the cells off the continuum are listed.
 - **e** cells per site of the primary and the control clone; the control has 0 in N and P.
 
-`figures/qa/` holds the SVG twin, the screenshot crop record and the rule check of `topics/interface_figures/scripts/check_figures.R`.
+Rules checked (`figures/qa/`): 170 mm wide (cairo rounds to 169.7 mm), 155.6 mm high; vector PDF with Arial and Arial Bold embedded and text kept as text, 0.24 MB; text 7 pt, panel labels 8 pt bold, nothing under 7 pt in the drawn panels; thinnest line 0.38 pt; the only rasters are the two point clouds at 300 ppi and the unmodified status-row screenshot at 362 ppi, all RGB (`pdfimages.txt`), the screenshot placed at an absolute 150 mm width so its smallest interface text prints at 6.6 pt (`screenshot-qa.csv`). The screenshot's text is part of the image and not editable. `figure-check.csv` is written by `topics/interface_figures/scripts/check_figures.R`; the SVG twin is rebuilt by `run.sh` and not committed.
 
 ## Comparison with Zheng et al.
 

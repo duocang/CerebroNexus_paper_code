@@ -26,11 +26,12 @@ OTHER <- "#C5C8CB"
 SITES <- c(T = "#D55E00", N = "#009E73", P = "#0072B2")
 SITE_LABELS <- c(T = "Tumour (T)", N = "Adjacent normal (N)", P = "Blood (P)")
 # Cell states named in the meta-cluster labels (CD8.c06.Tem.GZMK -> Tem); 41
-# meta-clusters cannot be told apart by colour, so panel a colours their state.
+# meta-clusters cannot be told apart by colour, so panel a colours their state,
+# with Paul Tol's colour-blind-safe "muted" set plus black and grey.
 STATES <- c(
-  Tn = "#56B4E9", Tm = "#0072B2", Tem = "#009E73", Temra = "#F0E442", Trm = "#E69F00",
-  Tex = "#D55E00", `Tk/MAIT` = "#CC79A7", ISG = "#000000", Treg = "#882255",
-  `Tfh/Th17` = "#999999", Mix = "#DDCC77"
+  Tn = "#88CCEE", Tm = "#332288", Tem = "#44AA99", Temra = "#DDCC77", Trm = "#999933",
+  Tex = "#CC6677", `Tk/MAIT` = "#AA4499", ISG = "#000000", Treg = "#882255",
+  `Tfh/Th17` = "#117733", Mix = "#999999"
 )
 
 theme_gb <- function() {
@@ -55,7 +56,8 @@ theme_gb <- function() {
     )
 }
 theme_embedding <- function() theme_gb() + theme(axis.text = element_blank(), axis.ticks = element_blank())
-raster_points <- function(...) ggrastr::rasterise(geom_point(...), dpi = 600)
+# Point clouds are the only raster parts of the PDF, at 300 dpi.
+raster_points <- function(...) ggrastr::rasterise(geom_point(...), dpi = 300)
 
 state_of <- function(meta_cluster) {
   state <- sub("^CD[48]\\.c[0-9]+\\.([^.]+)\\..*$", "\\1", meta_cluster)
@@ -210,9 +212,13 @@ draw_tcell_figure <- function(inputs, data_dir, captures, out) {
   strip_h <- rect[4] * strip_w / rect[3]
 
   top <- a + c_plot + plot_layout(widths = c(1.25, 1))
-  middle <- plot_spacer() + strip + plot_spacer() + plot_layout(widths = c(WIDTH - strip_w - 10, strip_w, 10))
+  # The screenshot gets an absolute size (relative sizes would shrink it with
+  # the other rows' axes and legends, and its interface text below 6 pt).
+  middle <- plot_spacer() + strip + plot_spacer() +
+    plot_layout(widths = unit(c(1, strip_w, 1), c("null", "mm", "null")))
   bottom <- b + d_plot + e + plot_layout(widths = c(0.75, 1.6, 0.85))
-  plot <- top / middle / bottom + plot_layout(heights = c(68, strip_h, 72))
+  plot <- top / middle / bottom +
+    plot_layout(heights = unit(c(68, strip_h, 72), c("null", "mm", "null")))
   height <- 68 + strip_h + 72 + 8
   stopifnot(height <= MAX_HEIGHT)
   plot <- plot & theme(plot.tag = element_text(size = TAG_PT, face = "bold", family = FONT))
