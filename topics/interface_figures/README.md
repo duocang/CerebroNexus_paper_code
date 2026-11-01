@@ -9,7 +9,7 @@ CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh
 CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh figures  # redraw from the stored captures
 ```
 
-`CEREBRO_LARGE_CACHE` is the folder that `Rscript run-demo.R --prepare-only` of the viewer commit filled with the Ren COVID-19 and 10x E18 demo data sets (see `data-raw/large-demo/README.md` in CerebroNexus; about 55 GB of prepared files plus 75 GB of sources). `run.sh` fetches the two locked commits into `INTERFACE_WORK` (default `~/.cache/cerebronexus-interface`) as plain source snapshots, starts the Viewer (`run-demo.R --no-browser`) and the Builder from them, captures, prepares the plot inputs, draws the figures and runs the checks. It needs R with `chromote`, `pkgload`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot2`, `patchwork`, `ggrastr`, `svglite`, `ragg`, `png`, Chrome or Chromium, poppler (`pdfinfo`, `pdffonts`) and git. All steps run with `LC_ALL=en_US.UTF-8`; under the C locale the Viewer prints UTF-8 punctuation as escapes.
+`CEREBRO_LARGE_CACHE` is the folder that `Rscript run-demo.R --prepare-only` of the viewer commit filled with the Ren COVID-19 and 10x E18 demo data sets (see `data-raw/large-demo/README.md` in CerebroNexus; about 55 GB of prepared files plus 75 GB of sources). `run.sh` fetches the two locked commits into `INTERFACE_WORK` (default `~/.cache/cerebronexus-interface`) as plain source snapshots, starts the Viewer (`run-demo.R --no-browser`) and the Builder from them, captures, prepares the plot inputs, draws the figures and runs the checks. It needs R with `chromote`, `pkgload`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot2`, `patchwork`, `ggrastr`, `svglite`, `ragg`, `png`, Chrome or Chromium, poppler (`pdfinfo`, `pdffonts`, `pdfimages`) and git. All steps run with `LC_ALL=en_US.UTF-8`; under the C locale the Viewer prints UTF-8 punctuation as escapes.
 
 ## Software
 
@@ -67,7 +67,7 @@ The Fig. 6b table is read from the captured HLA Associations page (donor, carrie
 
 ## Checks
 
-`scripts/check_figures.R` reads each PDF (page size, embedded fonts, file size), its SVG twin in `figures/qa/` (every font size and stroke width) and `figures/qa/screenshot-qa.csv` (per crop: printed width, effective ppi, smallest interface text in pt, any text below 6 pt, any text the crop cuts), writes `figures/qa/figure-check.csv` and fails on any breach. `cairo_pdf` rounds the page to whole points, so 170 mm is reported as 169.7 mm.
+`scripts/check_figures.R` reads each PDF (page size, embedded fonts, file size), its SVG twin in `figures/qa/` (every font size and stroke width) and `figures/qa/screenshot-qa.csv` (per crop: printed width, effective ppi, smallest interface text in pt, any text below 6 pt, any text the crop cuts), writes `figures/qa/figure-check.csv` and fails on any breach. It also reads every screenshot's placed resolution back from the PDF (`pdfimages -list`, so poppler must provide `pdfimages` too) and fails if it differs from the ppi in `screenshot-qa.csv` by more than 1% or if the crop's smallest text would then print under 6 pt (`figures/qa/screenshot-placement.csv`). `figures.R` therefore gives every screenshot panel an absolute width and height in the patchwork layout: with relative widths or heights patchwork rescales a crop to the space left over, and the Figure 7 status row once printed at 489 ppi (smallest text 4.9 pt) while the QA record said 376 ppi (6.3 pt). `cairo_pdf` rounds the page to whole points, so 170 mm is reported as 169.7 mm.
 
 ## Limits
 

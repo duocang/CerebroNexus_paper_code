@@ -5,7 +5,7 @@
 #
 # Needs: R with the packages in install.R plus chromote, pkgload, rhdf5,
 # HDF5Array, qs2, scRepertoire, ggrastr, svglite; Chrome or Chromium;
-# poppler (pdfinfo, pdffonts); git.
+# poppler (pdfinfo, pdffonts, pdfimages); git.
 # CEREBRO_LARGE_CACHE must name a folder with the Ren and E18 demo data built
 # by `Rscript run-demo.R --prepare-only` of the viewer commit (about 140 GB
 # with sources). INTERFACE_WORK (default: ~/.cache/cerebronexus-interface)

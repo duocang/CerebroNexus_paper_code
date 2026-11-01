@@ -12,7 +12,10 @@
 # - legends inside the figure, no figure titles in the file;
 # - screenshots are rectangular crops of the native 3x captures, never
 #   resampled, and each crop is placed at a scale where its smallest
-#   interface text prints at 6 pt or more (recorded in figure-qa.csv).
+#   interface text prints at 6 pt or more (recorded in screenshot-qa.csv);
+# - every screenshot panel gets an absolute width and height in the layout,
+#   so it prints at the width given to shot() (check_figures.R compares the
+#   placed ppi in the PDF with the QA record).
 
 suppressPackageStartupMessages({
   library(ggplot2)
@@ -34,6 +37,9 @@ FONT <- "Arial"
 TEXT_PT <- 7
 TAG_PT <- 8
 MIN_PT <- 6
+# Full-width screenshots in a stacked layout: the page width less the outer
+# plot margins and the margins of the panels stacked with them.
+SHOT_WIDTH <- 164 # mm
 LINE <- 0.5 / .pt # 0.5 pt in ggplot linewidth units (mm)
 TXT <- TEXT_PT / .pt # geom_text size for 7 pt
 
@@ -141,6 +147,8 @@ shot <- function(figure, panel, name, rect, width_mm) {
     crop_css = paste(round(rect), collapse = " "),
     width_mm = round(width_mm, 1),
     height_mm = round(rect[4] * scale, 1),
+    px_w = px[3],
+    px_h = px[4],
     ppi = round(px[3] / (width_mm / 25.4)),
     min_text_pt = round(min_pt, 2),
     below_6pt = paste(unique(t$text[small]), collapse = " | "),
@@ -158,6 +166,10 @@ shot <- function(figure, panel, name, rect, width_mm) {
     )
 }
 shot_height <- function(rect, width_mm) rect[4] * width_mm / rect[3]
+# A screenshot keeps the width given to shot() only if the layout gives its
+# panel absolute dimensions (unit(..., "mm") in plot_layout): with relative
+# widths or heights patchwork scales the crop to whatever space is left
+# (Figure 7's status row printed at 489 instead of 376 ppi).
 
 # --- drawn panels -----------------------------------------------------------
 
@@ -428,8 +440,8 @@ xen <- readRDS(file.path(inputs, "xenium.rds"))
 fig1 <- function() {
   canvas <- largest_surface("ren-projection")
   rect <- content_area("ren-projection", bottom = canvas[2] + canvas[4] + 10)
-  a <- shot("Figure 1", "a", "ren-projection", rect, WIDTH)
-  ha <- shot_height(rect, WIDTH)
+  a <- shot("Figure 1", "a", "ren-projection", rect, SHOT_WIDTH)
+  ha <- shot_height(rect, SHOT_WIDTH)
   steps <- data.frame(
     x = c(0, 1, 2),
     head = c("Prepared objects", "Builder", "Viewer"),
@@ -489,7 +501,10 @@ fig1 <- function() {
   plot <- a /
     b /
     c +
-    plot_layout(heights = c(ha, 13, 6.5)) +
+    plot_layout(
+      widths = unit(SHOT_WIDTH, "mm"),
+      heights = unit(c(ha, 13, 6.5), c("mm", "null", "null"))
+    ) +
     plot_annotation(tag_levels = "a")
   save_figure("fig01-cerebronexus-overview", plot, ha + 13 + 6.5 + 10)
 }
@@ -510,10 +525,13 @@ fig2 <- function() {
   rev_title <- text_box("builder-review", "^Review before building$")
   rev_end <- text_box("builder-review", "^Spatial alignment demo$", which = 2L)
   rect_b <- span(rev_title[2] - 14, rev_end[2] + rev_end[4] + 26)
-  a <- shot("Figure 2", "a", "builder-configure", rect_a, WIDTH)
-  b <- shot("Figure 2", "b", "builder-review", rect_b, WIDTH)
-  h <- c(shot_height(rect_a, WIDTH), shot_height(rect_b, WIDTH))
-  plot <- a / b + plot_layout(heights = h) + plot_annotation(tag_levels = "a")
+  a <- shot("Figure 2", "a", "builder-configure", rect_a, SHOT_WIDTH)
+  b <- shot("Figure 2", "b", "builder-review", rect_b, SHOT_WIDTH)
+  h <- c(shot_height(rect_a, SHOT_WIDTH), shot_height(rect_b, SHOT_WIDTH))
+  plot <- a /
+    b +
+    plot_layout(widths = unit(SHOT_WIDTH, "mm"), heights = unit(h, "mm")) +
+    plot_annotation(tag_levels = "a")
   save_figure("fig02-builder-workflow", plot, sum(h) + 6)
 }
 
@@ -548,8 +566,10 @@ fig3 <- function() {
   plot <- (key) /
     (a + b + plot_layout(widths = c(1, 1.15))) /
     (c + dd + plot_layout(widths = c(1, 1.15))) /
-    (strip + sel_key + plot_layout(widths = c(95, 75))) +
-    plot_layout(heights = c(9, 55, 55, hs)) &
+    (strip + sel_key + plot_layout(widths = unit(c(95, 1), c("mm", "null")))) +
+    plot_layout(
+      heights = unit(c(9, 55, 55, hs), c("null", "null", "null", "mm"))
+    ) &
     theme(plot.tag.position = c(0, 1))
   plot <- plot +
     plot_annotation(tag_levels = list(c("", "a", "b", "c", "d", "", "")))
@@ -612,8 +632,13 @@ colour_bar <- function(name, gene) {
 }
 
 fig4 <- function() {
-  third <- (WIDTH - 6) / 3
-  half <- (WIDTH - 4) / 2
+  # Three crops side by side, each with its panel label in a margin of its own.
+  third <- 50
+  label_gap <- theme(
+    plot.tag.position = "topleft",
+    plot.tag.location = "margin",
+    plot.margin = margin(0, 0, 0, 1, "mm")
+  )
   canvas <- function(name) largest_surface(name)
   ra <- dark_box("xenium-cluster", canvas("xenium-cluster"))
   rb <- dark_box("xenium-feature", canvas("xenium-feature"))
@@ -621,9 +646,9 @@ fig4 <- function() {
   cb <- canvas("xenium-feature")
   cc <- canvas("xenium-rgb")
   rc <- c(cc[1] + rb[1] - cb[1], cc[2] + rb[2] - cb[2], rb[3], rb[4])
-  a <- shot("Figure 4", "a", "xenium-cluster", ra, third)
-  b <- shot("Figure 4", "b", "xenium-feature", rb, third)
-  c <- shot("Figure 4", "c", "xenium-rgb", rc, third)
+  a <- shot("Figure 4", "a", "xenium-cluster", ra, third) + label_gap
+  b <- shot("Figure 4", "b", "xenium-feature", rb, third) + label_gap
+  c <- shot("Figure 4", "c", "xenium-rgb", rc, third) + label_gap
   clusters <- sort(unique(xen$cells$cluster))
   # The Viewer's default categorical palette, in its legend order.
   viewer_pal <- c(
@@ -686,12 +711,15 @@ fig4 <- function() {
     c(SELECTED, OTHER),
     ncol = 2
   )
-  h1 <- shot_height(ra, third)
-  plot <- (a + b + c + plot_layout(widths = c(1, 1, 1))) /
+  # b and c are taller than a; the row fits the tallest so none is scaled down.
+  h1 <- max(vapply(list(ra, rb, rc), shot_height, 0, width_mm = third))
+  plot <- (a + b + c + plot_layout(widths = unit(rep(third, 3), "mm"))) /
     (a_key + b_bar + rgb_key + plot_layout(widths = c(1, 1, 1))) /
     sel_key /
     (d + e + plot_layout(widths = c(1, 1))) +
-    plot_layout(heights = c(h1, 16, 4, 62))
+    plot_layout(
+      heights = unit(c(h1, 16, 4, 62), c("mm", "null", "null", "null"))
+    )
   plot <- plot +
     plot_annotation(
       tag_levels = list(c("a", "b", "c", "", "", "", "", "d", "e"))
@@ -739,6 +767,19 @@ hla_panels <- function(sel, small) {
   )
 }
 
+# The status row centred vertically in its column, at its own height.
+status_column <- function(strip, rect, width_mm) {
+  plot_spacer() /
+    strip /
+    plot_spacer() +
+    plot_layout(
+      heights = unit(
+        c(1, shot_height(rect, width_mm), 1),
+        c("null", "mm", "null")
+      )
+    )
+}
+
 fig5 <- function() {
   d <- hla$cells
   sel <- d$strict
@@ -764,11 +805,8 @@ fig5 <- function() {
   plot <- donor_key(sel) /
     (p$a + p$b + plot_layout(widths = c(1, 1.15))) /
     (c +
-      (plot_spacer() /
-        strip /
-        plot_spacer() +
-        plot_layout(heights = c(1, shot_height(rect, 80), 1))) +
-      plot_layout(widths = c(1, 1.15))) +
+      status_column(strip, rect, 80) +
+      plot_layout(widths = unit(c(1, 80), c("null", "mm")))) +
     plot_layout(heights = c(5, 62, 45))
   plot <- plot +
     plot_annotation(tag_levels = list(c("", "a", "b", "c", "", "", "")))
@@ -795,11 +833,8 @@ fig7 <- function() {
   plot <- donor_key(sel) /
     (p$a + p$b + plot_layout(widths = c(1, 1.15))) /
     (c +
-      (plot_spacer() /
-        strip /
-        plot_spacer() +
-        plot_layout(heights = c(1, shot_height(rect, 80), 1))) +
-      plot_layout(widths = c(1.15, 1))) +
+      status_column(strip, rect, 80) +
+      plot_layout(widths = unit(c(1, 80), c("null", "mm")))) +
     plot_layout(heights = c(5, 62, 50))
   plot <- plot +
     plot_annotation(tag_levels = list(c("", "a", "b", "c", "", "", "")))
@@ -810,8 +845,8 @@ fig7 <- function() {
 
 fig6 <- function() {
   net <- largest_surface("hla-motif")
-  a <- shot("Figure 6", "a", "hla-motif", net, WIDTH)
-  ha <- shot_height(net, WIDTH)
+  a <- shot("Figure 6", "a", "hla-motif", net, SHOT_WIDTH)
+  ha <- shot_height(net, SHOT_WIDTH)
   # Plotly's default qualitative colours, as the Viewer draws motifs.
   motif_key <- key_plot(
     paste("Motif", 1:5),
@@ -859,7 +894,13 @@ fig6 <- function() {
     scale_x_continuous(limits = c(0.95, ncol(tab) + 0.9), expand = c(0, 0)) +
     scale_y_continuous(limits = c(-nrow(tab) - 0.5, 0.5), expand = c(0, 0)) +
     theme_void(base_family = FONT)
-  plot <- a / motif_key / b + plot_layout(heights = c(ha, 4, 26))
+  plot <- a /
+    motif_key /
+    b +
+    plot_layout(
+      widths = unit(SHOT_WIDTH, "mm"),
+      heights = unit(c(ha, 4, 26), c("mm", "null", "null"))
+    )
   plot <- plot + plot_annotation(tag_levels = list(c("a", "", "b")))
   save_figure("fig06-hla-tcr-context", plot, ha + 4 + 26 + 8)
 }

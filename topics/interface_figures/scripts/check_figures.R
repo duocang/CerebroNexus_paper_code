@@ -4,8 +4,11 @@
 #
 # Reads the PDFs (page size, embedded fonts, file size), their SVG twins in
 # qa/ (every font size and stroke width, in pt) and qa/screenshot-qa.csv (the
-# smallest interface text inside each screenshot crop at print size). Writes
-# qa/figure-check.csv and stops if a rule fails.
+# smallest interface text inside each screenshot crop at print size). The
+# placed resolution of every screenshot is read back from the PDF with
+# `pdfimages -list` and compared with the ppi screenshot-qa.csv assumes, so a
+# layout that rescales a crop cannot pass on the QA record alone. Writes
+# qa/figure-check.csv and qa/screenshot-placement.csv and stops if a rule fails.
 
 args <- commandArgs(trailingOnly = TRUE)
 dir <- args[[1]]
@@ -66,6 +69,75 @@ print(shots[, c(
   "below_6pt",
   "cut_text"
 )])
+
+# Screenshots as placed in the PDFs: the crops are drawn without interpolation
+# (point layers rasterised by ggrastr are interpolated), matched to the QA
+# record by figure and pixel size.
+placed <- do.call(
+  rbind,
+  lapply(pdfs, function(pdf) {
+    lines <- system2("pdfimages", c("-list", shQuote(pdf)), stdout = TRUE)[
+      -(1:2)
+    ]
+    if (!length(lines)) {
+      return(NULL)
+    }
+    f <- do.call(rbind, strsplit(trimws(lines), "\\s+"))
+    f <- f[f[, 3] == "image" & f[, 10] == "no", , drop = FALSE]
+    data.frame(
+      id = rep(sub("^(figS?[0-9]+).*$", "\\1", basename(pdf)), nrow(f)),
+      px_w = as.integer(f[, 4]),
+      px_h = as.integer(f[, 5]),
+      pdf_ppi = as.integer(f[, 13])
+    )
+  })
+)
+# "Figure 3" -> fig03, "Supplementary Figure S2" -> figS02.
+n <- sub("^.*Figure ", "", shots$figure)
+shots$id <- sprintf(
+  "fig%s%02d",
+  sub("[0-9]+$", "", n),
+  as.integer(sub("^S", "", n))
+)
+# Crops of the same pixel size in one figure pair up in drawing order.
+nth <- function(d) ave(seq_len(nrow(d)), d$id, d$px_w, d$px_h, FUN = seq_along)
+shots$k <- nth(shots)
+placed$k <- nth(placed)
+placement <- merge(
+  shots,
+  placed,
+  by = c("id", "px_w", "px_h", "k"),
+  all = TRUE,
+  sort = FALSE
+)
+placement$figure[is.na(placement$figure)] <- placement$id[is.na(
+  placement$figure
+)]
+placement$printed_min_pt <- round(
+  placement$min_text_pt * placement$ppi / placement$pdf_ppi,
+  2
+)
+placement <- placement[
+  order(placement$id, placement$panel),
+  c(
+    "figure",
+    "panel",
+    "capture",
+    "width_mm",
+    "px_w",
+    "px_h",
+    "ppi",
+    "pdf_ppi",
+    "min_text_pt",
+    "printed_min_pt"
+  )
+]
+write.csv(
+  placement,
+  file.path(dir, "qa", "screenshot-placement.csv"),
+  row.names = FALSE
+)
+print(placement)
 problems <- c(
   # cairo_pdf rounds the page to whole points: 170 mm = 481.9 pt -> 481 pt.
   check$figure[abs(check$width_mm - 170) > 0.5],
@@ -76,7 +148,21 @@ problems <- c(
   check$figure[!is.na(check$min_stroke_pt) & check$min_stroke_pt < 0.25],
   paste(shots$figure, shots$panel)[
     shots$ppi < 300 | (!is.na(shots$min_text_pt) & shots$min_text_pt < 6)
-  ]
+  ],
+  # Every crop in the QA record is in its PDF and every crop in a PDF is in
+  # the record; each is placed at the recorded ppi (1% allows for the page
+  # rounding above), so its text prints at the recorded size.
+  with(placement, paste(figure, panel)[is.na(pdf_ppi) | is.na(ppi)]),
+  with(
+    placement,
+    paste(figure, panel)[
+      !is.na(pdf_ppi) &
+        !is.na(ppi) &
+        (abs(pdf_ppi / ppi - 1) > 0.01 |
+          pdf_ppi < 300 |
+          (!is.na(printed_min_pt) & printed_min_pt < 6))
+    ]
+  )
 )
 if (length(problems)) {
   stop(
