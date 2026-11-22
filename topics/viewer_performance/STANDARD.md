@@ -177,7 +177,10 @@ of the harness; medians are taken over the rounds that finished (`ok`).
 ## 2. What is measured where
 
 Every page is measured on **exactly one dataset**, never twice (`standard/coverage.tsv`; the two first-plot
-sessions of Projection are the same page on the same dataset, other visits). The large
+sessions of Projection are the same page on the same dataset, other visits). Two rows open a Viewer page a
+second time under ids of their own, on the one dataset large enough to show what a page costs with many
+sections: `spatial_grid` (Spatial) and `coordinated_views_sections` (Linked views) on `allen`. Column `tab` of
+`coverage.tsv` names the Viewer page such a row opens (`measure_session.R --tab`). The large
 datasets are given with `--large-examples DIR` (required); `standard/fixtures.tsv` says where each CRB lies
 below it, and a missing one stops the run, so a run always measures the whole plan.
 
@@ -185,10 +188,11 @@ below it, and a missing one stops the run, so a run always measures the whole pl
 |---|---|---|
 | `1m` (10x E18 mouse brain, 1.3 M cells) | Data info, Projection, Linked views, Groups, Gene expression, Trajectory, Colour management, Gene ID conversion, About | the main dataset: the pages every dataset has |
 | `ren` (Ren et al. COVID-19, 1.46 M cells) | Immune repertoire, HLA & TCR motifs, Extra material | TCR and BCR, HLA: what the mouse brain lacks |
-| `cosmx` (CosMx NSCLC, 800 k cells, 8 FOVs) | Spatial | the only spatial dataset |
+| `cosmx` (CosMx NSCLC, 800 k cells, 8 FOVs) | Spatial | a spatial dataset of one section at a time |
+| `allen` (Allen whole mouse brain MERFISH, 3.9 M cells, 59 sections) | Spatial, 59 sections (`spatial_grid`); Linked views, 59 sections (`coordinated_views_sections`) | every section at once: the Spatial grid is asked for all 59 (Linked views opens on all of them), then both are coloured by one gene |
 | `example`, `demo_trekker` (demo CRBs of the measured revision) | Marker genes, Most expressed genes, Enriched pathways; Trekker | none of the large datasets has them |
 
-Shared pages (Projection, Groups, ...) are measured on `1m` only, not again on `ren` or `cosmx`. The tour
+Shared pages (Projection, Groups, ...) are measured on `1m` only, not again on `ren`, `cosmx` or `allen`. The tour
 opens the pages of `1m` other than Data info and the Projection, in this order.
 
 **Viewer Packs.** A large fixture carries the Viewer Pack written when it was prepared (`<crb>.viewer/`).
@@ -341,6 +345,9 @@ platform, host, CPU, memory measure, frame capture, plan, large datasets). Compa
   all, or nearly. A real difference smaller than the spread of the rounds stays `not resolved`.
 - **Actions.** Not scripted: Linked views filters and brushing, export and download, and most options inside
   Immune repertoire, Spatial and Trajectory beyond the one listed.
+- **Many sections.** `allen` is the only dataset with many sections. Revisions before the Spatial grid (8.5.0)
+  show one section at a time: their `spatial_grid.all_sections` is `unavailable`, and the gene actions then
+  colour one section, so their rows say what one section costs, not 59.
 - **The mouse brain's trajectory** is a marker-guided illustration added by `run-demo.R`; it exercises the
   page, not the biology.
 - **GPU.** `standard/gpu/run.R` measures the point renderer alone on synthetic points, two revisions in one

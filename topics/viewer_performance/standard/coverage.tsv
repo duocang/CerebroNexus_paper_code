@@ -1,7 +1,9 @@
 # Every page once, on one dataset: a large fixture (fixtures.tsv) or a demo CRB that ships with
 # CerebroNexus (inst/extdata/examples), for the pages none of the large datasets has.
 # first_plot = yes: the page also gets a session of its own that times the start to its first plot (STANDARD.md, section 1).
-page	dataset	first_plot
+# tab: the Viewer page a row opens, when the row is not named after it. A page id is listed once; the large Spatial
+# rows (spatial_grid, coordinated_views_sections) open Spatial and Linked views again, on the 59 sections of `allen`.
+page	dataset	first_plot	tab
 loadData	1m
 overview	1m	yes
 coordinated_views	1m
@@ -19,3 +21,5 @@ markerGenes	example
 mostExpressedGenes	example
 enrichedPathways	example
 trekker	demo_trekker
+spatial_grid	allen		spatial
+coordinated_views_sections	allen		coordinated_views

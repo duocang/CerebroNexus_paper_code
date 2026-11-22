@@ -236,6 +236,53 @@
       run: function () { document.getElementById(id).click(); }
     };
   }
+  // Every option of a multiple select at once (all sections of a sample); arg is how many.
+  function allOptionsAction(page, id) {
+    return {
+      page: page,
+      prep: function () {
+        var s = selectizeOf(id);
+        if (!s || !visible(s.$wrapper && s.$wrapper[0])) return { available: false };
+        var all = Object.keys(s.options), cur = [].concat(s.getValue() || []);
+        return all.length > 1 && cur.length < all.length ? { ready: true, arg: String(all.length) } : { available: false };
+      },
+      run: function () { var s = selectizeOf(id); s.setValue(Object.keys(s.options)); }
+    };
+  }
+  // A select switched to one given value, when it offers it and shows another.
+  function valueAction(page, id, value) {
+    return {
+      page: page,
+      prep: function () {
+        var s = selectizeOf(id), el = document.getElementById(id);
+        var offered = s ? !!s.options[value] : !!(el && Array.prototype.some.call(el.options || [], function (o) { return o.value === value; }));
+        var cur = s ? String(s.getValue()) : (el ? el.value : '');
+        return offered && cur !== value ? { ready: true, arg: value } : { available: false };
+      },
+      run: function (arg) { choose(id, arg); }
+    };
+  }
+  // One gene in a single-gene box: the alphabetically first gene it offers that is not shown. A box whose
+  // genes load on search is asked for a few genes first, as for Gene expression below.
+  function geneAction(page, id) {
+    var queries = ['a', 'e', 'c'], asked = 0;
+    return {
+      page: page,
+      prep: function () {
+        var s = selectizeOf(id);
+        if (!s) return { available: false };
+        var cur = [].concat(s.getValue() || []);
+        var genes = Object.keys(s.options).filter(function (g) { return g && cur.indexOf(g) < 0; }).sort();
+        if (genes.length) return { ready: true, arg: genes[0] };
+        if (typeof s.settings.load === 'function' && !s.loading && asked < queries.length) {
+          var q = queries[asked++];
+          s.load(function (callback) { s.settings.load.call(s, q, callback); });
+        }
+        return { ready: false };
+      },
+      run: function (arg) { selectizeOf(id).setValue(arg); }
+    };
+  }
   // Dataset menu (only there when the server has more than one CRB): switch away to the second
   // dataset, then back to the one the session started with.
   var homeDataset = null;
@@ -253,6 +300,14 @@
     'hla_tcr_motifs.colour_by': selectAction('hla_tcr_motifs', 'hla_color_by'),
     'trekker.colour_by': selectAction('trekker', 'trekker_mode'),
     'coordinated_views.colour_by': selectAction('coordinated_views', 'cv-pick-color', function (o) { return o.optgroup === 'Expression'; }),
+    // The large Spatial rows (coverage.tsv: spatial_grid, coordinated_views_sections on allen): the grid is
+    // asked for every section at once (Linked views opens on all of them), then both are coloured by gene
+    // expression and one gene.
+    'spatial_grid.all_sections': allOptionsAction('spatial', 'spatial_projection_sections'),
+    'spatial_grid.gene_mode': valueAction('spatial', 'spatial_projection_plot_type', 'ImageFeaturePlot'),
+    'spatial_grid.gene': geneAction('spatial', 'spatial_projection_feature_to_display'),
+    'coordinated_views_sections.gene_mode': valueAction('coordinated_views', 'cv-pick-color', '__gene__'),
+    'coordinated_views_sections.gene': geneAction('coordinated_views', 'coordviews_gene'),
     'immune_repertoire.tab': {
       page: 'immune_repertoire',
       prep: function () { var a = nextTab(); return a ? { ready: true, arg: a.getAttribute('data-value') } : { available: false }; },

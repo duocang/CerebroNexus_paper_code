@@ -10,13 +10,16 @@ two of them. How it measures is in [STANDARD.md](STANDARD.md).
 - Windows (the reference platform; Linux works too, see STANDARD section 5), with R (packages `chromote`, `processx`, `ps`, `jsonlite`, `png`, `base64enc`, `testthat`), Chrome and Git.
 - A CerebroNexus checkout beside this repository (`..\CerebroNexus`), or `--cerebro-repo DIR`. `PERF_CACHE=DIR` moves the cache of sources and libraries; `PERF_RCACHE=DIR` the servers' cache directories (keep it short: default `C:/cnxp` on Windows, STANDARD.md section 1).
 - The large example datasets, prepared once with CerebroNexus (`Rscript run-demo.R --prepare-only --cosmx` in
-  its checkout). The folder must contain:
+  its checkout; `allen` with `data-raw/large-demo/prepare_viewer_allen_data.R` and `prepare_viewer_pack.R`, whose
+  result lies below `tools::R_user_dir("CerebroNexus", "cache")/large-examples/allen`: link or copy that folder
+  into the folder given here). The folder must contain:
 
   | Dataset | File below the folder |
   |---|---|
   | `1m`: 10x E18 mouse brain, 1.3 M cells | `1m/prepared/cerebro_mouse_brain_1m.crb` |
   | `ren`: Ren et al. COVID-19, 1.46 M cells, TCR and BCR | `ren/prepared/cerebro_ren_covid_1.46m.crb` |
   | `cosmx`: CosMx NSCLC, 800 k cells | `cosmx/prepared/cerebro_cosmx_nsclc.crb` |
+  | `allen`: Allen whole mouse brain MERFISH, 3.9 M cells, 59 sections | `allen/prepared/cerebro_allen_merfish.crb` |
 
   Each CRB needs its `.h5` sidecar and `.viewer` folder beside it. The list is [`standard/fixtures.tsv`](standard/fixtures.tsv).
 - Run every command from the root of this repository.
@@ -50,6 +53,7 @@ Every page is measured **once, on one dataset** ([`standard/coverage.tsv`](stand
 | `1m` | Data info, Projection, Linked views, Groups, Gene expression, Trajectory, Colour management, Gene ID conversion, About |
 | `ren` | Immune repertoire, HLA & TCR motifs, Extra material |
 | `cosmx` | Spatial |
+| `allen` | Spatial and Linked views with all 59 sections, then coloured by one gene (rows `spatial_grid`, `coordinated_views_sections`) |
 | demo CRBs that ship with CerebroNexus | Marker genes, Most expressed genes, Enriched pathways (`example`), Trekker (`demo_trekker`): none of the large datasets has them |
 
 The Projection page is also measured from the start: Chrome navigates to a Viewer that has just started and
@@ -66,7 +70,8 @@ rows say what a page costs on its own, the `tour` rows what a visitor who goes o
 After a page opens, its actions run on it ([`standard/actions.tsv`](standard/actions.tsv)): switching the
 dataset and back, colouring by another column, zooming, a lasso selection, another grouping, plot type and
 percent switch on Groups, one gene and then 12 genes on Gene expression, the next tab, section or content on
-the other pages.
+the other pages, and on `allen` every section at once in the Spatial grid (Linked views opens on all of them), then
+colouring by gene expression and one gene in both.
 
 ## Results
 

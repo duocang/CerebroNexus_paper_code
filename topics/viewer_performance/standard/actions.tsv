@@ -20,3 +20,8 @@ markerGenes.table	markerGenes	Switch "Grouping variable" of the marker gene tabl
 mostExpressedGenes.group	mostExpressedGenes	Switch the grouping variable to the next one
 enrichedPathways.table	enrichedPathways	Switch "Grouping variable" of the pathway table to the next one; with one grouping, the next method
 trekker.colour_by	trekker	Colour the Trekker view by the next mode
+spatial_grid.all_sections	spatial_grid	Show every section of the sample at once, in the Spatial grid (59 on allen)
+spatial_grid.gene_mode	spatial_grid	Switch "Display mode" of the grid to Gene expression
+spatial_grid.gene	spatial_grid	Colour the grid by one gene: the alphabetically first gene the gene box offers that is not shown
+coordinated_views_sections.gene_mode	coordinated_views_sections	Colour the linked views by Gene expression
+coordinated_views_sections.gene	coordinated_views_sections	Colour the linked views by one gene: the alphabetically first gene the gene box offers that is not shown

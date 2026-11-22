@@ -16,6 +16,7 @@
 #
 # usage: measure_session.R --sha S --lib DIR --crb FILE --port N --round N --out FILE --page P
 #        [--actions a,b]   in-page actions to run after the page opened (actions.tsv)
+#        [--tab T]         the Viewer page to open, when --page is not named after it (coverage.tsv column tab)
 #        [--first-plot [VISIT]]  time the start to the first plot instead of a click (page overview, no actions);
 #                          VISIT names the row: first_plot (default) or first_start (the caller emptied --cache-dir)
 #        [--cache-dir DIR] the server's user cache directory (R_USER_CACHE_DIR): what the Viewer keeps between
@@ -38,6 +39,7 @@ sha <- opt$sha; lib <- opt$lib; crb <- opt$crb
 port <- as.integer(opt$port); round <- as.integer(opt$round); out <- opt$out
 dataset <- if (!is.null(opt$dataset)) opt$dataset else sub("\\.crb$", "", basename(crb))
 page <- if (is.null(opt$page)) stop("--page is required") else opt$page
+tab <- if (is.null(opt$tab) || isTRUE(opt$tab)) page else opt$tab
 actions <- if (is.null(opt$actions) || isTRUE(opt$actions) || !nzchar(opt$actions)) character() else strsplit(opt$actions, ",", fixed = TRUE)[[1L]]
 session_id <- if (is.null(opt$session)) NA_character_ else opt$session
 first_plot_mode <- !is.null(opt$first_plot)
@@ -325,7 +327,7 @@ first_plot_from_frames <- function(frames, t_start, t_end = NA_real_) {
 # `nav`: the first_plot observation. The clock starts when Chrome is told to navigate to the Viewer (the server
 # has just started: no wait for it to be quiet), the hook opens the Projection page as soon as it is offered.
 # `tour`: a page of a tour, opened without waiting for a quiet server before or after it.
-measure <- function(name, visit, initial = FALSE, timeout_s = 90, record = TRUE, action = FALSE, nav = FALSE, tour = FALSE) {
+measure <- function(name, visit, initial = FALSE, timeout_s = 90, record = TRUE, action = FALSE, nav = FALSE, tour = FALSE, tab = name) {
   js_peak <<- 0
   arg <- NA_character_
   if (action) {
@@ -343,7 +345,7 @@ measure <- function(name, visit, initial = FALSE, timeout_s = 90, record = TRUE,
   t_start <- now_ms()
   if (nav) invisible(b$Page$navigate(sprintf("http://127.0.0.1:%d/", port)))
   else if (action) ev(sprintf("window.__cb.actionBegin(%s, %s)", toJSON(name, auto_unbox = TRUE), toJSON(arg, auto_unbox = TRUE)))
-  else ev(sprintf("window.__cb.begin(%s, %s)", toJSON(name, auto_unbox = TRUE), if (initial) "true" else "false"))
+  else ev(sprintf("window.__cb.begin(%s, %s)", toJSON(tab, auto_unbox = TRUE), if (initial) "true" else "false"))
   st <- if (nav) wait_done(timeout_s, state_js = "window.__cb && window.__cb.fpStep ? window.__cb.fpStep() : '{}'", tolerant = TRUE, grace_s = 1)
         else wait_done(timeout_s)
   if (nav) try(ev("window.__cb.end()"), silent = TRUE) else ev("window.__cb.end()")
@@ -440,14 +442,14 @@ if (first_plot_mode) {
   measure("loadData", "initial", initial = TRUE, timeout_s = 120, record = identical(page, "loadData"))
   page_open <- !identical(page, "none")
   if (!page %in% c("none", "loadData")) {
-    page_open <- page %in% fromJSON(ev("window.__cb.tabs()"))
-    if (page_open) measure(page, "cold") else { message("page not present in this dataset: ", page); add_row(page, "cold", "unavailable") }
+    page_open <- tab %in% fromJSON(ev("window.__cb.tabs()"))
+    if (page_open) measure(page, "cold", tab = tab) else { message("page not present in this dataset: ", tab); add_row(page, "cold", "unavailable") }
   }
   # Actions run one after another on the page that is open; one whose page is not open is unavailable.
   known <- fromJSON(ev("window.__cb.actionNames()"))
   for (a in actions) {
     if (!a %in% known) { message("  unknown action: ", a); add_row(a, "action", "unavailable"); next }
-    if (!page_open || !identical(ev(sprintf("window.__cb.actionPage(%s)", toJSON(a, auto_unbox = TRUE))), page)) {
+    if (!page_open || !identical(ev(sprintf("window.__cb.actionPage(%s)", toJSON(a, auto_unbox = TRUE))), tab)) {
       add_row(a, "action", "unavailable"); next
     }
     measure(a, "action", action = TRUE)

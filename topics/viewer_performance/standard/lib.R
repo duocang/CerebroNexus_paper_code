@@ -210,15 +210,18 @@ fixture_paths <- function(fixtures, root) {
 }
 
 # One row per page: its dataset, whether that is a large fixture, whether its first plot from the start of
-# the page is timed (coverage.tsv column first_plot, "yes"), and its actions (comma separated, in
-# actions.tsv order). Pages whose demo CRB the revision does not ship are returned in attr "uncovered".
+# the page is timed (coverage.tsv column first_plot, "yes"), the Viewer page it opens (coverage.tsv column
+# tab; the page id itself when empty) and its actions (comma separated, in actions.tsv order). Pages whose
+# demo CRB the revision does not ship are returned in attr "uncovered".
 build_plan <- function(coverage, actions, fixtures = character(), demos_available = character()) {
   if (anyDuplicated(coverage$page)) stop("coverage.tsv lists a page twice: ", paste(unique(coverage$page[duplicated(coverage$page)]), collapse = ", "))
   if (length(stray <- setdiff(actions$page, coverage$page))) stop("actions.tsv names pages that coverage.tsv does not: ", paste(stray, collapse = ", "))
   large <- coverage$dataset %in% fixtures
   ok <- large | coverage$dataset %in% demos_available
   fp <- if (is.null(coverage$first_plot)) rep(FALSE, nrow(coverage)) else coverage$first_plot %in% "yes"
-  plan <- data.frame(page = coverage$page, dataset = coverage$dataset, large = large, first_plot = fp, stringsAsFactors = FALSE)
+  tab <- if (is.null(coverage$tab)) coverage$page else as.character(coverage$tab)
+  tab[is.na(tab) | !nzchar(tab)] <- coverage$page[is.na(tab) | !nzchar(tab)]
+  plan <- data.frame(page = coverage$page, dataset = coverage$dataset, large = large, first_plot = fp, tab = tab, stringsAsFactors = FALSE)
   plan$actions <- vapply(plan$page, function(p) paste(actions$action[actions$page == p], collapse = ","), "", USE.NAMES = FALSE)
   out <- plan[ok, , drop = FALSE]
   # large fixtures first, in the order of fixtures.tsv: they take the longest and need the warm-up
@@ -250,7 +253,7 @@ build_schedule <- function(plans, rounds, tours = NULL) {
         if (!nrow(p) || (kind != "page" && !isTRUE(p$first_plot))) next
         rows[[length(rows) + 1L]] <- data.frame(round = r, revision = rv, page = p$page, dataset = p$dataset,
                                                 actions = if (kind == "page") p$actions else "", kind = kind, tour = "",
-                                                stringsAsFactors = FALSE)
+                                                tab = p$tab %||% p$page, stringsAsFactors = FALSE)
       }
     }
     revs <- names(plans)
@@ -259,7 +262,8 @@ build_schedule <- function(plans, rounds, tours = NULL) {
       t <- tours[[rv]]
       if (is.null(t) || !length(t$pages)) next
       rows[[length(rows) + 1L]] <- data.frame(round = r, revision = rv, page = "tour", dataset = t$dataset, actions = "",
-                                              kind = "tour", tour = paste(t$pages, collapse = ","), stringsAsFactors = FALSE)
+                                              kind = "tour", tour = paste(t$pages, collapse = ","), tab = "tour",
+                                              stringsAsFactors = FALSE)
     }
   }
   sched <- do.call(rbind, rows)
@@ -625,13 +629,14 @@ PAGE_NAMES <- c(loadData = "Load data", overview = "Projection", coordinated_vie
                 geneIdConversion = "Gene ID conversion", about = "About", immune_repertoire = "Immune repertoire",
                 hla_tcr_motifs = "HLA & TCR motifs", extra_material = "Extra material", spatial = "Spatial",
                 markerGenes = "Marker genes", mostExpressedGenes = "Most expressed genes", enrichedPathways = "Enriched pathways",
-                trekker = "Trekker")
+                trekker = "Trekker", spatial_grid = "Spatial, 59 sections", coordinated_views_sections = "Linked views, 59 sections")
 ACTION_NAMES <- c(switch = "Switch dataset", switch_back = "Switch back", colour_by = "Change colouring", zoom = "Zoom",
                   lasso = "Lasso select", group = "Change grouping", plot_type = "Change plot type", percent = "Show as percent",
                   gene = "Show 1 gene", genes12 = "Show 12 genes", tab = "Switch tab", content = "Switch content",
-                  section = "Switch section", table = "Switch table")
+                  section = "Switch section", table = "Switch table", all_sections = "Show every section",
+                  gene_mode = "Colour by gene expression")
 DATASET_NAMES <- c(`1m` = "mouse brain, 1.3 M", ren = "COVID-19, 1.46 M", cosmx = "CosMx NSCLC, 800 k",
-                   example = "example", demo_trekker = "Trekker demo")
+                   allen = "Allen MERFISH, 3.9 M", example = "example", demo_trekker = "Trekker demo")
 display_name <- function(id, table) ifelse(id %in% names(table), table[id], id)
 row_names <- function(page, is_page, visit = rep("cold", length(page))) {
   ifelse(visit == "first_start", "From page load, nothing kept", ifelse(visit == "first_plot", "From page load",

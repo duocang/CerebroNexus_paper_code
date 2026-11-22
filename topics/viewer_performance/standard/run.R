@@ -177,6 +177,7 @@ session <- function(row, attempt, out = revs[[row$revision]]$raw_path, tag = spr
   rc <- system2(r_bin("Rscript"), c("--no-save", "--no-restore", file.path(here, "measure_session.R"), "--sha", r$sha,
                               "--lib", r$lib, "--crb", crb_path(row$revision, row$dataset), crb2, "--port", port_base + attempt, "--round", row$round,
                               "--out", out, "--dataset", row$dataset, "--page", row$page, "--session", name, "--cache-dir", cache_dir,
+                              if (!is.null(row$tab) && !row$tab %in% c(row$page, "tour")) c("--tab", row$tab),
                               if (nzchar(row$actions)) c("--actions", row$actions), if (start) c("--first-plot", row$kind), tour,
                               "--trace", file.path(r$run_dir, "logs", paste0(name, "-trace.csv"))),
                 stdout = log, stderr = log, timeout = 3600)

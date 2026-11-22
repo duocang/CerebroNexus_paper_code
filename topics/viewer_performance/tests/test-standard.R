@@ -15,10 +15,10 @@ obs <- function(page, visit = "cold", visual = 1000, status = "ok", dataset = "1
   d
 }
 
-test_that("the shipped plan measures every page exactly once, on 1m, ren, cosmx or a demo", {
+test_that("the shipped plan measures every page exactly once, on 1m, ren, cosmx, allen or a demo", {
   cov <- tsv("coverage.tsv"); act <- tsv("actions.tsv"); fx <- tsv("fixtures.tsv")
   expect_false(anyDuplicated(cov$page) > 0)
-  expect_setequal(fx$name, c("1m", "ren", "cosmx"))
+  expect_setequal(fx$name, c("1m", "ren", "cosmx", "allen"))
   expect_false(any(grepl("^(/|[A-Za-z]:)", fx$crb)))   # paths below --large-examples, never absolute
   plan <- build_plan(cov, act, fx$name, c("example", "demo_trekker"))
   expect_equal(nrow(plan), nrow(cov))
@@ -28,7 +28,13 @@ test_that("the shipped plan measures every page exactly once, on 1m, ren, cosmx 
   expect_equal(plan$dataset[plan$page == "spatial"], "cosmx")
   expect_true(all(plan$large[plan$dataset %in% fx$name]))
   # large fixtures first, in the order of fixtures.tsv
-  expect_equal(unique(plan$dataset)[1:3], c("1m", "ren", "cosmx"))
+  expect_equal(unique(plan$dataset)[1:4], c("1m", "ren", "cosmx", "allen"))
+  # the large Spatial rows open Spatial and Linked views again, on allen; every other row opens its own page
+  large <- plan[plan$dataset == "allen", ]
+  expect_equal(large$page, c("spatial_grid", "coordinated_views_sections"))
+  expect_equal(large$tab, c("spatial", "coordinated_views"))
+  expect_equal(plan$tab[plan$dataset != "allen"], plan$page[plan$dataset != "allen"])
+  expect_equal(large$actions[[1L]], "spatial_grid.all_sections,spatial_grid.gene_mode,spatial_grid.gene")
   expect_equal(plan$actions[plan$page == "overview"], "overview.colour_by,overview.zoom,overview.lasso")
   # every action in actions.tsv is implemented in hook.js
   hook <- paste(readLines(file.path("..", "standard", "hook.js")), collapse = "\n")
@@ -38,6 +44,15 @@ test_that("the shipped plan measures every page exactly once, on 1m, ren, cosmx 
 test_that("a page listed twice, or an action of an unknown page, stops the plan", {
   expect_error(build_plan(data.frame(page = c("a", "a"), dataset = "x"), data.frame(action = character(), page = character())), "twice")
   expect_error(build_plan(data.frame(page = "a", dataset = "x"), data.frame(action = "b.go", page = "b")), "does not")
+})
+
+test_that("a page opens the Viewer page in its tab column, or its own", {
+  plan <- build_plan(data.frame(page = c("spatial", "spatial_grid"), dataset = c("cosmx", "allen"), tab = c(NA, "spatial")),
+                     data.frame(action = "spatial_grid.gene", page = "spatial_grid"), c("cosmx", "allen"))
+  expect_equal(plan$tab, c("spatial", "spatial"))
+  s <- build_schedule(plan, 1L)
+  expect_equal(s$tab, c("spatial", "spatial"))
+  expect_equal(s$actions[s$page == "spatial_grid"], "spatial_grid.gene")
 })
 
 test_that("a demo the revision does not ship is not measured but listed", {
@@ -213,6 +228,7 @@ test_that("a tour per round opens the pages of 1m one after another in one sessi
   expect_equal(tours$tour, c("groups,about", "groups,about"))
   expect_equal(tours$round, 1:2)
   expect_true(all(s$tour[s$kind != "tour"] == ""))
+  expect_equal(s$tab[s$kind == "page"], s$page[s$kind == "page"])   # no tab column: each page opens itself
   # each tour comes after the pages of its round
   expect_equal(max(s$position[s$round == 1L]), tours$position[[1L]])
   expect_true("tour" %in% standard_visits)
