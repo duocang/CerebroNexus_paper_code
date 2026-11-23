@@ -1,11 +1,13 @@
-"""Viewer speed, one table: how long the main things take in two revisions of CerebroNexus.
+"""Viewer speed: how long the main things take in one or more revisions of CerebroNexus.
 
-    python topics/viewer_performance/perf.py --data ../data/large-examples
+    python topics/viewer_performance/perf.py --data ../data/large-examples --versions master HEAD
 
-Compares two git revisions of CerebroNexus: --before (default master) and --after (default HEAD).
-For each dataset, each round starts a Viewer of the before revision and one of the after revision (taking turns), opens a fresh Chrome page on it
-and times the scenarios below. The first round of every revision is a warm-up and is not counted. The table has the
-median of the other rounds. No statistics are tested: look at the rounds (--show-rounds) before believing a small change.
+Every round starts a Viewer of each version (taking turns, so each meets the same state of the machine), opens a
+fresh Chrome page on it and times the scenarios below. The first round of each version is a warm-up and is not
+counted. The table has the median of the other rounds; with more than one version it also gives the change against
+the first. The numbers of every round are written to a CSV file (--out) for plot.R. No statistics are tested: look
+at the rounds (--show-rounds) before believing a small change, and do not compare numbers of different runs closer
+than the machine's own drift (it moved 7 s to 15 s once when another job was running).
 
 Needs: Python with `playwright`, Chrome, R with `pkgload` and the packages of CerebroNexus, a CerebroNexus git
 checkout (--cerebro-repo, default ../CerebroNexus) and the prepared datasets (see README.md). Close other work
@@ -175,11 +177,11 @@ def measure(browser, viewer, scenarios):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=os.environ.get("PERF_DATA"), help="folder with 1m/, cosmx/, allen/, eae/ (PERF_DATA)")
-    ap.add_argument("--before", default="master", help="git revision to compare against (default master)")
-    ap.add_argument("--after", default="HEAD", help="git revision to measure (default HEAD)")
+    ap.add_argument("--versions", nargs="+", default=["master", "HEAD"], help="git revisions to measure (default: master HEAD)")
     ap.add_argument("--cerebro-repo", default=os.path.join(os.path.dirname(__file__), "..", "..", "..", "CerebroNexus"))
     ap.add_argument("--datasets", default="allen,cosmx,1m", help="comma list of: " + ", ".join(DATASETS))
     ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--out", help="CSV file for the rounds (default: results/<date>_<time>.csv here)")
     ap.add_argument("--work", default=os.environ.get("PERF_WORK", os.path.join(tempfile.gettempdir(), "viewer-perf")))
     ap.add_argument("--rscript", default=shutil.which("Rscript") or "Rscript")
     ap.add_argument("--chrome-args", default="", help='e.g. "--use-adapter-luid=0,84313" for the second GPU')
@@ -188,14 +190,18 @@ def main():
     if not args.data:
         sys.exit("--data (or PERF_DATA) is required")
     os.makedirs(args.work, exist_ok=True)
+    stamp = time.strftime("%Y%m%d_%H%M")
+    out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", stamp + ".csv")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     repo = os.path.abspath(args.cerebro_repo)
-    revs = {}
-    for label, ref in (("A", args.before), ("B", args.after)):
+    versions = []   # (label, sha, source folder); a version named twice gets a number
+    for ref in args.versions:
         sha, src = source_of(repo, ref, args.work)
-        revs[label] = (ref, sha, src)
-        print("%s = %s (%s)" % ("before" if label == "A" else "after", ref, sha[:9]), flush=True)
+        label = ref if args.versions.count(ref) == 1 else "%s#%d" % (ref, sum(1 for v in versions if v[0].split("#")[0] == ref) + 1)
+        versions.append((label, sha, src))
+        print("%s = %s" % (label, sha[:9]), flush=True)
 
-    results = {}   # (dataset, scenario, label) -> list of ms
+    rows = []      # (dataset, version, round, measure, ms)
     with sync_playwright() as pw:
         for name in [d for d in args.datasets.split(",") if d]:
             crb = os.path.join(args.data, DATASETS[name][0])
@@ -203,8 +209,9 @@ def main():
                 print("skip %s: %s is missing" % (name, crb)); continue
             scenarios = DATASETS[name][1]
             for rnd in range(args.rounds + 1):
-                for label in (("A", "B") if rnd % 2 == 0 else ("B", "A")):
-                    viewer = Viewer(revs[label][2], crb, args.work, args.rscript)
+                turn = rnd % len(versions)                       # the order rotates, so none is always first
+                for label, sha, src in versions[turn:] + versions[:turn]:
+                    viewer = Viewer(src, crb, args.work, args.rscript)
                     browser = pw.chromium.launch(channel="chrome", headless=False, args=args.chrome_args.split())
                     try:
                         got = measure(browser, viewer, scenarios)
@@ -213,25 +220,36 @@ def main():
                         got = {}
                     finally:
                         browser.close(); viewer.stop()
-                    note = "warm-up" if rnd == 0 else "round %d" % rnd
-                    print("%s %s %s: %s" % (name, label, note, json.dumps({k: round(v) for k, v in got.items()})), flush=True)
+                    print("%s %s %s: %s" % (name, label, "warm-up" if rnd == 0 else "round %d" % rnd,
+                                            json.dumps({k: round(v) for k, v in got.items()})), flush=True)
                     if rnd:
-                        for k, v in got.items():
-                            results.setdefault((name, k, label), []).append(v)
+                        rows += [(name, label, rnd, k, v) for k, v in got.items()]
 
-    names = sorted({(d, k) for d, k, _ in results})
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("dataset,version,round,measure,ms\n")
+        for r in rows:
+            f.write("%s,%s,%d,%s,%.1f\n" % r)
+    print("\nrounds written to %s" % out)
+
+    results = {}
+    for d, v, _, k, ms in rows:
+        results.setdefault((d, k, v), []).append(ms)
+    labels = [v[0] for v in versions]
     order = list(SCENARIOS) + ["grid_first", "grid_screen", "restore"]
-    names.sort(key=lambda dk: (list(DATASETS).index(dk[0]), order.index(dk[1]) if dk[1] in order else 99))
-    print("\n| dataset | measure | before: %s (ms) | after: %s (ms) | change |" % (args.before, args.after))
-    print("|---|---|---|---|---|")
+    names = sorted({(d, k) for d, k, _ in results},
+                   key=lambda dk: (list(DATASETS).index(dk[0]), order.index(dk[1]) if dk[1] in order else 99))
+    head = "| dataset | measure | " + " | ".join(l + " (ms)" for l in labels) + (" | change vs " + labels[0] if len(labels) > 1 else "") + " |"
+    print("\n" + head)
+    print("|" + "---|" * (head.count("|") - 1))
     for d, k in names:
-        a, b = results.get((d, k, "A")), results.get((d, k, "B"))
-        ma = statistics.median(a) if a else None
-        mb = statistics.median(b) if b else None
-        change = "%+.0f %%" % ((mb - ma) / ma * 100) if ma and mb else "-"
-        print("| %s | %s | %s | %s | %s |" % (d, k, "%.0f" % ma if ma else "-", "%.0f" % mb if mb else "-", change))
+        meds = [statistics.median(results[(d, k, l)]) if (d, k, l) in results else None for l in labels]
+        cells = ["%.0f" % m if m else "-" for m in meds]
+        change = ""
+        if len(labels) > 1:
+            change = " | " + " ".join("%+.0f %%" % ((m - meds[0]) / meds[0] * 100) if m and meds[0] and i else "" for i, m in enumerate(meds)).strip()
+        print("| %s | %s | %s%s |" % (d, k, " | ".join(cells), change))
         if args.show_rounds:
-            print("|  | rounds | %s | %s | |" % (" ".join("%.0f" % v for v in a or []), " ".join("%.0f" % v for v in b or [])))
+            print("|  | rounds | %s |%s" % (" | ".join(" ".join("%.0f" % v for v in results.get((d, k, l), [])) for l in labels), " |" if len(labels) > 1 else ""))
 
 
 if __name__ == "__main__":

@@ -4,14 +4,25 @@ How long the main things take in the CerebroNexus Viewer, for two git revisions 
 `perf.py`, one table.
 
 ```bash
-python topics/viewer_performance/perf.py --data ../data/large-examples
+python topics/viewer_performance/perf.py --data ../data/large-examples --versions master HEAD
 ```
 
-It compares `--before` (default `master`) with `--after` (default `HEAD`): any two git revisions of the CerebroNexus
-checkout (`--cerebro-repo`, default `../CerebroNexus`). For every dataset the script starts a Viewer of each, taking
-turns, opens a fresh Chrome page on each and times the scenarios. The first round of each revision is a warm-up and is dropped; the table shows the median of the
-rest (`--rounds`, default 3). It tests nothing statistically: `--show-rounds` prints every round, and a change that
-the rounds do not agree on is noise.
+`--versions` takes one or more git revisions of the CerebroNexus checkout (`--cerebro-repo`, default `../CerebroNexus`;
+default `master HEAD`). With several, every round starts a Viewer of each, taking turns, so they all meet the same
+state of the machine; with one, you get its numbers alone. For every dataset a fresh Chrome page is opened on each
+Viewer and the scenarios are timed. The first round of each version is a warm-up and is dropped; the table shows the
+median of the rest (`--rounds`, default 3) and, with several versions, the change against the first. It tests nothing
+statistically: `--show-rounds` prints every round, and a change the rounds do not agree on is noise.
+
+Every round is also written to `results/<date>_<time>.csv` (`--out` changes the file). To draw one or several of them:
+
+```bash
+Rscript topics/viewer_performance/plot.R figure.pdf topics/viewer_performance/results/20261123_1430.csv
+```
+
+Files of different runs can be drawn together, but numbers of different runs are only comparable to within the
+machine's drift (it moved a Linked views opening from 7 s to 15 s once, when another job ran): put versions you want to
+compare into one `--versions` list.
 
 | Measure | What is timed |
 |---|---|
