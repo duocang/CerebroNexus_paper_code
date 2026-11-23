@@ -1,3 +1,3 @@
-# Viewer performance has no figures in the pipeline: its runs are recorded under runs/ by
-# standard/run.R and compared with standard/compare.R (README.md).
+# Viewer performance has no figures in the pipeline: perf.py prints one table (README.md). The figure of the
+# earlier harness is in archive/figures.
 targets_viewer_performance <- list()

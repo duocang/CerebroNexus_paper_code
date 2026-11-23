@@ -29,7 +29,7 @@ default.nix     the one Nix environment (regenerate with generate_env.R)
 install.R       installs the R packages without Nix
 topics/
   expression_backends/   H5 / BPCells / embedded storage benchmark and its figures
-  viewer_performance/    Viewer page and action timings of one CerebroNexus version per run (Windows), runs/ and compare.R
+  viewer_performance/    Viewer speed of two CerebroNexus revisions side by side (perf.py); the older results are in archive/
   builder/               Builder builds from a SpatialData zip and a CITE-seq MuData file
   interface_figures/     scripted Viewer/Builder captures and Figures 1-7, S1-S2 (run.sh; not in targets)
   tool_comparison/       same-task comparison with ShinyCell, iSEE, cellxgene and Vitessce (Windows; not in targets)
@@ -68,14 +68,13 @@ A run is published to `topics/expression_backends/data/<quick|scale>/` and `CURR
 
 ## Viewer benchmarks
 
-Page speed, action speed and memory of the CerebroNexus Viewer are measured for one CerebroNexus version per run, on Windows, with every page measured once on one of three large datasets (mouse brain 1.3M, Ren COVID-19 1.46M, CosMx NSCLC) or a demo CRB. Each run is saved in `topics/viewer_performance/runs/cerebronexus-<version>_<date>_<sha>/`, and `compare.R` compares two runs with an exact test over their rounds. `--baseline REF` measures a second revision in the same run, the sessions of the two taking turns:
+How long the main things take in the CerebroNexus Viewer (opening, Linked views, the Spatial grid, Enlarge) is timed for two git revisions side by side, on Windows, on up to four large datasets (mouse brain 1.3M, CosMx NSCLC, Allen MERFISH 3.9M with 59 sections, Kukanja spinal cord with 52).
 
 ```bash
-Rscript topics/viewer_performance/standard/run.R --large-examples ../data/large-examples [--baseline REF]
-Rscript topics/viewer_performance/standard/compare.R topics/viewer_performance/runs/A topics/viewer_performance/runs/B
+python topics/viewer_performance/perf.py --data ../data/large-examples --a master --b HEAD
 ```
 
-See [topics/viewer_performance/README.md](topics/viewer_performance/README.md) and [STANDARD.md](topics/viewer_performance/STANDARD.md).
+See [topics/viewer_performance/README.md](topics/viewer_performance/README.md). The results of the earlier, larger harness are kept in `topics/viewer_performance/archive/`.
 
 ## Builder builds
 

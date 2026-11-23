@@ -1,0 +1,10 @@
+page	dataset	large	first_plot	tab	actions
+loadData	1m	TRUE	FALSE	loadData	loadData.switch,loadData.switch_back
+overview	1m	TRUE	TRUE	overview	overview.colour_by,overview.zoom,overview.lasso
+coordinated_views	1m	TRUE	FALSE	coordinated_views	coordinated_views.colour_by
+groups	1m	TRUE	FALSE	groups	groups.group,groups.plot_type,groups.percent
+geneExpression	1m	TRUE	FALSE	geneExpression	geneExpression.gene,geneExpression.genes12
+trajectory	1m	TRUE	FALSE	trajectory	trajectory.colour_by
+color_management	1m	TRUE	FALSE	color_management	
+geneIdConversion	1m	TRUE	FALSE	geneIdConversion	
+about	1m	TRUE	FALSE	about	

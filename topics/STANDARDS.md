@@ -7,7 +7,7 @@ nothing else; then run the topics again.
 
 ## 1. Rules the measurement topics share
 
-These are the rules of [`viewer_performance`](viewer_performance/STANDARD.md) (`blackbox-v7`); `builder_performance`
+These are the rules of the earlier `viewer_performance` harness ([`archive/STANDARD-blackbox-v10.md`](viewer_performance/archive/STANDARD-blackbox-v10.md), tag `viewer-perf-standard-blackbox-v10`); `builder_performance`
 and `app_export` follow them, and the others should where they measure time.
 
 | Rule | What it means |
