@@ -289,7 +289,20 @@
   var geneQuery = 0, geneQueries = ['a', 'e', 'c'];
   cb.actions = {
     'groups.group': selectAction('groups', 'groups_selected_group'),
-    'groups.plot_type': radioAction('groups', 'groups_by_other_group_plot_type'),
+    // A button group before 8.5.0, a select after: whichever the revision has.
+    'groups.plot_type': (function () {
+      var radio = radioAction('groups', 'groups_by_other_group_plot_type');
+      var select = selectAction('groups', 'groups_by_other_group_plot_type');
+      var isSelect = function () {
+        var el = document.getElementById('groups_by_other_group_plot_type');
+        return !!el && el.tagName === 'SELECT';
+      };
+      return {
+        page: 'groups',
+        prep: function () { return isSelect() ? select.prep() : radio.prep(); },
+        run: function (arg) { return isSelect() ? select.run(arg) : radio.run(arg); }
+      };
+    })(),
     'groups.percent': toggleAction('groups', 'groups_by_other_group_show_as_percent'),
     'markerGenes.table': firstSelectAction('markerGenes', ['marker_genes_selected_table', 'marker_genes_selected_method', 'marker_genes_table_select_group_level']),
     'mostExpressedGenes.group': selectAction('mostExpressedGenes', 'most_expressed_genes_selected_group'),
