@@ -1,8 +1,9 @@
 """Viewer speed, one table: how long the main things take in two revisions of CerebroNexus.
 
-    python topics/viewer_performance/perf.py --data ../data/large-examples --a master --b HEAD
+    python topics/viewer_performance/perf.py --data ../data/large-examples
 
-For each dataset, each round starts a Viewer of revision A and one of B (taking turns), opens a fresh Chrome page on it
+Compares two git revisions of CerebroNexus: --before (default master) and --after (default HEAD).
+For each dataset, each round starts a Viewer of the before revision and one of the after revision (taking turns), opens a fresh Chrome page on it
 and times the scenarios below. The first round of every revision is a warm-up and is not counted. The table has the
 median of the other rounds. No statistics are tested: look at the rounds (--show-rounds) before believing a small change.
 
@@ -11,7 +12,7 @@ checkout (--cerebro-repo, default ../CerebroNexus) and the prepared datasets (se
 first: a busy machine moves every number.
 """
 import argparse, json, os, shutil, socket, statistics, subprocess, sys, tarfile, tempfile, time
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 # dataset -> (file below --data, scenarios it takes part in)
 DATASETS = {
@@ -86,24 +87,40 @@ class Viewer:
                 time.sleep(0.2)
         raise RuntimeError("the Viewer did not start")
 
+    def last_error(self):
+        self.log.flush()
+        lines = [l.strip() for l in open(self.log.name, errors="replace") if l.strip()]
+        bad = [l for l in lines if l.startswith("Error") or "error" in l.lower()]
+        return (bad or lines or ["no output"])[-1][:140]
+
     def stop(self):
         subprocess.run(["taskkill", "/PID", str(self.proc.pid), "/T", "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) \
             if os.name == "nt" else self.proc.kill()
         self.log.close()
 
 
-def wait(page, expr, arg=None, timeout=600000):
-    page.wait_for_function(expr, arg=arg, timeout=timeout, polling=50)
+def wait(page, viewer, expr, arg=None, timeout=600000):
+    """Wait for `expr` in the page; fails at once when the Viewer process dies (its log says why)."""
+    end = time.time() + timeout / 1000
+    while True:
+        if viewer.proc.poll() is not None:
+            raise RuntimeError("the Viewer stopped: " + viewer.last_error())
+        try:
+            page.wait_for_function(expr, arg=arg, timeout=1000, polling=50)
+            return
+        except PlaywrightTimeout:
+            if time.time() > end:
+                raise
 
 
-def measure(browser, port, scenarios):
+def measure(browser, viewer, scenarios):
     """The scenarios on a fresh page; a dict name -> ms (missing when it does not apply or failed)."""
     out = {}
     page = browser.new_page(viewport={"width": 1600, "height": 1000})
     t0 = time.time()
-    page.goto("http://127.0.0.1:%d/" % port, timeout=600000)
-    wait(page, "window.Shiny && Shiny.shinyapp && Shiny.shinyapp.isConnected()")
-    wait(page, "document.querySelector('a[data-value=\"overview\"]') !== null")
+    page.goto("http://127.0.0.1:%d/" % viewer.port, timeout=600000)
+    wait(page, viewer, "window.Shiny && Shiny.shinyapp && Shiny.shinyapp.isConnected()")
+    wait(page, viewer, "document.querySelector('a[data-value=\"overview\"]') !== null")
     out["load"] = (time.time() - t0) * 1000
     page.wait_for_timeout(3000)
 
@@ -116,7 +133,7 @@ def measure(browser, port, scenarios):
                 return
             t = time.time()
             tab_link.evaluate("a => a.click()")
-            wait(page, ready, timeout=120000)
+            wait(page, viewer, ready, timeout=120000)
             out[name] = (time.time() - t) * 1000
         except Exception as error:
             print("   %s failed: %s" % (name, str(error).splitlines()[0][:100]), flush=True)
@@ -158,8 +175,8 @@ def measure(browser, port, scenarios):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=os.environ.get("PERF_DATA"), help="folder with 1m/, cosmx/, allen/, eae/ (PERF_DATA)")
-    ap.add_argument("--a", required=True, help="git revision of the first CerebroNexus (e.g. master)")
-    ap.add_argument("--b", required=True, help="git revision of the second (e.g. HEAD)")
+    ap.add_argument("--before", default="master", help="git revision to compare against (default master)")
+    ap.add_argument("--after", default="HEAD", help="git revision to measure (default HEAD)")
     ap.add_argument("--cerebro-repo", default=os.path.join(os.path.dirname(__file__), "..", "..", "..", "CerebroNexus"))
     ap.add_argument("--datasets", default="allen,cosmx,1m", help="comma list of: " + ", ".join(DATASETS))
     ap.add_argument("--rounds", type=int, default=3)
@@ -173,10 +190,10 @@ def main():
     os.makedirs(args.work, exist_ok=True)
     repo = os.path.abspath(args.cerebro_repo)
     revs = {}
-    for label, ref in (("A", args.a), ("B", args.b)):
+    for label, ref in (("A", args.before), ("B", args.after)):
         sha, src = source_of(repo, ref, args.work)
         revs[label] = (ref, sha, src)
-        print("%s = %s (%s)" % (label, ref, sha[:9]), flush=True)
+        print("%s = %s (%s)" % ("before" if label == "A" else "after", ref, sha[:9]), flush=True)
 
     results = {}   # (dataset, scenario, label) -> list of ms
     with sync_playwright() as pw:
@@ -190,7 +207,7 @@ def main():
                     viewer = Viewer(revs[label][2], crb, args.work, args.rscript)
                     browser = pw.chromium.launch(channel="chrome", headless=False, args=args.chrome_args.split())
                     try:
-                        got = measure(browser, viewer.port, scenarios)
+                        got = measure(browser, viewer, scenarios)
                     except Exception as error:
                         print("   %s %s round %d failed: %s" % (name, label, rnd, str(error).splitlines()[0][:120]), flush=True)
                         got = {}
@@ -205,7 +222,7 @@ def main():
     names = sorted({(d, k) for d, k, _ in results})
     order = list(SCENARIOS) + ["grid_first", "grid_screen", "restore"]
     names.sort(key=lambda dk: (list(DATASETS).index(dk[0]), order.index(dk[1]) if dk[1] in order else 99))
-    print("\n| dataset | measure | A %s (ms) | B %s (ms) | change |" % (args.a, args.b))
+    print("\n| dataset | measure | before: %s (ms) | after: %s (ms) | change |" % (args.before, args.after))
     print("|---|---|---|---|---|")
     for d, k in names:
         a, b = results.get((d, k, "A")), results.get((d, k, "B"))

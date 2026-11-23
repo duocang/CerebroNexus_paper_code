@@ -4,12 +4,12 @@ How long the main things take in the CerebroNexus Viewer, for two git revisions 
 `perf.py`, one table.
 
 ```bash
-python topics/viewer_performance/perf.py --data ../data/large-examples --a master --b HEAD
+python topics/viewer_performance/perf.py --data ../data/large-examples
 ```
 
-`--a` and `--b` are any git revisions of the CerebroNexus checkout (`--cerebro-repo`, default `../CerebroNexus`).
-For every dataset the script starts a Viewer of A and one of B, taking turns, opens a fresh Chrome page on each and
-times the scenarios. The first round of each revision is a warm-up and is dropped; the table shows the median of the
+It compares `--before` (default `master`) with `--after` (default `HEAD`): any two git revisions of the CerebroNexus
+checkout (`--cerebro-repo`, default `../CerebroNexus`). For every dataset the script starts a Viewer of each, taking
+turns, opens a fresh Chrome page on each and times the scenarios. The first round of each revision is a warm-up and is dropped; the table shows the median of the
 rest (`--rounds`, default 3). It tests nothing statistically: `--show-rounds` prints every round, and a change that
 the rounds do not agree on is noise.
 
