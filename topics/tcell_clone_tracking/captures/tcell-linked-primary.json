@@ -1,0 +1,683 @@
+{
+  "name": "tcell-linked-primary",
+  "file": "tcell-linked-primary.png",
+  "sha256": "47451c215580f6de53021d985d2ba5c2c9eb76fe990f86ec0827469ea10db8e2",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 239.5,
+      "y": 452.5,
+      "w": 173.25,
+      "h": 14,
+      "px": 14,
+      "text": "Toggle navigation"
+    },
+    {
+      "x": 183.4688,
+      "y": 46.8594,
+      "w": 24.5312,
+      "h": 10,
+      "px": 9,
+      "text": "v7.0.0"
+    },
+    {
+      "x": 14,
+      "y": 65.8594,
+      "w": 50.5938,
+      "h": 16,
+      "px": 14,
+      "text": "Dataset"
+    },
+    {
+      "x": 27,
+      "y": 102.8594,
+      "w": 282.0938,
+      "h": 16,
+      "px": 14,
+      "text": "Zheng et al. pan-cancer T cells (398K + TCR)"
+    },
+    {
+      "x": 60.8906,
+      "y": 168.8594,
+      "w": 56.0469,
+      "h": 16,
+      "px": 14,
+      "text": "Data info"
+    },
+    {
+      "x": 60.8906,
+      "y": 209.8594,
+      "w": 62.2656,
+      "h": 16,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 60.8906,
+      "y": 250.8594,
+      "w": 87.1562,
+      "h": 16,
+      "px": 14,
+      "text": "Linked views"
+    },
+    {
+      "x": 60.8906,
+      "y": 291.8594,
+      "w": 45.9219,
+      "h": 16,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 60.8906,
+      "y": 332.8594,
+      "w": 86.3594,
+      "h": 16,
+      "px": 14,
+      "text": "Extra material"
+    },
+    {
+      "x": 60.8906,
+      "y": 373.8594,
+      "w": 114.3906,
+      "h": 16,
+      "px": 14,
+      "text": "Immune repertoire"
+    },
+    {
+      "x": 60.6406,
+      "y": 414.8594,
+      "w": 61.7188,
+      "h": 16,
+      "px": 14,
+      "text": "Trajectory"
+    },
+    {
+      "x": 60.8906,
+      "y": 455.8594,
+      "w": 113.3281,
+      "h": 16,
+      "px": 14,
+      "text": "HLA & TCR Motifs"
+    },
+    {
+      "x": 60.8906,
+      "y": 496.8594,
+      "w": 105.8438,
+      "h": 16,
+      "px": 14,
+      "text": "Gene expression"
+    },
+    {
+      "x": 60.8906,
+      "y": 537.8594,
+      "w": 123.7344,
+      "h": 16,
+      "px": 14,
+      "text": "Gene ID conversion"
+    },
+    {
+      "x": 60.8906,
+      "y": 578.8594,
+      "w": 126.8594,
+      "h": 16,
+      "px": 14,
+      "text": "Colour management"
+    },
+    {
+      "x": 60.125,
+      "y": 619.8594,
+      "w": 36.5938,
+      "h": 16,
+      "px": 14,
+      "text": "About"
+    },
+    {
+      "x": 14,
+      "y": 795,
+      "w": 68.7188,
+      "h": 14,
+      "px": 12,
+      "text": "Preferences"
+    },
+    {
+      "x": 14,
+      "y": 827.25,
+      "w": 101.8906,
+      "h": 15,
+      "px": 13,
+      "text": "GPU acceleration"
+    },
+    {
+      "x": 13,
+      "y": 853,
+      "w": 1027.1562,
+      "h": 16,
+      "px": 14,
+      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+    },
+    {
+      "x": 14,
+      "y": 861.25,
+      "w": 67.2031,
+      "h": 15,
+      "px": 13,
+      "text": "Cell tooltips"
+    },
+    {
+      "x": 13,
+      "y": 887,
+      "w": 1232.0781,
+      "h": 16,
+      "px": 14,
+      "text": "Show brief information on hover in all cell views and the HL"
+    },
+    {
+      "x": 256,
+      "y": 40.75,
+      "w": 109.6719,
+      "h": 20,
+      "px": 18,
+      "text": "Linked views"
+    },
+    {
+      "x": 374.6719,
+      "y": 43.625,
+      "w": 1002.8125,
+      "h": 14,
+      "px": 12.5,
+      "text": "397,810 cells · 3 linked spaces (harmony_umap (expression) ·"
+    },
+    {
+      "x": 1119.4844,
+      "y": 43,
+      "w": 25.6562,
+      "h": 16,
+      "px": 14,
+      "text": "Info"
+    },
+    {
+      "x": 1171.1406,
+      "y": 44,
+      "w": 69.8125,
+      "h": 14,
+      "px": 12,
+      "text": "UMAP layout"
+    },
+    {
+      "x": 1282.9531,
+      "y": 43.7969,
+      "w": 27.3438,
+      "h": 14,
+      "px": 12,
+      "text": "Wide"
+    },
+    {
+      "x": 1351.2969,
+      "y": 43.7969,
+      "w": 38.7031,
+      "h": 14,
+      "px": 12,
+      "text": "Square"
+    },
+    {
+      "x": 269,
+      "y": 88,
+      "w": 65.3438,
+      "h": 16,
+      "px": 14,
+      "text": "Colour by"
+    },
+    {
+      "x": 282,
+      "y": 121,
+      "w": 66.1562,
+      "h": 16,
+      "px": 14,
+      "text": "tissue_site"
+    },
+    {
+      "x": 646.3281,
+      "y": 88,
+      "w": 68.4688,
+      "h": 16,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 668.3281,
+      "y": 121,
+      "w": 90.3281,
+      "h": 15,
+      "px": 13,
+      "text": "harmony_umap"
+    },
+    {
+      "x": 772.6562,
+      "y": 121,
+      "w": 7.5938,
+      "h": 15,
+      "px": 13,
+      "text": "×"
+    },
+    {
+      "x": 1023.6719,
+      "y": 88,
+      "w": 87.9062,
+      "h": 16,
+      "px": 14,
+      "text": "Clonal layout"
+    },
+    {
+      "x": 1098.625,
+      "y": 113.3125,
+      "w": 34.2344,
+      "h": 16,
+      "px": 14,
+      "text": "Rank"
+    },
+    {
+      "x": 1097.8438,
+      "y": 128,
+      "w": 35.8125,
+      "h": 16,
+      "px": 14,
+      "text": "stack"
+    },
+    {
+      "x": 1266.2188,
+      "y": 113.3125,
+      "w": 65.3906,
+      "h": 16,
+      "px": 14,
+      "text": "Expansion"
+    },
+    {
+      "x": 1279.8281,
+      "y": 128,
+      "w": 38.1562,
+      "h": 16,
+      "px": 14,
+      "text": "bands"
+    },
+    {
+      "x": 269,
+      "y": 160,
+      "w": 125.2812,
+      "h": 16,
+      "px": 14,
+      "text": "Cross-view highlight"
+    },
+    {
+      "x": 476.1719,
+      "y": 160,
+      "w": 123.75,
+      "h": 16,
+      "px": 14,
+      "text": "Background images"
+    },
+    {
+      "x": 1227,
+      "y": 163.25,
+      "w": 34.7031,
+      "h": 15,
+      "px": 13,
+      "text": "Share"
+    },
+    {
+      "x": 1315.7031,
+      "y": 163.25,
+      "w": 51.2969,
+      "h": 15,
+      "px": 13,
+      "text": "Settings"
+    },
+    {
+      "x": 277,
+      "y": 214.375,
+      "w": 12.7969,
+      "h": 12,
+      "px": 11.5,
+      "text": "34"
+    },
+    {
+      "x": 297.7969,
+      "y": 214.375,
+      "w": 94,
+      "h": 12,
+      "px": 11.5,
+      "text": "/ 397,810 selected"
+    },
+    {
+      "x": 408.7969,
+      "y": 214.375,
+      "w": 40.2656,
+      "h": 12,
+      "px": 11.5,
+      "text": "T · 71%"
+    },
+    {
+      "x": 466.0625,
+      "y": 214.375,
+      "w": 226.25,
+      "h": 12,
+      "px": 11.5,
+      "text": "From Reference barcode set (primary clone)"
+    },
+    {
+      "x": 709.3125,
+      "y": 214.75,
+      "w": 110.4375,
+      "h": 12,
+      "px": 11,
+      "text": "HARMONY_UMAP 34"
+    },
+    {
+      "x": 837.75,
+      "y": 214.75,
+      "w": 67.875,
+      "h": 12,
+      "px": 11,
+      "text": "Trajectory 31"
+    },
+    {
+      "x": 923.625,
+      "y": 214.75,
+      "w": 37.9062,
+      "h": 12,
+      "px": 11,
+      "text": "TCR 34"
+    },
+    {
+      "x": 1262.9219,
+      "y": 213.5,
+      "w": 38.2969,
+      "h": 15,
+      "px": 13,
+      "text": "Focus"
+    },
+    {
+      "x": 1347.4688,
+      "y": 213.5,
+      "w": 32.5312,
+      "h": 15,
+      "px": 13,
+      "text": "Clear"
+    },
+    {
+      "x": 276,
+      "y": 254.375,
+      "w": 6.4062,
+      "h": 12,
+      "px": 11.5,
+      "text": "L"
+    },
+    {
+      "x": 287.4062,
+      "y": 254.375,
+      "w": 26.8594,
+      "h": 12,
+      "px": 11.5,
+      "text": "(898)"
+    },
+    {
+      "x": 350.2656,
+      "y": 254.375,
+      "w": 8.3125,
+      "h": 12,
+      "px": 11.5,
+      "text": "N"
+    },
+    {
+      "x": 363.5781,
+      "y": 254.375,
+      "w": 39.6406,
+      "h": 12,
+      "px": 11.5,
+      "text": "(86763)"
+    },
+    {
+      "x": 439.2188,
+      "y": 254.375,
+      "w": 7.6719,
+      "h": 12,
+      "px": 11.5,
+      "text": "P"
+    },
+    {
+      "x": 451.8906,
+      "y": 254.375,
+      "w": 39.6406,
+      "h": 12,
+      "px": 11.5,
+      "text": "(26673)"
+    },
+    {
+      "x": 527.5312,
+      "y": 254.375,
+      "w": 7.0312,
+      "h": 12,
+      "px": 11.5,
+      "text": "T"
+    },
+    {
+      "x": 539.5625,
+      "y": 254.375,
+      "w": 46.0469,
+      "h": 12,
+      "px": 11.5,
+      "text": "(283476)"
+    },
+    {
+      "x": 265,
+      "y": 297.25,
+      "w": 177.7188,
+      "h": 15,
+      "px": 13,
+      "text": "harmony_umap (expression)"
+    },
+    {
+      "x": 572.8125,
+      "y": 298.375,
+      "w": 42.1875,
+      "h": 12,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 264,
+      "y": 864,
+      "w": 414.0156,
+      "h": 16,
+      "px": 14,
+      "text": "harmony_umap (expression) view with 397810 points; 34 select"
+    },
+    {
+      "x": 651,
+      "y": 297.25,
+      "w": 251.375,
+      "h": 15,
+      "px": 13,
+      "text": "CD8 T exhaustion continuum (trajectory)"
+    },
+    {
+      "x": 957.8125,
+      "y": 298.375,
+      "w": 42.1875,
+      "h": 12,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 650,
+      "y": 864,
+      "w": 486.6406,
+      "h": 16,
+      "px": 14,
+      "text": "CD8 T exhaustion continuum (trajectory) view with 397810 poi"
+    },
+    {
+      "x": 1036,
+      "y": 297.25,
+      "w": 146.625,
+      "h": 15,
+      "px": 13,
+      "text": "Clonal expansion (TCR)"
+    },
+    {
+      "x": 1342.8125,
+      "y": 298.375,
+      "w": 42.1875,
+      "h": 12,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 1035,
+      "y": 864,
+      "w": 385.2188,
+      "h": 16,
+      "px": 14,
+      "text": "Clonal expansion (TCR) view with 397810 points; 34 selected."
+    },
+    {
+      "x": 256,
+      "y": 884,
+      "w": 78.2031,
+      "h": 14,
+      "px": 12.5,
+      "text": "Composition"
+    },
+    {
+      "x": 334.2031,
+      "y": 886,
+      "w": 64.7344,
+      "h": 12,
+      "px": 11,
+      "text": "by tissue_site"
+    },
+    {
+      "x": 652,
+      "y": 884,
+      "w": 163.3125,
+      "h": 14,
+      "px": 12.5,
+      "text": "Top clonotypes in selection"
+    },
+    {
+      "x": 815.3125,
+      "y": 886,
+      "w": 116.4062,
+      "h": 12,
+      "px": 11,
+      "text": "34 of 34 carry a receptor"
+    }
+  ],
+  "surfaces": [
+    {
+      "tag": "canvas",
+      "id": "cv-cv-a",
+      "cls": "cv-layer-overlay",
+      "x": 265,
+      "y": 331,
+      "w": 360,
+      "h": 532,
+      "pixel_width": 1080
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-interaction-layer",
+      "x": 265,
+      "y": 331,
+      "w": 360,
+      "h": 532,
+      "pixel_width": 1080
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 265,
+      "y": 331,
+      "w": 360,
+      "h": 532,
+      "pixel_width": 1080
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-cv-b",
+      "cls": "cv-layer-overlay",
+      "x": 651,
+      "y": 331,
+      "w": 359,
+      "h": 532,
+      "pixel_width": 1077
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 651,
+      "y": 331,
+      "w": 359,
+      "h": 532,
+      "pixel_width": 1077
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-interaction-layer",
+      "x": 651,
+      "y": 331,
+      "w": 359,
+      "h": 532,
+      "pixel_width": 1077
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 651,
+      "y": 331,
+      "w": 359,
+      "h": 532,
+      "pixel_width": 1077
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-cv-c",
+      "cls": "cv-layer-overlay",
+      "x": 1036,
+      "y": 331,
+      "w": 359,
+      "h": 532,
+      "pixel_width": 1077
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-interaction-layer",
+      "x": 1036,
+      "y": 331,
+      "w": 359,
+      "h": 532,
+      "pixel_width": 1077
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 1036,
+      "y": 331,
+      "w": 359,
+      "h": 532,
+      "pixel_width": 1077
+    }
+  ],
+  "page_text": "Skip to main content\nToggle navigation\nv7.0.0\nDataset\nZheng et al. pan-cancer T cells (398K + TCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n Trajectory\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: WebGL2.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nLinked views\n397,810 cells · 3 linked spaces (harmony_umap (expression) · CD8 T exhaustion continuum (trajectory) · Clonal expansion (TCR)) · 20,176 receptor-bearing cells, 13,947 clonotypes\nInfo\nUMAP layout\nWide\nSquare\nColour by\ntissue_site\nProjection\nharmony_umap\n×\nClonal layout\nRank\nstack\nExpansion\nbands\nCross-view highlight \nBackground images \nShare\nSettings\n34\n/ 397,810 selected\nT · 71%\nFrom Reference barcode set (primary clone)\nHARMONY_UMAP 34Trajectory 31TCR 34\n Focus\n Clear\nL\n(898)\nN\n(86763)\nP\n(26673)\nT\n(283476)\nharmony_umap (expression)\nEnlarge\nharmony_umap (expression) view with 397810 points; 34 selected.\nCD8 T exhaustion continuum (trajectory)\nEnlarge\nCD8 T exhaustion continuum (trajectory) view with 397810 points; 34 selected.\nClonal expansion (TCR)\nEnlarge\nClonal expansion (TCR) view with 397810 points; 34 selected.\nComposition by tissue_site\nT\n24\nP\n8\nN\n2\nTop clonotypes in selection 34 of 34 carry a receptor\n#\tCLONOTYPE\tIN SEL.\tCLONE SIZE\t% OF SEL.\n1\tCAASVGETGANNLFF_CASSKTGDTQYF\t34\t34\t100.0%\nClick a clonotype row to select all its cells across every panel.\n\nPlot of selected cells\n\n info\nVariable to compare:\nmeta_cluster\nSVG\nPNG\n0\n2\n4\n6\n8\n10\n12\n14\nNumber of cells\nCD8.c01.Tn.MAL\nCD8.c02.Tm.IL7R\nCD8.c05.Tem.CXCR5\nCD8.c06.Tem.GZMK\nCD8.c07.Temra.CX3CR1\nCD8.c10.Trm.ZNF683\nCD8.c14.Tex.TCF7\nCD8.c15.ISG.IFIT1\n\nTable of selected cells\n\n info\nAutomatically format numbers: \n \nHighlight values with colours: \n34 selected cells\nShow table\nSelect…"
+}

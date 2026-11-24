@@ -33,6 +33,7 @@ topics/
   builder/               Builder builds from a SpatialData zip and a CITE-seq MuData file
   interface_figures/     scripted Viewer/Builder captures and Figures 1-7, S1-S2 (run.sh; not in targets)
   tool_comparison/       start, restart and gene-switching time against ShinyCell, iSEE, cellxgene and Vitessce (Windows; not in targets)
+  tcell_clone_tracking/  one TCR clone of one patient across tumour, normal tissue and blood in the Zheng et al. T-cell atlas (run.sh; in targets with TCELL_INPUTS)
 ```
 
 A topic folder holds what it needs of:

@@ -1,0 +1,14 @@
+"site","meta_cluster","cells"
+"T","CD8.c01.Tn.MAL",2
+"T","CD8.c02.Tm.IL7R",3
+"N","CD8.c05.Tem.CXCR5",1
+"P","CD8.c05.Tem.CXCR5",2
+"T","CD8.c05.Tem.CXCR5",2
+"N","CD8.c06.Tem.GZMK",1
+"P","CD8.c06.Tem.GZMK",3
+"T","CD8.c06.Tem.GZMK",11
+"P","CD8.c07.Temra.CX3CR1",1
+"P","CD8.c10.Trm.ZNF683",2
+"T","CD8.c10.Trm.ZNF683",4
+"T","CD8.c14.Tex.TCF7",1
+"T","CD8.c15.ISG.IFIT1",1
