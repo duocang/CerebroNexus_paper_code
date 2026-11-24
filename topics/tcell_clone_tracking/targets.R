@@ -1,10 +1,11 @@
-# T-cell clone tracking figure. It is redrawn from the committed tables in
-# results/ and results/captures/ plus the per-cell plot inputs that prepare_inputs.R reads
-# from the 398K-cell CRB (too large to commit). Set TCELL_INPUTS to the folder
-# holding tcell.rds (run.sh figures writes it to $TCELL_WORK/inputs); without
-# it this topic adds no targets.
+# T-cell clone tracking figure. It is redrawn from what is committed under results/: the tables, results/captures/
+# and results/inputs/tcell.rds (the per-cell plot input that prepare_inputs.R makes from the 398K-cell CRB). Set
+# TCELL_INPUTS to use another folder with tcell.rds; with neither this topic adds no targets.
 source("topics/tcell_clone_tracking/scripts/figures.R")
-tcell_inputs <- Sys.getenv("TCELL_INPUTS")
+tcell_inputs <- Sys.getenv(
+  "TCELL_INPUTS",
+  "topics/tcell_clone_tracking/results/inputs"
+)
 targets_tcell_clone_tracking <- if (
   nzchar(tcell_inputs) && file.exists(file.path(tcell_inputs, "tcell.rds"))
 ) {

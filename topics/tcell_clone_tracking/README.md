@@ -12,13 +12,15 @@ The results of the recorded run on 7.0.0 (clone composition, pseudotime, Viewer 
 
 ## Run
 
+`run.sh redraw` draws and checks the figure from what is committed under `results/` (the tables, `results/captures/` and `results/inputs/tcell.rds`, the per-cell plot input): it needs neither the data set nor CerebroNexus. `run.sh figures` makes `tcell.rds` again from the CRB and refuses a file over 90 MB; `targets::tar_make()` redraws the figure from the same files.
+
 ```bash
 TCELL_PREPARED=<large-demo cache with tcell/> bash topics/tcell_clone_tracking/run.sh          # install, link, select, capture, figures
 bash topics/tcell_clone_tracking/run.sh build                                                   # instead of link: build the data set from Zenodo
 Rscript -e 'testthat::test_dir("topics/tcell_clone_tracking/tests")'
 ```
 
-`run.sh` (Linux or WSL) takes a source snapshot of the locked commit, installs it into its own library, hard-links the prepared data set into `$TCELL_WORK/cache` (default `~/.cache/cerebronexus-tcell`), chooses the clones (`select`), starts the Viewer of the locked commit with `run-demo.R --tcell-only --no-browser` and drives it in headless Chromium (`capture`), then reads the CRB, checks it against the selection and draws the figure (`figures`; needs Arial, found as in `topics/expression_backends`, and poppler for the rule check, taken from `nix-shell -p poppler-utils R` when it is not installed). The figure can also be redrawn through `targets` when `TCELL_INPUTS` names the folder with `tcell.rds` (written by `prepare_inputs.R`); without it `targets.R` adds no targets, because the per-cell plot input (397,810 cells) is not committed.
+`run.sh` (Linux or WSL) takes a source snapshot of the locked commit, installs it into its own library, hard-links the prepared data set into `$TCELL_WORK/cache` (default `~/.cache/cerebronexus-tcell`), chooses the clones (`select`), starts the Viewer of the locked commit with `run-demo.R --tcell-only --no-browser` and drives it in headless Chromium (`capture`), then reads the CRB, checks it against the selection and draws the figure (`figures`; needs Arial, found as in `topics/expression_backends`, and poppler for the rule check, taken from `nix-shell -p poppler-utils R` when it is not installed). 
 
 | Step | Script | Writes |
 |---|---|---|

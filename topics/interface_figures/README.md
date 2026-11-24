@@ -10,6 +10,8 @@ Figures 1–7 and Supplementary Figures S1–S2 of the manuscript: screenshots o
 
 ## Run
 
+`run.sh redraw` draws and checks the figures from what is committed under `results/` (the plot inputs in `results/inputs/`, the captures in `results/captures/`, `results/checks.json`): it needs neither the large data nor CerebroNexus, only R with the plotting packages, Arial and poppler. `run.sh figures` and `all` make `results/inputs/` again from the large data and refuse a file over 90 MB.
+
 ```bash
 CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh          # data, selections, capture, figures, checks
 CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh capture  # up to the captures

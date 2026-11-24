@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Capture the Viewer and Builder states and draw the interface figures.
 #
-#   bash topics/interface_figures/run.sh [all|capture|figures]
+#   bash topics/interface_figures/run.sh [all|capture|figures|redraw]
 #
 #   all      prepare the demo data, make the selections and counts, capture, draw, check
 #   capture  the same up to and including the captures
 #   figures  make the selections and counts again, draw the figures from the stored captures, check
+#   redraw   draw and check the figures from the committed results/ (plot inputs, captures, checks.json): needs
+#            neither the large data nor CerebroNexus
 #
 # Needs: R with chromote, rhdf5, HDF5Array, qs2, scRepertoire, ggplot2,
 # patchwork, ggrastr, svglite, ragg, png, digest and the packages CerebroNexus
@@ -34,13 +36,36 @@ case "${1:-}" in
 esac
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-all}"
-case "$step" in all | capture | figures) ;; *)
-  echo "Usage: run.sh [all|capture|figures]" >&2
+case "$step" in all | capture | figures | redraw) ;; *)
+  echo "Usage: run.sh [all|capture|figures|redraw]" >&2
   exit 2
   ;;
 esac
-: "${CEREBRO_LARGE_CACHE:?Set CEREBRO_LARGE_CACHE to the run-demo.R data folder}"
 work="${INTERFACE_WORK:-$HOME/.cache/cerebronexus-interface}"
+# Arial for the figures: the system's, else the Windows font folder's.
+use_arial() {
+  if ! fc-list 2>/dev/null | grep -qi 'arial'; then
+    for dir in "${ARIAL_DIR:-}" /mnt/c/Windows/Fonts; do
+      if [ -n "$dir" ] && [ -f "$dir/arial.ttf" ]; then
+        mkdir -p "$work/fonts"
+        cp -f "$dir"/arial*.ttf "$work/fonts/"
+        printf '<?xml version="1.0"?><fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include><dir>%s</dir><cachedir>%s</cachedir></fontconfig>\n' \
+          "$work/fonts" "$work/fonts/cache" >"$work/fonts.conf"
+        export FONTCONFIG_FILE="$work/fonts.conf"
+        break
+      fi
+    done
+  fi
+
+}
+
+if [ "$step" = redraw ]; then
+  use_arial
+  Rscript "$here/scripts/figures.R" "$here/results/inputs" "$here/results/captures" "$here/figures"
+  Rscript "$here/../_shared/check_figures.R" "$here/figures"
+  exit 0
+fi
+: "${CEREBRO_LARGE_CACHE:?Set CEREBRO_LARGE_CACHE to the run-demo.R data folder}"
 export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 LANGUAGE=en
 # run-demo.R and the Viewer ask the browser package to open the page; the
 # captures drive their own Chrome.
@@ -94,19 +119,7 @@ fi
 export R_LIBS="$lib${R_LIBS:+:$R_LIBS}"
 export CEREBRO_COMMIT="$commit"
 
-# Arial for the figures: the system's, else the Windows font folder's.
-if ! fc-list 2>/dev/null | grep -qi 'arial'; then
-  for dir in "${ARIAL_DIR:-}" /mnt/c/Windows/Fonts; do
-    if [ -n "$dir" ] && [ -f "$dir/arial.ttf" ]; then
-      mkdir -p "$work/fonts"
-      cp -f "$dir"/arial*.ttf "$work/fonts/"
-      printf '<?xml version="1.0"?><fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include><dir>%s</dir><cachedir>%s</cachedir></fontconfig>\n' \
-        "$work/fonts" "$work/fonts/cache" >"$work/fonts.conf"
-      export FONTCONFIG_FILE="$work/fonts.conf"
-      break
-    fi
-  done
-fi
+use_arial
 
 # Start a server in the background and wait until it listens; url_of prints
 # the address from its log. (Runs in this shell so the trap can stop it.)
@@ -131,7 +144,14 @@ if [ "$step" = all ] || [ "$step" = capture ]; then
 fi
 
 # The saved selections and every count (results/checks.json).
-Rscript "$here/scripts/prepare_inputs.R" "$CEREBRO_LARGE_CACHE" "$work/inputs"
+Rscript "$here/scripts/prepare_inputs.R" "$CEREBRO_LARGE_CACHE" "$here/results/inputs"
+# The plot inputs are committed with the results (so the figures can be redrawn without the large data): each file
+# has to stay under GitHub's 100 MB limit.
+too_big="$(find "$here/results/inputs" -type f -size +90M 2>/dev/null | head -n 1)"
+if [ -n "$too_big" ]; then
+  echo "$too_big is over 90 MB: thin the plot input (prepare_inputs.R) before it is committed." >&2
+  exit 1
+fi
 
 if [ "$step" = all ] || [ "$step" = capture ]; then
   # Fresh servers: the Builder keeps its project in the server session.
@@ -143,6 +163,6 @@ if [ "$step" = all ] || [ "$step" = capture ]; then
 fi
 
 if [ "$step" = all ] || [ "$step" = figures ]; then
-  Rscript "$here/scripts/figures.R" "$work/inputs" "$here/results/captures" "$here/figures"
+  Rscript "$here/scripts/figures.R" "$here/results/inputs" "$here/results/captures" "$here/figures"
   Rscript "$here/../_shared/check_figures.R" "$here/figures"
 fi
