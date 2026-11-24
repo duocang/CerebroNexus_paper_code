@@ -12,7 +12,7 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-help}"
 [ "$#" -gt 0 ] && shift
 case "$step" in
-  run) exec python "$here/scripts/perf.py" "$@" ;;
+  run) exec "${PYTHON:-python}" "$here/scripts/perf.py" "$@" ;; # PYTHON: a Python with playwright and psutil
   compare) exec Rscript "$here/scripts/compare.R" "$@" ;;
   figures)
     Rscript "$here/scripts/plot.R" "$@"

@@ -30,7 +30,11 @@ bv_root <- local({
 })
 ## env/ and data/ may be symlinks to an external volume; the Builder refuses
 ## symbolic links in source and output paths, so use the resolved paths.
-bv_lib <- normalizePath(file.path(bv_root, "env", "rlib"), mustWork = TRUE)
+bv_lib <- normalizePath(
+  file.path(bv_root, "env", "rlib"),
+  winslash = "/",
+  mustWork = TRUE
+)
 dir.create(file.path(bv_root, "data"), showWarnings = FALSE)
 bv_data <- normalizePath(file.path(bv_root, "data"), mustWork = TRUE)
 .libPaths(c(bv_lib, .libPaths()))

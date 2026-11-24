@@ -15,3 +15,8 @@ topics/expression_backends/data/*/*/logs/
 .claude/
 .codex/
 .loci/
+
+# Smoke runs and runs cut short are not results (harness_commit would read "dirty" because of them)
+topics/*/results/*_partial/
+topics/*/archive/runs/*_partial/
+topics/viewer_performance/runs/

@@ -24,6 +24,7 @@ running Viewer open is a different question and lives in [`../viewer_performance
   ```
 
   Pass `--fixtures ../data/app-export` to `run.R`; without it those two scenarios are left out.
+  `fixtures.R` writes them with the pinned CerebroNexus (or `--candidate`), installed like `run.R` installs it: a package refuses a CRB written by an older one ("retired format").
 
 ## Measure one revision
 

@@ -13,7 +13,7 @@ here <- normalizePath(
 )
 topic <- dirname(here)
 shared <- file.path(dirname(topic), "_shared", "measure")
-for (f in c("cli.R", "lib.R", "proc.R")) {
+for (f in c("cli.R", "lib.R", "proc.R", "install.R")) {
   source(file.path(shared, f))
 } # statistics, idle gate, canary, machine facts
 die <- function(...) {
@@ -33,9 +33,6 @@ repo <- normalizePath(
   },
   winslash = "/"
 )
-git <- function(...) {
-  system2("git", c("-C", repo, ...), stdout = TRUE, stderr = FALSE)
-}
 cache <- file.path(
   if (on_windows) {
     Sys.getenv("LOCALAPPDATA")
@@ -45,56 +42,15 @@ cache <- file.path(
   "cerebronexus-app-export"
 )
 
-# ---- the revision: installed from git archive, as in builder_performance ---------------------------
+# ---- the revision: installed from git archive (the pin unless --candidate says otherwise) -----------
 source(file.path(dirname(topic), "_shared", "pin.R"))
 ref <- if (is.null(opt$candidate)) read_pin()$commit else opt$candidate # topics/cerebronexus.pin
-sha <- tryCatch(
-  git("rev-parse", "--verify", "--quiet", paste0(ref, "^{commit}"))[[1L]],
-  error = function(e) NA_character_
-)
-if (is.na(sha)) {
-  die("cannot resolve revision: ", ref)
-}
-s12 <- substr(sha, 1L, 12L)
-src <- file.path(cache, "src", s12)
-lib <- file.path(cache, "lib", s12)
-if (!dir.exists(file.path(src, "inst"))) {
-  dir.create(src, recursive = TRUE, showWarnings = FALSE)
-  tarball <- tempfile(fileext = ".tar")
-  if (
-    system2(
-      "git",
-      c("-C", repo, "archive", "--format=tar", "-o", tarball, sha)
-    ) !=
-      0L
-  ) {
-    die("git archive failed")
-  }
-  utils::untar(tarball, exdir = src, tar = "internal")
-  unlink(tarball)
-}
-if (!dir.exists(file.path(lib, "CerebroNexus"))) {
-  dir.create(lib, recursive = TRUE, showWarnings = FALSE)
-  log <- file.path(cache, paste0("install-", s12, ".log"))
-  rc <- system2(
-    r_bin("R"),
-    c(
-      "CMD",
-      "INSTALL",
-      "--no-docs",
-      "--no-multiarch",
-      paste0("--library=", lib),
-      src
-    ),
-    stdout = log,
-    stderr = log
-  )
-  if (rc != 0L) {
-    unlink(file.path(lib, "CerebroNexus"), recursive = TRUE)
-    die("R CMD INSTALL failed; see ", log)
-  }
-}
-version <- read.dcf(file.path(src, "DESCRIPTION"), "Version")[[1L]]
+rev <- install_revision(repo, ref, cache, die = die)
+sha <- rev$sha
+s12 <- rev$s12
+src <- rev$src
+lib <- rev$lib
+version <- rev$version
 
 # ---- scenarios ------------------------------------------------------------------------------------
 sc <- utils::read.delim(
