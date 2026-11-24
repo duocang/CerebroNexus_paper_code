@@ -36,7 +36,7 @@ Rscript topics/app_export/standard/run.R --large-examples ../data/large-examples
 | `--fixtures DIR` | where `fixtures.R` wrote the CRBs of `embedded_100k` and `h5_100k` |
 | `--candidate REF` | the revision to measure (default: the commit in [`../cerebronexus.pin`](../cerebronexus.pin); only committed code is measured) |
 | `--cerebro-repo DIR` | the CerebroNexus checkout (default `../CerebroNexus`) |
-| `--rounds N` | sessions per scenario (default 3) |
+| `--rounds N` | sessions per scenario (default 5: with fewer no outcome can reach p <= 0.05) |
 | `--scenarios a,b` | only these scenarios; the folder name ends in `_partial` |
 
 ## Compare two revisions

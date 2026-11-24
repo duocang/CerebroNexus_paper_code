@@ -6,13 +6,19 @@ The rules every topic follows, so that a revision, an entry point or a result is
 ## 1. Layout
 
 ```
-topics/<topic>/
-  README.md      title, then the five lines below, then whatever the topic needs to say
-  run.sh         the one entry point: `bash topics/<topic>/run.sh help` lists its steps
-  scripts/       the code (a topic may name it `standard/`; the measurement harnesses do)
-  results/       result tables and run records that are committed; a new run writes here
-  figures/       the figures drawn from results/
-  archive/       earlier results and anything superseded; never read by a script
+topics/
+  README.md  STANDARDS.md  cerebronexus.pin     the index, these rules, the one revision
+  _shared/     code more than one topic uses: pin.R / pin.sh / pin.py (read the pin), measure/ (statistics, idle gate,
+               canary, machine facts), runrecord.py (manifest and idle gate in Python), figure.R (the figure rules as
+               constants, theme, writer), check_figures.R (checks the figures against the rules), tests/
+  tests/       the layout and the pin
+  <topic>/
+    README.md      title, then the five lines below, then whatever the topic needs to say
+    run.sh         the one entry point: `bash topics/<topic>/run.sh help` lists its steps
+    scripts/       the code (the measurement harnesses call it `standard/`)
+    results/       result tables and run records that are committed; a new run writes here
+    figures/       the figures drawn from results/
+    archive/       earlier results and anything superseded; never read by a script
 ```
 
 Every README opens with these five lines under the title:
@@ -48,21 +54,25 @@ step, or with `help`, it prints its steps. Arguments after the step go to the sc
 ## 4. Rules for measurements
 
 These apply to the topics that time something (`viewer_performance`, `builder_performance`, `app_export`,
-`tool_comparison`). Details of each harness are in the topic's `PROTOCOL.md` or README; the earlier Viewer harness is
-described in [`viewer_performance/archive/STANDARD-blackbox-v10.md`](viewer_performance/archive/STANDARD-blackbox-v10.md).
+`tool_comparison`). The code every one of them uses is in `_shared/measure` (R) and `_shared/runrecord.py` (Python);
+the details of each harness are in the topic's `PROTOCOL.md` or README, and the earlier Viewer harness is described in
+[`viewer_performance/archive/STANDARD-blackbox-v10.md`](viewer_performance/archive/STANDARD-blackbox-v10.md).
 
-| Rule | What it means |
+| Rule | How it is kept |
 |---|---|
-| One revision, installed from `git archive` | only committed code is measured; the run record names the commit |
+| One revision, installed from `git archive` | only committed code is measured; the manifest names the commit |
 | A fresh process per measurement | nothing cached in the process; caches that live in files are isolated per run |
-| Candidate and baseline in one run, in turns | which goes first alternates with round and scenario |
-| At least 5 rounds to claim a difference | with 3 against 3 no outcome can reach p ≤ 0.05 |
-| The decision rule | exact two-sided rank-sum test over the rounds, p ≤ 0.05, **and** a difference of medians above a floor |
-| The machine is idle | each session waits for the machine to be quiet; the check is in the record |
-| Noise is measured once per machine | the same revision against itself; nothing smaller than that is a result |
-| Faster paths are checked for equivalence | a path that reuses or rewrites a file gets a check that it gives the same data |
-| The run record | revision, machine, fixtures with checksums, every observation, a summary, the problems |
-| Smoke runs are marked | fixtures made with `--scale` say so in the record; never a result |
+| Candidate and baseline in one run, in turns | which goes first rotates with the round and the scenario |
+| At least 5 rounds (the default of every harness) | with 3 against 3 no outcome can reach p ≤ 0.05; fewer says `too few rounds` |
+| The decision rule: `decide()` in `_shared/measure/lib.R` | exact two-sided rank-sum test over the rounds, p ≤ 0.05, **and** a difference of medians above a floor (3 % of the baseline's median, and the clock's resolution: 15 ms, one frame for the Viewer) |
+| The machine is idle | each session waits for the whole machine below 15 % CPU; sessions that started anyway are counted in the manifest |
+| Noise is measured once per machine | the same revision against itself (`--candidate X --baseline X`, `--versions X X`); nothing smaller is a result |
+| Faster paths are checked for equivalence | a path that reuses or rewrites a file gets a check that it gives the same data (`builder_performance`) |
+| The run record | `manifest.tsv` (revision, machine, fixtures with checksums, harness commit, canary, busy sessions), `raw.tsv` (every observation), `summary.md` (the verdicts and the problems) |
+| Smoke runs are marked | fixtures made with `--scale`, partial runs (`_partial`) say so; never a result |
+
+`tool_comparison` compares different programs, so it keeps the medians and ranges of its five repeats and draws no
+test between tools; its idle gate and manifest are the same.
 
 ## 5. Figures
 

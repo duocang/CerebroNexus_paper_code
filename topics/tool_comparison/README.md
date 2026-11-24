@@ -58,11 +58,11 @@ data/ env/     inputs and environments, not committed
   Nobody clicks: CerebroNexus is opened by its page link (`/?page=projection`), the others show their plot on their first page.
 - **First plot.** Viewport screenshots back to back (about 0.1 s). A frame shows the plot when its element is at least 200 x 200 px, at least 0.3 % of its pixels are ink
   (more than 60 from the element's most frequent colour on the 0-255 RGB scale, and dark or coloured) and the ink covers at least 16 of its 8 x 8 blocks; the first plot is the first of two
-  frames in a row that show it. The rule of `topics/viewer_performance`, with the ink share lowered from 1 % to 0.3 %: at 5,000 cells a plot is thin (Vitessce draws 0.9 %).
+  frames in a row that show it. This rule is this topic's own: the other viewers do not mark their plots the way the CerebroNexus Viewer does (`viewer_performance` reads the point count of its canvas), so a plot is recognised by its pixels, with the ink share set at 0.3 %: at 5,000 cells a plot is thin (Vitessce draws 0.9 %).
 - **Again.** Each pair of starts has its own cache directory (`R_USER_CACHE_DIR`). The viewers that keep nothing there start twice the same way.
 - **Genes.** One session per tool and tier: open the plot, go to the gene control, colour by 20 genes in the same order (`data/inputs/sweep_genes.txt`). Time = the gesture
   to the last frame that differs from the final one (2 s unchanged = settled).
-- **Repeats.** Three pairs of starts, one build and one gene session per tool and tier; medians with ranges.
+- **Repeats.** Five pairs of starts (`--reps`), one build and one gene session per tool and tier; medians with ranges. Each start waits for the whole machine to be below 15 % CPU. The tools are different programs, so no test between them is drawn: the ranges show what the rounds agree on.
 
 ## Figures
 

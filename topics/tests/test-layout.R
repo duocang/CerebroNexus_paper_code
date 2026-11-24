@@ -78,6 +78,7 @@ test_that("topics/README.md lists every topic", {
 test_that("the entry points are valid bash", {
   bash <- Sys.which("bash")
   skip_if(!nzchar(bash), "no bash")
+  skip_if(.Platform$OS.type == "windows", "bash on Windows is the WSL launcher; checked in WSL")
   for (t in names_of_topics) {
     status <- suppressWarnings(system2(
       bash,

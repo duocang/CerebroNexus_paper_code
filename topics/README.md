@@ -15,7 +15,7 @@ version rule: see [STANDARDS.md](STANDARDS.md). The revision they use is in [cer
 | [`tcell_clone_tracking`](tcell_clone_tracking) | one TCR clone followed across tumour, normal tissue and blood | pin | Linux (WSL) | `run.sh help` | `results/` | `figures/` |
 | [`expression_backends`](expression_backends) | H5, BPCells and embedded storage benchmark | frozen `17a6a35` | Linux (WSL) | `run.sh help` | `data/` | `figures/` |
 
-Each topic's `archive/` holds earlier results (before the pin moved to 8.4.10) and what was superseded.
+Each topic's `archive/` holds earlier results (before the pin moved to 8.4.10) and what was superseded. Code several topics use (reading the pin, the statistics and run record of the measurements, the figure helpers and the figure check) is in [`_shared/`](_shared).
 
 ## Redraw and test
 

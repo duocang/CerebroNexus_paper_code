@@ -6,29 +6,35 @@
 - **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
 - **Figures**: none (plot.R draws one on demand)
 
-How long the main things take in the CerebroNexus Viewer, for two git revisions side by side. One script,
-`perf.py`, one table.
+How long the main things take in the CerebroNexus Viewer, for one or more git revisions side by side.
 
 ```bash
-python topics/viewer_performance/perf.py --data ../data/large-examples --versions master HEAD
+bash topics/viewer_performance/run.sh run --data ../data/large-examples                       # the pin
+bash topics/viewer_performance/run.sh run --data ../data/large-examples --versions master HEAD  # a comparison
+bash topics/viewer_performance/run.sh run --data ../data/large-examples --versions X X          # the noise of the machine
 ```
 
-`--versions` takes one or more git revisions of the CerebroNexus checkout (`--cerebro-repo`, default `../CerebroNexus`;
-default `master HEAD`). With several, every round starts a Viewer of each, taking turns, so they all meet the same
-state of the machine; with one, you get its numbers alone. For every dataset a fresh Chrome page is opened on each
-Viewer and the scenarios are timed. The first round of each version is a warm-up and is dropped; the table shows the
-median of the rest (`--rounds`, default 3) and, with several versions, the change against the first. It tests nothing
-statistically: `--show-rounds` prints every round, and a change the rounds do not agree on is noise.
+`--versions` takes git revisions of the CerebroNexus checkout (`--cerebro-repo`, default `../CerebroNexus`); with none
+named it measures the commit in `../cerebronexus.pin`. With several, every round starts a Viewer of each, taking
+turns (the order rotates), so they all meet the same state of the machine. For every dataset a fresh Chrome page is
+opened on each Viewer and the scenarios are timed. The machine has to be quiet (below 15 % CPU, whole machine) before
+each session. The first round of each revision is a warm-up and is dropped; `--rounds` (default 5) measured rounds
+follow.
 
-Every round is also written to `results/<date>_<time>.csv` (`--out` changes the file). To draw one or several of them:
+A run is a folder `results/<date>_<time>_<revisions>/`:
 
-```bash
-Rscript topics/viewer_performance/plot.R figure.pdf topics/viewer_performance/results/20261123_1430.csv
-```
+| File | Holds |
+|---|---|
+| `manifest.tsv` | the commits of the revisions, the rounds, the datasets and their sizes, Chrome and the machine, the harness commit, failed and busy sessions |
+| `raw.tsv` | every observation: `round`, `scenario` (the dataset), `revision`, `metric`, `value_ms` |
+| `summary.md` | the verdicts: every revision against the first (`--baseline` changes it) per dataset and measure |
 
-Files of different runs can be drawn together, but numbers of different runs are only comparable to within the
-machine's drift (it moved a Linked views opening from 7 s to 15 s once, when another job ran): put versions you want to
-compare into one `--versions` list.
+The verdict is the rule of [`../STANDARDS.md`](../STANDARDS.md) section 4, written by `compare.R` (`run.sh compare`
+re-does it): the exact rank-sum test over the rounds gives p <= 0.05 **and** the medians differ by more than 3 % and
+more than one frame (16.7 ms), else `not resolved`; with fewer than 5 rounds `too few rounds`. `--versions X X`
+gives the noise: nothing smaller than what two copies of one revision show is a result. Numbers of different runs are
+only comparable to within the machine's drift: put the revisions you want to compare into one `--versions` list.
+`run.sh figures` draws `figures/fig-viewer-performance` from the newest run (or the run folders you name) and checks it.
 
 | Measure | What is timed |
 |---|---|

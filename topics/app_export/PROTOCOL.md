@@ -10,7 +10,7 @@ that writes a folder, not a page in a browser.
 
 One **session** is one fresh `Rscript --vanilla` process that calls `createShinyApp()` twice on one CRB into the
 same result folder (`standard/worker.R`), with `launch_browser = FALSE`. A **run** measures one revision: every
-scenario (`standard/scenarios.tsv`), `--rounds` times (default 3), each time in its own session.
+scenario (`standard/scenarios.tsv`), `--rounds` times (default 5), each time in its own session.
 
 | Metric | Meaning |
 |---|---|
@@ -44,13 +44,16 @@ as code across distant revisions. The large ones are the same files as in `viewe
 Windows, as in `viewer_performance`; the harness also runs on Linux. Numbers from different machines are not
 comparable. Disk matters here more than for a page: run with the result folder on the same drive every time
 (the harness writes below `results/`, in `work/`, and deletes it). Nothing else heavy may run during a run
-(CI, builds, another benchmark); a noisy run is kept, with that in its notes. There is no CPU canary yet.
+(CI, builds, another benchmark). Each session waits for the whole machine to be below 15 % CPU (`wait_host_idle`); a CPU
+canary is read before the run and after every round, and a run whose canary moved by more than a factor 1.2 says so in
+its `summary.md`. Both, and the sessions that started on a busy machine, are in the manifest.
 
 ## 4. The run record
 
 ```
 results/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_partial]/
-  manifest.tsv   contract (app-export-v1), version, SHA, ref, platform, host, R, rounds, start
+  manifest.tsv   contract (app-export-v2), version, SHA, ref, platform, host, OS, CPU, cores, memory, R, rounds,
+                 fixture checksums, canary, busy sessions, start
   raw.tsv        one row per session
   scenarios.tsv  one row per scenario: medians over the rounds that finished
   summary.md     the table to read first, and the problems
@@ -58,10 +61,11 @@ results/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_partial]/
 
 ## 5. Comparing
 
-`standard/compare.R A B` joins `scenarios.tsv` of two runs and prints `first_s`, `repeat_s`, `peak_mib`,
-`out_mib` with `slower` / `faster` for a difference above 20 % (+ 0.3 s for the times). This is an indicative
-line, not a calibrated threshold: until one revision has been measured repeatedly on one machine, the noise is
-not known.
+`standard/compare.R A B` joins `raw.tsv` of two runs and, per scenario, compares `first_s` and `repeat_s` with the rule
+of [`../STANDARDS.md`](../STANDARDS.md) section 4: the exact rank-sum test over the rounds gives p <= 0.05 **and** the
+medians differ by more than 3 % and more than 15 ms (`slower` / `faster`), else `not resolved`; with fewer than 5
+rounds `too few rounds`. CPU, peak memory and output size are reported, not judged. Two runs of one revision
+(`--candidate X` twice) give the noise of the machine: nothing smaller than that is a result.
 
 ## 6. What this topic does not measure
 

@@ -63,6 +63,8 @@ A saved Linked views file names its data set by cell count and cell fingerprint 
 
 ## Figures
 
+Every count a figure quotes is computed into `results/checks.json` by `scripts/prepare_inputs.R` and compared with the captured pages; the counts and what changed between revisions of the demo data are in [`archive/README-8.3.0-run.md`](archive/README-8.3.0-run.md).
+
 `scripts/figures.R` draws every figure at its printed size with ggplot2 and patchwork:
 
 - width 170 mm (double column), height at most 225 mm; PDF through `cairo_pdf` with Arial embedded and text kept as text, plus a 300 dpi PNG preview;
@@ -72,8 +74,6 @@ A saved Linked views file names its data set by cell count and cell fingerprint 
 - screenshot panels are rectangular crops of the native 3× captures, placed without resampling at a scale where the smallest interface text inside the crop prints at 6 pt or more (the Fig. 5 status strip is 96 mm wide for that reason; the Fig. 4 tissue crops end before the plot toolbar). Crops are derived from the capture records (page-content area, plot canvas, dark tissue image, Linked views status row, Builder Review list), not typed coordinates.
 
 Redrawn panels (Fig. 3a–d, 4d–e, 5, 7, S1) use the original coordinates and identifiers from the data set the Viewer shows: `scripts/prepare_inputs.R` reads them with `readCerebro()` of the installed package from the Ren CRB (and its immune sidecar) and from the HLA & TCR and Xenium example CRBs of the installed package. The clone bands are the R translation of the Viewer's Expansion bands layout (one band per clone-size tier that the data set has, CTgene clones, the Viewer's deterministic jitter); the TRB sharing classes are the Viewer's Clone sharing rule (V;J;CDR3 clonotype, unit = sample, group = major type). The script stops only if the data contradict themselves; every count it computes is written to `results/checks.json`, and `figures.R` stops if a captured page shows a different count.
-
-Counts of the pinned revision (2026-11-13) against the first revision of the figures (`results/checks.json` holds the current values; the old ones are from the previous README):
 
 | Count | Now | Before |
 |---|---|---|
@@ -86,8 +86,6 @@ Counts of the pinned revision (2026-11-13) against the first revision of the fig
 | Distinct TRB CDR3 in it; largest | 5; 41 | 10; 227 |
 | Xenium cells / selection / clusters | 2,000 / 197 / 24 | 5,000 / 500 / 24 |
 | E18 cells | 1,306,127 | 1,306,127 |
-
-**Where the meaning of a figure depends on these numbers.** Figures 1, 2, 3, S1 and S2 show data that did not change (Ren, E18) or the Builder's current interface. Figure 4 (Xenium) now has 2,000 cells and a 197-cell selection of the same UMAP region, so d,e show a sparser tissue and a smaller selection. Figures 5–7 use the HLA & TCR example, which now has 2,000 cells: Fig. 5 (the exact TRB shared by two donors) is two cells, one per donor, not ten; Fig. 7 (a gene-defined clone with several CDR3) is 55 cells with five CDR3 (largest 41 cells), not 293 cells with ten; Fig. 6 shows the motif network of the smaller data set (23 nodes in two motif clusters; the Viewer's page said `view with 23 points`) and, for HLA-A\*02:01 and the locked motif component `TRBV19::M13_4 (12 CDR3)`, a table of four donors with 54 of 492 and 44 of 510 cells in the component (carrier donors 1 and 2; donors 3 and 4 have none). The captions of these figures must quote the new numbers; they say what the example shows, not what the full 12,000-cell data set showed. Fig. 6b is read from the captured HLA Associations page (allele, locked feature, donor rows), also recorded in `results/checks.json` under `viewer_pages`.
 
 ## Checks
 
