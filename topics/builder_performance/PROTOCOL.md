@@ -1,8 +1,8 @@
 # How Builder performance is measured
 
-The rules that `standard/` implements, so that two runs in `runs/` can be compared and a Builder optimisation can
+The rules that `standard/` implements, so that two runs in `results/` can be compared and a Builder optimisation can
 be claimed, or refused. How to run it is in [README.md](README.md). It follows
-[`../viewer_performance/STANDARD.md`](../viewer_performance/STANDARD.md) (contract `blackbox-v7`) where the two
+the shared rules in [`../STANDARDS.md`](../STANDARDS.md) (the earlier harness: [`../viewer_performance/archive/STANDARD-blackbox-v10.md`](../viewer_performance/archive/STANDARD-blackbox-v10.md)) (contract `blackbox-v7`) where the two
 measure the same kind of thing: a revision installed from `git archive`, rounds, a candidate and a baseline that
 take turns in one run, an exact rank-sum test over the rounds, a machine that must be idle. It differs where the
 object differs: this topic times the Builder's own functions in an R process, not a page in a browser.
@@ -80,7 +80,7 @@ fixtures on the same drive every time, and nothing else heavy running.
 ## 5. The run record
 
 ```
-runs/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_base][_partial]/
+results/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_base][_partial]/
   manifest.tsv   contract (builder-perf-v2), revision, machine, fixtures (MD5), scale, canary, host load, harness commit
   raw.tsv        one row per session: every metric, status, wall time, the host's CPU before the session
   scenarios.tsv  one row per scenario: medians over the rounds that finished

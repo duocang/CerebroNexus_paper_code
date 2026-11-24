@@ -3,7 +3,7 @@
 #
 #   Rscript scripts/capture_viewer.R <viewer-url> <captures-dir> <data-dir>
 #
-# The Viewer must run the locked CerebroNexus commit with the T-cell data set
+# The Viewer must run the pinned CerebroNexus commit with the T-cell data set
 # (run.sh capture). Every page starts from a fresh load in headless Chromium
 # (chromote) at a 1440 x 900 CSS viewport and devicePixelRatio 3, as in
 # topics/interface_figures. The reference barcode sets come from

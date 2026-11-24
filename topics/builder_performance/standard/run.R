@@ -2,7 +2,7 @@
 # baseline in turns. Usage (from the root of this repository):
 #   Rscript topics/builder_performance/standard/run.R --fixtures ../data/builder-perf [--candidate REF]
 #     [--baseline REF] [--cerebro-repo DIR] [--rounds N] [--scenarios a,b] [--no-checks]
-# The rules are in ../STANDARD.md.
+# The rules are in ../PROTOCOL.md.
 t_start <- Sys.time()
 here <- normalizePath(
   dirname(sub(

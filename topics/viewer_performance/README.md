@@ -1,5 +1,11 @@
 # Viewer performance
 
+- **Version**: pin (several: `--versions A B`)
+- **Platform**: Windows
+- **Run**: `bash topics/viewer_performance/run.sh help`
+- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Figures**: none (plot.R draws one on demand)
+
 How long the main things take in the CerebroNexus Viewer, for two git revisions side by side. One script,
 `perf.py`, one table.
 

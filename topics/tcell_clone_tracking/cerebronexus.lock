@@ -1,8 +1,0 @@
-# CerebroNexus commit this topic runs the Viewer from (and builds the T-cell
-# data set with, in the build step). Version 7.0.0, branch
-# builder/04_slim-project (builder/03_builder plus Builder project-file work;
-# the Viewer is identical on both). run.sh installs it into a separate library.
-repo=https://github.com/duocang/CerebroNexus.git
-branch=builder/04_slim-project
-version=7.0.0
-commit=0a4c1264068111fdb822e1922d5bfb7689483455

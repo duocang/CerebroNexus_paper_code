@@ -1,6 +1,6 @@
 # Pure functions of the Builder performance measurement: the schedule, the aggregation, the comparison of two
 # runs. No Builder and no R worker here, so they are unit tested (../tests/test-standard.R). The rules are in
-# ../STANDARD.md. The statistics (rank_sum_p, rank_sum_min_p, med) and the machine checks are those of
+# ../PROTOCOL.md. The statistics (rank_sum_p, rank_sum_min_p, med) and the machine checks are those of
 # topics/viewer_performance/standard (lib.R, proc.R), sourced by run.R and compare.R, not copied.
 
 standard_contract <- "builder-perf-v2"

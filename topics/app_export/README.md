@@ -1,8 +1,14 @@
 # App export
 
+- **Version**: pin
+- **Platform**: Windows or Linux
+- **Run**: `bash topics/app_export/run.sh help`
+- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Figures**: none
+
 Measures how long `createShinyApp()` takes to write a self-contained App, how much memory it needs and how much it
-writes, for one CerebroNexus revision at a time. Each run is saved under [`runs/`](runs) in a folder named after
-the CerebroNexus version and the date. How it measures is in [STANDARD.md](STANDARD.md). How fast the pages of a
+writes, for one CerebroNexus revision at a time. Each run is saved under [`results/`](results) in a folder named after
+the CerebroNexus version and the date. How it measures is in [PROTOCOL.md](PROTOCOL.md). How fast the pages of a
 running Viewer open is a different question and lives in [`../viewer_performance`](../viewer_performance).
 
 ## Before you start
@@ -39,7 +45,7 @@ Rscript topics/app_export/standard/run.R --large-examples ../data/large-examples
 Rscript topics/app_export/standard/compare.R <run A> <run B>
 ```
 
-with the folder names below `runs/`. Measure the two revisions on the same machine, one after the other, with
+with the folder names below `results/`. Measure the two revisions on the same machine, one after the other, with
 nothing else running.
 
 ## Files

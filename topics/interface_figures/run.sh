@@ -26,6 +26,12 @@
 # ~/.cache/cerebronexus-interface) holds the snapshot, the library and the
 # plot inputs.
 set -euo pipefail
+case "${1:-}" in
+  help | -h | --help)
+    sed -n "2,/^set -euo/p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//; \$d"
+    exit 0
+    ;;
+esac
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-all}"
 case "$step" in all | capture | figures) ;; *)

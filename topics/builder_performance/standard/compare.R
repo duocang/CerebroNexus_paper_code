@@ -3,7 +3,7 @@
 # A and B are folders in results/ (by name) or paths. Prints, per scenario and metric, the medians, the difference,
 # the p-value of the exact rank-sum test over the rounds and one of slower / faster / not resolved / too few
 # rounds; then the equivalence checks of the two. When A and B are of one revision (`--candidate X --baseline X`)
-# the table is the noise of the machine: nothing smaller than it can be claimed. The rule is STANDARD.md section 6.
+# the table is the noise of the machine: nothing smaller than it can be claimed. The rule is PROTOCOL.md section 6.
 here <- normalizePath(
   dirname(sub(
     "^--file=",

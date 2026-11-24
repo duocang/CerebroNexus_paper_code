@@ -21,38 +21,22 @@ Figures are written to `topics/<topic>/figures/`. GitHub Actions redraws them on
 
 ## Layout
 
-Everything for one topic lives in `topics/<topic>/`; only the pipeline and the environment are shared.
+Everything for one topic lives in `topics/<topic>/`; only the pipeline, the environment and the pinned CerebroNexus
+revision (`topics/cerebronexus.pin`) are shared. [`topics/README.md`](topics/README.md) lists the topics with what each
+does, where it runs, how to start it (`bash topics/<topic>/run.sh help`) and where its results and figures are;
+[`topics/STANDARDS.md`](topics/STANDARDS.md) is the one set of rules they follow.
 
 ```
 _targets.R      the pipeline: sources topics/*/functions.R and topics/*/targets.R
 default.nix     the one Nix environment (regenerate with generate_env.R)
 install.R       installs the R packages without Nix
-topics/
-  expression_backends/   H5 / BPCells / embedded storage benchmark and its figures
-  viewer_performance/    Viewer speed of two CerebroNexus revisions side by side (perf.py); the older results are in archive/
-  builder/               Builder builds from a SpatialData zip and a CITE-seq MuData file
-  interface_figures/     scripted Viewer/Builder captures and Figures 1-7, S1-S2 (run.sh; not in targets)
-  tool_comparison/       start, restart and gene-switching time against ShinyCell, iSEE, cellxgene and Vitessce (Windows; not in targets)
-  tcell_clone_tracking/  one TCR clone of one patient across tumour, normal tissue and blood in the Zheng et al. T-cell atlas (run.sh; in targets with TCELL_INPUTS)
-```
-
-A topic folder holds what it needs of:
-
-```
-README.md       what the topic measures and how to run it
-targets.R       its target list (targets_<topic>), combined in _targets.R
-functions.R     helpers for those targets
-run.sh          entry point for measurements that run outside targets
-scripts/        benchmark harness and plotting scripts
-data/           result tables the figures are drawn from
-figures/        the figures
-tests/          tests of the harness
+topics/<topic>/ README.md, run.sh, scripts/, results/, figures/, archive/
 ```
 
 Run all tests from the repository root:
 
 ```bash
-Rscript -e 'for (d in Sys.glob("topics/*/tests")) testthat::test_dir(d)'
+Rscript -e 'for (d in Sys.glob(c("topics/tests", "topics/*/tests"))) testthat::test_dir(d)'
 ```
 
 ## Run the benchmark

@@ -1,5 +1,11 @@
 # Tool comparison
 
+- **Version**: pin
+- **Platform**: Windows (Git Bash)
+- **Run**: `bash topics/tool_comparison/run.sh help`
+- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Figures**: `figures/`
+
 How long do five single-cell viewers take on the same data and machine: CerebroNexus (embedded and HDF5 expression layer), ShinyCell,
 iSEE, cellxgene, Vitessce, on the first 5,000 to 100,000 cells of the 10x E18 mouse brain and on all 1,306,127 of them.
 It measures **time** and memory, nothing else.
@@ -17,19 +23,19 @@ recorded as `skipped`.
 
 ## Run
 
-Native Windows (Chrome uses the GPU), Git Bash, R 4.6.1, from this folder. CerebroNexus is the HEAD of `../../../CerebroNexus` (or `--candidate REF`),
+Native Windows (Chrome uses the GPU), Git Bash, R 4.6.1, from this folder. CerebroNexus is the commit of `../cerebronexus.pin`, taken from `../../../CerebroNexus` (or `--candidate REF`),
 installed from `git archive`; its commit and version are written into the run and nowhere else.
 
 ```bash
 env/py/Scripts/python.exe bench.py                                                # every tool, 6 tiers: hours
 env/py/Scripts/python.exe bench.py --tiers 5000 --reps 1 --genes 3                # a quick look
-env/py/Scripts/python.exe bench.py --candidate integration/8.4.1 --resume runs/X  # continue a run
+env/py/Scripts/python.exe bench.py --candidate integration/8.4.1 --resume results/X  # continue a run
 Rscript plot.R                                                                    # figures/ from the newest run
 ```
 
 The machine must be otherwise idle: no WSL, no builds, no tests while it runs.
 
-`runs/<date>_<commit>/` holds `summary.md` (read first), `builds.tsv`, `starts.tsv`, `genes.tsv` (one row per measurement) and `manifest.tsv` (commit,
+`results/<date>_<commit>/` holds `summary.md` (read first), `builds.tsv`, `starts.tsv`, `genes.tsv` (one row per measurement) and `manifest.tsv` (commit,
 machine, browser, tool versions). Nothing is overwritten; to measure again, run again.
 
 ## Files

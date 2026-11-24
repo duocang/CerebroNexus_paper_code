@@ -1,5 +1,11 @@
 # Builder validation on real data
 
+- **Version**: pin
+- **Platform**: Linux (WSL)
+- **Run**: `bash topics/builder_validation/run.sh help`
+- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Figures**: `figures/`
+
 > **Status.** The sections below record the runs of 2026-10-27 on `builder/03_builder` (84ff72b3, 4c34857c9, 001c4d4dd, 33150d9d7; version 6.0.0) and stay as history. The scripts now run on the one revision in `topics/cerebronexus.pin`; the rerun on it is in section "Rerun on the pinned revision". Statements that no longer match the code are marked **[stale on the pin]**; rows that cannot be reproduced on the pin are marked **[history only]**.
 
 Run on 2026-10-27 (macOS arm64, R 4.6.1, Chrome via chromote). Six experiments test the CerebroNexus Builder headlessly, through the functions its tests and its Shiny server call: malformed inputs (A), end to end on real inputs including the exported Viewer App (B), publication faults and recovery (C), spatial background-image transforms rendered in the Viewer (D), authorization boundary and data leakage of generated Apps (E, threat model in `THREAT_MODEL.md`), and cell selection, cross-view mapping and HDF5/immune sidecars (F). A-D were run again, unchanged, on the head of the branch, so that every executed row exists on one revision (section "Rerun on 001c4d4dd").

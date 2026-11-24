@@ -1,25 +1,35 @@
 #!/usr/bin/env bash
 # Single-clone, single-patient tracking in the pan-cancer T-cell atlas
-# (Zheng et al. 2021) with the CerebroNexus commit in cerebronexus.lock.
+# (Zheng et al. 2021) with the CerebroNexus commit in ../cerebronexus.pin.
 #
 #   bash topics/tcell_clone_tracking/run.sh [all|install|link|build|select|capture|figures]
 #
 # Linux or WSL. TCELL_WORK (default ~/.cache/cerebronexus-tcell) holds the
-# source snapshot of the locked commit, the separate R library and the data
+# source snapshot of the pinned commit, the separate R library and the data
 # cache this run uses.
 #   link   TCELL_PREPARED names an existing large-demo cache folder (the one
 #          that holds tcell/source and tcell/cerebro-v1); its files are
 #          hard-linked into $TCELL_WORK/cache so nothing in it is changed.
 #   build  instead builds the data set from the Zenodo archives with the
-#          locked commit (`run-demo.R --data=tcell --prepare-only`; about
+#          pinned commit (`run-demo.R --data=tcell --prepare-only`; about
 #          14 GB download, 30 GB disk, 2.5 h). Not part of `all`.
 set -euo pipefail
+case "${1:-}" in
+  help | -h | --help)
+    sed -n "2,/^set -euo/p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//; \$d"
+    exit 0
+    ;;
+esac
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-all}"
 work="${TCELL_WORK:-$HOME/.cache/cerebronexus-tcell}"
 export CEREBRO_LARGE_CACHE="$work/cache"
 export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 LANGUAGE=en
-eval "$(grep -E '^[a-z_]+=[A-Za-z0-9:/._-]+$' "$here/cerebronexus.lock")"
+# The one CerebroNexus revision of every topic: topics/cerebronexus.pin.
+pin="$here/../cerebronexus.pin"
+commit="$(tr -d '\r' <"$pin" | sed -n 's/^commit=//p')"
+repo="$(tr -d '\r' <"$pin" | sed -n 's/^repo=//p')"
+[ -n "$commit" ] && [ -n "$repo" ] || { echo "$pin has no commit or repo." >&2; exit 1; }
 src="$work/src-${commit:0:12}"
 lib="$work/lib-${commit:0:12}"
 tcell="$CEREBRO_LARGE_CACHE/tcell"
@@ -27,7 +37,7 @@ prepared="$tcell/cerebro-v1"
 mkdir -p "$work" "$here/results"
 is() { [ "$step" = "$1" ] || { [ "$step" = all ] && [ "$1" != build ]; }; }
 
-# A source snapshot of the locked commit (git archive, no checkout switching).
+# A source snapshot of the pinned commit (git archive, no checkout switching).
 if [ ! -f "$src/DESCRIPTION" ]; then
   mirror="$work/mirror.git"
   [ -d "$mirror" ] || git init -q --bare "$mirror"
@@ -49,7 +59,7 @@ if is link; then
   for f in data.expression.tar.gz data.metaInfo.tar.gz data.tcr.tar.gz; do
     ln -f "$TCELL_PREPARED/tcell/source/$f" "$tcell/source/$f"
   done
-  # The Viewer pack (*.viewer/) is not linked: the locked commit writes its own.
+  # The Viewer pack (*.viewer/) is not linked: the pinned commit writes its own.
   for f in "$TCELL_PREPARED"/tcell/cerebro-v1/*; do
     [ -f "$f" ] && ln -f "$f" "$prepared/"
   done

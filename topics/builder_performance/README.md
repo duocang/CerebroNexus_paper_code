@@ -1,10 +1,16 @@
 # Builder performance
 
+- **Version**: pin
+- **Platform**: Windows
+- **Run**: `bash topics/builder_performance/run.sh help`
+- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Figures**: none
+
 Measures what the CerebroNexus Builder's own functions cost: an edit in the Configure page, importing a source
 file, a Build with the matrix embedded or in an H5 sidecar, a Build after a change of the configuration only, and
 the scripted H5 export. It exists for the Builder optimisations (`perf/builder-edit-latency`,
-`perf/builder-load-export`), whose numbers had no protocol behind them. Each run is saved under [`runs/`](runs);
-[`standard/compare.R`](standard/compare.R) compares two. How it measures is in [STANDARD.md](STANDARD.md).
+`perf/builder-load-export`), whose numbers had no protocol behind them. Each run is saved under [`results/`](results);
+[`standard/compare.R`](standard/compare.R) compares two. How it measures is in [PROTOCOL.md](PROTOCOL.md).
 
 ## Before you start
 
@@ -61,7 +67,7 @@ ends in `_base`): what `compare.R` reports for that pair is the noise, and nothi
 ## Results
 
 ```
-runs/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_base][_partial]/
+results/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_base][_partial]/
   summary.md   read this first: every scenario, the equivalence checks, the problems
   scenarios.tsv, raw.tsv, checks.tsv, schedule.tsv, manifest.tsv
 ```

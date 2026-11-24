@@ -1,5 +1,11 @@
 # Interface figures
 
+- **Version**: pin
+- **Platform**: Linux (WSL)
+- **Run**: `bash topics/interface_figures/run.sh help`
+- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Figures**: `figures/`
+
 Figures 1–7 and Supplementary Figures S1–S2 of the manuscript: screenshots of the CerebroNexus Viewer and Builder, and panels redrawn from the same data. Every screenshot is taken by a script from a fresh page, every count the figures quote is computed from the data and checked against the captured pages, and every figure is checked against the Genome Biology figure rules. Nothing is captured or cropped by hand, and no count is typed into a script.
 
 ## Run
@@ -24,14 +30,14 @@ The revision is the one in `../cerebronexus.pin` (this topic keeps no copy of it
 
 ## Captures
 
-All captures use Chromium through `chromote` at a 1024 × 720 CSS viewport and devicePixelRatio 3 (3072 × 2160 px PNG); the Xenium Spatial page uses 1024 × 960 so the plot fits below its controls. Each capture is preceded by a fresh page load and a wait until Shiny is idle and the page shows the expected count; focus rings are removed and the page is scrolled to the top. For the RGB view, whose gene menus take room from the plot, the viewport is made taller by exactly what the plot lost, so it has the size and extent of the feature plot and Figure 4b,c share one crop. Each `captures/<name>.json` records the viewport, the page text, every visible text box with its font size, and the plot canvases' positions. The Builder script waits for the Shiny session before it clicks (a click on the first-paint button is otherwise lost).
+All captures use Chromium through `chromote` at a 1024 × 720 CSS viewport and devicePixelRatio 3 (3072 × 2160 px PNG); the Xenium Spatial page uses 1024 × 960 so the plot fits below its controls. Each capture is preceded by a fresh page load and a wait until Shiny is idle and the page shows the expected count; focus rings are removed and the page is scrolled to the top. For the RGB view, whose gene menus take room from the plot, the viewport is made taller by exactly what the plot lost, so it has the size and extent of the feature plot and Figure 4b,c share one crop. Each `results/captures/<name>.json` records the viewport, the page text, every visible text box with its font size, and the plot canvases' positions. The Builder script waits for the Shiny session before it clicks (a click on the first-paint button is otherwise lost).
 
-The counts below are those of `data/checks.json`, written by `scripts/prepare_inputs.R` before the captures; the capture scripts read them from there.
+The counts below are those of `results/checks.json`, written by `scripts/prepare_inputs.R` before the captures; the capture scripts read them from there.
 
 | Capture | Data set | Steps | Wait for | Used in |
 |---|---|---|---|---|
 | `ren-projection` | Ren et al. COVID-19 atlas | Projection page; Projection `tsne`; Colour by `major_type` | `view with <ren.cells> points` | Fig. 1a |
-| `ren-linked-local` | Ren | Linked views; colour by `major_type`; Share → Open JSON `data/selections/ren-linked-local.json` | `<ren.selected>` selected, `TCR <ren.selected_tcr>` | Fig. 3 status row |
+| `ren-linked-local` | Ren | Linked views; colour by `major_type`; Share → Open JSON `results/selections/ren-linked-local.json` | `<ren.selected>` selected, `TCR <ren.selected_tcr>` | Fig. 3 status row |
 | `xenium-cluster` | Mouse brain (Xenium) | Spatial page; FOV `fov`; Plot type ImageDimPlot; Colour by `cluster` | idle | Fig. 4a |
 | `xenium-feature` | Xenium | Plot type ImageFeaturePlot; Feature `Slc17a7` | idle | Fig. 4b and its colour bar |
 | `xenium-rgb` | Xenium | Plot type Co-expression (RGB); R `Slc17a7`, G `Gad1`, B `Gad2` | idle, plot as large as in the feature view | Fig. 4c |
@@ -65,9 +71,9 @@ A saved Linked views file names its data set by cell count and cell fingerprint 
 - drawn panels use colour-blind-safe Okabe–Ito colours; point clouds are rasterised at 600 dpi inside the vector PDF;
 - screenshot panels are rectangular crops of the native 3× captures, placed without resampling at a scale where the smallest interface text inside the crop prints at 6 pt or more (the Fig. 5 status strip is 96 mm wide for that reason; the Fig. 4 tissue crops end before the plot toolbar). Crops are derived from the capture records (page-content area, plot canvas, dark tissue image, Linked views status row, Builder Review list), not typed coordinates.
 
-Redrawn panels (Fig. 3a–d, 4d–e, 5, 7, S1) use the original coordinates and identifiers from the data set the Viewer shows: `scripts/prepare_inputs.R` reads them with `readCerebro()` of the installed package from the Ren CRB (and its immune sidecar) and from the HLA & TCR and Xenium example CRBs of the installed package. The clone bands are the R translation of the Viewer's Expansion bands layout (one band per clone-size tier that the data set has, CTgene clones, the Viewer's deterministic jitter); the TRB sharing classes are the Viewer's Clone sharing rule (V;J;CDR3 clonotype, unit = sample, group = major type). The script stops only if the data contradict themselves; every count it computes is written to `data/checks.json`, and `figures.R` stops if a captured page shows a different count.
+Redrawn panels (Fig. 3a–d, 4d–e, 5, 7, S1) use the original coordinates and identifiers from the data set the Viewer shows: `scripts/prepare_inputs.R` reads them with `readCerebro()` of the installed package from the Ren CRB (and its immune sidecar) and from the HLA & TCR and Xenium example CRBs of the installed package. The clone bands are the R translation of the Viewer's Expansion bands layout (one band per clone-size tier that the data set has, CTgene clones, the Viewer's deterministic jitter); the TRB sharing classes are the Viewer's Clone sharing rule (V;J;CDR3 clonotype, unit = sample, group = major type). The script stops only if the data contradict themselves; every count it computes is written to `results/checks.json`, and `figures.R` stops if a captured page shows a different count.
 
-Counts of the pinned revision (2026-11-13) against the first revision of the figures (`data/checks.json` holds the current values; the old ones are from the previous README):
+Counts of the pinned revision (2026-11-13) against the first revision of the figures (`results/checks.json` holds the current values; the old ones are from the previous README):
 
 | Count | Now | Before |
 |---|---|---|
@@ -81,7 +87,7 @@ Counts of the pinned revision (2026-11-13) against the first revision of the fig
 | Xenium cells / selection / clusters | 2,000 / 197 / 24 | 5,000 / 500 / 24 |
 | E18 cells | 1,306,127 | 1,306,127 |
 
-**Where the meaning of a figure depends on these numbers.** Figures 1, 2, 3, S1 and S2 show data that did not change (Ren, E18) or the Builder's current interface. Figure 4 (Xenium) now has 2,000 cells and a 197-cell selection of the same UMAP region, so d,e show a sparser tissue and a smaller selection. Figures 5–7 use the HLA & TCR example, which now has 2,000 cells: Fig. 5 (the exact TRB shared by two donors) is two cells, one per donor, not ten; Fig. 7 (a gene-defined clone with several CDR3) is 55 cells with five CDR3 (largest 41 cells), not 293 cells with ten; Fig. 6 shows the motif network of the smaller data set (23 nodes in two motif clusters; the Viewer's page said `view with 23 points`) and, for HLA-A\*02:01 and the locked motif component `TRBV19::M13_4 (12 CDR3)`, a table of four donors with 54 of 492 and 44 of 510 cells in the component (carrier donors 1 and 2; donors 3 and 4 have none). The captions of these figures must quote the new numbers; they say what the example shows, not what the full 12,000-cell data set showed. Fig. 6b is read from the captured HLA Associations page (allele, locked feature, donor rows), also recorded in `data/checks.json` under `viewer_pages`.
+**Where the meaning of a figure depends on these numbers.** Figures 1, 2, 3, S1 and S2 show data that did not change (Ren, E18) or the Builder's current interface. Figure 4 (Xenium) now has 2,000 cells and a 197-cell selection of the same UMAP region, so d,e show a sparser tissue and a smaller selection. Figures 5–7 use the HLA & TCR example, which now has 2,000 cells: Fig. 5 (the exact TRB shared by two donors) is two cells, one per donor, not ten; Fig. 7 (a gene-defined clone with several CDR3) is 55 cells with five CDR3 (largest 41 cells), not 293 cells with ten; Fig. 6 shows the motif network of the smaller data set (23 nodes in two motif clusters; the Viewer's page said `view with 23 points`) and, for HLA-A\*02:01 and the locked motif component `TRBV19::M13_4 (12 CDR3)`, a table of four donors with 54 of 492 and 44 of 510 cells in the component (carrier donors 1 and 2; donors 3 and 4 have none). The captions of these figures must quote the new numbers; they say what the example shows, not what the full 12,000-cell data set showed. Fig. 6b is read from the captured HLA Associations page (allele, locked feature, donor rows), also recorded in `results/checks.json` under `viewer_pages`.
 
 ## Checks
 

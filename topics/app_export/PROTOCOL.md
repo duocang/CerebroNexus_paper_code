@@ -1,7 +1,7 @@
 # How App export is measured
 
-The rules that `standard/` implements, so that two runs in `runs/` can be compared. How to run it is in
-[README.md](README.md). It follows [`../viewer_performance/STANDARD.md`](../viewer_performance/STANDARD.md) where the
+The rules that `standard/` implements, so that two runs in `results/` can be compared. How to run it is in
+[README.md](README.md). It follows the shared rules in [`../STANDARDS.md`](../STANDARDS.md) (the earlier harness: [`../viewer_performance/archive/STANDARD-blackbox-v10.md`](../viewer_performance/archive/STANDARD-blackbox-v10.md)) where the
 two measure the same kind of thing (a run is one CerebroNexus revision, installed from `git archive`, rounds,
 medians over the rounds that finished) and differs where the object differs: this topic times a function call
 that writes a folder, not a page in a browser.
@@ -43,13 +43,13 @@ as code across distant revisions. The large ones are the same files as in `viewe
 
 Windows, as in `viewer_performance`; the harness also runs on Linux. Numbers from different machines are not
 comparable. Disk matters here more than for a page: run with the result folder on the same drive every time
-(the harness writes below `runs/`, in `work/`, and deletes it). Nothing else heavy may run during a run
+(the harness writes below `results/`, in `work/`, and deletes it). Nothing else heavy may run during a run
 (CI, builds, another benchmark); a noisy run is kept, with that in its notes. There is no CPU canary yet.
 
 ## 4. The run record
 
 ```
-runs/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_partial]/
+results/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_partial]/
   manifest.tsv   contract (app-export-v1), version, SHA, ref, platform, host, R, rounds, start
   raw.tsv        one row per session
   scenarios.tsv  one row per scenario: medians over the rounds that finished

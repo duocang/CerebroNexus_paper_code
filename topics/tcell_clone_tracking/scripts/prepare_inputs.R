@@ -4,7 +4,7 @@
 #   Rscript scripts/prepare_inputs.R <prepared-dir> <data-dir> <inputs-dir>
 #
 # <prepared-dir> holds cerebro_tcell_pancancer.{crb,h5,immune.qs2}; it is read
-# with the CerebroNexus of the locked commit (first in R_LIBS, see run.sh).
+# with the CerebroNexus of the pinned commit (first in R_LIBS, see run.sh).
 # Writes <inputs-dir>/tcell.rds and <data-dir>/crb_checks.csv; stops on any
 # disagreement.
 
