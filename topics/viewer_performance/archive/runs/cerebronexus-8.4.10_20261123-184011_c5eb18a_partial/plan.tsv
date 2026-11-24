@@ -1,0 +1,3 @@
+page	dataset	large	first_plot	tab	actions
+groups	1m	TRUE	FALSE	groups	groups.group,groups.plot_type,groups.percent
+trajectory	1m	TRUE	FALSE	trajectory	trajectory.colour_by

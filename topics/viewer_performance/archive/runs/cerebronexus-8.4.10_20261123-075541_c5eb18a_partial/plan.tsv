@@ -1,0 +1,2 @@
+page	dataset	large	first_plot	tab	actions
+overview	1m	TRUE	TRUE	overview	overview.colour_by,overview.zoom,overview.lasso

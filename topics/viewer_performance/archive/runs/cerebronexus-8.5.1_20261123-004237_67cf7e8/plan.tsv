@@ -1,0 +1,20 @@
+page	dataset	large	first_plot	tab	actions
+loadData	1m	TRUE	FALSE	loadData	loadData.switch,loadData.switch_back
+overview	1m	TRUE	TRUE	overview	overview.colour_by,overview.zoom,overview.lasso
+coordinated_views	1m	TRUE	FALSE	coordinated_views	coordinated_views.colour_by
+groups	1m	TRUE	FALSE	groups	groups.group,groups.plot_type,groups.percent
+geneExpression	1m	TRUE	FALSE	geneExpression	geneExpression.gene,geneExpression.genes12
+trajectory	1m	TRUE	FALSE	trajectory	trajectory.colour_by
+color_management	1m	TRUE	FALSE	color_management	
+geneIdConversion	1m	TRUE	FALSE	geneIdConversion	
+about	1m	TRUE	FALSE	about	
+immune_repertoire	ren	TRUE	FALSE	immune_repertoire	immune_repertoire.tab
+hla_tcr_motifs	ren	TRUE	FALSE	hla_tcr_motifs	hla_tcr_motifs.colour_by
+extra_material	ren	TRUE	FALSE	extra_material	extra_material.content
+spatial	cosmx	TRUE	FALSE	spatial	spatial.section
+spatial_grid	allen	TRUE	FALSE	spatial	spatial_grid.all_sections,spatial_grid.gene_mode,spatial_grid.gene
+coordinated_views_sections	allen	TRUE	FALSE	coordinated_views	coordinated_views_sections.gene_mode,coordinated_views_sections.gene
+markerGenes	example	FALSE	FALSE	markerGenes	markerGenes.table
+mostExpressedGenes	example	FALSE	FALSE	mostExpressedGenes	mostExpressedGenes.group
+enrichedPathways	example	FALSE	FALSE	enrichedPathways	enrichedPathways.table
+trekker	demo_trekker	FALSE	FALSE	trekker	trekker.colour_by

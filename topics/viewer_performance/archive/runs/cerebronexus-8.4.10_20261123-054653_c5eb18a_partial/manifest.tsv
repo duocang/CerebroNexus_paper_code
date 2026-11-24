@@ -1,0 +1,50 @@
+key	value
+run_id	cerebronexus-8.4.10_20261123-054653_c5eb18a_partial
+contract	blackbox-v10
+version	8.4.10
+ref	c5eb18a9b
+sha	c5eb18a9b7b1d72a6b61f8b92fa1e354e94938a9
+platform	windows
+rounds	7
+partial	TRUE
+datasets	1m
+sessions	84
+failed_sessions	0
+pair_id	20261123-054653_67cf7e8_c5eb18a
+pair_role	baseline
+pair_with	cerebronexus-8.5.1_20261123-054653_67cf7e8_partial
+host	NUIOI
+os	Microsoft Windows 11 专业版 10.0.26300
+cpu	12th Gen Intel(R) Core(TM) i9-12900K
+cores	24
+mem_total_mib	130791
+gpu	GameViewer Virtual Display Adapter / Intel(R) UHD Graphics 770 / NVIDIA GeForce RTX 4060
+renderer	ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11); webgpu
+capture	screenshot
+memory_measure	private bytes (Windows has no PSS)
+r_version	R version 4.6.1 (2026-06-24 ucrt)
+chrome	Chrome/158.0.8127.36
+chromote	0.5.1
+harness_commit	4e285bfc0f6917c3b448c2c4be6ed841eb78c75d-dirty
+cerebro_repo	C:/Users/wangx/Projects/CerebroNexus
+large_examples	C:/Users/wangx/Projects/data/large-examples
+plan_md5	ccd090771806b0f344900bcfb012a005
+fixtures_md5	f02911a09f406f43b232c75515ca98bc
+uncovered_pages	
+cache	a directory of this run and revision (R_USER_CACHE_DIR): filled by the warm-up and kept; emptied before every first_start session
+cache_dir	C:/cnxp/1123054653b
+kept_files_after_warmup	11
+tour	1m: coordinated_views,groups,geneExpression,trajectory,color_management,geneIdConversion,about; 15 s on the first page, 1.5 s between pages
+canary_ms	370,370,370,380,370,370,370,370
+canary_ratio	1.027
+host_idle_pct	15
+host_idle_max_s	600
+host_busy_sessions	0
+host_cpu_pct_median	3.7
+started	2026-11-23T05:46:53+0100
+ended	2026-11-23T07:40:29+0100
+fixture.1m.crb	1m/prepared/cerebro_mouse_brain_1m.crb
+fixture.1m.md5	f02911a09f406f43b232c75515ca98bc
+fixture.1m.h5_bytes	3538875251
+fixture.1m.version_stamp	package: 8.5.0
+fixture.1m.pack	current
