@@ -43,7 +43,7 @@ stopifnot(startsWith(find.package("CerebroNexus"), bv_lib))
 ## The revision under test is the one in topics/cerebronexus.pin; nothing here
 ## names a commit or a version. scripts/install_cerebronexus.sh records what it
 ## installed in env/installed.txt. A run stops only when that is not the pin.
-source(file.path(bv_root, "..", "pin.R"), local = TRUE)
+source(file.path(bv_root, "..", "_shared", "pin.R"), local = TRUE)
 bv_pin <- read_pin(file.path(bv_root, "..", "cerebronexus.pin"))
 bv_installed <- local({
   path <- file.path(bv_root, "env", "installed.txt")

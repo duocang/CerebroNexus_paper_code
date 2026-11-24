@@ -8,7 +8,7 @@ topic <- if (dir.exists(file.path(getwd(), "standard"))) {
 } else {
   normalizePath(file.path(getwd(), "topics", "builder_performance"))
 }
-viewer <- file.path(dirname(topic), "viewer_performance", "standard")
+viewer <- file.path(dirname(topic), "_shared", "measure")
 source(file.path(viewer, "lib.R"))
 source(file.path(topic, "standard", "lib.R"))
 

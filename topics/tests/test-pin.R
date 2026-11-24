@@ -8,7 +8,7 @@ topics <- if (file.exists(file.path(getwd(), "cerebronexus.pin"))) {
 } else {
   normalizePath(file.path(getwd(), "topics"))
 }
-source(file.path(topics, "pin.R"))
+source(file.path(topics, "_shared", "pin.R"))
 pin <- read_pin(file.path(topics, "cerebronexus.pin"))
 test_that("the pin is a full commit hash with a version", {
   expect_match(pin$commit, "^[0-9a-f]{40}$")

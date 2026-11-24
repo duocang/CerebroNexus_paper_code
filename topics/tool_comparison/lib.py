@@ -57,14 +57,6 @@ def P(script, *args):
 
 
 # ----------------------------------------------------------------------------- the CerebroNexus under test
-def pin_commit():
-    """The commit in topics/cerebronexus.pin, the default revision of every topic."""
-    for line in open(os.path.join(HERE, "..", "cerebronexus.pin")):
-        if line.startswith("commit="):
-            return line.split("=", 1)[1].strip()
-    raise SystemExit("no commit= in ../cerebronexus.pin")
-
-
 def install_cerebronexus(repo, ref="HEAD"):
     """Install `ref` of the CerebroNexus checkout from `git archive` into data/cnx/lib/<sha12> (only committed code is measured).
     Returns dict(lib, sha, version). An interrupted install is redone."""

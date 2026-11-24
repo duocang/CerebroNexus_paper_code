@@ -28,19 +28,8 @@ script_dir <- local({
   )
   dirname(normalizePath(file, mustWork = TRUE))
 })
-pin <- local({
-  d <- script_dir
-  while (!file.exists(file.path(d, "cerebronexus.pin"))) {
-    if (identical(dirname(d), d)) {
-      stop("cerebronexus.pin not found above ", script_dir)
-    }
-    d <- dirname(d)
-  }
-  lines <- trimws(readLines(file.path(d, "cerebronexus.pin"), warn = FALSE))
-  lines <- lines[nzchar(lines) & !startsWith(lines, "#")]
-  kv <- regmatches(lines, regexpr("=", lines), invert = TRUE)
-  stats::setNames(vapply(kv, `[`, "", 2L), vapply(kv, `[`, "", 1L))
-})
+source(file.path(dirname(script_dir), "_shared", "pin.R"))
+pin <- read_pin() # topics/cerebronexus.pin
 
 .libPaths(c(lib, .libPaths()))
 suppressPackageStartupMessages(library(CerebroNexus))

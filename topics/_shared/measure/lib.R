@@ -1,6 +1,6 @@
 # Pure functions of the Viewer performance measurement: the plan, aggregation, the records a run
 # writes and the comparison of two runs. No browser and no R app here, so they are unit tested
-# (topics/viewer_performance/tests/test-standard.R). The rules are in ../STANDARD.md.
+# (builder_performance/tests/test-standard.R). The rules are in ../../STANDARDS.md.
 
 standard_contract <- "blackbox-v10"
 standard_metrics <- c(

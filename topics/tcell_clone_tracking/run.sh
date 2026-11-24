@@ -26,10 +26,9 @@ work="${TCELL_WORK:-$HOME/.cache/cerebronexus-tcell}"
 export CEREBRO_LARGE_CACHE="$work/cache"
 export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 LANGUAGE=en
 # The one CerebroNexus revision of every topic: topics/cerebronexus.pin.
-pin="$here/../cerebronexus.pin"
-commit="$(tr -d '\r' <"$pin" | sed -n 's/^commit=//p')"
-repo="$(tr -d '\r' <"$pin" | sed -n 's/^repo=//p')"
-[ -n "$commit" ] && [ -n "$repo" ] || { echo "$pin has no commit or repo." >&2; exit 1; }
+. "$here/../_shared/pin.sh"
+commit="$PIN_COMMIT"
+repo="$PIN_REPO"
 src="$work/src-${commit:0:12}"
 lib="$work/lib-${commit:0:12}"
 tcell="$CEREBRO_LARGE_CACHE/tcell"

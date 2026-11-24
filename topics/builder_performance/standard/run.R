@@ -14,7 +14,7 @@ here <- normalizePath(
 )
 topic <- dirname(here)
 paper_repo <- dirname(dirname(topic))
-viewer <- file.path(dirname(topic), "viewer_performance", "standard")
+viewer <- file.path(dirname(topic), "_shared", "measure")
 for (f in c("cli.R", "lib.R", "proc.R")) {
   source(file.path(viewer, f))
 } # statistics, idle gate, canary, machine facts
@@ -120,7 +120,7 @@ prepare_revision <- function(ref) {
     version = description_version(file.path(src, "DESCRIPTION"))
   )
 }
-source(file.path(dirname(topic), "pin.R"))
+source(file.path(dirname(topic), "_shared", "pin.R"))
 pin <- read_pin() # the revision of every topic (topics/cerebronexus.pin) unless --candidate says otherwise
 revs <- list(
   candidate = prepare_revision(

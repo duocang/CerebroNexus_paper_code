@@ -15,6 +15,8 @@ checkout (--cerebro-repo, default ../CerebroNexus) and the prepared datasets (se
 first: a busy machine moves every number.
 """
 import argparse, json, os, re, shutil, socket, statistics, subprocess, sys, tarfile, tempfile, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
+import pin   # the one revision of every topic
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 # dataset -> (file below --data, scenarios it takes part in)
@@ -175,15 +177,6 @@ def measure(browser, viewer, scenarios):
     return out
 
 
-def pin_commit():
-    """The commit in topics/cerebronexus.pin, the default revision of every topic."""
-    pin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cerebronexus.pin")
-    for line in open(pin):
-        if line.startswith("commit="):
-            return line.split("=", 1)[1].strip()
-    sys.exit("no commit= in " + pin)
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=os.environ.get("PERF_DATA"), help="folder with 1m/, cosmx/, allen/, eae/ (PERF_DATA)")
@@ -205,7 +198,7 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     repo = os.path.abspath(args.cerebro_repo)
     versions = []   # (label, sha, source folder); a version named twice gets a number
-    args.versions = args.versions or [pin_commit()]
+    args.versions = args.versions or [pin.commit()]
     for ref in args.versions:
         sha, src = source_of(repo, ref, args.work)
         label = ref[:9] if re.fullmatch("[0-9a-f]{40}", ref) else ref

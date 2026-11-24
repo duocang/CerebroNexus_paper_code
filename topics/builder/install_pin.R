@@ -21,19 +21,8 @@ here <- local({
   )
   dirname(normalizePath(file, mustWork = TRUE))
 })
-pin <- local({
-  d <- here
-  while (!file.exists(file.path(d, "cerebronexus.pin"))) {
-    if (identical(dirname(d), d)) {
-      stop("cerebronexus.pin not found above ", here)
-    }
-    d <- dirname(d)
-  }
-  lines <- trimws(readLines(file.path(d, "cerebronexus.pin"), warn = FALSE))
-  lines <- lines[nzchar(lines) & !startsWith(lines, "#")]
-  kv <- regmatches(lines, regexpr("=", lines), invert = TRUE)
-  stats::setNames(vapply(kv, `[`, "", 2L), vapply(kv, `[`, "", 1L))
-})
+source(file.path(dirname(here), "_shared", "pin.R"))
+pin <- read_pin() # topics/cerebronexus.pin
 
 src <- tempfile("cerebronexus-src-")
 dir.create(src)

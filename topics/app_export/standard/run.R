@@ -12,7 +12,7 @@ here <- normalizePath(
   winslash = "/"
 )
 topic <- dirname(here)
-source(file.path(dirname(topic), "viewer_performance", "standard", "cli.R"))
+source(file.path(dirname(topic), "_shared", "measure", "cli.R"))
 die <- function(...) {
   message("error: ", ...)
   quit(status = 2L)
@@ -46,8 +46,8 @@ cache <- file.path(
   "cerebronexus-app-export"
 )
 
-# ---- the revision: installed from git archive, as in viewer_performance ---------------------------
-source(file.path(dirname(topic), "pin.R"))
+# ---- the revision: installed from git archive, as in builder_performance ---------------------------
+source(file.path(dirname(topic), "_shared", "pin.R"))
 ref <- if (is.null(opt$candidate)) read_pin()$commit else opt$candidate # topics/cerebronexus.pin
 sha <- tryCatch(
   git("rev-parse", "--verify", "--quiet", paste0(ref, "^{commit}"))[[1L]],

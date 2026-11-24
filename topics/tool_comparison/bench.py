@@ -6,6 +6,8 @@ CerebroNexus is installed from the checkout next to this repository: the commit 
 """
 import argparse, csv, datetime, os, platform, statistics, subprocess, sys, time, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
+import pin   # the one revision of every topic
 import drive, lib
 from lib import HERE
 
@@ -216,7 +218,7 @@ def main():
     ap.add_argument("--cerebro-repo", default=os.path.normpath(os.path.join(HERE, "..", "..", "..", "CerebroNexus")))
     ap.add_argument("--resume", default=None, help="continue this run folder: finished tiers and tools are skipped")
     a = ap.parse_args()
-    cnx = lib.install_cerebronexus(a.cerebro_repo, a.candidate or lib.pin_commit())
+    cnx = lib.install_cerebronexus(a.cerebro_repo, a.candidate or pin.commit())
     started = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     run = os.path.abspath(a.resume) if a.resume else os.path.join(HERE, "results", f"{datetime.datetime.now():%Y%m%d-%H%M%S}_{cnx['sha'][:7]}")
     for d in ("logs", "screens", "cache", "art"):

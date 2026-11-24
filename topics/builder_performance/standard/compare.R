@@ -13,7 +13,7 @@ here <- normalizePath(
   winslash = "/"
 )
 topic <- dirname(here)
-viewer <- file.path(dirname(topic), "viewer_performance", "standard")
+viewer <- file.path(dirname(topic), "_shared", "measure")
 for (f in c("cli.R", "lib.R")) {
   source(file.path(viewer, f))
 }

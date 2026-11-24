@@ -47,10 +47,9 @@ export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 LANGUAGE=en
 export R_BROWSER=true BROWSER=true
 # One CerebroNexus revision for the Viewer and the Builder: topics/cerebronexus.pin.
 # (A Windows checkout may have CRLF line ends.)
-pin="$here/../cerebronexus.pin"
-commit="$(tr -d '\r' <"$pin" | sed -n 's/^commit=//p')"
-repo="$(tr -d '\r' <"$pin" | sed -n 's/^repo=//p')"
-[ -n "$commit" ] && [ -n "$repo" ] || { echo "$pin has no commit or repo." >&2; exit 1; }
+. "$here/../_shared/pin.sh"
+commit="$PIN_COMMIT"
+repo="$PIN_REPO"
 
 # The local clone to take the commit from.
 clone="${CEREBRONEXUS_CLONE:-}"

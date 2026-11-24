@@ -11,7 +11,7 @@ topics <- if (file.exists(file.path(getwd(), "cerebronexus.pin"))) {
 }
 names_of_topics <- setdiff(
   basename(list.dirs(topics, recursive = FALSE)),
-  "tests"
+  c("tests", "_shared")
 )
 readme_head <- function(t) {
   x <- readLines(file.path(topics, t, "README.md"), warn = FALSE)
@@ -97,6 +97,6 @@ test_that("the comparison topics default to the pin", {
       fixed = TRUE
     )
   }
-  expect_true(has("viewer_performance/perf.py", "pin_commit()"))
-  expect_true(has("tool_comparison/bench.py", "lib.pin_commit()"))
+  expect_true(has("viewer_performance/perf.py", "pin.commit()"))
+  expect_true(has("tool_comparison/bench.py", "pin.commit()"))
 })

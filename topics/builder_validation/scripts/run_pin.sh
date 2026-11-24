@@ -14,8 +14,9 @@
 ## (README, "Running"); R_LIBS / BV_PYTHON / TMPDIR are passed through.
 set -u
 cd "$(dirname "$0")/.."
-pin() { sed -n "s/^$1=//p" ../cerebronexus.pin | head -n 1 | tr -d '\r'; }
-COMMIT=$(pin commit)
+here=$PWD
+. "$here/../_shared/pin.sh"
+COMMIT=$PIN_COMMIT
 S=$(printf '%s' "$COMMIT" | cut -c1-9)
 ## Chrome (chromote) cannot start when TMPDIR is a long path (its socket path is limited), so the default
 ## data/tmp/ is used only when it is short; otherwise /tmp/bv_tmp. Set TMPDIR to choose.

@@ -16,8 +16,8 @@ here <- normalizePath(
 )
 source(file.path(
   dirname(dirname(here)),
-  "viewer_performance",
-  "standard",
+  "_shared",
+  "measure",
   "cli.R"
 ))
 opt <- parse_cli(commandArgs(TRUE))
