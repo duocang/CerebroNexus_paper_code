@@ -9,7 +9,7 @@
 #
 # Needs: R with chromote, rhdf5, HDF5Array, qs2, scRepertoire, ggplot2,
 # patchwork, ggrastr, svglite, ragg, png, digest and the packages CerebroNexus
-# imports; Chrome or Chromium; poppler (pdfinfo, pdffonts); git; Arial (a
+# imports; Chrome or Chromium; poppler (pdfinfo, pdffonts, pdfimages); git; Arial (a
 # Windows font folder is used if the system has none).
 #
 # CerebroNexus is taken from the commit in cerebronexus.lock (the commit of

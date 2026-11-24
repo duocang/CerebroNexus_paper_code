@@ -16,7 +16,7 @@ CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh
 2. runs `run-demo.R --data=1m,ren --prepare-only`, which builds what is missing or out of date (the E18 data set is rebuilt when the recipe version changes) and downloads nothing that is complete;
 3. runs `scripts/prepare_inputs.R` (selections, counts, plot inputs), starts the Viewer (`run-demo.R --data=1m,ren`, with `R_BROWSER=true` because the launcher always opens a browser) and the Builder (`launchCerebroBuilder()`), captures, draws the figures and runs the checks.
 
-It needs R with `chromote`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot2`, `patchwork`, `ggrastr`, `svglite`, `ragg`, `png`, `digest` and what CerebroNexus imports, Chrome or Chromium, poppler (`pdfinfo`, `pdffonts`), git and Arial (the Windows font folder is used when the system has none). All steps run with `LC_ALL=en_US.UTF-8`; under the C locale the Viewer prints UTF-8 punctuation as escapes. Validation runs are done in WSL (`~/tmp_cerebro/<date>_interface-figures`).
+It needs R with `chromote`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot2`, `patchwork`, `ggrastr`, `svglite`, `ragg`, `png`, `digest` and what CerebroNexus imports, Chrome or Chromium, poppler (`pdfinfo`, `pdffonts`, `pdfimages`), git and Arial (the Windows font folder is used when the system has none). All steps run with `LC_ALL=en_US.UTF-8`; under the C locale the Viewer prints UTF-8 punctuation as escapes. Validation runs are done in WSL (`~/tmp_cerebro/<date>_interface-figures`).
 
 ## Software
 
@@ -85,7 +85,7 @@ Counts of the pinned revision (2026-11-13) against the first revision of the fig
 
 ## Checks
 
-`scripts/check_figures.R` reads each PDF (page size, embedded fonts, file size), its SVG twin in `figures/qa/` (every font size and stroke width) and `figures/qa/screenshot-qa.csv` (per crop: printed width, effective ppi, smallest interface text in pt, any text below 6 pt, any text the crop cuts), writes `figures/qa/figure-check.csv` and fails on any breach. `cairo_pdf` rounds the page to whole points, so 170 mm is reported as 169.7 mm.
+`scripts/check_figures.R` reads each PDF (page size, embedded fonts, file size), its SVG twin in `figures/qa/` (every font size and stroke width) and `figures/qa/screenshot-qa.csv` (per crop: printed width, effective ppi, smallest interface text in pt, any text below 6 pt, any text the crop cuts), writes `figures/qa/figure-check.csv` and fails on any breach. It also reads every screenshot's placed resolution back from the PDF (`pdfimages -list`, so poppler must provide `pdfimages` too) and fails if it differs from the ppi in `screenshot-qa.csv` by more than 1% or if the crop's smallest text would then print under 6 pt (`figures/qa/screenshot-placement.csv`). `figures.R` therefore gives every screenshot panel an absolute width and height in the patchwork layout: with relative widths or heights patchwork rescales a crop to the space left over, and the Figure 7 status row once printed at 489 ppi (smallest text 4.9 pt) while the QA record said 376 ppi (6.3 pt). `cairo_pdf` rounds the page to whole points, so 170 mm is reported as 169.7 mm.
 
 ## Limits
 
