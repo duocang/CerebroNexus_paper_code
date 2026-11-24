@@ -1,8 +1,8 @@
 # Measures how long createShinyApp() takes, what it writes and how much memory it needs, for one CerebroNexus
 # revision. Usage (from the root of this repository):
-#   Rscript topics/app_export/standard/run.R --large-examples ../data/large-examples [--candidate REF]
+#   Rscript topics/app_export/scripts/run.R --large-examples ../data/large-examples [--candidate REF]
 #     [--fixtures DIR] [--cerebro-repo DIR] [--rounds N] [--scenarios a,b]
-# --fixtures is where standard/fixtures.R wrote the CRBs of the `fixture` scenarios; without it they are left out.
+# --fixtures is where scripts/fixtures.R wrote the CRBs of the `fixture` scenarios; without it they are left out.
 here <- normalizePath(
   dirname(sub(
     "^--file=",
@@ -326,7 +326,10 @@ if (canary_ratio > canary_limit) {
   )
 }
 if (sum(!raw$host_idle) > 0L) {
-  problems <- c(problems, sprintf("%d sessions started on a busy machine", sum(!raw$host_idle)))
+  problems <- c(
+    problems,
+    sprintf("%d sessions started on a busy machine", sum(!raw$host_idle))
+  )
 }
 if (length(problems)) {
   lines <- c(lines, "", "## Problems", "", paste("-", problems))

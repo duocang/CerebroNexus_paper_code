@@ -136,4 +136,3 @@ machine_facts <- function() {
     gpu = "none (software rendering)"
   )
 }
-

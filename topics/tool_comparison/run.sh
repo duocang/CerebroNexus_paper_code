@@ -13,10 +13,10 @@ case "$step" in
   run)
     py="$here/env/py/Scripts/python.exe"
     [ -x "$py" ] || py=python
-    exec "$py" "$here/bench.py" "$@"
+    exec "$py" "$here/scripts/bench.py" "$@"
     ;;
   figures)
-    Rscript "$here/plot.R" "$@"
+    Rscript "$here/scripts/plot.R" "$@"
     exec Rscript "$here/../_shared/check_figures.R" "$here/figures"
     ;;
   *)

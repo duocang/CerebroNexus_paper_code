@@ -10,8 +10,8 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-help}"
 [ "$#" -gt 0 ] && shift
 case "$step" in
-  install) exec Rscript --vanilla "$here/install_pin.R" "$@" ;;
-  run) exec Rscript --vanilla "$here/build_crbs.R" "$@" ;;
+  install) exec Rscript --vanilla "$here/scripts/install_pin.R" "$@" ;;
+  run) exec Rscript --vanilla "$here/scripts/build_crbs.R" "$@" ;;
   *)
     sed -n "2,/^set -euo/p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//; \$d"
     [ "$step" = help ] || [ "$step" = -h ] || [ "$step" = --help ] || exit 2

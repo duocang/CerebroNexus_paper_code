@@ -21,7 +21,9 @@ targets_tcell_clone_tracking <- if (
     ),
     tar_target(
       tcell_captures,
-      Sys.glob("topics/tcell_clone_tracking/results/captures/tcell-linked-primary.*"),
+      Sys.glob(
+        "topics/tcell_clone_tracking/results/captures/tcell-linked-primary.*"
+      ),
       format = "file"
     ),
     tar_target(

@@ -2,7 +2,7 @@
 object; tiers 10k / 100k / 500k written as data/inputs/e18_<N>.h5ad. Not timed. Run with env/py."""
 import os, sys, time, json, h5py, numpy as np, pandas as pd, scipy.sparse as sp, anndata as ad, scanpy as sc
 from sklearn.cluster import MiniBatchKMeans
-HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(HERE)
+HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); os.chdir(HERE)
 T0 = time.time()
 def log(*a): print(f"[{time.time()-T0:8.0f}s]", *a, flush=True)
 N = 500_000

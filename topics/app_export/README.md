@@ -20,7 +20,7 @@ running Viewer open is a different question and lives in [`../viewer_performance
   5 GB for the embedded one; needs `cells100k.rds`, see [`../builder_performance`](../builder_performance)):
 
   ```bash
-  Rscript topics/app_export/standard/fixtures.R --from ../data/builder-perf --out ../data/app-export
+  Rscript topics/app_export/scripts/fixtures.R --from ../data/builder-perf --out ../data/app-export
   ```
 
   Pass `--fixtures ../data/app-export` to `run.R`; without it those two scenarios are left out.
@@ -28,7 +28,7 @@ running Viewer open is a different question and lives in [`../viewer_performance
 ## Measure one revision
 
 ```bash
-Rscript topics/app_export/standard/run.R --large-examples ../data/large-examples
+Rscript topics/app_export/scripts/run.R --large-examples ../data/large-examples
 ```
 
 | Option | Meaning |
@@ -42,7 +42,7 @@ Rscript topics/app_export/standard/run.R --large-examples ../data/large-examples
 ## Compare two revisions
 
 ```bash
-Rscript topics/app_export/standard/compare.R <run A> <run B>
+Rscript topics/app_export/scripts/compare.R <run A> <run B>
 ```
 
 with the folder names below `results/`. Measure the two revisions on the same machine, one after the other, with
@@ -52,8 +52,8 @@ nothing else running.
 
 | File | What it is |
 |---|---|
-| `standard/run.R` | installs the revision from `git archive`, starts one session per scenario and round, writes the run |
-| `standard/worker.R` | the session: two `createShinyApp()` calls in a fresh R process |
-| `standard/scenarios.tsv` | which CRBs are exported |
-| `standard/fixtures.R` | writes the two 100 k CRBs of the `fixture` scenarios |
-| `standard/compare.R` | compares two runs |
+| `scripts/run.R` | installs the revision from `git archive`, starts one session per scenario and round, writes the run |
+| `scripts/worker.R` | the session: two `createShinyApp()` calls in a fresh R process |
+| `scripts/scenarios.tsv` | which CRBs are exported |
+| `scripts/fixtures.R` | writes the two 100 k CRBs of the `fixture` scenarios |
+| `scripts/compare.R` | compares two runs |

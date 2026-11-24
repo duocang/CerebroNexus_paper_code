@@ -1,5 +1,5 @@
 # Compares two runs of app_export. Usage (from the root of this repository):
-#   Rscript topics/app_export/standard/compare.R A B [--out compare.md]
+#   Rscript topics/app_export/scripts/compare.R A B [--out compare.md]
 # A and B are folders in results/ (by name) or paths. Per scenario and metric: the medians, the difference, the
 # exact rank-sum p over the rounds and one of slower / faster / not resolved / too few rounds (the rule of
 # STANDARDS.md section 4: p <= 0.05 and a difference above 3 % of A's median and above 15 ms). Memory and output
@@ -18,8 +18,13 @@ for (f in c("cli.R", "lib.R")) {
   source(file.path(shared, f))
 }
 args <- commandArgs(TRUE)
-pos <- args[!startsWith(args, "--") & !(seq_along(args) %in% (which(args == "--out") + 1L))]
-opt <- parse_cli(args[startsWith(args, "--") | seq_along(args) %in% (which(args == "--out") + 1L)])
+pos <- args[
+  !startsWith(args, "--") &
+    !(seq_along(args) %in% (which(args == "--out") + 1L))
+]
+opt <- parse_cli(args[
+  startsWith(args, "--") | seq_along(args) %in% (which(args == "--out") + 1L)
+])
 if (length(pos) != 2L) {
   stop("usage: compare.R A B [--out FILE]", call. = FALSE)
 }
@@ -81,12 +86,24 @@ extra <- do.call(
     data.frame(
       metric = m,
       scenario = sc,
-      A = fmt_num(vapply(sc, function(s) med(a$raw[[m]][a$raw$scenario == s]), 0), 1L),
-      B = fmt_num(vapply(sc, function(s) med(b$raw[[m]][b$raw$scenario == s]), 0), 1L)
+      A = fmt_num(
+        vapply(sc, function(s) med(a$raw[[m]][a$raw$scenario == s]), 0),
+        1L
+      ),
+      B = fmt_num(
+        vapply(sc, function(s) med(b$raw[[m]][b$raw$scenario == s]), 0),
+        1L
+      )
     )
   })
 )
-lines <- c(lines, "## CPU, memory and output size (not judged)", "", md_table(extra), "")
+lines <- c(
+  lines,
+  "## CPU, memory and output size (not judged)",
+  "",
+  md_table(extra),
+  ""
+)
 writeLines(lines)
 if (!is.null(opt$out)) {
   writeLines(lines, opt$out)

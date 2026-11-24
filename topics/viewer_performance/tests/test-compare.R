@@ -2,9 +2,9 @@
 # noise of the machine. Run from the root of this repository:
 #   Rscript -e 'testthat::test_dir("topics/viewer_performance/tests")'
 library(testthat)
-topic <- if (file.exists(file.path(getwd(), "compare.R"))) {
+topic <- if (file.exists(file.path(getwd(), "scripts", "compare.R"))) {
   getwd()
-} else if (file.exists(file.path(getwd(), "..", "compare.R"))) {
+} else if (file.exists(file.path(getwd(), "..", "scripts", "compare.R"))) {
   normalizePath(file.path(getwd(), ".."))
 } else {
   normalizePath(file.path(getwd(), "topics", "viewer_performance"))
@@ -22,13 +22,26 @@ fake_run <- function(rounds = 5L) {
   )
   set.seed(1)
   raw$value_ms <- round(
-    100 * ifelse(raw$revision == "Y", 1.5, 1) * (1 + stats::rnorm(nrow(raw), 0, 0.02)),
+    100 *
+      ifelse(raw$revision == "Y", 1.5, 1) *
+      (1 + stats::rnorm(nrow(raw), 0, 0.02)),
     1
   )
   raw$status <- "ok"
-  utils::write.table(raw, file.path(d, "raw.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+  utils::write.table(
+    raw,
+    file.path(d, "raw.tsv"),
+    sep = "\t",
+    quote = FALSE,
+    row.names = FALSE
+  )
   writeLines(
-    c("key\tvalue", paste0("rounds\t", rounds), "failed_sessions\t0", "host_busy_sessions\t0"),
+    c(
+      "key\tvalue",
+      paste0("rounds\t", rounds),
+      "failed_sessions\t0",
+      "host_busy_sessions\t0"
+    ),
     file.path(d, "manifest.tsv")
   )
   d
@@ -36,7 +49,7 @@ fake_run <- function(rounds = 5L) {
 run_compare <- function(d, ...) {
   system2(
     file.path(R.home("bin"), "Rscript"),
-    c(shQuote(file.path(topic, "compare.R")), shQuote(d), ...),
+    c(shQuote(file.path(topic, "scripts", "compare.R")), shQuote(d), ...),
     stdout = TRUE,
     stderr = TRUE
   )

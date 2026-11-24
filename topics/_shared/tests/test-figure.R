@@ -28,8 +28,13 @@ test_that("theme_gb draws 7 pt text and 8 pt bold panel labels", {
 
 test_that("save_figure_to writes pdf, png and the qa svg, and refuses a figure that is too tall", {
   out <- tempfile("fig-")
-  p <- ggplot(data.frame(x = 1:3, y = 1:3), aes(x, y)) + geom_point() + theme_gb()
+  p <- ggplot(data.frame(x = 1:3, y = 1:3), aes(x, y)) +
+    geom_point() +
+    theme_gb()
   save_figure_to(out, "fig-test", p, 60)
-  expect_true(all(file.exists(file.path(out, c("fig-test.pdf", "fig-test.png", "qa/fig-test.svg")))))
+  expect_true(all(file.exists(file.path(
+    out,
+    c("fig-test.pdf", "fig-test.png", "qa/fig-test.svg")
+  ))))
   expect_error(save_figure_to(out, "fig-tall", p, MAX_HEIGHT + 1))
 })

@@ -122,14 +122,22 @@ compare_long <- function(
     mb <- med(xb)
     fl <- max(floor_share * abs(ma), floor_abs, na.rm = TRUE)
     d <- decide(xa, xb, fl, alpha)
-    first <- if (any(key(a) == k)) a[key(a) == k, by, drop = FALSE][1, , drop = FALSE] else b[key(b) == k, by, drop = FALSE][1, , drop = FALSE]
+    first <- if (any(key(a) == k)) {
+      a[key(a) == k, by, drop = FALSE][1, , drop = FALSE]
+    } else {
+      b[key(b) == k, by, drop = FALSE][1, , drop = FALSE]
+    }
     cbind(
       first,
       data.frame(
         a = ma,
         b = mb,
         delta = mb - ma,
-        delta_pct = if (is.na(ma) || ma == 0) NA_real_ else round((mb / ma - 1) * 100, 1),
+        delta_pct = if (is.na(ma) || ma == 0) {
+          NA_real_
+        } else {
+          round((mb / ma - 1) * 100, 1)
+        },
         n_a = sum(!is.na(xa)),
         n_b = sum(!is.na(xb)),
         p = d$p,

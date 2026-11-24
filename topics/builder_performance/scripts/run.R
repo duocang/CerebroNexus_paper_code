@@ -1,6 +1,6 @@
 # Measures what the Builder's own functions cost, for one CerebroNexus revision, or for a candidate and a
 # baseline in turns. Usage (from the root of this repository):
-#   Rscript topics/builder_performance/standard/run.R --fixtures ../data/builder-perf [--candidate REF]
+#   Rscript topics/builder_performance/scripts/run.R --fixtures ../data/builder-perf [--candidate REF]
 #     [--baseline REF] [--cerebro-repo DIR] [--rounds N] [--scenarios a,b] [--no-checks]
 # The rules are in ../PROTOCOL.md.
 t_start <- Sys.time()
@@ -26,7 +26,7 @@ die <- function(...) {
 }
 opt <- parse_cli(commandArgs(TRUE))
 if (is.null(opt$fixtures)) {
-  die("--fixtures DIR is required (made once by standard/fixtures.R)")
+  die("--fixtures DIR is required (made once by scripts/fixtures.R)")
 }
 fixtures_dir <- normalizePath(opt$fixtures, winslash = "/", mustWork = FALSE)
 rounds <- if (is.null(opt$rounds)) default_rounds else as.integer(opt$rounds)
@@ -161,7 +161,7 @@ if (length(absent)) {
   die(
     "no fixture for: ",
     paste(absent, collapse = ", "),
-    " (standard/fixtures.R writes them)"
+    " (scripts/fixtures.R writes them)"
   )
 }
 partial <- !is.null(opt$scenarios)
@@ -535,7 +535,7 @@ for (rv in names(revs)) {
 if (paired) {
   cat(sprintf(
     "\nCompare: Rscript %s %s %s\n",
-    file.path("topics", "builder_performance", "standard", "compare.R"),
+    file.path("topics", "builder_performance", "scripts", "compare.R"),
     revs$baseline$run_id,
     revs$candidate$run_id
   ))

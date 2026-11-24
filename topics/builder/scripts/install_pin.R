@@ -21,7 +21,7 @@ here <- local({
   )
   dirname(normalizePath(file, mustWork = TRUE))
 })
-source(file.path(dirname(here), "_shared", "pin.R"))
+source(file.path(dirname(dirname(here)), "_shared", "pin.R"))
 pin <- read_pin() # topics/cerebronexus.pin
 
 src <- tempfile("cerebronexus-src-")

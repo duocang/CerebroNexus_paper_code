@@ -3,7 +3,7 @@ The vitessce.io hosted page cannot read localhost data from headless Chrome, so 
 Usage: serve_vitessce.py <artifact dir (data.zarr + config.json)> <port>"""
 import http.server, json, mimetypes, os, socketserver, sys
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 JS_DIR = os.path.join(HERE, "data", "inputs", "vitessce-js")
 art, port = os.path.abspath(sys.argv[1]), int(sys.argv[2])
 origin = f"http://127.0.0.1:{port}"

@@ -23,7 +23,10 @@ test_that("decide needs enough rounds, a small p and a difference above the floo
   expect_equal(decide(1:5, 11:15, 1)$change, "slower")
   expect_equal(decide(11:15, 1:5, 1)$change, "faster")
   expect_equal(decide(1:5, 11:15, 20)$change, "not resolved")
-  expect_equal(decide(c(1, 5, 2, 4, 3), c(3, 1, 5, 2, 4), 0)$change, "not resolved")
+  expect_equal(
+    decide(c(1, 5, 2, 4, 3), c(3, 1, 5, 2, 4), 0)$change,
+    "not resolved"
+  )
   expect_equal(decide(numeric(), 1:5, 0)$change, "-")
 })
 

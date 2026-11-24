@@ -12,7 +12,7 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-help}"
 [ "$#" -gt 0 ] && shift
 case "$step" in
-  fixtures | run | compare) exec Rscript "$here/standard/$step.R" "$@" ;;
+  fixtures | run | compare) exec Rscript "$here/scripts/$step.R" "$@" ;;
   test) exec Rscript -e "testthat::test_dir(\"$here/tests\")" ;;
   *)
     sed -n "2,/^set -euo/p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//; \$d"

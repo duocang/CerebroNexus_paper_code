@@ -15,7 +15,7 @@ topics/
   <topic>/
     README.md      title, then the five lines below, then whatever the topic needs to say
     run.sh         the one entry point: `bash topics/<topic>/run.sh help` lists its steps
-    scripts/       the code (the measurement harnesses call it `standard/`)
+    scripts/       the code
     results/       result tables and run records that are committed; a new run writes here
     figures/       the figures drawn from results/
     archive/       earlier results and anything superseded; never read by a script

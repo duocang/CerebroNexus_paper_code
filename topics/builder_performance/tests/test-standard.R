@@ -1,16 +1,16 @@
-# Unit tests of standard/lib.R (no Builder, no worker). Run from the root of this repository:
+# Unit tests of scripts/lib.R (no Builder, no worker). Run from the root of this repository:
 #   Rscript -e 'testthat::test_dir("topics/builder_performance/tests")'
 library(testthat)
-topic <- if (dir.exists(file.path(getwd(), "standard"))) {
+topic <- if (dir.exists(file.path(getwd(), "scripts"))) {
   getwd()
-} else if (dir.exists(file.path(getwd(), "..", "standard"))) {
+} else if (dir.exists(file.path(getwd(), "..", "scripts"))) {
   normalizePath(file.path(getwd(), ".."))
 } else {
   normalizePath(file.path(getwd(), "topics", "builder_performance"))
 }
 viewer <- file.path(dirname(topic), "_shared", "measure")
 source(file.path(viewer, "lib.R"))
-source(file.path(topic, "standard", "lib.R"))
+source(file.path(topic, "scripts", "lib.R"))
 
 test_that("two revisions take turns, each scenario once per revision and round", {
   s <- build_schedule(c("a", "b", "c"), 4L, c("candidate", "baseline"))
@@ -158,8 +158,8 @@ test_that("failed equivalence checks become problems", {
 })
 
 test_that("every scenario in scenarios.tsv has a fixture and its metrics are known", {
-  sc <- read_tsv(file.path(topic, "standard", "scenarios.tsv"))
-  fx <- read_tsv(file.path(topic, "standard", "fixtures.tsv"))
+  sc <- read_tsv(file.path(topic, "scripts", "scenarios.tsv"))
+  fx <- read_tsv(file.path(topic, "scripts", "fixtures.tsv"))
   expect_true(all(sc$fixture %in% fx$name))
   expect_true(all(unlist(strsplit(sc$metrics, ",")) %in% all_metrics))
 })

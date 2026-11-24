@@ -28,7 +28,7 @@ script_dir <- local({
   )
   dirname(normalizePath(file, mustWork = TRUE))
 })
-source(file.path(dirname(script_dir), "_shared", "pin.R"))
+source(file.path(dirname(dirname(script_dir)), "_shared", "pin.R"))
 pin <- read_pin() # topics/cerebronexus.pin
 
 .libPaths(c(lib, .libPaths()))

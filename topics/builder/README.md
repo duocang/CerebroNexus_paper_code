@@ -12,8 +12,8 @@ Run on 2026-11-13 (Ubuntu 24.04 under WSL2, R 4.6.1) with CerebroNexus 8.3.0, th
 
 | File | What it is |
 |---|---|
-| `install_pin.R` | Installs the revision of `../cerebronexus.pin` from `git archive` into a library and stamps its commit on the installation |
-| `build_crbs.R` | The build script: Builder import, inspect, freeze BuildPlan, execute BuildPlan, then read the CRB back |
+| `scripts/install_pin.R` | Installs the revision of `../cerebronexus.pin` from `git archive` into a library and stamps its commit on the installation |
+| `scripts/build_crbs.R` | The build script: Builder import, inspect, freeze BuildPlan, execute BuildPlan, then read the CRB back |
 | `archive/data/build.log` | Full console output of the recorded run, including `sessionInfo()` and the exit status |
 | `archive/data/build-summary.csv` | Input and output checksums and the counts read from each CRB |
 
@@ -50,8 +50,8 @@ Choices that differ from untouched defaults, each one a choice an author makes o
 To rerun, from this folder (the CerebroNexus checkout holding the pinned commit and the two downloaded inputs are needed):
 
 ```sh
-Rscript --vanilla install_pin.R <CerebroNexus checkout> <library>
-Rscript --vanilla build_crbs.R <library> <folder with the two inputs> <output folder>
+bash topics/builder/run.sh install <CerebroNexus checkout> <library>
+bash topics/builder/run.sh run <library> <folder with the two inputs> <output folder>
 ```
 
 ## Results

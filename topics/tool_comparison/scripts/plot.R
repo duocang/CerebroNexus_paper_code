@@ -16,10 +16,10 @@ suppressPackageStartupMessages({
   library(ggbeeswarm)
 })
 args <- commandArgs(trailingOnly = TRUE)
-here <- dirname(normalizePath(
+here <- dirname(dirname(normalizePath(
   sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[[1L]]),
   winslash = "/"
-))
+))) # the topic folder
 source(file.path(dirname(here), "_shared", "figure.R")) # constants, save_figure_to
 only_i <- match("--only", args)
 only <- if (is.na(only_i)) "" else args[[only_i + 1L]]

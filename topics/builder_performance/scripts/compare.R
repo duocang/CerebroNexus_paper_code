@@ -1,5 +1,5 @@
 # Compares two runs of builder_performance. Usage (from the root of this repository):
-#   Rscript topics/builder_performance/standard/compare.R A B [--out compare.md] [--runs DIR]
+#   Rscript topics/builder_performance/scripts/compare.R A B [--out compare.md] [--runs DIR]
 # A and B are folders in results/ (by name) or paths. Prints, per scenario and metric, the medians, the difference,
 # the p-value of the exact rank-sum test over the rounds and one of slower / faster / not resolved / too few
 # rounds; then the equivalence checks of the two. When A and B are of one revision (`--candidate X --baseline X`)

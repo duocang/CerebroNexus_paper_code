@@ -1,9 +1,9 @@
-# Writes the two CRBs of the `fixture` scenarios (standard/scenarios.tsv) from the builder_performance fixture
+# Writes the two CRBs of the `fixture` scenarios (scripts/scenarios.tsv) from the builder_performance fixture
 # cells100k.rds (100 000 cells, 198 M non-zero values), each with its Viewer Pack beside it:
 #   embedded_100k   the expression matrix inside the CRB: the case where createShinyApp()'s preflight used to read the
 #                   CRB a second time to check the Viewer Pack
 #   h5_100k         a thin CRB with an H5 sidecar, at a size between `example` and `1m`
-# Usage: Rscript topics/app_export/standard/fixtures.R --from ../data/builder-perf --out ../data/app-export [--lib DIR]
+# Usage: Rscript topics/app_export/scripts/fixtures.R --from ../data/builder-perf --out ../data/app-export [--lib DIR]
 # The installed CerebroNexus writes them (`--lib` selects another library); its version is recorded in VERSION.
 # A CRB is read by every revision, so the writer matters little; the MD5 of each CRB is in the run's manifest.
 here <- normalizePath(
@@ -32,7 +32,7 @@ if (!file.exists(rds)) {
   stop(
     "no cells100k.rds in ",
     opt$from,
-    " (topics/builder_performance/standard/fixtures.R writes it)",
+    " (topics/builder_performance/scripts/fixtures.R writes it)",
     call. = FALSE
   )
 }

@@ -5,7 +5,7 @@ version rule: see [STANDARDS.md](STANDARDS.md). The revision they use is in [cer
 
 | Topic | What it is | Version | Platform | Run | Results | Figures |
 |---|---|---|---|---|---|---|
-| [`viewer_performance`](viewer_performance) | page and action timings of the Viewer, revisions side by side | pin, or several | Windows | `run.sh help` | `results/` | `plot.R` |
+| [`viewer_performance`](viewer_performance) | page and action timings of the Viewer, revisions side by side | pin, or several | Windows | `run.sh help` | `results/` | `figures/` |
 | [`builder_performance`](builder_performance) | Builder edit, import, Build and export times | pin | Windows | `run.sh help` | `results/` | none |
 | [`app_export`](app_export) | time, memory and size of `createShinyApp()` | pin | Windows or Linux | `run.sh help` | `results/` | none |
 | [`tool_comparison`](tool_comparison) | start and gene-switching time against ShinyCell, iSEE, cellxgene, Vitessce | pin | Windows | `run.sh help` | `results/` | `figures/` |

@@ -16,7 +16,15 @@ suppressPackageStartupMessages(library(patchwork))
 shared_figure <- local({
   f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
   c(
-    if (length(f)) file.path(dirname(sub("^--file=", "", f[[1L]])), "..", "..", "_shared", "figure.R"),
+    if (length(f)) {
+      file.path(
+        dirname(sub("^--file=", "", f[[1L]])),
+        "..",
+        "..",
+        "_shared",
+        "figure.R"
+      )
+    },
     file.path("topics", "_shared", "figure.R")
   )
 })
@@ -27,7 +35,9 @@ out <- "topics/builder_validation/figures"
 stopifnot(dir.exists(res))
 read <- function(f) utils::read.csv(file.path(res, f), check.names = FALSE)
 
-save_figure <- function(name, plot, height) save_figure_to(out, name, plot, height)
+save_figure <- function(name, plot, height) {
+  save_figure_to(out, name, plot, height)
+}
 
 # --- S11 a: residual per setting ------------------------------------------------
 # All three datasets on 001c4d4dd. A setting with no landmark or corner square in

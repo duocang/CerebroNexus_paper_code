@@ -1,17 +1,18 @@
 # The figure of viewer_performance runs: for every dataset and measure, the rounds of each revision (dots) and
 # their median (bar). Usage (from the root of this repository):
-#   Rscript topics/viewer_performance/plot.R [RUN_DIR ...] [--out DIR]
+#   Rscript topics/viewer_performance/scripts/plot.R [RUN_DIR ...] [--out DIR]
 # Without RUN_DIR the newest run in results/ is drawn; several runs are drawn together (their small differences are
 # the machine's drift, not the code's). Writes fig-viewer-performance.{pdf,png} and qa/ to DIR (default figures/).
 f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
 here <- dirname(normalizePath(sub("^--file=", "", f[[1L]]), winslash = "/"))
-source(file.path(dirname(here), "_shared", "figure.R"))
+topic <- dirname(here)
+source(file.path(dirname(topic), "_shared", "figure.R"))
 args <- commandArgs(trailingOnly = TRUE)
 out_i <- match("--out", args)
-out <- if (is.na(out_i)) file.path(here, "figures") else args[[out_i + 1L]]
+out <- if (is.na(out_i)) file.path(topic, "figures") else args[[out_i + 1L]]
 runs <- setdiff(args, c("--out", if (!is.na(out_i)) args[[out_i + 1L]]))
 if (!length(runs)) {
-  all <- sort(Sys.glob(file.path(here, "results", "*", "raw.tsv")))
+  all <- sort(Sys.glob(file.path(topic, "results", "*", "raw.tsv")))
   if (!length(all)) {
     stop("no run in results/", call. = FALSE)
   }

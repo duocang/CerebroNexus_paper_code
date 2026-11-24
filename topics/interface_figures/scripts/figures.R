@@ -21,7 +21,15 @@ suppressPackageStartupMessages(library(patchwork))
 shared_figure <- local({
   f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
   c(
-    if (length(f)) file.path(dirname(sub("^--file=", "", f[[1L]])), "..", "..", "_shared", "figure.R"),
+    if (length(f)) {
+      file.path(
+        dirname(sub("^--file=", "", f[[1L]])),
+        "..",
+        "..",
+        "_shared",
+        "figure.R"
+      )
+    },
     file.path("topics", "_shared", "figure.R")
   )
 })
@@ -325,7 +333,9 @@ text_plot <- function(label, hjust = 0) {
     theme(plot.margin = margin(0, 0, 0, 0))
 }
 
-save_figure <- function(name, plot, height) save_figure_to(out, name, plot, height)
+save_figure <- function(name, plot, height) {
+  save_figure_to(out, name, plot, height)
+}
 
 # --- crop rectangles from the capture records -------------------------------
 

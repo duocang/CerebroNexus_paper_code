@@ -31,8 +31,8 @@ test_that("interface_figures keeps no copy of the pin: its run.sh reads cerebron
 
 test_that("the run scripts take the pin as their default revision, not HEAD", {
   for (f in c(
-    "app_export/standard/run.R",
-    "builder_performance/standard/run.R"
+    "app_export/scripts/run.R",
+    "builder_performance/scripts/run.R"
   )) {
     src <- paste(readLines(file.path(topics, f), warn = FALSE), collapse = "\n")
     expect_true(grepl("read_pin()", src, fixed = TRUE), info = f)

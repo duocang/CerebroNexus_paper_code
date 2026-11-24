@@ -9,7 +9,7 @@ Steps are kept in data/inputs/_work_1300000/ (hvg, PCA, UMAP) and skipped when p
 import os, sys, time, json, h5py, numpy as np, pandas as pd, scipy.sparse as sp, anndata as ad, scanpy as sc
 from sklearn.cluster import MiniBatchKMeans
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(HERE)
+HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(HERE)
 RAW = "data/raw/1M_neurons_filtered_gene_bc_matrices_h5.h5"
 WORK = "data/inputs/_work_1300000"; OUT = "data/inputs/e18_1300000.h5ad"
 N_HVG_CELLS = 500_000

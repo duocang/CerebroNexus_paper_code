@@ -4,7 +4,7 @@
 - **Platform**: Windows
 - **Run**: `bash topics/viewer_performance/run.sh help`
 - **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
-- **Figures**: none (plot.R draws one on demand)
+- **Figures**: `figures/` (`run.sh figures`)
 
 How long the main things take in the CerebroNexus Viewer, for one or more git revisions side by side.
 
@@ -29,7 +29,7 @@ A run is a folder `results/<date>_<time>_<revisions>/`:
 | `raw.tsv` | every observation: `round`, `scenario` (the dataset), `revision`, `metric`, `value_ms` |
 | `summary.md` | the verdicts: every revision against the first (`--baseline` changes it) per dataset and measure |
 
-The verdict is the rule of [`../STANDARDS.md`](../STANDARDS.md) section 4, written by `compare.R` (`run.sh compare`
+The verdict is the rule of [`../STANDARDS.md`](../STANDARDS.md) section 4, written by `scripts/compare.R` (`run.sh compare`
 re-does it): the exact rank-sum test over the rounds gives p <= 0.05 **and** the medians differ by more than 3 % and
 more than one frame (16.7 ms), else `not resolved`; with fewer than 5 rounds `too few rounds`. `--versions X X`
 gives the noise: nothing smaller than what two copies of one revision show is a result. Numbers of different runs are

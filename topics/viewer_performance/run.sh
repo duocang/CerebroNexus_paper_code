@@ -12,10 +12,10 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-help}"
 [ "$#" -gt 0 ] && shift
 case "$step" in
-  run) exec python "$here/perf.py" "$@" ;;
-  compare) exec Rscript "$here/compare.R" "$@" ;;
+  run) exec python "$here/scripts/perf.py" "$@" ;;
+  compare) exec Rscript "$here/scripts/compare.R" "$@" ;;
   figures)
-    Rscript "$here/plot.R" "$@"
+    Rscript "$here/scripts/plot.R" "$@"
     exec Rscript "$here/../_shared/check_figures.R" "$here/figures"
     ;;
   test) exec Rscript -e "testthat::test_dir(\"$here/tests\")" ;;

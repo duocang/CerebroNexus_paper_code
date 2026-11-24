@@ -6,7 +6,7 @@ CerebroNexus is installed from the checkout next to this repository: the commit 
 """
 import argparse, csv, datetime, os, platform, statistics, subprocess, sys, time, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_shared"))
 import pin   # the one revision of every topic
 import runrecord   # harness commit shared by the measurement topics
 import drive, lib
@@ -53,7 +53,7 @@ def serve_cmd(tool, art, inp, port, env):
     if tool == "cellxgene":
         return dict(cmd=[os.path.join(HERE, "env", "py", "Scripts", "cellxgene.exe"), "launch", inp, "--host", "127.0.0.1", "--port", str(port), "--disable-gene-sets-save"],
                     env=lib.cellxgene_env())
-    return dict(cmd=[lib.PY, os.path.join(HERE, "tools", "serve_vitessce.py"), art, str(port)], env=lib.py_env())
+    return dict(cmd=[lib.PY, os.path.join(lib.SCRIPTS, "tools", "serve_vitessce.py"), art, str(port)], env=lib.py_env())
 
 
 # ----------------------------------------------------------------------------- tables: one tsv per kind, one row per measurement

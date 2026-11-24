@@ -13,7 +13,15 @@ suppressPackageStartupMessages(library(patchwork))
 shared_figure <- local({
   f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
   c(
-    if (length(f)) file.path(dirname(sub("^--file=", "", f[[1L]])), "..", "..", "_shared", "figure.R"),
+    if (length(f)) {
+      file.path(
+        dirname(sub("^--file=", "", f[[1L]])),
+        "..",
+        "..",
+        "_shared",
+        "figure.R"
+      )
+    },
     file.path("topics", "_shared", "figure.R")
   )
 })

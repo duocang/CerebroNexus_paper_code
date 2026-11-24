@@ -9,7 +9,8 @@ import psutil
 import requests
 from PIL import Image
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(SCRIPTS)   # the topic folder: data/, env/, results/, features/
 RSCRIPT = os.environ.get("TC_RSCRIPT", "C:/R/R-4.6.1/bin/Rscript.exe")
 RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe")
 PY = sys.executable
@@ -49,11 +50,11 @@ def cellxgene_env():
 
 
 def R(script, *args, env=None):
-    return dict(cmd=[RSCRIPT, "--vanilla", os.path.join(HERE, "tools", script), *map(str, args)], env=env or r_env())
+    return dict(cmd=[RSCRIPT, "--vanilla", os.path.join(SCRIPTS, "tools", script), *map(str, args)], env=env or r_env())
 
 
 def P(script, *args):
-    return dict(cmd=[PY, "-W", "ignore", os.path.join(HERE, "tools", script), *map(str, args)], env=py_env())
+    return dict(cmd=[PY, "-W", "ignore", os.path.join(SCRIPTS, "tools", script), *map(str, args)], env=py_env())
 
 
 # ----------------------------------------------------------------------------- the CerebroNexus under test

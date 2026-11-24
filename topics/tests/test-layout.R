@@ -21,7 +21,11 @@ field <- function(t, key) {
   prefix <- paste0("- **", key, "**:")
   h <- readme_head(t)
   h <- h[startsWith(h, prefix)]
-  if (length(h)) trimws(substring(h[[1L]], nchar(prefix) + 1L)) else NA_character_
+  if (length(h)) {
+    trimws(substring(h[[1L]], nchar(prefix) + 1L))
+  } else {
+    NA_character_
+  }
 }
 
 test_that("there are topics", {
@@ -69,7 +73,10 @@ test_that("results are in results/ (a frozen topic names its own folder)", {
 })
 
 test_that("topics/README.md lists every topic", {
-  idx <- paste(readLines(file.path(topics, "README.md"), warn = FALSE), collapse = "\n")
+  idx <- paste(
+    readLines(file.path(topics, "README.md"), warn = FALSE),
+    collapse = "\n"
+  )
   for (t in names_of_topics) {
     expect_true(grepl(paste0("[`", t, "`]"), idx, fixed = TRUE), info = t)
   }
@@ -78,7 +85,10 @@ test_that("topics/README.md lists every topic", {
 test_that("the entry points are valid bash", {
   bash <- Sys.which("bash")
   skip_if(!nzchar(bash), "no bash")
-  skip_if(.Platform$OS.type == "windows", "bash on Windows is the WSL launcher; checked in WSL")
+  skip_if(
+    .Platform$OS.type == "windows",
+    "bash on Windows is the WSL launcher; checked in WSL"
+  )
   for (t in names_of_topics) {
     status <- suppressWarnings(system2(
       bash,
@@ -98,6 +108,6 @@ test_that("the comparison topics default to the pin", {
       fixed = TRUE
     )
   }
-  expect_true(has("viewer_performance/perf.py", "pin.commit()"))
-  expect_true(has("tool_comparison/bench.py", "pin.commit()"))
+  expect_true(has("viewer_performance/scripts/perf.py", "pin.commit()"))
+  expect_true(has("tool_comparison/scripts/bench.py", "pin.commit()"))
 })

@@ -23,14 +23,14 @@ recorded as `skipped`.
 
 ## Run
 
-Native Windows (Chrome uses the GPU), Git Bash, R 4.6.1, from this folder. CerebroNexus is the commit of `../cerebronexus.pin`, taken from `../../../CerebroNexus` (or `--candidate REF`),
+Native Windows (Chrome uses the GPU), Git Bash, R 4.6.1, from the repository root (`run.sh` uses `env/py` when it exists). CerebroNexus is the commit of `../cerebronexus.pin`, taken from `../../../CerebroNexus` (or `--candidate REF`),
 installed from `git archive`; its commit and version are written into the run and nowhere else.
 
 ```bash
-env/py/Scripts/python.exe bench.py                                                # every tool, 6 tiers: hours
-env/py/Scripts/python.exe bench.py --tiers 5000 --reps 1 --genes 3                # a quick look
-env/py/Scripts/python.exe bench.py --candidate integration/8.4.1 --resume results/X  # continue a run
-Rscript plot.R                                                                    # figures/ from the newest run
+bash topics/tool_comparison/run.sh run                                        # every tool, 7 tiers: hours
+bash topics/tool_comparison/run.sh run --tiers 5000 --reps 1 --genes 3        # a quick look
+bash topics/tool_comparison/run.sh run --candidate integration/8.4.1 --resume results/X   # continue a run
+bash topics/tool_comparison/run.sh figures                                    # figures/ from the newest run, then the rule check
 ```
 
 The machine must be otherwise idle: no WSL, no builds, no tests while it runs.
@@ -41,14 +41,14 @@ machine, browser, tool versions). Nothing is overwritten; to measure again, run 
 ## Files
 
 ```
-bench.py       the run: build, start, start again, genes
-lib.py         processes, the CerebroNexus install, Chrome, the first-plot rule
-drive.py       how each viewer is told to colour by a gene
-tools/         build and serve scripts, one per viewer
-plot.R         figures/fig-tool-timing, figures/fig-tool-capability
-features/      capability.csv, selection.csv: measured once, earlier, not by bench.py (see its README)
-setup/         inputs (prep_inputs*.py, subset_tiers.py) and the R library (r_env.R)
-data/ env/     inputs and environments, not committed
+scripts/bench.py   the run: build, start, start again, genes
+scripts/lib.py     processes, the CerebroNexus install, Chrome, the first-plot rule
+scripts/drive.py   how each viewer is told to colour by a gene
+scripts/tools/     build and serve scripts, one per viewer
+scripts/setup/     inputs (prep_inputs*.py, subset_tiers.py) and the R library (r_env.R)
+scripts/plot.R     figures/fig-tool-timing, figures/fig-tool-capability
+features/          capability.csv, selection.csv: measured once, earlier, not by bench.py (see its README)
+data/ env/         inputs and environments, not committed
 ```
 
 ## How it is measured

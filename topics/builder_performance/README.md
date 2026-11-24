@@ -10,7 +10,7 @@ Measures what the CerebroNexus Builder's own functions cost: an edit in the Conf
 file, a Build with the matrix embedded or in an H5 sidecar, a Build after a change of the configuration only, and
 the scripted H5 export. It exists for the Builder optimisations (`perf/builder-edit-latency`,
 `perf/builder-load-export`), whose numbers had no protocol behind them. Each run is saved under [`results/`](results);
-[`standard/compare.R`](standard/compare.R) compares two. How it measures is in [PROTOCOL.md](PROTOCOL.md).
+[`scripts/compare.R`](scripts/compare.R) compares two. How it measures is in [PROTOCOL.md](PROTOCOL.md).
 
 ## Before you start
 
@@ -21,7 +21,7 @@ the scripted H5 export. It exists for the Builder optimisations (`perf/builder-e
 - The fixtures, made once per machine (about 5 GB, a few minutes), from the root of this repository:
 
   ```bash
-  Rscript topics/builder_performance/standard/fixtures.R --out ../data/builder-perf
+  Rscript topics/builder_performance/scripts/fixtures.R --out ../data/builder-perf
   ```
 
   | Fixture | Used by | Size |
@@ -35,7 +35,7 @@ the scripted H5 export. It exists for the Builder optimisations (`perf/builder-e
 ## Measure one revision
 
 ```bash
-Rscript topics/builder_performance/standard/run.R --fixtures ../data/builder-perf
+Rscript topics/builder_performance/scripts/run.R --fixtures ../data/builder-perf
 ```
 
 | Option | Meaning |
@@ -48,14 +48,14 @@ Rscript topics/builder_performance/standard/run.R --fixtures ../data/builder-per
 | `--scenarios a,b` | only these scenarios; the folder name ends in `_partial` |
 | `--no-checks` | skip the equivalence checks |
 
-Scenarios: `edit`, `import`, `build_embedded`, `build_h5`, `export_h5` ([`standard/scenarios.tsv`](standard/scenarios.tsv)).
+Scenarios: `edit`, `import`, `build_embedded`, `build_h5`, `export_h5` ([`scripts/scenarios.tsv`](scripts/scenarios.tsv)).
 A session that fails is retried by hand, not by the harness: it is a problem in the summary.
 
 ## Measure a change
 
 ```bash
-Rscript topics/builder_performance/standard/run.R --fixtures ../data/builder-perf --candidate perf/builder-load-export --baseline master
-Rscript topics/builder_performance/standard/compare.R <baseline run> <candidate run>
+Rscript topics/builder_performance/scripts/run.R --fixtures ../data/builder-perf --candidate perf/builder-load-export --baseline master
+Rscript topics/builder_performance/scripts/compare.R <baseline run> <candidate run>
 ```
 
 `perf/builder-edit-latency` is measured the same way: it changes the `edit` scenario, the others should not move.

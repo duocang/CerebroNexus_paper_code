@@ -1,6 +1,6 @@
 # How Builder performance is measured
 
-The rules that `standard/` implements, so that two runs in `results/` can be compared and a Builder optimisation can
+The rules that `scripts/` implements, so that two runs in `results/` can be compared and a Builder optimisation can
 be claimed, or refused. How to run it is in [README.md](README.md). It follows
 the shared rules in [`../STANDARDS.md`](../STANDARDS.md) (the earlier harness: [`../viewer_performance/archive/STANDARD-blackbox-v10.md`](../viewer_performance/archive/STANDARD-blackbox-v10.md)) (contract `blackbox-v7`) where the two
 measure the same kind of thing: a revision installed from `git archive`, rounds, a candidate and a baseline that
@@ -10,7 +10,7 @@ object differs: this topic times the Builder's own functions in an R process, no
 ## 1. What is measured, and what is not
 
 The Builder is a Shiny app with a worker process behind it. What a user waits for is one of five things; each is
-a **scenario** (`standard/scenarios.tsv`) that calls, in a fresh R process, the functions the Builder calls for it:
+a **scenario** (`scripts/scenarios.tsv`) that calls, in a fresh R process, the functions the Builder calls for it:
 
 | Scenario | The Builder does | Calls | Fixture | KPI |
 |---|---|---|---|---|
@@ -35,14 +35,14 @@ touches, and a user-interface session is much noisier than a function call. The 
 (0.27 to 0.43 s in `perf/builder-edit-latency`) is a check of this standard's `edit_ms`, not its replacement;
 it is not part of the run record (section 8).
 
-**Fixtures.** Synthetic Seurat objects (`standard/fixtures.R`), seeded, so that anyone gets the same bytes; a
+**Fixtures.** Synthetic Seurat objects (`scripts/fixtures.R`), seeded, so that anyone gets the same bytes; a
 fixture is a count of cells, columns and non-zero values, not a biology. The MD5 of every fixture is in the
 manifest, and `compare.R` says when two runs read different files. A fixture made with `--scale` is a smoke
 test: the run says so in its problems and in its manifest (`fixtures_scale`).
 
 ## 2. A session, a round, a run
 
-One **session** is one fresh `Rscript --vanilla` process, one scenario, one revision (`standard/worker.R`):
+One **session** is one fresh `Rscript --vanilla` process, one scenario, one revision (`scripts/worker.R`):
 nothing is cached in the process, and the process is gone before the next session starts. One **round** measures
 every scenario once per revision. A **run** is `--rounds` rounds (default 5; with fewer than 4, `compare.R`
 cannot call anything slower or faster) of one revision, or of a candidate and a baseline in turns.
@@ -74,7 +74,7 @@ comparable. Before every session the harness waits until the whole machine has b
 seconds in a row (up to 10 minutes, then it starts anyway and counts the session as started on a busy machine).
 A CPU canary (a fixed single-threaded computation of about 0.4 s) is read before the run and after every round;
 if its readings move by more than a factor of 1.2 the run says so. Both are the same functions as in
-`viewer_performance` (`standard/proc.R`). Disk matters for the build scenarios: run with the run folder and the
+`_shared/measure` (`proc.R`). Disk matters for the build scenarios: run with the run folder and the
 fixtures on the same drive every time, and nothing else heavy running.
 
 ## 5. The run record
@@ -115,7 +115,7 @@ machine, a "faster" from it is indicative.
 
 An optimisation here is a fast path that reuses something (a sidecar, a CRB of an earlier Build) or writes it a
 faster way. A faster number is worth nothing if the path reuses what no longer fits or writes other data.
-`standard/checks.R` runs once per revision on a tiny synthetic object and writes `checks.tsv`:
+`scripts/checks.R` runs once per revision on a tiny synthetic object and writes `checks.tsv`:
 
 | Check | Passes when |
 |---|---|

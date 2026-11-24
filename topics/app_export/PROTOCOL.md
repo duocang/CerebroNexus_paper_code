@@ -1,6 +1,6 @@
 # How App export is measured
 
-The rules that `standard/` implements, so that two runs in `results/` can be compared. How to run it is in
+The rules that `scripts/` implements, so that two runs in `results/` can be compared. How to run it is in
 [README.md](README.md). It follows the shared rules in [`../STANDARDS.md`](../STANDARDS.md) (the earlier harness: [`../viewer_performance/archive/STANDARD-blackbox-v10.md`](../viewer_performance/archive/STANDARD-blackbox-v10.md)) where the
 two measure the same kind of thing (a run is one CerebroNexus revision, installed from `git archive`, rounds,
 medians over the rounds that finished) and differs where the object differs: this topic times a function call
@@ -9,8 +9,8 @@ that writes a folder, not a page in a browser.
 ## 1. What a measurement is
 
 One **session** is one fresh `Rscript --vanilla` process that calls `createShinyApp()` twice on one CRB into the
-same result folder (`standard/worker.R`), with `launch_browser = FALSE`. A **run** measures one revision: every
-scenario (`standard/scenarios.tsv`), `--rounds` times (default 5), each time in its own session.
+same result folder (`scripts/worker.R`), with `launch_browser = FALSE`. A **run** measures one revision: every
+scenario (`scripts/scenarios.tsv`), `--rounds` times (default 5), each time in its own session.
 
 | Metric | Meaning |
 |---|---|
@@ -32,7 +32,7 @@ scenario (`standard/scenarios.tsv`), `--rounds` times (default 5), each time in 
 | `embedded_100k` | 100 k cells with the matrix **inside** the CRB and a Viewer Pack beside it (`--fixtures`) | preflight checks the Viewer Pack; for an embedded CRB it used to read the CRB a second time, which `perf/builder-load-export` removed. `example` is too small and `1m` is thin, so neither shows it |
 | `h5_100k` | the same cells as a thin CRB with an H5 sidecar (`--fixtures`) | the copy of an H5 at a size between `example` and `1m` |
 
-The two `fixture` CRBs are written by `standard/fixtures.R` from the `cells100k` fixture of
+The two `fixture` CRBs are written by `scripts/fixtures.R` from the `cells100k` fixture of
 [`../builder_performance`](../builder_performance) and are the same files for every revision measured; their MD5
 is in the manifest (`fixture_md5`). Without `--fixtures` they are left out of the run.
 
@@ -61,7 +61,7 @@ results/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_partial]/
 
 ## 5. Comparing
 
-`standard/compare.R A B` joins `raw.tsv` of two runs and, per scenario, compares `first_s` and `repeat_s` with the rule
+`scripts/compare.R A B` joins `raw.tsv` of two runs and, per scenario, compares `first_s` and `repeat_s` with the rule
 of [`../STANDARDS.md`](../STANDARDS.md) section 4: the exact rank-sum test over the rounds gives p <= 0.05 **and** the
 medians differ by more than 3 % and more than 15 ms (`slower` / `faster`), else `not resolved`; with fewer than 5
 rounds `too few rounds`. CPU, peak memory and output size are reported, not judged. Two runs of one revision
@@ -72,7 +72,7 @@ rounds `too few rounds`. CPU, peak memory and output size are reported, not judg
 Reusing an H5 sidecar when only the configuration of a dataset changed (`perf/builder-load-export`) is not here:
 `createShinyApp()` takes a finished CRB and copies its sidecar, it never writes the matrix. The reuse is in the
 Builder's export, and is measured, with the check that the reused file holds the right matrix, by
-[`../builder_performance`](../builder_performance) (`build_h5`, `rebuild_s`; `standard/checks.R`).
+[`../builder_performance`](../builder_performance) (`build_h5`, `rebuild_s`; `scripts/checks.R`).
 
 ## 7. Not measured yet
 
