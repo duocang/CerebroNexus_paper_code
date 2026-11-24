@@ -1,6 +1,7 @@
 """Viewer speed: how long the main things take in one or more revisions of CerebroNexus.
 
-    python topics/viewer_performance/perf.py --data ../data/large-examples --versions master HEAD
+    python topics/viewer_performance/perf.py --data ../data/large-examples                      # the pin
+    python topics/viewer_performance/perf.py --data ../data/large-examples --versions master HEAD   # a comparison
 
 Every round starts a Viewer of each version (taking turns, so each meets the same state of the machine), opens a
 fresh Chrome page on it and times the scenarios below. The first round of each version is a warm-up and is not
@@ -13,7 +14,7 @@ Needs: Python with `playwright`, Chrome, R with `pkgload` and the packages of Ce
 checkout (--cerebro-repo, default ../CerebroNexus) and the prepared datasets (see README.md). Close other work
 first: a busy machine moves every number.
 """
-import argparse, json, os, shutil, socket, statistics, subprocess, sys, tarfile, tempfile, time
+import argparse, json, os, re, shutil, socket, statistics, subprocess, sys, tarfile, tempfile, time
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 # dataset -> (file below --data, scenarios it takes part in)
@@ -174,10 +175,19 @@ def measure(browser, viewer, scenarios):
     return out
 
 
+def pin_commit():
+    """The commit in topics/cerebronexus.pin, the default revision of every topic."""
+    pin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cerebronexus.pin")
+    for line in open(pin):
+        if line.startswith("commit="):
+            return line.split("=", 1)[1].strip()
+    sys.exit("no commit= in " + pin)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=os.environ.get("PERF_DATA"), help="folder with 1m/, cosmx/, allen/, eae/ (PERF_DATA)")
-    ap.add_argument("--versions", nargs="+", default=["master", "HEAD"], help="git revisions to measure (default: master HEAD)")
+    ap.add_argument("--versions", nargs="+", default=None, help="git revisions to measure (default: the commit in ../cerebronexus.pin); to compare, name each, e.g. master HEAD")
     ap.add_argument("--cerebro-repo", default=os.path.join(os.path.dirname(__file__), "..", "..", "..", "CerebroNexus"))
     ap.add_argument("--datasets", default="allen,cosmx,1m", help="comma list of: " + ", ".join(DATASETS))
     ap.add_argument("--rounds", type=int, default=3)
@@ -195,9 +205,11 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     repo = os.path.abspath(args.cerebro_repo)
     versions = []   # (label, sha, source folder); a version named twice gets a number
+    args.versions = args.versions or [pin_commit()]
     for ref in args.versions:
         sha, src = source_of(repo, ref, args.work)
-        label = ref if args.versions.count(ref) == 1 else "%s#%d" % (ref, sum(1 for v in versions if v[0].split("#")[0] == ref) + 1)
+        label = ref[:9] if re.fullmatch("[0-9a-f]{40}", ref) else ref
+        label = label if args.versions.count(ref) == 1 else "%s#%d" % (ref, sum(1 for v in versions if v[0].split("#")[0] == ref) + 1)
         versions.append((label, sha, src))
         print("%s = %s" % (label, sha[:9]), flush=True)
 

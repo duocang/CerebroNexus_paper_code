@@ -24,7 +24,7 @@ src="$work/src-${commit:0:12}"
 lib="$work/lib-${commit:0:12}"
 tcell="$CEREBRO_LARGE_CACHE/tcell"
 prepared="$tcell/cerebro-v1"
-mkdir -p "$work" "$here/data"
+mkdir -p "$work" "$here/results"
 is() { [ "$step" = "$1" ] || { [ "$step" = all ] && [ "$1" != build ]; }; }
 
 # A source snapshot of the locked commit (git archive, no checkout switching).
@@ -64,13 +64,13 @@ if is select; then
   # download).
   (cd "$tcell/source" && for f in data.*.tar.gz; do
     printf '%s\t%s\t%s\n' "$f" "$(stat -c %s "$f")" "$(md5sum "$f" | cut -d' ' -f1)"
-  done) >"$here/data/source-files.tsv"
+  done) >"$here/results/source-files.tsv"
   raw="$work/raw"
   mkdir -p "$raw"
   tar -xzf "$tcell/source/data.metaInfo.tar.gz" -C "$raw" \
     data/metaInfo/panC.freq.all.meta.tb.rds data/metaInfo/CD8_Tex.dpt_pseudotime.txt.gz
   tar -xzf "$tcell/source/data.tcr.tar.gz" -C "$raw" data/tcr/byCell/tcr.zhangLab.comb.flt.rds
-  Rscript "$here/scripts/select_clones.R" "$raw/data" "$here/data"
+  Rscript "$here/scripts/select_clones.R" "$raw/data" "$here/results"
 fi
 
 if is capture; then
@@ -84,11 +84,11 @@ if is capture; then
     sleep 2
   done
   url="$(grep -oE 'http://127\.0\.0\.1:[0-9]+' "$log" | tail -n 1)"
-  Rscript "$here/scripts/capture_viewer.R" "$url" "$here/captures" "$here/data"
+  Rscript "$here/scripts/capture_viewer.R" "$url" "$here/results/captures" "$here/results"
 fi
 
 if is figures; then
-  Rscript "$here/scripts/prepare_inputs.R" "$prepared" "$here/data" "$work/inputs"
+  Rscript "$here/scripts/prepare_inputs.R" "$prepared" "$here/results" "$work/inputs"
   # Arial only, from ARIAL_DIR or a standard location (as
   # topics/expression_backends/scripts/render-figures.sh does).
   font_src=""
@@ -110,7 +110,7 @@ if is figures; then
 </fontconfig>
 CONF
   export FONTCONFIG_FILE="$fonts/fonts.conf"
-  Rscript "$here/scripts/figures.R" "$work/inputs" "$here/data" "$here/captures" "$here/figures"
+  Rscript "$here/scripts/figures.R" "$work/inputs" "$here/results" "$here/results/captures" "$here/figures"
   # The rule check needs poppler (pdfinfo, pdffonts).
   if command -v pdffonts >/dev/null; then
     Rscript "$here/../interface_figures/scripts/check_figures.R" "$here/figures"

@@ -125,7 +125,7 @@ if [ "$step" = all ] || [ "$step" = capture ]; then
   Rscript "$src/run-demo.R" --data=1m,ren --prepare-only
 fi
 
-# The saved selections and every count (data/checks.json).
+# The saved selections and every count (results/checks.json).
 Rscript "$here/scripts/prepare_inputs.R" "$CEREBRO_LARGE_CACHE" "$work/inputs"
 
 if [ "$step" = all ] || [ "$step" = capture ]; then
@@ -133,11 +133,11 @@ if [ "$step" = all ] || [ "$step" = capture ]; then
   serve "$work/viewer.log" Rscript "$src/run-demo.R" --data=1m,ren
   serve "$work/builder.log" Rscript -e \
     "library(CerebroNexus); launchCerebroBuilder(port = 18772, launch_browser = FALSE)"
-  Rscript "$here/scripts/capture_viewer.R" "$(url_of "$work/viewer.log")" "$here/captures"
-  Rscript "$here/scripts/capture_builder.R" "$(url_of "$work/builder.log")" "$here/captures"
+  Rscript "$here/scripts/capture_viewer.R" "$(url_of "$work/viewer.log")" "$here/results/captures"
+  Rscript "$here/scripts/capture_builder.R" "$(url_of "$work/builder.log")" "$here/results/captures"
 fi
 
 if [ "$step" = all ] || [ "$step" = figures ]; then
-  Rscript "$here/scripts/figures.R" "$work/inputs" "$here/captures" "$here/figures"
+  Rscript "$here/scripts/figures.R" "$work/inputs" "$here/results/captures" "$here/figures"
   Rscript "$here/scripts/check_figures.R" "$here/figures"
 fi

@@ -1,6 +1,6 @@
 # Make the saved selections the captures open, read the plotted values for the
 # redrawn panels from the same data the Viewer shows, and record every count the
-# figures and the manuscript quote in data/checks.json.
+# figures and the manuscript quote in results/checks.json.
 #
 #   Rscript scripts/prepare_inputs.R <large-cache> <out-dir>
 #
@@ -12,7 +12,7 @@
 # source tree.
 #
 # No count is typed here. The selections are made by the rules below from the
-# data as it is; the counts are computed, written to data/checks.json and read
+# data as it is; the counts are computed, written to results/checks.json and read
 # back by capture_viewer.R (what the page must show) and figures.R (the
 # captions and the checks of the captures). The script stops only if the data
 # contradict themselves (duplicate cells, a selection outside the data, an
@@ -33,7 +33,7 @@ topic <- normalizePath(file.path(
   )),
   ".."
 ))
-selections <- file.path(topic, "data", "selections")
+selections <- file.path(topic, "results", "selections")
 dir.create(selections, recursive = TRUE, showWarnings = FALSE)
 
 suppressPackageStartupMessages(library(CerebroNexus))
@@ -258,7 +258,7 @@ checks <- list(
       RULE_XENIUM_BOX[["xmax"]],
       RULE_XENIUM_BOX[["ymin"]]
     ),
-    ren = "the saved selection data/selections/ren-linked-local.json, kept and checked against the Ren data"
+    ren = "the saved selection results/selections/ren-linked-local.json, kept and checked against the Ren data"
   )
 )
 
@@ -580,9 +580,9 @@ rm(x)
 
 jsonlite::write_json(
   checks,
-  file.path(topic, "data", "checks.json"),
+  file.path(topic, "results", "checks.json"),
   auto_unbox = TRUE,
   pretty = TRUE,
   digits = NA
 )
-message("Counts written to data/checks.json")
+message("Counts written to results/checks.json")

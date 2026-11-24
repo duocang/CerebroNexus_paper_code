@@ -16,12 +16,12 @@ targets_tcell_clone_tracking <- if (
     ),
     tar_target(
       tcell_tables,
-      Sys.glob("topics/tcell_clone_tracking/data/*.csv"),
+      Sys.glob("topics/tcell_clone_tracking/results/*.csv"),
       format = "file"
     ),
     tar_target(
       tcell_captures,
-      Sys.glob("topics/tcell_clone_tracking/captures/tcell-linked-primary.*"),
+      Sys.glob("topics/tcell_clone_tracking/results/captures/tcell-linked-primary.*"),
       format = "file"
     ),
     tar_target(
@@ -32,8 +32,8 @@ targets_tcell_clone_tracking <- if (
         tcell_captures
         draw_tcell_figure(
           dirname(tcell_plot_inputs),
-          "topics/tcell_clone_tracking/data",
-          "topics/tcell_clone_tracking/captures",
+          "topics/tcell_clone_tracking/results",
+          "topics/tcell_clone_tracking/results/captures",
           "topics/tcell_clone_tracking/figures"
         )
       },

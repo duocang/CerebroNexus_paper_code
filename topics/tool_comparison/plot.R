@@ -7,7 +7,7 @@
 #   figures/fig-tool-capability.pdf  what each viewer does with the data it is given and how well its selections can be
 #                                    taken out of it (features/*.csv, measured once, not by bench.py)
 #
-#   Rscript plot.R [RUN_DIR] [--out DIR] [--only capability|timing]      without RUN_DIR the newest run in runs/ is drawn
+#   Rscript plot.R [RUN_DIR] [--out DIR] [--only capability|timing]      without RUN_DIR the newest run in results/ is drawn
 options(warn = 1)
 suppressPackageStartupMessages({
   library(ggplot2)
@@ -36,10 +36,10 @@ pos <- setdiff(
 run <- if (length(pos)) {
   pos[[1L]]
 } else {
-  runs <- list.dirs(file.path(here, "runs"), recursive = FALSE)
+  runs <- list.dirs(file.path(here, "results"), recursive = FALSE)
   runs <- runs[file.exists(file.path(runs, "starts.tsv")) & !grepl("/_", runs)]
   if (!length(runs)) {
-    stop("no run in runs/")
+    stop("no run in results/")
   }
   sort(runs)[[length(runs)]]
 }

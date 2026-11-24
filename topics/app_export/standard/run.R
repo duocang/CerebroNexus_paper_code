@@ -141,7 +141,7 @@ run_id <- sprintf(
   substr(sha, 1L, 7L),
   if (partial) "_partial" else ""
 )
-run_dir <- file.path(topic, "runs", run_id)
+run_dir <- file.path(topic, "results", run_id)
 dir.create(run_dir, recursive = TRUE)
 work <- file.path(run_dir, "work")
 dir.create(work)

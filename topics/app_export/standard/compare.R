@@ -10,7 +10,7 @@ here <- normalizePath(
 a <- commandArgs(TRUE)
 read_run <- function(x) {
   utils::read.delim(
-    file.path(dirname(here), "runs", x, "scenarios.tsv"),
+    file.path(dirname(here), "results", x, "scenarios.tsv"),
     stringsAsFactors = FALSE
   )
 }

@@ -192,7 +192,7 @@ for (rv in names(revs)) {
     ""
   }
   r$run_id <- run_dir_name(r$version, r$sha, t_start, partial, tag)
-  r$run_dir <- file.path(topic, "runs", r$run_id)
+  r$run_dir <- file.path(topic, "results", r$run_id)
   dir.create(file.path(r$run_dir, "logs"), recursive = TRUE)
   r$work <- file.path(r$run_dir, "work")
   r$raw <- list()

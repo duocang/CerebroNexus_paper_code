@@ -2,7 +2,7 @@
 
     python bench.py [--tiers 5000,...,1300000] [--tools a,b] [--reps 3] [--genes 20] [--candidate REF] [--resume RUN_DIR]
 
-CerebroNexus is installed from the checkout next to this repository (HEAD, or --candidate); its commit goes into the run's manifest.
+CerebroNexus is installed from the checkout next to this repository: the commit in ../cerebronexus.pin, or --candidate REF; its commit goes into the run's manifest.
 """
 import argparse, csv, datetime, os, platform, statistics, subprocess, sys, time, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -212,13 +212,13 @@ def main():
     ap.add_argument("--tools", default=",".join(TOOLS))
     ap.add_argument("--reps", type=int, default=3, help="pairs of starts per tool and tier")
     ap.add_argument("--genes", type=int, default=20, help="genes in the sweep (0: none)")
-    ap.add_argument("--candidate", default="HEAD", help="CerebroNexus revision (default: HEAD of the checkout)")
+    ap.add_argument("--candidate", default=None, help="CerebroNexus revision (default: the commit in ../cerebronexus.pin)")
     ap.add_argument("--cerebro-repo", default=os.path.normpath(os.path.join(HERE, "..", "..", "..", "CerebroNexus")))
     ap.add_argument("--resume", default=None, help="continue this run folder: finished tiers and tools are skipped")
     a = ap.parse_args()
-    cnx = lib.install_cerebronexus(a.cerebro_repo, a.candidate)
+    cnx = lib.install_cerebronexus(a.cerebro_repo, a.candidate or lib.pin_commit())
     started = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
-    run = os.path.abspath(a.resume) if a.resume else os.path.join(HERE, "runs", f"{datetime.datetime.now():%Y%m%d-%H%M%S}_{cnx['sha'][:7]}")
+    run = os.path.abspath(a.resume) if a.resume else os.path.join(HERE, "results", f"{datetime.datetime.now():%Y%m%d-%H%M%S}_{cnx['sha'][:7]}")
     for d in ("logs", "screens", "cache", "art"):
         os.makedirs(os.path.join(run, d), exist_ok=True)
     env = lambda cache: lib.r_env(cnx["lib"], cache)

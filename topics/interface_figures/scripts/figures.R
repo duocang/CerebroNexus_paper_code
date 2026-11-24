@@ -433,7 +433,7 @@ status_row <- function(name) {
   c(x0, anchor$y - 12, x1 - x0, anchor$h + 24)
 }
 
-checks_file <- file.path(dirname(captures), "data", "checks.json")
+checks_file <- file.path(dirname(captures), "checks.json")
 checks <- jsonlite::read_json(checks_file)
 count <- function(n) format(n, big.mark = ",", scientific = FALSE)
 
@@ -1126,7 +1126,7 @@ agree <- c(
 print(agree)
 if (!all(agree)) {
   stop(
-    "A captured page disagrees with data/checks.json: ",
+    "A captured page disagrees with results/checks.json: ",
     paste(names(agree)[!agree], collapse = ", "),
     call. = FALSE
   )
