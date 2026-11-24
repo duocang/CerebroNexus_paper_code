@@ -1,5 +1,5 @@
 """The 1.3 M tier: all cells of the E18 download, log-normalised, written as data/inputs/e18_1300000.h5ad. Not timed.
-Run with env/py from topics/tool_comparison:  env/py/Scripts/python.exe setup/prep_inputs_full.py
+Run with env/py from topics/tool_comparison:  env/py/Scripts/python.exe scripts/setup/prep_inputs_full.py
 
 Same recipe as prep_inputs.py (the 10k / 100k / 500k tiers), with two differences that the size forces:
   * the 2,000 highly variable genes are the ones of the first 500,000 cells (seurat flavour), so the 1.3 M tier

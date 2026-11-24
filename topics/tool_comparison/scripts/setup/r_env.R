@@ -2,7 +2,7 @@
 # as Windows binaries. CerebroNexus itself is not installed here: bench.py installs the commit under test into
 # data/cnx/lib/<sha> and puts it in front of this library. ShinyCell is the tarball env/src/ShinyCell-*.tar.gz.
 # Usage (from the tool_comparison folder, after one bench.py run or with a CerebroNexus checkout in data/cnx/src):
-#   Rscript setup/r_env.R
+#   Rscript scripts/setup/r_env.R
 lib <- normalizePath("env/rlib", winslash = "/", mustWork = TRUE)
 .libPaths(lib)
 options(

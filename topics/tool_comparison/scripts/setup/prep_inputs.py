@@ -2,7 +2,7 @@
 object; tiers 10k / 100k / 500k written as data/inputs/e18_<N>.h5ad. Not timed. Run with env/py."""
 import os, sys, time, json, h5py, numpy as np, pandas as pd, scipy.sparse as sp, anndata as ad, scanpy as sc
 from sklearn.cluster import MiniBatchKMeans
-HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); os.chdir(HERE)
+HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(HERE)
 T0 = time.time()
 def log(*a): print(f"[{time.time()-T0:8.0f}s]", *a, flush=True)
 N = 500_000
@@ -47,5 +47,5 @@ for n in (10_000, 100_000, 500_000):
     t = tier(n); t.write_h5ad(f"data/inputs/e18_{n}.h5ad"); log("wrote tier", n, os.path.getsize(f"data/inputs/e18_{n}.h5ad"))
 json.dump({"n_cells": N, "nnz_500k": nnz, "default_genes": top2, "cluster_sizes_500k": a.obs["cluster"].value_counts().sort_index().to_dict(),
            "umap_range": [float(a.obsm["X_umap"].min()), float(a.obsm["X_umap"].max())]},
-          open("results/task3_inputs_manifest.json", "w"), indent=1)
+          open(os.path.join(os.makedirs("results", exist_ok=True) or "results", "task3_inputs_manifest.json"), "w"), indent=1)
 log("all done")

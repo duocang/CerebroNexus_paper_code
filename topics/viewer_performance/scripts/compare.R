@@ -22,7 +22,18 @@ run <- args[[1L]]
 opt <- parse_cli(args[-1L])
 raw <- read_tsv(file.path(run, "raw.tsv"))
 raw <- raw[raw$status == "ok", , drop = FALSE]
-labels <- unique(raw$revision)
+m <- read_tsv(file.path(run, "manifest.tsv"))
+m <- stats::setNames(m$value, m$key)
+# The revisions in the order they were named (the first is the baseline), not in the order of the rows.
+named <- if ("revisions" %in% names(m)) {
+  sub("=.*$", "", strsplit(m[["revisions"]], ",", fixed = TRUE)[[1L]])
+} else {
+  character()
+}
+labels <- c(
+  intersect(named, unique(raw$revision)),
+  setdiff(unique(raw$revision), named)
+)
 base <- if (is.null(opt$baseline)) labels[[1L]] else opt$baseline
 if (!base %in% labels) {
   stop("no revision called ", base, " in ", run, call. = FALSE)
@@ -71,8 +82,6 @@ if (length(rows)) {
     ""
   )
 }
-m <- read_tsv(file.path(run, "manifest.tsv"))
-m <- stats::setNames(m$value, m$key)
 problems <- character()
 if (!is.na(m["failed_sessions"]) && as.integer(m["failed_sessions"]) > 0L) {
   problems <- c(problems, sprintf("%s sessions failed", m["failed_sessions"]))
@@ -83,6 +92,12 @@ if (
   problems <- c(
     problems,
     sprintf("%s sessions started on a busy machine", m["host_busy_sessions"])
+  )
+}
+if (!is.na(m["idle_gate"]) && m[["idle_gate"]] == "unavailable") {
+  problems <- c(
+    problems,
+    "the idle gate was not available (psutil missing): the machine was not checked for being quiet"
   )
 }
 if (!is.na(m["rounds"]) && as.integer(m["rounds"]) < 5L) {

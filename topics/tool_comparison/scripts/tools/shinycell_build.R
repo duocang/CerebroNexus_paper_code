@@ -6,7 +6,7 @@ suppressMessages({
   library(ShinyCell)
   library(Matrix)
 })
-source("tools/common.R")
+source("scripts/tools/common.R")
 t0 <- tick()
 route <- if (length(a) >= 3) a[3] else "sce"
 work <- length(a) >= 4 && a[4] == "1"

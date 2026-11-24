@@ -50,3 +50,27 @@ test_that("compare_long compares every key and ignores missing values", {
   same <- compare_long(a, a, by = "dataset")
   expect_true(all(same$change == "not resolved"))
 })
+
+test_that("the idle gate runs with its defaults and reports the machine", {
+  g <- wait_host_idle(max_s = 2)
+  expect_named(g, c("waited_s", "cpu_pct", "idle"))
+  expect_gt(quiet_need_s, 0)
+})
+
+test_that("machine_facts gives a number for the memory", {
+  m <- machine_facts()
+  expect_true(is.numeric(m$mem_total_mib) || is.character(m$mem_total_mib))
+  expect_false(is.na(suppressWarnings(as.numeric(m$mem_total_mib))))
+})
+
+test_that("a message with line breaks stays in one cell, and a quote survives read_tsv", {
+  expect_identical(one_line("a\nb\r\nc\td"), "a b c d")
+  f <- tempfile(fileext = ".tsv")
+  writeLines(
+    c("round\terror", paste0("1\t", one_line("bad \"x\"\nsecond line"))),
+    f
+  )
+  d <- read_tsv(f)
+  expect_equal(nrow(d), 1L)
+  expect_identical(d$error, "bad \"x\" second line")
+})

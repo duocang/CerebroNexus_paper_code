@@ -1,6 +1,6 @@
 """Viewer speed: how long the main things take in one or more revisions of CerebroNexus.
 
-    python topics/viewer_performance/perf.py --data ../data/large-examples                      # the pin
+    python topics/viewer_performance/scripts/perf.py --data ../data/large-examples                      # the pin
     python topics/viewer_performance/perf.py --data ../data/large-examples --versions master HEAD   # a comparison
 
 Every round starts a Viewer of each version (taking turns, so each meets the same state of the machine), opens a
@@ -119,8 +119,9 @@ def wait(page, viewer, expr, arg=None, timeout=600000):
                 raise
 
 
-def measure(browser, viewer, scenarios):
-    """The scenarios on a fresh page; a dict name -> ms (missing when it does not apply or failed)."""
+def measure(browser, viewer, scenarios, failures):
+    """The scenarios on a fresh page; a dict name -> ms (missing when it does not apply or failed; a failure adds its
+    name to `failures`)."""
     out = {}
     page = browser.new_page(viewport={"width": 1600, "height": 1000})
     t0 = time.time()
@@ -142,6 +143,7 @@ def measure(browser, viewer, scenarios):
             wait(page, viewer, ready, timeout=120000)
             out[name] = (time.time() - t) * 1000
         except Exception as error:
+            failures.append(name)
             print("   %s failed: %s" % (name, str(error).splitlines()[0][:100]), flush=True)
 
     timed("overview", "overview", "() => document.querySelector('#shiny-tab-overview canvas[data-point-count]') !== null && Number(document.querySelector('#shiny-tab-overview canvas[data-point-count]').dataset.pointCount) > 0")
@@ -162,6 +164,7 @@ def measure(browser, viewer, scenarios):
                     break
                 page.wait_for_timeout(50)
         except Exception as error:
+            failures.append("grid")
             print("   grid failed: %s" % str(error).splitlines()[0][:100], flush=True)
     if ("enlarge" in scenarios and "grid_screen" in out
             and page.evaluate("document.querySelectorAll('#shiny-tab-spatial .cv-pane:not(.cv-hidden) .cv-focus-btn').length") > 1):
@@ -173,6 +176,7 @@ def measure(browser, viewer, scenarios):
             page.wait_for_timeout(1500)
             out["restore"] = page.evaluate(FRAMES, [restore, 2500])
         except Exception as error:
+            failures.append("enlarge")
             print("   enlarge failed: %s" % str(error).splitlines()[0][:100], flush=True)
     page.close()
     return out
@@ -201,8 +205,8 @@ def main():
     args.versions = args.versions or [pin.commit()]
     for ref in args.versions:
         sha, src = source_of(repo, ref, args.work)
-        label = ref[:9] if re.fullmatch("[0-9a-f]{40}", ref) else ref
-        label = label if args.versions.count(ref) == 1 else "%s@%d" % (ref, sum(1 for v in versions if v[0].split("@")[0] == ref) + 1)
+        short = ref[:9] if re.fullmatch("[0-9a-f]{40}", ref) else ref
+        label = short if args.versions.count(ref) == 1 else "%s@%d" % (short, sum(1 for v in versions if v[0].split("@")[0] == short) + 1)
         versions.append((label, sha, src))
         print("%s = %s" % (label, sha[:9]), flush=True)
     here = os.path.dirname(os.path.abspath(__file__))
@@ -212,6 +216,12 @@ def main():
 
     rows = []      # (dataset, version, round, measure, ms, host_cpu_pct)
     busy, failed, chrome = 0, 0, ""
+    try:
+        import psutil   # the idle gate reads the CPU load of the whole machine through it
+        idle_gate = "psutil"
+    except ImportError:
+        idle_gate = "unavailable"
+        print("warning: psutil is missing, so the machine is not checked for being idle (pip install psutil)", flush=True)
     with sync_playwright() as pw:
         for name in [d for d in args.datasets.split(",") if d]:
             crb = os.path.join(args.data, DATASETS[name][0])
@@ -222,33 +232,39 @@ def main():
                 turn = rnd % len(versions)                       # the order rotates, so none is always first
                 for label, sha, src in versions[turn:] + versions[:turn]:
                     idle, cpu = runrecord.wait_idle()    # the whole machine quiet before each session
-                    busy += idle is False
-                    viewer = Viewer(src, crb, args.work, args.rscript)
-                    browser = pw.chromium.launch(channel="chrome", headless=False, args=args.chrome_args.split())
-                    chrome = browser.version
+                    busy += (idle is False) and rnd > 0   # the warm-up round is dropped, so it is not counted
+                    viewer = browser = None
+                    got, fails = {}, []
                     try:
-                        got = measure(browser, viewer, scenarios)
+                        viewer = Viewer(src, crb, args.work, args.rscript)
+                        browser = pw.chromium.launch(channel="chrome", headless=False, args=args.chrome_args.split())
+                        chrome = browser.version
+                        got = measure(browser, viewer, scenarios, fails)
                     except Exception as error:
                         print("   %s %s round %d failed: %s" % (name, label, rnd, str(error).splitlines()[0][:120]), flush=True)
-                        got = {}
-                        failed += rnd > 0
+                        fails.append("session")
                     finally:
-                        browser.close(); viewer.stop()
+                        if browser:
+                            browser.close()
+                        if viewer:
+                            viewer.stop()
+                    failed += len(fails) if rnd > 0 else 0
                     print("%s %s %s: %s" % (name, label, "warm-up" if rnd == 0 else "round %d" % rnd,
                                             json.dumps({k: round(v) for k, v in got.items()})), flush=True)
                     if rnd:
                         rows += [(name, label, rnd, k, v, cpu) for k, v in got.items()]
 
+    order = {v[0]: i for i, v in enumerate(versions)}   # rows in the order the revisions were named
     with open(os.path.join(out, "raw.tsv"), "w", encoding="utf-8", newline="\n") as f:
         f.write("round\tscenario\trevision\tmetric\tvalue_ms\tstatus\thost_cpu_pct\n")
-        for d, v, rnd, k, ms, cpu in sorted(rows, key=lambda r: (r[2], r[0], r[1], r[3])):
+        for d, v, rnd, k, ms, cpu in sorted(rows, key=lambda r: (r[2], r[0], order[r[1]], r[3])):
             f.write("%d\t%s\t%s\t%s\t%.1f\tok\t%s\n" % (rnd, d, v, k, ms, "" if cpu is None else "%.1f" % cpu))
     data_files = ["%s=%d" % (n, os.path.getsize(os.path.join(args.data, DATASETS[n][0]))) for n in args.datasets.split(",") if n and os.path.exists(os.path.join(args.data, DATASETS[n][0]))]
     runrecord.write_manifest(os.path.join(out, "manifest.tsv"), dict(
         run_id=os.path.basename(out), contract="viewer-perf-v1", platform=sys.platform, started=started,
         revisions=["%s=%s" % (v[0], v[1]) for v in versions], rounds=args.rounds, warmup_rounds=1,
         datasets=args.datasets, dataset_bytes=data_files, chrome=chrome, chrome_args=args.chrome_args,
-        failed_sessions=failed, host_busy_sessions=busy, host_idle_pct=15,
+        failed_sessions=failed, host_busy_sessions=busy, host_idle_pct=15, idle_gate=idle_gate,
         harness_commit=runrecord.harness_commit(topic), **runrecord.machine()))
     print("\nrun record written to %s" % out)
     compare = os.path.join(here, "compare.R")

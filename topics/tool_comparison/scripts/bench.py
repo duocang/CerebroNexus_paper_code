@@ -200,7 +200,7 @@ def manifest(run, cnx, started, args):
     old = dict(l.split(chr(9), 1) for l in open(p, encoding="utf-8").read().splitlines()[1:] if chr(9) in l) if os.path.exists(p) else {}
     m = dict(run=os.path.basename(run), cerebronexus_commit=cnx["sha"], cerebronexus_version=cnx["version"], started=old.get("started", started),
              ended=datetime.datetime.now().astimezone().isoformat(timespec="seconds"), host=platform.node(), os=platform.platform(), cpu=platform.processor(),
-             cores=psutil.cpu_count(), ram_gb=round(psutil.virtual_memory().total / 2**30, 1), harness_commit=runrecord.harness_commit(HERE), host_idle_pct=lib.IDLE_PCT, tiers=args.tiers, tools=args.tools, reps=args.reps, genes=args.genes, **facts, **lib.versions())
+             cores=psutil.cpu_count(), ram_gb=round(psutil.virtual_memory().total / 2**30, 1), harness_commit=runrecord.harness_commit(HERE), host_idle_pct=lib.IDLE_PCT, host_busy_starts=lib.BUSY, tiers=args.tiers, tools=args.tools, reps=args.reps, genes=args.genes, **facts, **lib.versions())
     if old:   # a resumed run: keep the tools of the earlier pass, and say which commit made their rows
         m["tools"] = ",".join(dict.fromkeys(old.get("tools", "").split(",") + args.tools.split(",")))
         if old.get("cerebronexus_commit") != cnx["sha"]:

@@ -180,7 +180,8 @@ session <- function(s, round) {
     )
   }
   unlink(out, recursive = TRUE)
-  failed <- !is.null(r$first_error) && !is.na(r$first_error)
+  has <- function(e) !is.null(e) && length(e) == 1L && !is.na(e)
+  failed <- has(r$first_error) || has(r$repeat_error) # a failed repeat export is not a good round
   data.frame(
     scenario = s$scenario,
     round = round,
@@ -192,7 +193,17 @@ session <- function(s, round) {
     out_files = r$out_files,
     out_mib = r$out_bytes / 2^20,
     status = if (failed) "error" else "ok",
-    error = if (failed) r$first_error else ""
+    error = if (failed) {
+      one_line(
+        if (has(r$first_error)) {
+          r$first_error
+        } else {
+          paste("repeat export:", r$repeat_error)
+        }
+      )
+    } else {
+      ""
+    }
   )
 }
 message(

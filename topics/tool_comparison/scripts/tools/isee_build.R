@@ -1,6 +1,6 @@
 # Usage: isee_build.R <in.h5ad|in.rds> <outdir> [sce|seurat-rds]
 a <- commandArgs(TRUE)
-source("tools/common.R")
+source("scripts/tools/common.R")
 t0 <- tick()
 route <- if (length(a) >= 3) a[3] else "sce"
 if (route == "seurat-rds") {

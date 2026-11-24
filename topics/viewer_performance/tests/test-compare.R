@@ -10,7 +10,7 @@ topic <- if (file.exists(file.path(getwd(), "scripts", "compare.R"))) {
   normalizePath(file.path(getwd(), "topics", "viewer_performance"))
 }
 
-fake_run <- function(rounds = 5L) {
+fake_run <- function(rounds = 5L, revisions = "X@1=a,X@2=a,Y=b") {
   d <- tempfile("vp-run-")
   dir.create(d)
   raw <- expand.grid(
@@ -39,6 +39,7 @@ fake_run <- function(rounds = 5L) {
     c(
       "key\tvalue",
       paste0("rounds\t", rounds),
+      paste0("revisions\t", revisions),
       "failed_sessions\t0",
       "host_busy_sessions\t0"
     ),
@@ -73,4 +74,10 @@ test_that("--baseline picks the baseline, and 3 rounds cannot decide", {
   out3 <- run_compare(fake_run(3L))
   expect_true(any(grepl("too few rounds", out3, fixed = TRUE)))
   expect_true(any(grepl("only 3 rounds", out3, fixed = TRUE)))
+})
+
+test_that("the baseline is the first revision named, not the first in the alphabet", {
+  out <- run_compare(fake_run(revisions = "Y=b,X@1=a,X@2=a"))
+  expect_true(any(grepl("Baseline: Y", out, fixed = TRUE)))
+  expect_true(any(grepl("| X@1 |", out, fixed = TRUE)))
 })

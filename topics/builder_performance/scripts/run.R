@@ -258,7 +258,7 @@ session <- function(row) {
     position = row$position,
     wall_s = wall,
     status = if (failed) "error" else "ok",
-    error = if (failed) v$error else "",
+    error = if (failed) one_line(v$error) else "",
     stringsAsFactors = FALSE
   )
   for (m in metric_cols) {
@@ -379,7 +379,7 @@ paper_sha <- if (length(paper_sha)) {
     if (
       length(sh(
         "git",
-        c("-C", paper_repo, "status", "--porcelain", "--", topic)
+        c("-C", topic, "status", "--porcelain", "--", ".", ":(exclude)results")
       ))
     ) {
       "-dirty"

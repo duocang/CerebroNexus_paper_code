@@ -23,7 +23,7 @@ def harness_commit(topic_dir):
     sha = git("rev-parse", "HEAD")
     if not sha:
         return ""
-    return sha + ("-dirty" if git("status", "--porcelain", "--", ".") else "")
+    return sha + ("-dirty" if git("status", "--porcelain", "--", ".", ":(exclude)results") else "")
 
 
 def wait_idle(below=15.0, limit=60.0, need=3):

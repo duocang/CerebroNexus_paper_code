@@ -7,6 +7,7 @@ import io, os, re, socket, subprocess, sys, tempfile, threading, time
 import numpy as np
 import psutil
 import requests
+import runrecord   # the idle gate shared by the measurement topics (the caller has put _shared on sys.path)
 from PIL import Image
 
 SCRIPTS = os.path.dirname(os.path.abspath(__file__))
@@ -189,11 +190,16 @@ def wait_port_free(port, tries=50):
 IDLE_PCT = 15.0   # the machine counts as quiet below this share of CPU (STANDARDS.md section 4)
 
 
+BUSY = 0   # starts that went ahead on a busy machine, for the manifest
+
+
 def wait_idle(limit=30, below=IDLE_PCT):
-    """Wait until the whole machine is below `below` % CPU over 2 s (at most `limit` s). Returns the last reading."""
-    t0 = time.perf_counter(); cpu = psutil.cpu_percent(interval=2.0)
-    while cpu >= below and time.perf_counter() - t0 < limit:
-        cpu = psutil.cpu_percent(interval=2.0)
+    """Wait until the whole machine has been below `below` % CPU for 3 seconds in a row (at most `limit` s). Returns the
+    last reading; a start that goes ahead on a busy machine is counted in BUSY."""
+    global BUSY
+    idle, cpu = runrecord.wait_idle(below=below, limit=limit)
+    if idle is False:
+        BUSY += 1
     return cpu
 
 

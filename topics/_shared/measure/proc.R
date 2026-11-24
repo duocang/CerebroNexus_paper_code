@@ -128,7 +128,7 @@ machine_facts <- function() {
     mem_total_mib = round(
       as.numeric(sub(
         "[^0-9]*([0-9]+).*",
-        "\1",
+        "\\1",
         rd("/proc/meminfo", "^MemTotal")
       )) /
         1024

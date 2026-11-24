@@ -7,6 +7,8 @@
 # is counted as started on a busy host. A run whose CPU canary (proc.R) moved by more than canary_limit
 # between any two of its readings says so.
 host_idle_pct <- 15
+# ... and stay below it for this many one-second readings in a row.
+quiet_need_s <- 3
 
 host_idle_max_s <- 600
 
@@ -21,7 +23,12 @@ med <- function(x) {
 # coverage.tsv gives every page exactly one dataset: a large fixture, or a demo CRB that ships with
 # CerebroNexus (inst/extdata/examples) for the pages no large dataset has. A page is never measured twice.
 read_tsv <- function(path) {
-  utils::read.delim(path, stringsAsFactors = FALSE, comment.char = "#")
+  utils::read.delim(
+    path,
+    stringsAsFactors = FALSE,
+    comment.char = "#",
+    quote = ""
+  )
 }
 
 # Version field of a package's DESCRIPTION file.
@@ -150,6 +157,11 @@ compare_long <- function(
   out <- do.call(rbind, rows)
   rownames(out) <- NULL
   out
+}
+
+# A message or error text for one cell of a tab-separated table: one line, no tabs.
+one_line <- function(x) {
+  gsub("[\r\n\t]+", " ", as.character(x))
 }
 
 # The run record of a measurement: one `key<TAB>value` line per entry of the list `x` (vectors are joined by commas).

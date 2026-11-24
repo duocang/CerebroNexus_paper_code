@@ -123,7 +123,7 @@ add <- function(check, ok, detail) {
 }
 guard <- function(check, expr) {
   tryCatch(expr, error = function(e) {
-    add(check, FALSE, paste("error:", conditionMessage(e)))
+    add(check, FALSE, paste("error:", one_line(conditionMessage(e))))
   })
 }
 
