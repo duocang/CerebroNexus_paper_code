@@ -12,12 +12,11 @@
 # imports; Chrome or Chromium; poppler (pdfinfo, pdffonts, pdfimages); git; Arial (a
 # Windows font folder is used if the system has none).
 #
-# CerebroNexus is taken from the commit in cerebronexus.lock (the commit of
-# ../cerebronexus.pin): a source snapshot is made with `git archive`, installed
+# CerebroNexus is taken from the commit in ../cerebronexus.pin: a source snapshot is made with `git archive`, installed
 # into INTERFACE_WORK, and every R step uses that installed package. The
 # snapshot comes from the local clone CEREBRONEXUS_CLONE if it has the commit
 # (default: C:/Users/wangx/Projects/CerebroNexus, /mnt/c/... in WSL), otherwise
-# from the repository URL in the lock.
+# from the repository URL in the pin.
 #
 # CEREBRO_LARGE_CACHE must name the folder run-demo.R fills with the Ren and
 # E18 demo data (about 55 GB prepared, 75 GB sources; see
@@ -40,20 +39,12 @@ export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 LANGUAGE=en
 # run-demo.R and the Viewer ask the browser package to open the page; the
 # captures drive their own Chrome.
 export R_BROWSER=true BROWSER=true
+# One CerebroNexus revision for the Viewer and the Builder: topics/cerebronexus.pin.
 # (A Windows checkout may have CRLF line ends.)
-eval "$(tr -d '\r' <"$here/cerebronexus.lock" | grep -E '^[a-z_]+=[A-Za-z0-9:/._-]+$')"
-
-# One commit serves the Viewer and the Builder.
-if [ "$viewer_commit" != "$builder_commit" ]; then
-  echo "cerebronexus.lock names two commits; the figures use the one commit of ../cerebronexus.pin." >&2
-  exit 1
-fi
-commit="$viewer_commit"
 pin="$here/../cerebronexus.pin"
-if [ -f "$pin" ] && [ "$(tr -d '\r' <"$pin" | sed -n 's/^commit=//p')" != "$commit" ]; then
-  echo "cerebronexus.lock differs from ../cerebronexus.pin; set the lock to the pinned commit." >&2
-  exit 1
-fi
+commit="$(tr -d '\r' <"$pin" | sed -n 's/^commit=//p')"
+repo="$(tr -d '\r' <"$pin" | sed -n 's/^repo=//p')"
+[ -n "$commit" ] && [ -n "$repo" ] || { echo "$pin has no commit or repo." >&2; exit 1; }
 
 # The local clone to take the commit from.
 clone="${CEREBRONEXUS_CLONE:-}"
@@ -66,7 +57,7 @@ if [ -z "$clone" ]; then
   done
 fi
 
-# A source snapshot of one locked commit (git archive, no checkout switching).
+# A source snapshot of one pinned commit (git archive, no checkout switching).
 snapshot() {
   local repo="$1" commit="$2" dir="$work/src-${2:0:12}"
   if [ ! -f "$dir/DESCRIPTION" ]; then
@@ -86,7 +77,7 @@ snapshot() {
 }
 
 mkdir -p "$work"
-src="$(snapshot "$viewer_repo" "$commit")"
+src="$(snapshot "$repo" "$commit")"
 
 # The installed package every R step loads (library(CerebroNexus)).
 lib="$work/lib-${commit:0:12}"

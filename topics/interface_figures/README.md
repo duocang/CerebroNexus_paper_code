@@ -12,7 +12,7 @@ CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh
 
 `CEREBRO_LARGE_CACHE` is the folder that `run-demo.R` of the pinned revision fills with the Ren COVID-19 and 10x E18 demo data sets (see `data-raw/large-demo/README.md` in CerebroNexus; about 55 GB of prepared files plus 75 GB of sources). `run.sh`:
 
-1. makes a source snapshot of the locked commit with `git archive` into `INTERFACE_WORK` (default `~/.cache/cerebronexus-interface`), from the local clone `CEREBRONEXUS_CLONE` (default `C:/Users/wangx/Projects/CerebroNexus`, `/mnt/c/...` in WSL) if it has the commit, otherwise from the URL in `cerebronexus.lock`, and installs it into a library there; every R step then uses `library(CerebroNexus)` of that installation (no source-tree paths);
+1. makes a source snapshot of the pinned commit with `git archive` into `INTERFACE_WORK` (default `~/.cache/cerebronexus-interface`), from the local clone `CEREBRONEXUS_CLONE` (default `C:/Users/wangx/Projects/CerebroNexus`, `/mnt/c/...` in WSL) if it has the commit, otherwise from the `repo` URL in `../cerebronexus.pin`, and installs it into a library there; every R step then uses `library(CerebroNexus)` of that installation (no source-tree paths);
 2. runs `run-demo.R --data=1m,ren --prepare-only`, which builds what is missing or out of date (the E18 data set is rebuilt when the recipe version changes) and downloads nothing that is complete;
 3. runs `scripts/prepare_inputs.R` (selections, counts, plot inputs), starts the Viewer (`run-demo.R --data=1m,ren`, with `R_BROWSER=true` because the launcher always opens a browser) and the Builder (`launchCerebroBuilder()`), captures, draws the figures and runs the checks.
 
@@ -20,7 +20,7 @@ It needs R with `chromote`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot
 
 ## Software
 
-The one revision every topic uses is in `../cerebronexus.pin`; `cerebronexus.lock` repeats its commit for the Viewer and the Builder (`tests/test-pin.R` checks both, and `run.sh` refuses a lock that differs from the pin). Current pin: branch `integration/8.3.0`, commit `e927cbf180fb1a50cf783245ab580e83a1334764`, version 8.3.0. The Viewer and Builder captures both show version 8.3.0, and one commit serves both. The commit exists only in the local clone until the branch is pushed, hence `CEREBRONEXUS_CLONE`. Figures were re-captured and redrawn from it on 2026-11-13.
+The revision is the one in `../cerebronexus.pin` (this topic keeps no copy of it): the Viewer and the Builder are captured from that one commit, and `run.sh` takes the commit and the repo URL from the pin. To move the figures to a newer CerebroNexus, change the pin and run `run.sh` again. The commit must be in the local clone `CEREBRONEXUS_CLONE` or fetchable from the pin's `repo`.
 
 ## Captures
 

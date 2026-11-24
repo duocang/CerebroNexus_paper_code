@@ -1,8 +1,0 @@
-# CerebroNexus commit the interface figures are captured from: the commit in ../cerebronexus.pin, for the Viewer
-# and the Builder alike (tests/test-pin.R checks it). Change the pin, not this file.
-# viewer: the Viewer and the large demo data recipe (data-raw/large-demo, run-demo.R).
-# builder: the Builder.
-viewer_repo=https://github.com/duocang/CerebroNexus.git
-viewer_commit=d79f5d8bb743287eb9325686ce697393964596be
-builder_repo=https://github.com/duocang/CerebroNexus.git
-builder_commit=d79f5d8bb743287eb9325686ce697393964596be

@@ -6,7 +6,7 @@
 # version  the DESCRIPTION version at that commit
 # repo    where the commit can be fetched from. NOTE: a commit that is only in a local clone cannot be fetched by
 #         the topics that clone from this URL (expression_backends, interface_figures); push the branch first.
-ref=perf/edit-latency-plus-viewer-startup
-commit=d79f5d8bb743287eb9325686ce697393964596be
-version=8.1.1
+ref=v8.4.10
+commit=9f54114dfe9b8852a6248033a1670b3f2bcfa8c3
+version=8.4.10
 repo=https://github.com/duocang/CerebroNexus.git
