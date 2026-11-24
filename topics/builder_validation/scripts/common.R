@@ -17,8 +17,13 @@ Sys.setenv(LANGUAGE = "en")
 bv_root <- local({
   args <- commandArgs(trailingOnly = FALSE)
   file <- sub("^--file=", "", args[grepl("^--file=", args)])
-  dir <- normalizePath(if (length(file)) dirname(file[[1L]]) else ".", mustWork = TRUE)
-  while (!file.exists(file.path(dir, "scripts", "common.R")) && dirname(dir) != dir) {
+  dir <- normalizePath(
+    if (length(file)) dirname(file[[1L]]) else ".",
+    mustWork = TRUE
+  )
+  while (
+    !file.exists(file.path(dir, "scripts", "common.R")) && dirname(dir) != dir
+  ) {
     dir <- dirname(dir)
   }
   dir
@@ -43,8 +48,10 @@ bv_pin <- read_pin(file.path(bv_root, "..", "cerebronexus.pin"))
 bv_installed <- local({
   path <- file.path(bv_root, "env", "installed.txt")
   if (!file.exists(path)) {
-    stop("env/installed.txt is missing: run scripts/install_cerebronexus.sh (it installs the pinned commit)",
-         call. = FALSE)
+    stop(
+      "env/installed.txt is missing: run scripts/install_cerebronexus.sh (it installs the pinned commit)",
+      call. = FALSE
+    )
   }
   lines <- trimws(readLines(path, warn = FALSE))
   kv <- strsplit(lines[grepl("=", lines, fixed = TRUE)], "=", fixed = TRUE)
@@ -54,18 +61,38 @@ bv_installed <- local({
   )
 })
 bv_commit <- bv_installed[["commit"]]
-bv_version <- as.character(utils::packageVersion("CerebroNexus", lib.loc = bv_lib))
+bv_version <- as.character(utils::packageVersion(
+  "CerebroNexus",
+  lib.loc = bv_lib
+))
 ## Suffix of every result file of a run on this revision: first 9 characters of the commit.
 bv_suffix <- substr(bv_commit, 1L, 9L)
 if (!identical(bv_commit, bv_pin$commit)) {
-  stop(sprintf("env/rlib holds CerebroNexus %s, the pin (topics/cerebronexus.pin) is %s: run scripts/install_cerebronexus.sh",
-               bv_commit, bv_pin$commit), call. = FALSE)
+  stop(
+    sprintf(
+      "env/rlib holds CerebroNexus %s, the pin (topics/cerebronexus.pin) is %s: run scripts/install_cerebronexus.sh",
+      bv_commit,
+      bv_pin$commit
+    ),
+    call. = FALSE
+  )
 }
 if (!identical(bv_version, bv_pin$version)) {
-  stop(sprintf("installed CerebroNexus version %s, the pin says %s", bv_version, bv_pin$version), call. = FALSE)
+  stop(
+    sprintf(
+      "installed CerebroNexus version %s, the pin says %s",
+      bv_version,
+      bv_pin$version
+    ),
+    call. = FALSE
+  )
 }
 
-bv_builder_dir <- system.file("builder", package = "CerebroNexus", mustWork = TRUE)
+bv_builder_dir <- system.file(
+  "builder",
+  package = "CerebroNexus",
+  mustWork = TRUE
+)
 
 ## Builder runtime for the headless route, loaded the way inst/builder/app.R
 ## loads it: the `source()` calls at the top level of app.R name the files and
@@ -79,10 +106,16 @@ bv_builder_dir <- system.file("builder", package = "CerebroNexus", mustWork = TR
 bv_runtime_skip <- "^(ui/|server/|worker\\.R$|session\\.R$|loading\\.R$|diagnostics\\.R$|async\\.R$|spatial_alignment_server\\.R$)"
 
 bv_runtime_files <- function(dir = bv_builder_dir) {
-  exprs <- parse(file.path(dir, "app.R"), keep.source = FALSE, encoding = "UTF-8")
+  exprs <- parse(
+    file.path(dir, "app.R"),
+    keep.source = FALSE,
+    encoding = "UTF-8"
+  )
   files <- character()
   for (e in exprs) {
-    if (!is.call(e) || !identical(e[[1L]], as.name("source"))) next
+    if (!is.call(e) || !identical(e[[1L]], as.name("source"))) {
+      next
+    }
     target <- tryCatch(eval(e[[2L]], baseenv()), error = function(err) NULL)
     if (is.character(target) && length(target) == 1L) files <- c(files, target)
   }
@@ -99,17 +132,24 @@ bv_load_runtime <- function() {
   on.exit(setwd(old), add = TRUE)
   base::source("prerequisite.R", local = rt, encoding = "UTF-8")
   files <- bv_runtime_files()
-  hla <- tryCatch(utils::getFromNamespace(".viewerHLACore", "CerebroNexus"), error = function(e) NULL)
+  hla <- tryCatch(
+    utils::getFromNamespace(".viewerHLACore", "CerebroNexus"),
+    error = function(e) NULL
+  )
   hla_done <- FALSE
   for (file in files) {
     ## app.R takes the HLA core from the namespace right after the spatial files.
     if (!hla_done && identical(file, "manifest.R")) {
-      if (is.function(hla)) list2env(hla(), envir = rt)
+      if (is.function(hla)) {
+        list2env(hla(), envir = rt)
+      }
       hla_done <- TRUE
     }
     rt$builder_source_utf8(file, envir = rt)
   }
-  if (!hla_done && is.function(hla)) list2env(hla(), envir = rt)
+  if (!hla_done && is.function(hla)) {
+    list2env(hla(), envir = rt)
+  }
   attr(rt, "runtime_files") <- files
   attr(rt, "skipped") <- attr(files, "skipped")
   rt
@@ -130,7 +170,11 @@ bv_capture <- function(expr) {
       invokeRestart("muffleWarning")
     }
   )
-  error <- if (inherits(value, "bv_error")) conditionMessage(value[[1L]]) else NULL
+  error <- if (inherits(value, "bv_error")) {
+    conditionMessage(value[[1L]])
+  } else {
+    NULL
+  }
   list(
     value = if (is.null(error)) value else NULL,
     error = error,
@@ -164,8 +208,12 @@ bv_review_metadata_policy <- function(recommendation, groups) {
   policy <- unserialize(serialize(recommendation, NULL, version = 3L))
   for (id in names(policy$columns)) {
     record <- policy$columns[[id]]
-    if (identical(record$disposition, "blocking")) next
-    include <- isTRUE(record$retain_in_crb) || isTRUE(record$required) || id %in% groups
+    if (identical(record$disposition, "blocking")) {
+      next
+    }
+    include <- isTRUE(record$retain_in_crb) ||
+      isTRUE(record$required) ||
+      id %in% groups
     disposition <- if (include) "included" else "excluded"
     record$value <- disposition
     record$disposition <- disposition
@@ -189,7 +237,8 @@ bv_review_metadata_policy <- function(recommendation, groups) {
   policy$excluded <- ids[!retained]
   policy$blocking <- ids[dispositions == "blocking"]
   policy$value <- policy$retained
-  policy$requires_confirmation <- length(policy$attention) > 0L || length(policy$blocking) > 0L
+  policy$requires_confirmation <- length(policy$attention) > 0L ||
+    length(policy$blocking) > 0L
   policy
 }
 
@@ -218,7 +267,8 @@ bv_settings <- function(rt, inspected, label, configure = list(), work) {
     backend = list(value = "embedded")
   )
   settings <- rt$builder_default_settings(
-    lp, label,
+    lp,
+    label,
     recommendations = recommendations,
     dataset_profile = inspected$profile
   )
@@ -237,10 +287,15 @@ bv_settings <- function(rt, inspected, label, configure = list(), work) {
     )
     settings$images <- utils::modifyList(settings$images %||% list(), seeded)
   }
-  if (length(configure)) settings <- utils::modifyList(settings, configure)
+  if (length(configure)) {
+    settings <- utils::modifyList(settings, configure)
+  }
   ## Groups chosen on Configure (when the Builder offers none of its own).
   if (!is.null(configure$groups)) {
-    settings$metadata_policy <- bv_review_metadata_policy(metadata, configure$groups)
+    settings$metadata_policy <- bv_review_metadata_policy(
+      metadata,
+      configure$groups
+    )
     settings$included_groups <- configure$groups
     settings$default_group <- configure$default_group %||% configure$groups[1L]
   }
@@ -248,16 +303,28 @@ bv_settings <- function(rt, inspected, label, configure = list(), work) {
 }
 
 ## Plan stage: snapshot the object and freeze a BuildPlan.
-bv_plan <- function(rt, id, inspected, settings, input, work, release,
-                    make_app = TRUE, overwrite = FALSE) {
+bv_plan <- function(
+  rt,
+  id,
+  inspected,
+  settings,
+  input,
+  work,
+  release,
+  make_app = TRUE,
+  overwrite = FALSE
+) {
   snapshot <- rt$builder_snapshot_seurat(
     inspected$object,
     file.path(work, "snapshot"),
     available_bytes = 2^40
   )
   entry <- list(
-    id = id, source_id = id, output_id = id,
-    path = input %||% id, filename = basename(input %||% id),
+    id = id,
+    source_id = id,
+    output_id = id,
+    path = input %||% id,
+    filename = basename(input %||% id),
     source_origin = "upload",
     format = inspected$format,
     profile = inspected$legacy_profile,
@@ -272,13 +339,25 @@ bv_plan <- function(rt, id, inspected, settings, input, work, release,
     release,
     make_app = make_app,
     overwrite = overwrite,
-    app_options = if (make_app) list(launch_browser = FALSE, show_upload_ui = FALSE) else list()
+    app_options = if (make_app) {
+      list(launch_browser = FALSE, show_upload_ui = FALSE)
+    } else {
+      list()
+    }
   )
   if (!is.null(plan$error)) {
     err <- plan$error
-    stop("BuildPlan was not frozen: ", bv_one_line(
-      if (is.list(err)) unlist(err[intersect(c("message", "code"), names(err))]) %||% unlist(err) else err
-    ))
+    stop(
+      "BuildPlan was not frozen: ",
+      bv_one_line(
+        if (is.list(err)) {
+          unlist(err[intersect(c("message", "code"), names(err))]) %||%
+            unlist(err)
+        } else {
+          err
+        }
+      )
+    )
   }
   list(plan = plan, snapshot = snapshot, entry = entry)
 }
@@ -304,20 +383,45 @@ bv_publish <- function(rt, built, ...) {
 }
 
 ## Whole route for one source; returns every intermediate.
-bv_route <- function(rt, id, label, input = NULL, object = NULL, work,
-                     release, configure = list(), make_app = TRUE,
-                     overwrite = FALSE, publish = TRUE, publish_args = list()) {
+bv_route <- function(
+  rt,
+  id,
+  label,
+  input = NULL,
+  object = NULL,
+  work,
+  release,
+  configure = list(),
+  make_app = TRUE,
+  overwrite = FALSE,
+  publish = TRUE,
+  publish_args = list()
+) {
   dir.create(work, recursive = TRUE, showWarnings = FALSE)
   out <- list(stage = "profile")
   inspected <- bv_profile(rt, input, object, id)
   out$inspected <- inspected
   out$stage <- "plan"
   settings <- bv_settings(rt, inspected, label, configure, work)
-  planned <- bv_plan(rt, id, inspected, settings, input, work, release,
-                     make_app = make_app, overwrite = overwrite)
+  planned <- bv_plan(
+    rt,
+    id,
+    inspected,
+    settings,
+    input,
+    work,
+    release,
+    make_app = make_app,
+    overwrite = overwrite
+  )
   out$planned <- planned
   out$stage <- "build"
-  built <- bv_build(rt, planned, id, paste0(id, "-", format(Sys.time(), "%H%M%OS3")))
+  built <- bv_build(
+    rt,
+    planned,
+    id,
+    paste0(id, "-", format(Sys.time(), "%H%M%OS3"))
+  )
   out$built <- built
   if (publish) {
     out$stage <- "publish"
@@ -367,10 +471,13 @@ bv_compare <- function(crb_path, object, settings) {
   mism <- 0L
   checked <- character()
   for (g in groups) {
-    if (!g %in% colnames(object@meta.data) || !g %in% colnames(meta)) next
+    if (!g %in% colnames(object@meta.data) || !g %in% colnames(meta)) {
+      next
+    }
     s <- as.character(object@meta.data[cells, g])
     o <- as.character(meta[[g]])
-    mism <- mism + sum(!(s == o | (is.na(s) & is.na(o))), na.rm = TRUE) +
+    mism <- mism +
+      sum(!(s == o | (is.na(s) & is.na(o))), na.rm = TRUE) +
       sum(xor(is.na(s), is.na(o)))
     checked <- c(checked, g)
   }
@@ -392,7 +499,11 @@ bv_compare <- function(crb_path, object, settings) {
     common <- intersect(rownames(oc), rownames(sc))
     coord_diff <- max(coord_diff, abs(oc[common, ] - sc[common, ]))
   }
-  out$spatial_coord_max_abs_diff <- if (length(spatial)) coord_diff else NA_real_
+  out$spatial_coord_max_abs_diff <- if (length(spatial)) {
+    coord_diff
+  } else {
+    NA_real_
+  }
   out$spatial_coord_ids_match <- if (length(spatial)) coord_ids_ok else NA
   list(summary = out, crb = crb)
 }

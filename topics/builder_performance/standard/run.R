@@ -51,15 +51,17 @@ sh <- function(cmd, args, ...) {
 }
 git <- function(...) sh("git", c("-C", repo, ...))
 cache_root <- if (nzchar(Sys.getenv("PERF_CACHE"))) {
-  Sys.getenv("PERF_CACHE")   # the same sources and libraries as the Viewer topic
-} else file.path(
-  if (on_windows) {
-    Sys.getenv("LOCALAPPDATA")
-  } else {
-    Sys.getenv("XDG_CACHE_HOME", file.path(Sys.getenv("HOME"), ".cache"))
-  },
-  "cerebronexus-builder-perf"
-)
+  Sys.getenv("PERF_CACHE") # the same sources and libraries as the Viewer topic
+} else {
+  file.path(
+    if (on_windows) {
+      Sys.getenv("LOCALAPPDATA")
+    } else {
+      Sys.getenv("XDG_CACHE_HOME", file.path(Sys.getenv("HOME"), ".cache"))
+    },
+    "cerebronexus-builder-perf"
+  )
+}
 
 # ---- the revisions: installed from `git archive`, so that only committed code is measured -----------------
 prepare_revision <- function(ref) {

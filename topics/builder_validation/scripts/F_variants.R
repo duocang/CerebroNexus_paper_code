@@ -10,8 +10,14 @@
 ##   immune_extra  five repertoire rows for IDs that are not cells
 
 f_fixture <- function() {
-  readRDS(system.file("builder", "fixtures", "complete_viewer", "complete_viewer_data.rds",
-                      package = "CerebroNexus", mustWork = TRUE))
+  readRDS(system.file(
+    "builder",
+    "fixtures",
+    "complete_viewer",
+    "complete_viewer_data.rds",
+    package = "CerebroNexus",
+    mustWork = TRUE
+  ))
 }
 
 f_map_repertoire <- function(obj, fun) {
@@ -25,7 +31,9 @@ f_variants <- function() {
   cells <- colnames(base)
   out <- list(base = base)
 
-  out$reordered <- f_map_repertoire(base[, sample(cells)], function(t) t[sample(nrow(t)), , drop = FALSE])
+  out$reordered <- f_map_repertoire(base[, sample(cells)], function(t) {
+    t[sample(nrow(t)), , drop = FALSE]
+  })
 
   new <- cells
   new[[2L]] <- toupper(cells[[1L]])
@@ -35,14 +43,18 @@ f_variants <- function() {
     t
   })
   ## trajectories are keyed by cell ID as well
-  for (m in names(obj@misc$trajectories)) for (tr in names(obj@misc$trajectories[[m]])) {
-    rn <- rownames(obj@misc$trajectories[[m]][[tr]]$meta)
-    rownames(obj@misc$trajectories[[m]][[tr]]$meta) <- new[match(rn, cells)]
+  for (m in names(obj@misc$trajectories)) {
+    for (tr in names(obj@misc$trajectories[[m]])) {
+      rn <- rownames(obj@misc$trajectories[[m]][[tr]]$meta)
+      rownames(obj@misc$trajectories[[m]][[tr]]$meta) <- new[match(rn, cells)]
+    }
   }
   out$case_ids <- obj
 
   drop <- sample(cells, 60)
-  out$immune_part <- f_map_repertoire(base, function(t) t[!t$barcode %in% drop, , drop = FALSE])
+  out$immune_part <- f_map_repertoire(base, function(t) {
+    t[!t$barcode %in% drop, , drop = FALSE]
+  })
 
   out$immune_extra <- base
   first <- names(base@misc$immune_repertoire)[[1L]]
@@ -59,13 +71,18 @@ f_truth <- function(obj) {
   rep <- do.call(rbind, obj@misc$immune_repertoire)
   list(
     cells = cells,
-    spatial = lapply(stats::setNames(nm = SeuratObject::Images(obj)), function(s) {
-      tc <- SeuratObject::GetTissueCoordinates(obj[[s]])
-      if ("cell" %in% names(tc)) tc$cell else rownames(tc)
-    }),
+    spatial = lapply(
+      stats::setNames(nm = SeuratObject::Images(obj)),
+      function(s) {
+        tc <- SeuratObject::GetTissueCoordinates(obj[[s]])
+        if ("cell" %in% names(tc)) tc$cell else rownames(tc)
+      }
+    ),
     immune = unique(rep$barcode[rep$barcode %in% cells]),
     ## the Linked views clone space shows one receptor class at a time
-    tcr = unique(rep$barcode[rep$barcode %in% cells & grepl("(^|[._;])TR[ABGD]", rep$CTgene)]),
+    tcr = unique(rep$barcode[
+      rep$barcode %in% cells & grepl("(^|[._;])TR[ABGD]", rep$CTgene)
+    ]),
     immune_unknown = setdiff(unique(rep$barcode), cells)
   )
 }

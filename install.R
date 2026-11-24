@@ -11,7 +11,9 @@ if (!what %in% c("figures", "benchmark")) {
 }
 
 cran <- getOption("repos")[["CRAN"]]
-if (is.null(cran) || cran == "@CRAN@") cran <- "https://cloud.r-project.org"
+if (is.null(cran) || cran == "@CRAN@") {
+  cran <- "https://cloud.r-project.org"
+}
 options(repos = c(CRAN = cran))
 
 missing_pkgs <- function(pkgs) {
@@ -19,12 +21,22 @@ missing_pkgs <- function(pkgs) {
 }
 install <- function(pkgs, installer) {
   todo <- missing_pkgs(unique(pkgs))
-  if (!length(todo)) return(invisible())
+  if (!length(todo)) {
+    return(invisible())
+  }
   message("Installing: ", paste(todo, collapse = ", "))
   installer(todo)
 }
 
-figures <- c("ggplot2", "patchwork", "ragg", "scales", "svglite", "systemfonts", "targets")
+figures <- c(
+  "ggplot2",
+  "patchwork",
+  "ragg",
+  "scales",
+  "svglite",
+  "systemfonts",
+  "targets"
+)
 install(figures, function(p) install.packages(p))
 
 if (what == "benchmark") {
@@ -33,12 +45,27 @@ if (what == "benchmark") {
     desc <- file.path(src, "DESCRIPTION")
   } else {
     lock <- readLines("topics/expression_backends/cerebronexus.lock")
-    lock_value <- function(key) sub(paste0("^", key, "="), "", grep(paste0("^", key, "="), lock, value = TRUE))
-    repo <- sub("\\.git$", "", sub("^https://github.com/", "", lock_value("repo")))
+    lock_value <- function(key) {
+      sub(
+        paste0("^", key, "="),
+        "",
+        grep(paste0("^", key, "="), lock, value = TRUE)
+      )
+    }
+    repo <- sub(
+      "\\.git$",
+      "",
+      sub("^https://github.com/", "", lock_value("repo"))
+    )
     desc <- tempfile(fileext = ".dcf")
     utils::download.file(
-      sprintf("https://raw.githubusercontent.com/%s/%s/DESCRIPTION", repo, lock_value("commit")),
-      desc, quiet = TRUE
+      sprintf(
+        "https://raw.githubusercontent.com/%s/%s/DESCRIPTION",
+        repo,
+        lock_value("commit")
+      ),
+      desc,
+      quiet = TRUE
     )
   }
   if (!file.exists(desc)) {
@@ -49,8 +76,14 @@ if (what == "benchmark") {
   base <- rownames(installed.packages(priority = "base"))
   imports <- setdiff(imports[nzchar(imports)], base)
   harness <- c(
-    "DelayedArray", "HDF5Array", "rhdf5", "Seurat", "SeuratObject",
-    "callr", "testthat", "withr"
+    "DelayedArray",
+    "HDF5Array",
+    "rhdf5",
+    "Seurat",
+    "SeuratObject",
+    "callr",
+    "testthat",
+    "withr"
   )
   install("BiocManager", function(p) install.packages(p))
   install(c(imports, harness), function(p) {
@@ -62,6 +95,11 @@ if (what == "benchmark") {
   })
 }
 
-still <- missing_pkgs(c(figures, if (what == "benchmark") c(imports, harness, "BPCells")))
-if (length(still)) stop("Still missing: ", paste(still, collapse = ", "), call. = FALSE)
+still <- missing_pkgs(c(
+  figures,
+  if (what == "benchmark") c(imports, harness, "BPCells")
+))
+if (length(still)) {
+  stop("Still missing: ", paste(still, collapse = ", "), call. = FALSE)
+}
 message("All ", what, " packages are installed.")

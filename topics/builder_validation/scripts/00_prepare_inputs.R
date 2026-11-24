@@ -26,7 +26,14 @@
 ##
 ## Usage: Rscript scripts/00_prepare_inputs.R
 
-source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))), "common.R"))
+source(file.path(
+  dirname(sub(
+    "^--file=",
+    "",
+    grep("^--file=", commandArgs(FALSE), value = TRUE)
+  )),
+  "common.R"
+))
 suppressPackageStartupMessages(library(Seurat))
 
 inputs <- file.path(bv_data, "inputs")
@@ -57,17 +64,25 @@ if (!file.exists(he)) {
 
 xenium <- file.path(inputs, "xenium_brain.rds")
 xdir <- file.path(bv_data, "raw", "xenium", "brain")
-if (!file.exists(xenium) && file.exists(file.path(xdir, "cell_feature_matrix.h5"))) {
+if (
+  !file.exists(xenium) && file.exists(file.path(xdir, "cell_feature_matrix.h5"))
+) {
   ## 10x CSC matrix read with rhdf5 (Read10X_h5 needs hdf5r, not installed);
   ## Gene Expression features only, as Read10X_h5()[["Gene Expression"]].
   h5 <- file.path(xdir, "cell_feature_matrix.h5")
   m <- rhdf5::h5read(h5, "matrix", bit64conversion = "double")
   mat <- Matrix::sparseMatrix(
-    i = as.integer(m$indices) + 1L, p = as.integer(m$indptr),
-    x = as.numeric(m$data), dims = as.integer(m$shape),
+    i = as.integer(m$indices) + 1L,
+    p = as.integer(m$indptr),
+    x = as.numeric(m$data),
+    dims = as.integer(m$shape),
     dimnames = list(as.vector(m$features$name), as.vector(m$barcodes))
   )
-  mat <- mat[which(as.vector(m$features$feature_type) == "Gene Expression"), , drop = FALSE]
+  mat <- mat[
+    which(as.vector(m$features$feature_type) == "Gene Expression"),
+    ,
+    drop = FALSE
+  ]
   cells <- utils::read.csv(gzfile(file.path(xdir, "cells.csv.gz")))
   rownames(cells) <- cells$cell_id
   common <- intersect(colnames(mat), cells$cell_id)
@@ -95,7 +110,11 @@ if (!file.exists(xenium) && file.exists(file.path(xdir, "cell_feature_matrix.h5"
 dapi <- file.path(inputs, "xenium_dapi.png")
 ome <- file.path(xdir, "morphology_mip.ome.tif")
 if (!file.exists(dapi) && file.exists(ome)) {
-  um_per_px <- jsonlite::fromJSON(file.path(xdir, "experiment.xenium"))$pixel_size %||% 0.2125
+  um_per_px <- jsonlite::fromJSON(file.path(
+    xdir,
+    "experiment.xenium"
+  ))$pixel_size %||%
+    0.2125
   ## The smallest pyramid level with a long edge >= 1400 px. RBioFormats (Java) reads it when
   ## installed; otherwise scripts/xenium_mip_level.py (python3 with tifffile and imagecodecs;
   ## BV_PYTHON names the interpreter) gives the same level as raw uint16.
@@ -108,15 +127,36 @@ if (!file.exists(dapi) && file.exists(ome)) {
       cm <- RBioFormats::coreMetadata(md, series = r)
       if (max(cm$sizeX, cm$sizeY) >= 1400) level <- r
     }
-    arr <- as.array(RBioFormats::read.image(ome, resolution = level, normalize = FALSE))
-    ch <- t(if (length(dim(arr)) == 3) arr[, , 1] else arr)
+    arr <- as.array(RBioFormats::read.image(
+      ome,
+      resolution = level,
+      normalize = FALSE
+    ))
+    ch <- t(if (length(dim(arr)) == 3) arr[,, 1] else arr)
   } else {
     bin <- tempfile(fileext = ".bin")
-    meta <- jsonlite::fromJSON(system2(Sys.getenv("BV_PYTHON", "python3"),
-      c(shQuote(file.path(bv_root, "scripts", "xenium_mip_level.py")), shQuote(ome), shQuote(bin), "1400"),
-      stdout = TRUE))
-    ch <- matrix(readBin(bin, "integer", n = meta$width * meta$height, size = 2L, signed = FALSE),
-                 nrow = meta$height, ncol = meta$width, byrow = TRUE)
+    meta <- jsonlite::fromJSON(system2(
+      Sys.getenv("BV_PYTHON", "python3"),
+      c(
+        shQuote(file.path(bv_root, "scripts", "xenium_mip_level.py")),
+        shQuote(ome),
+        shQuote(bin),
+        "1400"
+      ),
+      stdout = TRUE
+    ))
+    ch <- matrix(
+      readBin(
+        bin,
+        "integer",
+        n = meta$width * meta$height,
+        size = 2L,
+        signed = FALSE
+      ),
+      nrow = meta$height,
+      ncol = meta$width,
+      byrow = TRUE
+    )
     full <- list(sizeX = meta$full_width, sizeY = meta$full_height)
     level <- meta$level
   }
@@ -124,19 +164,36 @@ if (!file.exists(dapi) && file.exists(ome)) {
   ch <- pmin(pmax((ch - qs[[1]]) / (qs[[2]] - qs[[1]] + 1e-9), 0), 1)
   png::writePNG(ch, dapi)
   jsonlite::write_json(
-    list(xmin = 0, xmax = full$sizeX * um_per_px, ymin = 0, ymax = full$sizeY * um_per_px,
-         um_per_px = um_per_px, full_px = c(full$sizeX, full$sizeY), level = level,
-         level_px = rev(dim(ch))),
-    file.path(inputs, "xenium_dapi.json"), auto_unbox = TRUE, digits = NA
+    list(
+      xmin = 0,
+      xmax = full$sizeX * um_per_px,
+      ymin = 0,
+      ymax = full$sizeY * um_per_px,
+      um_per_px = um_per_px,
+      full_px = c(full$sizeX, full$sizeY),
+      level = level,
+      level_px = rev(dim(ch))
+    ),
+    file.path(inputs, "xenium_dapi.json"),
+    auto_unbox = TRUE,
+    digits = NA
   )
 }
 
 for (f in c("pbmc_seurat.rds", "pbmc_SCE.rds")) {
-  src <- system.file("extdata", "examples", f, package = "CerebroNexus", mustWork = TRUE)
+  src <- system.file(
+    "extdata",
+    "examples",
+    f,
+    package = "CerebroNexus",
+    mustWork = TRUE
+  )
   file.copy(src, file.path(inputs, f), overwrite = TRUE)
 }
 h5ad <- file.path(bv_data, "raw", "pbmc3k.h5ad")
-if (file.exists(h5ad)) file.copy(h5ad, file.path(inputs, "pbmc3k.h5ad"), overwrite = TRUE)
+if (file.exists(h5ad)) {
+  file.copy(h5ad, file.path(inputs, "pbmc3k.h5ad"), overwrite = TRUE)
+}
 
 files <- list.files(inputs, full.names = TRUE)
 info <- data.frame(
@@ -146,4 +203,8 @@ info <- data.frame(
   row.names = NULL
 )
 print(info)
-utils::write.csv(info, file.path(bv_root, "results", paste0("inputs_", bv_suffix, ".csv")), row.names = FALSE)
+utils::write.csv(
+  info,
+  file.path(bv_root, "results", paste0("inputs_", bv_suffix, ".csv")),
+  row.names = FALSE
+)

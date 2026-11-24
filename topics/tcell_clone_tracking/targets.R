@@ -5,9 +5,15 @@
 # it this topic adds no targets.
 source("topics/tcell_clone_tracking/scripts/figures.R")
 tcell_inputs <- Sys.getenv("TCELL_INPUTS")
-targets_tcell_clone_tracking <- if (nzchar(tcell_inputs) && file.exists(file.path(tcell_inputs, "tcell.rds"))) {
+targets_tcell_clone_tracking <- if (
+  nzchar(tcell_inputs) && file.exists(file.path(tcell_inputs, "tcell.rds"))
+) {
   list(
-    tar_target(tcell_plot_inputs, file.path(tcell_inputs, "tcell.rds"), format = "file"),
+    tar_target(
+      tcell_plot_inputs,
+      file.path(tcell_inputs, "tcell.rds"),
+      format = "file"
+    ),
     tar_target(
       tcell_tables,
       Sys.glob("topics/tcell_clone_tracking/data/*.csv"),

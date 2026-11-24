@@ -14,21 +14,41 @@
 # smallest interface text in every crop.
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) < 2L) stop("Usage: capture_viewer.R <viewer-url> <out-dir> [step ...]", call. = FALSE)
+if (length(args) < 2L) {
+  stop(
+    "Usage: capture_viewer.R <viewer-url> <out-dir> [step ...]",
+    call. = FALSE
+  )
+}
 url <- args[[1]]
 out <- args[[2]]
-steps <- if (length(args) > 2L) args[-(1:2)] else c("ren", "xenium", "hla10", "hla293", "motif", "e18")
-topic <- normalizePath(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))), ".."))
+steps <- if (length(args) > 2L) {
+  args[-(1:2)]
+} else {
+  c("ren", "xenium", "hla10", "hla293", "motif", "e18")
+}
+topic <- normalizePath(file.path(
+  dirname(sub(
+    "^--file=",
+    "",
+    grep("^--file=", commandArgs(FALSE), value = TRUE)
+  )),
+  ".."
+))
 source(file.path(topic, "scripts", "capture_lib.R"))
 selections <- file.path(topic, "data", "selections")
 checks <- jsonlite::read_json(file.path(topic, "data", "checks.json"))
 
 # A regular expression for a count as the Viewer prints it, with or without the
 # thousands separator.
-count_pattern <- function(n) gsub(",", ",?", format(n, big.mark = ",", scientific = FALSE), fixed = TRUE)
+count_pattern <- function(n) {
+  gsub(",", ",?", format(n, big.mark = ",", scientific = FALSE), fixed = TRUE)
+}
 # The Linked views status row: "<n> / <all> selected" (the transient "Restored n
 # selected cells" message of the Share panel is not the state to wait for).
-selected_pattern <- function(n, total) sprintf("/%s\\s*\\/\\s*%s selected/", count_pattern(n), count_pattern(total))
+selected_pattern <- function(n, total) {
+  sprintf("/%s\\s*\\/\\s*%s selected/", count_pattern(n), count_pattern(total))
+}
 
 WIDTH <- 1024
 HEIGHT <- 720
@@ -44,7 +64,11 @@ HLA <- "HLA & TCR"
 # A fresh page with one data set loaded.
 open_dataset <- function(dataset, height = HEIGHT) {
   b <- capture_session(url, WIDTH, height)
-  wait_for(b, "document.getElementById('crb_file_selector')", what = "the data set menu")
+  wait_for(
+    b,
+    "document.getElementById('crb_file_selector')",
+    what = "the data set menu"
+  )
   wait_idle(b)
   set_input(b, "crb_file_selector", dataset)
   wait_idle(b, timeout = 900)
@@ -52,7 +76,12 @@ open_dataset <- function(dataset, height = HEIGHT) {
 }
 
 page_has <- function(b, pattern, timeout = 600) {
-  wait_for(b, sprintf("%s.test(document.body.innerText)", pattern), timeout, what = pattern)
+  wait_for(
+    b,
+    sprintf("%s.test(document.body.innerText)", pattern),
+    timeout,
+    what = pattern
+  )
 }
 
 # Open a saved Linked views configuration (selection plus view settings), the
@@ -63,19 +92,27 @@ open_linked_view <- function(b, file) {
   # Linked views loads per-cell codes only for the active colouring, and a file
   # whose colouring has no codes yet is refused, so colour by it first.
   mode <- jsonlite::read_json(file.path(selections, file))$view$colour$mode
-  if (!identical(js(b, "document.getElementById('cv-pick-color').value"), mode)) {
+  if (
+    !identical(js(b, "document.getElementById('cv-pick-color').value"), mode)
+  ) {
     set_input(b, "cv-pick-color", mode)
     wait_idle(b, 5, 600)
   }
   click(b, "#cv-config-open")
   # The download button is enabled once the linked plots have their data, so
   # the file is only opened against a fully loaded view.
-  wait_for(b, "document.getElementById('cv-config-download') && !document.getElementById('cv-config-download').disabled",
-    timeout = 600, what = "the linked views to finish loading"
+  wait_for(
+    b,
+    "document.getElementById('cv-config-download') && !document.getElementById('cv-config-download').disabled",
+    timeout = 600,
+    what = "the linked views to finish loading"
   )
   upload_file(b, "#coordviews_config_upload", file.path(selections, file))
-  wait_for(b, "document.getElementById('cv-config-status').classList.contains('is-success')",
-    timeout = 300, what = paste("opening", file)
+  wait_for(
+    b,
+    "document.getElementById('cv-config-status').classList.contains('is-success')",
+    timeout = 300,
+    what = paste("opening", file)
   )
   click(b, "#cv-config-close")
   wait_idle(b, 6, 600)
@@ -118,7 +155,9 @@ STEPS$xenium <- function() {
   set_input(b, "spatial_projection_feature_to_display", "Slc17a7")
   wait_idle(b, 6)
   capture(b, "xenium-feature", out)
-  plot_height <- function() js(b, "document.getElementById('cv-cv-a').getBoundingClientRect().height")
+  plot_height <- function() {
+    js(b, "document.getElementById('cv-cv-a').getBoundingClientRect().height")
+  }
   feature_height <- plot_height()
   set_input(b, "spatial_projection_plot_type", "Co-expression (RGB)")
   wait_idle(b, 4)
@@ -132,14 +171,30 @@ STEPS$xenium <- function() {
   # in the feature view (Figure 4b,c use one crop rectangle).
   lost <- feature_height - plot_height()
   if (lost > 0) {
-    b$Emulation$setDeviceMetricsOverride(width = WIDTH, height = HEIGHT_SPATIAL + ceiling(lost), deviceScaleFactor = 3, mobile = FALSE)
+    b$Emulation$setDeviceMetricsOverride(
+      width = WIDTH,
+      height = HEIGHT_SPATIAL + ceiling(lost),
+      deviceScaleFactor = 3,
+      mobile = FALSE
+    )
     wait_idle(b, 6)
   }
   if (abs(plot_height() - feature_height) > 1.5) {
-    stop("The RGB plot is not as large as the feature plot: ", plot_height(), " vs ", feature_height, call. = FALSE)
+    stop(
+      "The RGB plot is not as large as the feature plot: ",
+      plot_height(),
+      " vs ",
+      feature_height,
+      call. = FALSE
+    )
   }
   capture(b, "xenium-rgb", out)
-  b$Emulation$setDeviceMetricsOverride(width = WIDTH, height = HEIGHT_SPATIAL, deviceScaleFactor = 3, mobile = FALSE)
+  b$Emulation$setDeviceMetricsOverride(
+    width = WIDTH,
+    height = HEIGHT_SPATIAL,
+    deviceScaleFactor = 3,
+    mobile = FALSE
+  )
   open_linked_view(b, "xenium-linked-selected.json")
   page_has(b, selected_pattern(checks$xenium$selected, checks$xenium$cells))
   capture(b, "xenium-linked-selected", out)
@@ -183,7 +238,10 @@ STEPS$motif <- function() {
   show_tab(b, "HLA Associations")
   wait_idle(b, 8)
   page_has(b, "/\\([0-9]+ CDR3\\)/")
-  page_has(b, "/donor1\\s+donor\\s+(non-)?carrier\\s+(true|false)\\s+[0-9]+\\s+[0-9]+/")
+  page_has(
+    b,
+    "/donor1\\s+donor\\s+(non-)?carrier\\s+(true|false)\\s+[0-9]+\\s+[0-9]+/"
+  )
   capture(b, "hla-associations", out)
   b$close()
 }
@@ -201,5 +259,9 @@ STEPS$e18 <- function() {
 }
 
 unknown <- setdiff(steps, names(STEPS))
-if (length(unknown)) stop("Unknown steps: ", paste(unknown, collapse = ", "), call. = FALSE)
-for (step in steps) STEPS[[step]]()
+if (length(unknown)) {
+  stop("Unknown steps: ", paste(unknown, collapse = ", "), call. = FALSE)
+}
+for (step in steps) {
+  STEPS[[step]]()
+}

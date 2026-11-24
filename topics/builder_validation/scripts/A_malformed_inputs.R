@@ -12,7 +12,14 @@
 ## Usage: Rscript scripts/A_malformed_inputs.R [case ...]
 ## Writes results/A_malformed_inputs.csv.
 
-source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))), "common.R"))
+source(file.path(
+  dirname(sub(
+    "^--file=",
+    "",
+    grep("^--file=", commandArgs(FALSE), value = TRUE)
+  )),
+  "common.R"
+))
 suppressPackageStartupMessages(library(SeuratObject))
 
 inputs <- file.path(bv_data, "inputs")
@@ -46,11 +53,18 @@ truncate_file <- function(src, fraction, name) {
 }
 image_record <- function(path, section = "anterior1") {
   ins <- rt$builder_read_image(path)
-  if (!is.null(ins$error)) stop("image: ", ins$error)
+  if (!is.null(ins$error)) {
+    stop("image: ", ins$error)
+  }
   d <- dim(png::readPNG(path))
   rec <- rt$builder_alignment_record(
     source = list(name = basename(path), type = ins$mime, size = ins$bytes),
-    base_bounds = list(xmin = 0, xmax = d[2] / 0.05163511, ymin = 0, ymax = d[1] / 0.05163511),
+    base_bounds = list(
+      xmin = 0,
+      xmax = d[2] / 0.05163511,
+      ymin = 0,
+      ymax = d[1] / 0.05163511
+    ),
     section = list(id = section, kind = "spatial"),
     source_path = ins$source_path
   )
@@ -71,8 +85,17 @@ set_centroids <- function(o, cents, s = "anterior1") {
 ## Each case returns list(input = path, configure = list(), before_build = fn,
 ## object = the perturbed object to compare against, or NULL).
 cases <- list(
-  A01_truncated_rds = function() list(input = truncate_file(visium_rds, 0.5, "truncated.rds")),
-  A02_not_rds_bytes = function() list(input = write_bytes(readBin(visium_png, "raw", file.size(visium_png)), "png_named.rds")),
+  A01_truncated_rds = function() {
+    list(input = truncate_file(visium_rds, 0.5, "truncated.rds"))
+  },
+  A02_not_rds_bytes = function() {
+    list(
+      input = write_bytes(
+        readBin(visium_png, "raw", file.size(visium_png)),
+        "png_named.rds"
+      )
+    )
+  },
   A03_spatial_removed = function() {
     o <- copy(base)
     o@images <- list()
@@ -83,31 +106,50 @@ cases <- list(
     dir.create(dirname(tmp), recursive = TRUE, showWarnings = FALSE)
     file.copy(visium_png, tmp, overwrite = TRUE)
     rec <- image_record(tmp)
-    list(input = visium_rds, configure = list(images = list(anterior1 = rec)),
-         before_plan = function() unlink(tmp), object = base)
+    list(
+      input = visium_rds,
+      configure = list(images = list(anterior1 = rec)),
+      before_plan = function() unlink(tmp),
+      object = base
+    )
   },
   A04b_image_replaced_after_review = function() {
     tmp <- file.path(root, "inputs", "he_replaced.png")
     file.copy(visium_png, tmp, overwrite = TRUE)
     rec <- image_record(tmp)
-    list(input = visium_rds, configure = list(images = list(anterior1 = rec)),
-         before_build = function() {
-           a <- png::readPNG(visium_png)
-           png::writePNG(1 - a, tmp)
-         },
-         object = base, image = tmp)
+    list(
+      input = visium_rds,
+      configure = list(images = list(anterior1 = rec)),
+      before_build = function() {
+        a <- png::readPNG(visium_png)
+        png::writePNG(1 - a, tmp)
+      },
+      object = base,
+      image = tmp
+    )
   },
   A04c_image_not_an_image = function() {
     tmp <- file.path(root, "inputs", "not_image.png")
     writeBin(charToRaw(strrep("not a png ", 100)), tmp)
-    list(input = visium_rds, configure_fn = function() list(images = list(anterior1 = image_record(tmp))),
-         object = base)
+    list(
+      input = visium_rds,
+      configure_fn = function() {
+        list(images = list(anterior1 = image_record(tmp)))
+      },
+      object = base
+    )
   },
-  A05a_assay_absent = function() list(input = visium_rds, configure = list(assay = "RNA"), object = base),
+  A05a_assay_absent = function() {
+    list(input = visium_rds, configure = list(assay = "RNA"), object = base)
+  },
   A05b_layer_absent = function() {
     o <- copy(base)
     o[["Spatial"]]$data <- NULL
-    list(input = write_obj(o, "no_data_layer.rds"), configure = list(layer = "data"), object = o)
+    list(
+      input = write_obj(o, "no_data_layer.rds"),
+      configure = list(layer = "data"),
+      object = o
+    )
   },
   A06_duplicated_barcodes = function() {
     ## Seurat refuses duplicated cell names, a SingleCellExperiment keeps them.
@@ -115,7 +157,10 @@ cases <- list(
     colnames(m)[2:11] <- colnames(m)[1]
     sce <- SingleCellExperiment::SingleCellExperiment(
       assays = list(counts = m, logcounts = log1p(m)),
-      colData = S4Vectors::DataFrame(cluster = base$cluster, row.names = colnames(m))
+      colData = S4Vectors::DataFrame(
+        cluster = base$cluster,
+        row.names = colnames(m)
+      )
     )
     list(input = write_obj(sce, "duplicated_barcodes_sce.rds"))
   },
@@ -174,19 +219,29 @@ cases <- list(
     o$nGene <- o$nFeature_Spatial
     list(input = write_obj(o, "dup_numi.rds"), object = o)
   },
-  A13a_h5ad_truncated = function() list(input = truncate_file(h5ad, 0.5, "truncated.h5ad")),
-  A13b_h5ad_header_only = function() list(input = truncate_file(h5ad, 4096 / file.size(h5ad), "header_only.h5ad"))
+  A13a_h5ad_truncated = function() {
+    list(input = truncate_file(h5ad, 0.5, "truncated.h5ad"))
+  },
+  A13b_h5ad_header_only = function() {
+    list(
+      input = truncate_file(h5ad, 4096 / file.size(h5ad), "header_only.h5ad")
+    )
+  }
 )
 only <- commandArgs(trailingOnly = TRUE)
-if (length(only)) cases <- cases[intersect(names(cases), only)]
+if (length(only)) {
+  cases <- cases[intersect(names(cases), only)]
+}
 
 ## ---- content check --------------------------------------------------------------
 check_content <- function(crb_path, o, settings) {
   crb <- readCerebro(crb_path)
   m <- LayerData(o, assay = settings$assay, layer = settings$layer)
   cells <- crb$getCellNames()
-  r <- list(cells_equal = identical(cells, colnames(m)),
-            genes_equal = identical(crb$getGeneNames(), rownames(m)))
+  r <- list(
+    cells_equal = identical(cells, colnames(m)),
+    genes_equal = identical(crb$getGeneNames(), rownames(m))
+  )
   e <- methods::as(crb$getExpressionMatrix(), "CsparseMatrix")
   if (identical(dim(e), dim(m))) {
     a <- methods::as(m, "CsparseMatrix")
@@ -200,10 +255,13 @@ check_content <- function(crb_path, o, settings) {
   meta <- crb$getMetaData()
   mism <- 0L
   for (g in crb$getGroups()) {
-    if (!g %in% names(o@meta.data)) next
+    if (!g %in% names(o@meta.data)) {
+      next
+    }
     s <- as.character(o@meta.data[cells, g])
     x <- as.character(meta[[g]])
-    mism <- mism + sum(xor(is.na(s), is.na(x)) | (!is.na(s) & !is.na(x) & s != x))
+    mism <- mism +
+      sum(xor(is.na(s), is.na(x)) | (!is.na(s) & !is.na(x) & s != x))
   }
   r$group_mismatches <- mism
   r$groups_in_crb <- paste(crb$getGroups(), collapse = ";")
@@ -222,7 +280,9 @@ check_content <- function(crb_path, o, settings) {
       r$coords_barcodes_matched <- length(common)
       r$coords_max_abs_diff_by_barcode <- if (length(common)) {
         max(abs(out[common, ] - src[common, ]))
-      } else NA_real_
+      } else {
+        NA_real_
+      }
       r$coords_barcodes_not_cells <- sum(!rownames(out) %in% cells)
     } else {
       r$coords_in_crb <- 0L
@@ -242,8 +302,13 @@ for (id in names(cases)) {
   dir.create(work, recursive = TRUE)
   prepared <- bv_capture(cases[[id]]())
   if (!is.null(prepared$error)) {
-    rows[[id]] <- data.frame(case = id, stopped_at = "prepare", outcome = "explicit error",
-                             message = bv_one_line(prepared$error), stringsAsFactors = FALSE)
+    rows[[id]] <- data.frame(
+      case = id,
+      stopped_at = "prepare",
+      outcome = "explicit error",
+      message = bv_one_line(prepared$error),
+      stringsAsFactors = FALSE
+    )
     next
   }
   case <- prepared$value
@@ -253,26 +318,47 @@ for (id in names(cases)) {
   run <- function(expr) {
     r <- bv_capture(expr)
     warnings <<- c(warnings, r$warnings)
-    if (!is.null(r$error)) stop(structure(class = c("bv_stage_error", "error", "condition"),
-                                          list(message = r$error, call = NULL)))
+    if (!is.null(r$error)) {
+      stop(structure(
+        class = c("bv_stage_error", "error", "condition"),
+        list(message = r$error, call = NULL)
+      ))
+    }
     r$value
   }
-  result <- tryCatch({
-    inspected <- run(bv_profile(rt, case$input, id = id))
-    stage <- "plan"
-    configure <- case[["configure", exact = TRUE]] %||% list()
-    if (!is.null(case$configure_fn)) configure <- utils::modifyList(configure, run(case$configure_fn()))
-    if (!is.null(case$before_plan)) case$before_plan()
-    settings <- run(bv_settings(rt, inspected, id, configure, work))
-    planned <- run(bv_plan(rt, id, inspected, settings, case$input, work, file.path(work, "release")))
-    stage <- "build"
-    if (!is.null(case$before_build)) case$before_build()
-    built <- run(bv_build(rt, planned, id, paste0(id, "-A")))
-    stage <- "publish"
-    published <- run(bv_publish(rt, built))
-    stage <- "done"
-    list(settings = settings, published = published, inspected = inspected)
-  }, bv_stage_error = function(e) e)
+  result <- tryCatch(
+    {
+      inspected <- run(bv_profile(rt, case$input, id = id))
+      stage <- "plan"
+      configure <- case[["configure", exact = TRUE]] %||% list()
+      if (!is.null(case$configure_fn)) {
+        configure <- utils::modifyList(configure, run(case$configure_fn()))
+      }
+      if (!is.null(case$before_plan)) {
+        case$before_plan()
+      }
+      settings <- run(bv_settings(rt, inspected, id, configure, work))
+      planned <- run(bv_plan(
+        rt,
+        id,
+        inspected,
+        settings,
+        case$input,
+        work,
+        file.path(work, "release")
+      ))
+      stage <- "build"
+      if (!is.null(case$before_build)) {
+        case$before_build()
+      }
+      built <- run(bv_build(rt, planned, id, paste0(id, "-A")))
+      stage <- "publish"
+      published <- run(bv_publish(rt, built))
+      stage <- "done"
+      list(settings = settings, published = published, inspected = inspected)
+    },
+    bv_stage_error = function(e) e
+  )
   row <- list(case = id, input = basename(case$input))
   if (inherits(result, "error")) {
     row$stopped_at <- stage
@@ -288,7 +374,10 @@ for (id in names(cases)) {
   if (!inherits(result, "error")) {
     lp <- result$inspected$legacy_profile
     row$group_candidates <- paste(lp$group_candidates, collapse = ";")
-    row$group_struck <- paste(names(lp$group_struck %||% list()), collapse = ";")
+    row$group_struck <- paste(
+      names(lp$group_struck %||% list()),
+      collapse = ";"
+    )
     crb_path <- result$published$built[[1L]]
     row$crb_written <- file.exists(crb_path)
     o <- case$object %||% result$inspected$object
@@ -299,19 +388,39 @@ for (id in names(cases)) {
       row <- c(row, content$value)
     }
     if (!is.null(case$image)) {
-      pub <- list.files(file.path(work, "release", "cerebro_app", "spatial-assets"), full.names = TRUE)
+      pub <- list.files(
+        file.path(work, "release", "cerebro_app", "spatial-assets"),
+        full.names = TRUE
+      )
       row$published_image_equals_reviewed <- identical(
-        png::readPNG(pub[[1L]]), png::readPNG(visium_png))
+        png::readPNG(pub[[1L]]),
+        png::readPNG(visium_png)
+      )
       row$published_image_equals_replaced <- identical(
-        png::readPNG(pub[[1L]]), png::readPNG(case$image))
+        png::readPNG(pub[[1L]]),
+        png::readPNG(case$image)
+      )
     }
   }
   str(row)
-  rows[[id]] <- as.data.frame(lapply(row, function(x) if (is.null(x) || !length(x)) NA else x),
-                              stringsAsFactors = FALSE)
+  rows[[id]] <- as.data.frame(
+    lapply(row, function(x) if (is.null(x) || !length(x)) NA else x),
+    stringsAsFactors = FALSE
+  )
 }
 all_cols <- unique(unlist(lapply(rows, names)))
-rows <- lapply(rows, function(r) { r[setdiff(all_cols, names(r))] <- NA; r[all_cols] })
+rows <- lapply(rows, function(r) {
+  r[setdiff(all_cols, names(r))] <- NA
+  r[all_cols]
+})
 out <- do.call(rbind, rows)
-utils::write.csv(out, file.path(bv_root, "results", Sys.getenv("A_OUT", paste0("A_malformed_inputs_", bv_suffix, ".csv"))), row.names = FALSE)
+utils::write.csv(
+  out,
+  file.path(
+    bv_root,
+    "results",
+    Sys.getenv("A_OUT", paste0("A_malformed_inputs_", bv_suffix, ".csv"))
+  ),
+  row.names = FALSE
+)
 print(out[, c("case", "stopped_at", "outcome", "message")])

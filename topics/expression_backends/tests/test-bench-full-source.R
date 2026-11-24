@@ -63,7 +63,11 @@ test_that("embedded scale input matches the frozen prefix and canonical genes", 
   m <- Matrix::Matrix(matrix(seq_len(24), nrow = 3), sparse = TRUE)
   dimnames(m) <- list(c("ENSG_1", "ENSG|2", "ENSG-2"), paste0("c", 1:8))
   path <- file.path(root, "fixture.h5ad")
-  BPCells::write_matrix_anndata_hdf5(BPCells::write_matrix_memory(m), path, group = "X")
+  BPCells::write_matrix_anndata_hdf5(
+    BPCells::write_matrix_memory(m),
+    path,
+    group = "X"
+  )
   spec <- list(kind = "h5ad")
   lazy <- bench_open_source_tier(spec, path, 4L)
   embedded <- bench_read_export_matrix(spec, path, 4L, "scale")
@@ -76,20 +80,31 @@ test_that("embedded scale input matches the frozen prefix and canonical genes", 
   plan <- bench_build_lazy_query_plan(lazy, n_genes = 3L)
   obj <- list(
     getExpressionRow = function(gene, cells = NULL) {
-      if (is.null(cells)) cells <- seq_len(ncol(embedded))
+      if (is.null(cells)) {
+        cells <- seq_len(ncol(embedded))
+      }
       as.numeric(embedded[gene, cells])
     },
     getExpressionBlock = function(genes, cells = NULL) {
-      if (is.null(cells)) cells <- seq_len(ncol(embedded))
+      if (is.null(cells)) {
+        cells <- seq_len(ncol(embedded))
+      }
       embedded[genes, cells, drop = FALSE]
     }
   )
   expect_identical(bench_measure_backend(obj, plan, 1L)$correctness, "OK")
   crb <- file.path(root, "embedded.crb")
   CerebroNexus::exportFromSeurat(
-    seurat, assay = "RNA", slot = "counts", file = crb,
-    experiment_name = "scale fixture", organism = "hg", groups = c("sample", "cluster"),
-    nUMI = "nUMI", nGene = "nGene", expression_matrix_mode = "embedded",
+    seurat,
+    assay = "RNA",
+    slot = "counts",
+    file = crb,
+    experiment_name = "scale fixture",
+    organism = "hg",
+    groups = c("sample", "cluster"),
+    nUMI = "nUMI",
+    nGene = "nGene",
+    expression_matrix_mode = "embedded",
     viewer_binary = "never"
   )
   loaded <- CerebroNexus::readCerebro(crb)
@@ -118,7 +133,10 @@ test_that("full-source writers round-trip both runtime backends", {
     list.files(tempdir(), all.files = TRUE, no.. = TRUE),
     session_temp
   )
-  expect_length(list.files(root, pattern = "^(h5-transpose-|transpose_tmp)"), 0L)
+  expect_length(
+    list.files(root, pattern = "^(h5-transpose-|transpose_tmp)"),
+    0L
+  )
 
   bpcells <- BPCells::open_matrix_dir(bpcells_path)
   expect_equal(as.matrix(bpcells), as.matrix(fixture$matrix))
@@ -137,9 +155,13 @@ test_that("full-source writers round-trip both runtime backends", {
     on.exit(rhdf5::H5Dclose(data), add = TRUE, after = FALSE)
     plist <- rhdf5::H5Dget_create_plist(data)
     on.exit(rhdf5::H5Pclose(plist), add = TRUE, after = FALSE)
-    vapply(seq_len(rhdf5::H5Pget_nfilters(plist)), function(i) {
-      rhdf5::H5Pget_filter(plist, i)[[2L]]
-    }, character(1))
+    vapply(
+      seq_len(rhdf5::H5Pget_nfilters(plist)),
+      function(i) {
+        rhdf5::H5Pget_filter(plist, i)[[2L]]
+      },
+      character(1)
+    )
   }
   # "h5" must match the package's compressed sidecar; the reference must not.
   expect_true("deflate" %in% h5_filters(h5_path))
@@ -221,7 +243,11 @@ test_that("full-source query plan and portable shell use bounded expression", {
     )
     CerebroNexus::saveCerebro(h5_obj, h5_crb)
     h5_attached <- CerebroNexus::readCerebro(h5_crb)
-    expect_identical(h5_attached$getExpressionBackend()$type, "h5", info = backend)
+    expect_identical(
+      h5_attached$getExpressionBackend()$type,
+      "h5",
+      info = backend
+    )
     h5_metrics <- bench_measure_backend(h5_attached, plan, hot_iterations = 1L)
     expect_identical(h5_metrics$correctness, "OK", info = backend)
   }

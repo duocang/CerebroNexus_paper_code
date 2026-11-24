@@ -121,7 +121,9 @@ test_that("schedule CLI includes embedded through 500k", {
   )
   out_of_core <- schedule[schedule$backend != "embedded", , drop = FALSE]
   builds <- stats::aggregate(
-    export_repeat ~ source + n_cells + backend, out_of_core, length
+    export_repeat ~ source + n_cells + backend,
+    out_of_core,
+    length
   )
   tiers <- unique(schedule[c("source", "n_cells")])
   expect_equal(nrow(builds), nrow(tiers) * 3L)
@@ -157,7 +159,11 @@ test_that("manifest CLI records the run identity", {
     readLines(file.path(bench_root, "benchmark_cli.R"), warn = FALSE),
     collapse = "\n"
   )
-  expect_match(cli, ":(exclude,glob)topics/expression_backends/results/**", fixed = TRUE)
+  expect_match(
+    cli,
+    ":(exclude,glob)topics/expression_backends/results/**",
+    fixed = TRUE
+  )
   expect_false(grepl("<<-", cli, fixed = TRUE))
   expect_match(
     cli,
@@ -179,7 +185,10 @@ test_that("source cache reuses only verified files", {
     # native Windows fixture paths. Use Git Bash for this local-file test.
     bash <- file.path(Sys.getenv("ProgramFiles"), "Git", "bin", "bash.exe")
   }
-  testthat::skip_if_not(nzchar(bash) && file.exists(bash), "native Bash is unavailable")
+  testthat::skip_if_not(
+    nzchar(bash) && file.exists(bash),
+    "native Bash is unavailable"
+  )
   helper <- file.path(bench_root, "run.sh")
   root <- gsub("\\", "/", tempfile("bench-cache-"), fixed = TRUE)
   origin <- file.path(root, "origin", "fixture.h5")
@@ -230,7 +239,10 @@ test_that("finalization retries only re-verify an already archived run", {
   if (.Platform$OS.type == "windows") {
     bash <- file.path(Sys.getenv("ProgramFiles"), "Git", "bin", "bash.exe")
   }
-  testthat::skip_if_not(nzchar(bash) && file.exists(bash), "native Bash is unavailable")
+  testthat::skip_if_not(
+    nzchar(bash) && file.exists(bash),
+    "native Bash is unavailable"
+  )
   helper <- file.path(bench_root, "run.sh")
   root <- gsub("\\", "/", tempfile("bench-finish-"), fixed = TRUE)
   dir.create(file.path(root, "bin"), recursive = TRUE)
@@ -239,19 +251,32 @@ test_that("finalization retries only re-verify an already archived run", {
   log <- file.path(root, "calls")
   # Record the CLI subcommand instead of running R.
   writeLines(
-    c("#!/usr/bin/env bash", sprintf("printf '%%s\n' \"$2\" >> %s", shQuote(log))),
+    c(
+      "#!/usr/bin/env bash",
+      sprintf("printf '%%s\n' \"$2\" >> %s", shQuote(log))
+    ),
     file.path(root, "bin", "Rscript")
   )
   Sys.chmod(file.path(root, "bin", "Rscript"), "0755")
   finish <- function() {
     unlink(log)
     command <- file.path(root, "finish.sh")
-    writeLines(c(
-      "set -euo pipefail",
-      sprintf("source %s", shQuote(normalizePath(helper, winslash = "/"))),
-      sprintf("export PATH=%s:\"$PATH\" BENCH_PROFILE=scale", shQuote(file.path(root, "bin"))),
-      sprintf("finish_profile %s %s run-1", shQuote(file.path(root, "stage")), shQuote(file.path(root, "result")))
-    ), command)
+    writeLines(
+      c(
+        "set -euo pipefail",
+        sprintf("source %s", shQuote(normalizePath(helper, winslash = "/"))),
+        sprintf(
+          "export PATH=%s:\"$PATH\" BENCH_PROFILE=scale",
+          shQuote(file.path(root, "bin"))
+        ),
+        sprintf(
+          "finish_profile %s %s run-1",
+          shQuote(file.path(root, "stage")),
+          shQuote(file.path(root, "result"))
+        )
+      ),
+      command
+    )
     output <- bench_test_system2(bash, command, stdout = TRUE, stderr = TRUE)
     expect_null(attr(output, "status"), info = paste(output, collapse = "\n"))
     readLines(log)
@@ -271,19 +296,32 @@ test_that("only an observed cgroup OOM kill turns a failed build into a skip", {
   if (.Platform$OS.type == "windows") {
     bash <- file.path(Sys.getenv("ProgramFiles"), "Git", "bin", "bash.exe")
   }
-  testthat::skip_if_not(nzchar(bash) && file.exists(bash), "native Bash is unavailable")
+  testthat::skip_if_not(
+    nzchar(bash) && file.exists(bash),
+    "native Bash is unavailable"
+  )
   helper <- file.path(bench_root, "run.sh")
   command <- tempfile("bench-oom-", fileext = ".sh")
   on.exit(unlink(command), add = TRUE)
   killed <- function(before, after) {
-    writeLines(c(
-      "set -euo pipefail",
-      sprintf("source %s", shQuote(normalizePath(helper, winslash = "/"))),
-      sprintf("bench_oom_kills() { printf '%%s' %s; }", shQuote(after)),
-      sprintf("if bench_oom_killed_since %s; then echo yes; else echo no; fi", shQuote(before))
-    ), command)
-    output <- bench_test_system2(bash, gsub("\\", "/", command, fixed = TRUE),
-      stdout = TRUE, stderr = TRUE)
+    writeLines(
+      c(
+        "set -euo pipefail",
+        sprintf("source %s", shQuote(normalizePath(helper, winslash = "/"))),
+        sprintf("bench_oom_kills() { printf '%%s' %s; }", shQuote(after)),
+        sprintf(
+          "if bench_oom_killed_since %s; then echo yes; else echo no; fi",
+          shQuote(before)
+        )
+      ),
+      command
+    )
+    output <- bench_test_system2(
+      bash,
+      gsub("\\", "/", command, fixed = TRUE),
+      stdout = TRUE,
+      stderr = TRUE
+    )
     expect_null(attr(output, "status"), info = paste(output, collapse = "\n"))
     identical(output, "yes")
   }
@@ -301,37 +339,49 @@ test_that("the worker hides the caller's personal R setup from nix-shell", {
   if (.Platform$OS.type == "windows") {
     bash <- file.path(Sys.getenv("ProgramFiles"), "Git", "bin", "bash.exe")
   }
-  testthat::skip_if_not(nzchar(bash) && file.exists(bash), "native Bash is unavailable")
+  testthat::skip_if_not(
+    nzchar(bash) && file.exists(bash),
+    "native Bash is unavailable"
+  )
   helper <- file.path(bench_root, "run.sh")
   root <- gsub("\\", "/", tempfile("bench-renv-"), fixed = TRUE)
   dir.create(file.path(root, "bin"), recursive = TRUE)
   on.exit(unlink(root, recursive = TRUE), add = TRUE)
   seen <- file.path(root, "seen")
   # Stand-in nix-shell records the R environment it would hand to R.
-  writeLines(c(
-    "#!/usr/bin/env bash",
-    sprintf(
-      "printf '%%s\n' \"R_LIBS=${R_LIBS-unset}\" \"R_LIBS_SITE=${R_LIBS_SITE-unset}\" \"R_LIBS_USER=$R_LIBS_USER\" \"R_ENVIRON_USER=$R_ENVIRON_USER\" \"R_PROFILE_USER=$R_PROFILE_USER\" > %s",
-      shQuote(seen)
-    )
-  ), file.path(root, "bin", "nix-shell"))
+  writeLines(
+    c(
+      "#!/usr/bin/env bash",
+      sprintf(
+        "printf '%%s\n' \"R_LIBS=${R_LIBS-unset}\" \"R_LIBS_SITE=${R_LIBS_SITE-unset}\" \"R_LIBS_USER=$R_LIBS_USER\" \"R_ENVIRON_USER=$R_ENVIRON_USER\" \"R_PROFILE_USER=$R_PROFILE_USER\" > %s",
+        shQuote(seen)
+      )
+    ),
+    file.path(root, "bin", "nix-shell")
+  )
   Sys.chmod(file.path(root, "bin", "nix-shell"), "0755")
   command <- file.path(root, "worker.sh")
-  writeLines(c(
-    sprintf("export BENCH_CACHE_ROOT=%s", shQuote(file.path(root, "cache"))),
-    "export R_LIBS=/home/someone/R_libs R_LIBS_SITE=/home/someone/site R_LIBS_USER=/home/someone/user",
-    sprintf("source %s", shQuote(normalizePath(helper, winslash = "/"))),
-    sprintf("export PATH=%s:\"$PATH\"", shQuote(file.path(root, "bin"))),
-    "mkdir -p \"$STATE_DIR\"",
-    "( worker quick )"
-  ), command)
+  writeLines(
+    c(
+      sprintf("export BENCH_CACHE_ROOT=%s", shQuote(file.path(root, "cache"))),
+      "export R_LIBS=/home/someone/R_libs R_LIBS_SITE=/home/someone/site R_LIBS_USER=/home/someone/user",
+      sprintf("source %s", shQuote(normalizePath(helper, winslash = "/"))),
+      sprintf("export PATH=%s:\"$PATH\"", shQuote(file.path(root, "bin"))),
+      "mkdir -p \"$STATE_DIR\"",
+      "( worker quick )"
+    ),
+    command
+  )
   output <- bench_test_system2(bash, command, stdout = TRUE, stderr = TRUE)
   expect_null(attr(output, "status"), info = paste(output, collapse = "\n"))
-  expect_identical(readLines(seen), c(
-    "R_LIBS=unset",
-    "R_LIBS_SITE=unset",
-    "R_LIBS_USER=/nonexistent",
-    "R_ENVIRON_USER=/dev/null",
-    "R_PROFILE_USER=/dev/null"
-  ))
+  expect_identical(
+    readLines(seen),
+    c(
+      "R_LIBS=unset",
+      "R_LIBS_SITE=unset",
+      "R_LIBS_USER=/nonexistent",
+      "R_ENVIRON_USER=/dev/null",
+      "R_PROFILE_USER=/dev/null"
+    )
+  )
 })

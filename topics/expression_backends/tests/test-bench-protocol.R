@@ -105,13 +105,19 @@ test_that("scale profile runs embedded through 500k", {
 
   expect_equal(nrow(schedule), 2L * (6L * 4L + 1L * 3L) * 5L)
   for (src in c("mouse_brain_e18", "human_pfc_hbcc")) {
-    full <- schedule[schedule$source == src & schedule$n_cells == BENCH_SOURCES[[src]]$full_cells, ]
+    full <- schedule[
+      schedule$source == src &
+        schedule$n_cells == BENCH_SOURCES[[src]]$full_cells,
+    ]
     expect_equal(nrow(full), 15L)
     expect_setequal(full$backend, c("h5", "h5_uncompressed", "bpcells"))
   }
   # A full endpoint already listed in the grid is not scheduled twice.
   specs <- BENCH_SOURCES
-  specs$mouse_brain_e18$comparison_tiers <- c(specs$mouse_brain_e18$comparison_tiers, 1306127)
+  specs$mouse_brain_e18$comparison_tiers <- c(
+    specs$mouse_brain_e18$comparison_tiers,
+    1306127
+  )
   expect_equal(bench_scale_schedule(specs), schedule)
   expect_setequal(
     unique(schedule$source),
@@ -120,7 +126,10 @@ test_that("scale profile runs embedded through 500k", {
       "human_pfc_hbcc"
     )
   )
-  expect_setequal(unique(schedule$backend), c("embedded", "bpcells", "h5", "h5_uncompressed"))
+  expect_setequal(
+    unique(schedule$backend),
+    c("embedded", "bpcells", "h5", "h5_uncompressed")
+  )
   expect_identical(sort(unique(schedule$n_cells)), expected_tiers)
   expect_true(all(schedule$n_cells[schedule$backend == "embedded"] <= 500e3))
   expect_false(any(schedule$n_cells == 1e6))
@@ -175,7 +184,9 @@ test_that("scale allows documented embedded resource limits but rejects wrong va
   }
 
   exports <- transform(schedule, status = "OK", run_id = "run-1")
-  exports$status[exports$backend == "embedded"] <- "SKIPPED(resource): cannot allocate vector"
+  exports$status[
+    exports$backend == "embedded"
+  ] <- "SKIPPED(resource): cannot allocate vector"
   access <- access_for(which(exports$status == "OK"))
 
   expect_true(bench_validate_results(
@@ -186,22 +197,42 @@ test_that("scale allows documented embedded resource limits but rejects wrong va
   ))
 
   invalid_exports <- exports
-  invalid_exports$status[invalid_exports$backend == "embedded"] <- "FAILED(export): missing gene"
-  expect_error(bench_validate_results(
-    schedule, invalid_exports, access, profile = bench_profile("scale")
-  ), "not a documented resource limit")
+  invalid_exports$status[
+    invalid_exports$backend == "embedded"
+  ] <- "FAILED(export): missing gene"
+  expect_error(
+    bench_validate_results(
+      schedule,
+      invalid_exports,
+      access,
+      profile = bench_profile("scale")
+    ),
+    "not a documented resource limit"
+  )
 
   old_access <- access
   old_access$access_contract <- "getter-only-v1"
-  expect_error(bench_validate_results(
-    schedule, exports, old_access, profile = bench_profile("scale")
-  ), "materialized-v2")
+  expect_error(
+    bench_validate_results(
+      schedule,
+      exports,
+      old_access,
+      profile = bench_profile("scale")
+    ),
+    "materialized-v2"
+  )
 
   duplicate <- access
   duplicate$access_repeat[2] <- duplicate$access_repeat[1]
-  expect_error(bench_validate_results(
-    schedule, exports, duplicate, profile = bench_profile("scale")
-  ), "duplicate access repeat")
+  expect_error(
+    bench_validate_results(
+      schedule,
+      exports,
+      duplicate,
+      profile = bench_profile("scale")
+    ),
+    "duplicate access repeat"
+  )
 
   exports$status <- "OK"
   access <- access_for(seq_len(nrow(schedule)))
@@ -212,12 +243,20 @@ test_that("scale allows documented embedded resource limits but rejects wrong va
   access$reference_row_fingerprint[optional] <- NA_character_
   access$block_fingerprint[optional] <- NA_character_
   access$reference_block_fingerprint[optional] <- NA_character_
-  expect_error(bench_validate_results(
-    schedule, exports, access, profile = bench_profile("scale")
-  ), "access process failed")
+  expect_error(
+    bench_validate_results(
+      schedule,
+      exports,
+      access,
+      profile = bench_profile("scale")
+    ),
+    "access process failed"
+  )
 
   access <- access_for(seq_len(nrow(schedule)))
-  access$status[which(access$backend == "bpcells")[1]] <- "FAILED(access): error"
+  access$status[which(access$backend == "bpcells")[
+    1
+  ]] <- "FAILED(access): error"
   expect_error(
     bench_validate_results(
       schedule,
@@ -243,10 +282,14 @@ test_that("scale allows documented embedded resource limits but rejects wrong va
 test_that("only explicit capacity errors are classified as resource limits", {
   skip_unless_bench_protocol()
   source(bench_protocol, local = TRUE)
-  expect_true(bench_resource_limit(simpleError("cannot allocate vector of size 8 Gb")))
+  expect_true(bench_resource_limit(simpleError(
+    "cannot allocate vector of size 8 Gb"
+  )))
   expect_true(bench_resource_limit(simpleError("32-bit dgCMatrix index limit")))
   expect_false(bench_resource_limit(simpleError("Gene 'g1' not found")))
-  expect_false(bench_resource_limit(simpleError("first-query fingerprint mismatch")))
+  expect_false(bench_resource_limit(simpleError(
+    "first-query fingerprint mismatch"
+  )))
   expect_false(bench_resource_limit(simpleError("process killed")))
 })
 

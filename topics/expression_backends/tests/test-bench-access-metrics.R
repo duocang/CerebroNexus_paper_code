@@ -188,14 +188,26 @@ test_that("a full collection settles the heap outside every timed read", {
   expect_identical(
     events,
     c(
-      "settle", "start", "stop:first",
-      "settle", rep(c("start", "stop:hot"), 2L),
-      "settle", "start", "stop:block",
-      "settle", "start", "stop:subset_row",
-      "settle", "start", "stop:subset_block"
+      "settle",
+      "start",
+      "stop:first",
+      "settle",
+      rep(c("start", "stop:hot"), 2L),
+      "settle",
+      "start",
+      "stop:block",
+      "settle",
+      "start",
+      "stop:subset_row",
+      "settle",
+      "start",
+      "stop:subset_block"
     )
   )
-  expect_identical(formals(bench_measure_backend)$settle, quote(bench_settle_heap))
+  expect_identical(
+    formals(bench_measure_backend)$settle,
+    quote(bench_settle_heap)
+  )
   expect_invisible(bench_settle_heap())
 })
 
@@ -347,13 +359,21 @@ test_that("sourcing the harness does not load Seurat into access processes", {
   # and must not carry Seurat's load time or memory into their measurements.
   script <- tempfile(fileext = ".R")
   on.exit(unlink(script), add = TRUE)
-  writeLines(c(
-    sprintf("source(%s)", deparse(normalizePath(bench_protocol, winslash = "/"))),
-    "cat(c('Seurat', 'SeuratObject') %in% loadedNamespaces(), sep = '\n')"
-  ), script)
+  writeLines(
+    c(
+      sprintf(
+        "source(%s)",
+        deparse(normalizePath(bench_protocol, winslash = "/"))
+      ),
+      "cat(c('Seurat', 'SeuratObject') %in% loadedNamespaces(), sep = '\n')"
+    ),
+    script
+  )
   output <- bench_test_system2(
-    file.path(R.home("bin"), "Rscript"), script,
-    stdout = TRUE, stderr = FALSE
+    file.path(R.home("bin"), "Rscript"),
+    script,
+    stdout = TRUE,
+    stderr = FALSE
   )
   expect_identical(tail(output, 2L), c("FALSE", "FALSE"))
 })

@@ -14,13 +14,19 @@ dir.create(lib, recursive = TRUE, showWarnings = FALSE)
 lib <- normalizePath(lib, mustWork = TRUE)
 
 here <- local({
-  file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]])
+  file <- sub(
+    "^--file=",
+    "",
+    grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]]
+  )
   dirname(normalizePath(file, mustWork = TRUE))
 })
 pin <- local({
   d <- here
   while (!file.exists(file.path(d, "cerebronexus.pin"))) {
-    if (identical(dirname(d), d)) stop("cerebronexus.pin not found above ", here)
+    if (identical(dirname(d), d)) {
+      stop("cerebronexus.pin not found above ", here)
+    }
     d <- dirname(d)
   }
   lines <- trimws(readLines(file.path(d, "cerebronexus.pin"), warn = FALSE))
@@ -33,9 +39,43 @@ src <- tempfile("cerebronexus-src-")
 dir.create(src)
 tarball <- tempfile(fileext = ".tar")
 on.exit(unlink(c(src, tarball), recursive = TRUE), add = TRUE)
-stopifnot(system2("git", c("-C", shQuote(repo), "archive", "--format=tar", "-o", shQuote(tarball), pin[["commit"]])) == 0L)
+stopifnot(
+  system2(
+    "git",
+    c(
+      "-C",
+      shQuote(repo),
+      "archive",
+      "--format=tar",
+      "-o",
+      shQuote(tarball),
+      pin[["commit"]]
+    )
+  ) ==
+    0L
+)
 utils::untar(tarball, exdir = src, tar = "internal")
-stopifnot(system2(file.path(R.home("bin"), "R"), c("CMD", "INSTALL", "--no-docs", "--no-multiarch",
-                                                    paste0("--library=", shQuote(lib)), shQuote(src))) == 0L)
+stopifnot(
+  system2(
+    file.path(R.home("bin"), "R"),
+    c(
+      "CMD",
+      "INSTALL",
+      "--no-docs",
+      "--no-multiarch",
+      paste0("--library=", shQuote(lib)),
+      shQuote(src)
+    )
+  ) ==
+    0L
+)
 writeLines(pin[["commit"]], file.path(lib, "CerebroNexus", "PIN_COMMIT"))
-cat("Installed", pin[["commit"]], "(pin version", pin[["version"]], ") into", lib, "\n")
+cat(
+  "Installed",
+  pin[["commit"]],
+  "(pin version",
+  pin[["version"]],
+  ") into",
+  lib,
+  "\n"
+)

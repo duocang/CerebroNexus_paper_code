@@ -98,19 +98,21 @@ if (nzchar(Sys.getenv("BENCH_SMOKE_SOURCE"))) {
     path <- normalizePath(Sys.getenv("BENCH_SMOKE_SOURCE"), mustWork = TRUE)
     group <- sub("^/", "", rhdf5::h5ls(path, recursive = FALSE)$name[1])
     shape <- as.numeric(rhdf5::h5read(path, paste0(group, "/shape")))
-    BENCH_SOURCES <<- list(smoke = list(
-      label = "local smoke-test matrix",
-      kind = "tenx",
-      url = paste0("file://", path),
-      local_path = path, # read directly; the published sources use ROS3
-      group = group,
-      organism = "mm10",
-      slot = "counts",
-      expected_bytes = file.size(path),
-      full_cells = shape[2],
-      tiers = 1e3,
-      comparison_tiers = 1e3
-    ))
+    BENCH_SOURCES <<- list(
+      smoke = list(
+        label = "local smoke-test matrix",
+        kind = "tenx",
+        url = paste0("file://", path),
+        local_path = path, # read directly; the published sources use ROS3
+        group = group,
+        organism = "mm10",
+        slot = "counts",
+        expected_bytes = file.size(path),
+        full_cells = shape[2],
+        tiers = 1e3,
+        comparison_tiers = 1e3
+      )
+    )
   })
 }
 
@@ -1844,12 +1846,14 @@ bench_backend_ratios <- function(summary, metric, reference) {
 # every cgroup v2 ancestor; swap is deliberately excluded. Fail closed on hosts
 # where Linux memory accounting is unavailable.
 bench_available_memory_bytes <- function(
-  meminfo = "/proc/meminfo", cgroup = "/proc/self/cgroup",
+  meminfo = "/proc/meminfo",
+  cgroup = "/proc/self/cgroup",
   cgroup_root = "/sys/fs/cgroup"
 ) {
   lines <- readLines(meminfo, warn = FALSE)
   available <- grep("^MemAvailable:", lines, value = TRUE)
-  available <- suppressWarnings(as.numeric(gsub("[^0-9]", "", available))) * 1024
+  available <- suppressWarnings(as.numeric(gsub("[^0-9]", "", available))) *
+    1024
   if (length(available) != 1L || !is.finite(available) || available <= 0) {
     stop("cannot determine available RAM", call. = FALSE)
   }
@@ -1857,8 +1861,11 @@ bench_available_memory_bytes <- function(
     entry <- grep("^0::", readLines(cgroup, warn = FALSE), value = TRUE)
     if (length(entry) == 1L) {
       root <- normalizePath(cgroup_root, winslash = "/", mustWork = TRUE)
-      directory <- normalizePath(file.path(root, sub("^0::/?", "", entry)),
-                                 winslash = "/", mustWork = TRUE)
+      directory <- normalizePath(
+        file.path(root, sub("^0::/?", "", entry)),
+        winslash = "/",
+        mustWork = TRUE
+      )
       if (!(directory == root || startsWith(directory, paste0(root, "/")))) {
         stop("cgroup path outside memory controller", call. = FALSE)
       }
@@ -1869,23 +1876,38 @@ bench_available_memory_bytes <- function(
           if (!identical(limit, "max")) {
             limit <- suppressWarnings(as.numeric(limit))
             used <- suppressWarnings(as.numeric(readLines(
-              file.path(directory, "memory.current"), n = 1L, warn = FALSE)))
-            if (!is.finite(limit) || !is.finite(used)) stop("invalid cgroup memory accounting")
+              file.path(directory, "memory.current"),
+              n = 1L,
+              warn = FALSE
+            )))
+            if (!is.finite(limit) || !is.finite(used)) {
+              stop("invalid cgroup memory accounting")
+            }
             available <- min(available, max(0, limit - used))
           }
         }
-        if (identical(directory, root)) break
+        if (identical(directory, root)) {
+          break
+        }
         directory <- dirname(directory)
       }
     }
   }
-  if (available <= 0) stop("no available RAM within cgroup limits", call. = FALSE)
+  if (available <= 0) {
+    stop("no available RAM within cgroup limits", call. = FALSE)
+  }
   available
 }
 
 bench_scale_memory_budget <- function(available_bytes, vector_limit_mb = Inf) {
-  if (length(available_bytes) != 1L || !is.finite(available_bytes) || available_bytes <= 0 ||
-      length(vector_limit_mb) != 1L || is.na(vector_limit_mb) || vector_limit_mb <= 0) {
+  if (
+    length(available_bytes) != 1L ||
+      !is.finite(available_bytes) ||
+      available_bytes <= 0 ||
+      length(vector_limit_mb) != 1L ||
+      is.na(vector_limit_mb) ||
+      vector_limit_mb <= 0
+  ) {
     stop("invalid available-memory budget", call. = FALSE)
   }
   min(floor(available_bytes * 0.99), vector_limit_mb * 2^20)
@@ -1906,13 +1928,17 @@ bench_embedded_preflight_binds <- function(safe, reason) {
     "estimated memory exceeds safe budget",
     "estimated nnz exceeds 32-bit sparse index"
   )
-  vapply(seq_along(safe), function(i) {
-    if (isTRUE(safe[i])) {
-      return(FALSE)
-    }
-    failures <- strsplit(reason[i], "; ", fixed = TRUE)[[1L]]
-    length(setdiff(failures, exact_checks)) > 0L
-  }, logical(1))
+  vapply(
+    seq_along(safe),
+    function(i) {
+      if (isTRUE(safe[i])) {
+        return(FALSE)
+      }
+      failures <- strsplit(reason[i], "; ", fixed = TRUE)[[1L]]
+      length(setdiff(failures, exact_checks)) > 0L
+    },
+    logical(1)
+  )
 }
 
 # Validate Scale embedded outcomes against their tier's preflight. A binding

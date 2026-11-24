@@ -150,7 +150,10 @@ if (identical(command, "inspect")) {
     as.character(utils::packageVersion(package))
   }
 
-  pkg_src <- Sys.getenv("CEREBRONEXUS_SRC", file.path(repo, "..", "CerebroNexus"))
+  pkg_src <- Sys.getenv(
+    "CEREBRONEXUS_SRC",
+    file.path(repo, "..", "CerebroNexus")
+  )
   description <- read.dcf(file.path(pkg_src, "DESCRIPTION"))
   tracked_status <- git_value(
     "status",
@@ -185,13 +188,24 @@ if (identical(command, "inspect")) {
     clock_resolution_secs = as.character(bench_clock()[["resolution"]]),
     # Full/scale runs without this key wrote "h5" at BPCells' gzip level 0.
     h5_gzip_level = as.character(bench_h5_gzip_level("h5")),
-    h5_uncompressed_gzip_level = as.character(bench_h5_gzip_level("h5_uncompressed")),
+    h5_uncompressed_gzip_level = as.character(bench_h5_gzip_level(
+      "h5_uncompressed"
+    )),
     git_sha = git_value("rev-parse", "HEAD"),
     git_branch = git_value("branch", "--show-current"),
     git_dirty = if (nzchar(status)) "true" else "false",
     cerebronexus_source = Sys.getenv("CEREBRONEXUS_SOURCE", "local"),
-    cerebronexus_sha = capture_command("git", c("-C", pkg_src, "rev-parse", "HEAD")),
-    cerebronexus_dirty = if (nzchar(capture_command("git", c("-C", pkg_src, "status", "--porcelain")))) "true" else "false",
+    cerebronexus_sha = capture_command(
+      "git",
+      c("-C", pkg_src, "rev-parse", "HEAD")
+    ),
+    cerebronexus_dirty = if (
+      nzchar(capture_command("git", c("-C", pkg_src, "status", "--porcelain")))
+    ) {
+      "true"
+    } else {
+      "false"
+    },
     package_version = unname(description[1, "Version"]),
     r_version = R.version.string,
     r_platform = R.version$platform,
@@ -207,14 +221,26 @@ if (identical(command, "inspect")) {
     scratch_df = scratch_df,
     storage_description = Sys.getenv("BENCH_STORAGE_DESCRIPTION"),
     memory_mb = format(memory_mb(), scientific = FALSE, trim = TRUE),
-    memory_available_bytes = if (identical(Sys.getenv("BENCH_PROFILE"), "scale"))
-      Sys.getenv("BENCH_AVAILABLE_MEMORY_BYTES", format(bench_available_memory_bytes(), scientific = FALSE, trim = TRUE)) else "not_recorded",
+    memory_available_bytes = if (
+      identical(Sys.getenv("BENCH_PROFILE"), "scale")
+    ) {
+      Sys.getenv(
+        "BENCH_AVAILABLE_MEMORY_BYTES",
+        format(bench_available_memory_bytes(), scientific = FALSE, trim = TRUE)
+      )
+    } else {
+      "not_recorded"
+    },
     memory_limit_bytes = Sys.getenv("BENCH_MEMORY_LIMIT_BYTES", "not_enforced"),
     memory_policy = if (identical(Sys.getenv("BENCH_PROFILE"), "scale")) {
-      if (nzchar(Sys.getenv("BENCH_MEMORY_LIMIT_BYTES")))
-        "99pct-available-at-start; cgroup-v2; swap-disabled" else
+      if (nzchar(Sys.getenv("BENCH_MEMORY_LIMIT_BYTES"))) {
+        "99pct-available-at-start; cgroup-v2; swap-disabled"
+      } else {
         "99pct-available-preflight; no runner hard cap recorded"
-    } else "legacy-70pct-total-preflight",
+      }
+    } else {
+      "legacy-70pct-total-preflight"
+    },
     r_vector_limit_mb = format(mem.maxVSize(), scientific = FALSE, trim = TRUE)
   )
   packages <- c(
@@ -339,12 +365,14 @@ if (identical(command, "inspect")) {
   memory_fraction <- 0.70
   if (identical(Sys.getenv("BENCH_PROFILE"), "scale")) {
     available <- suppressWarnings(as.numeric(values["memory_available_bytes"]))
-    if (length(available) != 1L || !is.finite(available) || available <= 0)
+    if (length(available) != 1L || !is.finite(available) || available <= 0) {
       stop("scale requires a recorded available-memory snapshot", call. = FALSE)
+    }
     memory_mb <- bench_scale_memory_budget(available, memory_mb) / 2^20
     enforced <- suppressWarnings(as.numeric(values["memory_limit_bytes"]))
-    if (length(enforced) == 1L && is.finite(enforced) && enforced > 0)
+    if (length(enforced) == 1L && is.finite(enforced) && enforced > 0) {
       memory_mb <- min(memory_mb, enforced / 2^20)
+    }
     memory_fraction <- 1
   }
   disk_free <- free_disk_bytes(dirname(output))
@@ -758,7 +786,10 @@ if (identical(command, "inspect")) {
     exact_fits <- exact_peak_mb <= tier$memory_budget_mb &&
       exact_plan$nnz <= .Machine$integer.max
     if (
-      bench_embedded_preflight_binds(tier$embedded_safe, tier$embedded_reason) ||
+      bench_embedded_preflight_binds(
+        tier$embedded_safe,
+        tier$embedded_reason
+      ) ||
         (!tier$embedded_safe && !exact_fits)
     ) {
       row$status <- paste0(

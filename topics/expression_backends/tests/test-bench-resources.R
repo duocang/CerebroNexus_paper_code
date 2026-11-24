@@ -22,16 +22,45 @@ test_that("streaming tiers remain runnable when embedded exceeds the budget", {
   stage <- tempfile("scale-resource-")
   dir.create(stage)
   on.exit(unlink(stage, recursive = TRUE), add = TRUE)
-  paths <- file.path(stage, c("inventory.csv", "plan.csv", "manifest.csv", "resource_check.csv"))
-  write.csv(data.frame(source = "human", nnz_per_cell = 4112,
-    nnz = 4112 * 1486324, n_cells = 1486324, source_bytes = 14.2e9), paths[1], row.names = FALSE)
-  write.csv(data.frame(source = "human", n_cells = c(100000, 500000)), paths[2], row.names = FALSE)
-  write.csv(data.frame(key = c("memory_mb", "r_vector_limit_mb", "memory_available_bytes"),
-    value = c("112640", "Inf", as.character(90 * 2^30))), paths[3], row.names = FALSE)
-  output <- bench_test_system2(file.path(R.home("bin"), "Rscript"),
+  paths <- file.path(
+    stage,
+    c("inventory.csv", "plan.csv", "manifest.csv", "resource_check.csv")
+  )
+  write.csv(
+    data.frame(
+      source = "human",
+      nnz_per_cell = 4112,
+      nnz = 4112 * 1486324,
+      n_cells = 1486324,
+      source_bytes = 14.2e9
+    ),
+    paths[1],
+    row.names = FALSE
+  )
+  write.csv(
+    data.frame(source = "human", n_cells = c(100000, 500000)),
+    paths[2],
+    row.names = FALSE
+  )
+  write.csv(
+    data.frame(
+      key = c("memory_mb", "r_vector_limit_mb", "memory_available_bytes"),
+      value = c("112640", "Inf", as.character(90 * 2^30))
+    ),
+    paths[3],
+    row.names = FALSE
+  )
+  output <- bench_test_system2(
+    file.path(R.home("bin"), "Rscript"),
     c(file.path(root, "benchmark_cli.R"), "full-resources", paths),
-    stdout = TRUE, stderr = TRUE,
-    env = c(paste0("BENCH_ROOT=", root), "BENCH_PROFILE=scale", "BENCH_FREE_DISK_BYTES=200000000000"))
+    stdout = TRUE,
+    stderr = TRUE,
+    env = c(
+      paste0("BENCH_ROOT=", root),
+      "BENCH_PROFILE=scale",
+      "BENCH_FREE_DISK_BYTES=200000000000"
+    )
+  )
   expect_null(attr(output, "status"), info = paste(output, collapse = "\n"))
   got <- read.csv(paths[4])
   expect_true(all(got$safe))
@@ -46,18 +75,32 @@ test_that("Scale budgets available RAM and the tightest cgroup ancestor", {
   root <- tempfile("memory-fixture-")
   dir.create(file.path(root, "cg", "parent", "child"), recursive = TRUE)
   on.exit(unlink(root, recursive = TRUE), add = TRUE)
-  writeLines(c("MemTotal: 100000 kB", "MemAvailable: 80000 kB"), file.path(root, "meminfo"))
+  writeLines(
+    c("MemTotal: 100000 kB", "MemAvailable: 80000 kB"),
+    file.path(root, "meminfo")
+  )
   writeLines("0::/parent/child", file.path(root, "cgroup"))
   writeLines("max", file.path(root, "cg", "parent", "child", "memory.max"))
   writeLines("50000000", file.path(root, "cg", "parent", "memory.max"))
   writeLines("10000000", file.path(root, "cg", "parent", "memory.current"))
-  available <- bench_available_memory_bytes(file.path(root, "meminfo"), file.path(root, "cgroup"), file.path(root, "cg"))
+  available <- bench_available_memory_bytes(
+    file.path(root, "meminfo"),
+    file.path(root, "cgroup"),
+    file.path(root, "cg")
+  )
   expect_equal(available, 40000000)
   expect_equal(bench_scale_memory_budget(available), 39600000)
   expect_equal(bench_scale_memory_budget(available, 10), 10 * 2^20)
   expect_error(bench_scale_memory_budget(NA_real_), "invalid")
   writeLines("50000000", file.path(root, "cg", "parent", "memory.current"))
-  expect_error(bench_available_memory_bytes(file.path(root, "meminfo"), file.path(root, "cgroup"), file.path(root, "cg")), "no available")
+  expect_error(
+    bench_available_memory_bytes(
+      file.path(root, "meminfo"),
+      file.path(root, "cgroup"),
+      file.path(root, "cg")
+    ),
+    "no available"
+  )
 })
 
 test_that("embedded preflight skips before reading or materialising source data", {
@@ -67,9 +110,14 @@ test_that("embedded preflight skips before reading or materialising source data"
   stage <- tempfile("embedded-skip-")
   dir.create(file.path(stage, "result"), recursive = TRUE)
   on.exit(unlink(stage, recursive = TRUE), add = TRUE)
-  assessment <- data.frame(source = "human_pfc", n_cells = 500000,
-    estimated_nnz = 2e9, memory_budget_mb = 10000,
-    embedded_safe = FALSE, embedded_reason = "estimated memory exceeds safe budget")
+  assessment <- data.frame(
+    source = "human_pfc",
+    n_cells = 500000,
+    estimated_nnz = 2e9,
+    memory_budget_mb = 10000,
+    embedded_safe = FALSE,
+    embedded_reason = "estimated memory exceeds safe budget"
+  )
   # Use a real configured source name, but deliberately provide no source file.
   source(bench_resources, local = TRUE)
   assessment$source <- names(BENCH_SOURCES)[1]
@@ -77,19 +125,43 @@ test_that("embedded preflight skips before reading or materialising source data"
   plan_path <- file.path(stage, "plan.rds")
   for (preflight in c(TRUE, FALSE)) {
     assessment$embedded_safe <- !preflight
-    write.csv(assessment, file.path(stage, "result", "resource_check.csv"), row.names = FALSE)
+    write.csv(
+      assessment,
+      file.path(stage, "result", "resource_check.csv"),
+      row.names = FALSE
+    )
     saveRDS(list(nnz = 2e9, query_plan_fingerprint = "dense-prefix"), plan_path)
-    output <- bench_test_system2(file.path(R.home("bin"), "Rscript"),
-      c(file.path(root, "benchmark_cli.R"), "export", assessment$source,
-        "500000", "embedded", "1", "1", stage, output_csv, plan_path),
-      stdout = TRUE, stderr = TRUE,
-      env = c(paste0("BENCH_ROOT=", root), "BENCH_PROFILE=scale", "BENCH_RUN_ID=fixture"))
+    output <- bench_test_system2(
+      file.path(R.home("bin"), "Rscript"),
+      c(
+        file.path(root, "benchmark_cli.R"),
+        "export",
+        assessment$source,
+        "500000",
+        "embedded",
+        "1",
+        "1",
+        stage,
+        output_csv,
+        plan_path
+      ),
+      stdout = TRUE,
+      stderr = TRUE,
+      env = c(
+        paste0("BENCH_ROOT=", root),
+        "BENCH_PROFILE=scale",
+        "BENCH_RUN_ID=fixture"
+      )
+    )
     expect_null(attr(output, "status"), info = paste(output, collapse = "\n"))
     got <- tail(read.csv(output_csv), 1L)
     expect_match(got$status, "SKIPPED(resource):", fixed = TRUE)
     expect_true(is.na(got$read_secs))
     expect_true(is.na(got$export_secs))
-    expect_match(got$status, if (preflight) "preflight:" else "source-tier estimate")
+    expect_match(
+      got$status,
+      if (preflight) "preflight:" else "source-tier estimate"
+    )
   }
 })
 
@@ -103,23 +175,51 @@ test_that("a Scale embedded build killed at the memory cap is a resource skip", 
   source(bench_resources, local = TRUE)
   src <- names(BENCH_SOURCES)[1]
   # The assessment allowed the build; only the observed kill makes it a skip.
-  write.csv(data.frame(source = src, n_cells = 500000, estimated_nnz = 1e9,
-    memory_budget_mb = 1e6, embedded_safe = TRUE, embedded_reason = "safe"),
-    file.path(stage, "result", "resource_check.csv"), row.names = FALSE)
+  write.csv(
+    data.frame(
+      source = src,
+      n_cells = 500000,
+      estimated_nnz = 1e9,
+      memory_budget_mb = 1e6,
+      embedded_safe = TRUE,
+      embedded_reason = "safe"
+    ),
+    file.path(stage, "result", "resource_check.csv"),
+    row.names = FALSE
+  )
   plan_path <- file.path(stage, "plan.rds")
   saveRDS(list(nnz = 2e9, query_plan_fingerprint = "dense-prefix"), plan_path)
   output_csv <- file.path(stage, "result", "exports.csv")
-  output <- bench_test_system2(file.path(R.home("bin"), "Rscript"),
-    c(file.path(root, "benchmark_cli.R"), "export", src,
-      "500000", "embedded", "2", "7", stage, output_csv, plan_path),
-    stdout = TRUE, stderr = TRUE,
-    env = c(paste0("BENCH_ROOT=", root), "BENCH_PROFILE=scale", "BENCH_RUN_ID=fixture",
-      "BENCH_EXPORT_OOM_KILLED=killed at the Scale memory cap (cgroup oom_kill, exit 137)"))
+  output <- bench_test_system2(
+    file.path(R.home("bin"), "Rscript"),
+    c(
+      file.path(root, "benchmark_cli.R"),
+      "export",
+      src,
+      "500000",
+      "embedded",
+      "2",
+      "7",
+      stage,
+      output_csv,
+      plan_path
+    ),
+    stdout = TRUE,
+    stderr = TRUE,
+    env = c(
+      paste0("BENCH_ROOT=", root),
+      "BENCH_PROFILE=scale",
+      "BENCH_RUN_ID=fixture",
+      "BENCH_EXPORT_OOM_KILLED=killed at the Scale memory cap (cgroup oom_kill, exit 137)"
+    )
+  )
   expect_null(attr(output, "status"), info = paste(output, collapse = "\n"))
   got <- read.csv(output_csv)
   expect_equal(nrow(got), 1L)
-  expect_identical(got$status,
-    "SKIPPED(resource): killed at the Scale memory cap (cgroup oom_kill, exit 137)")
+  expect_identical(
+    got$status,
+    "SKIPPED(resource): killed at the Scale memory cap (cgroup oom_kill, exit 137)"
+  )
   expect_identical(c(got$export_repeat, got$order_position), c(2L, 7L))
   expect_equal(got$nnz, 2e9)
   expect_identical(got$query_plan_fingerprint, "dense-prefix")
@@ -315,7 +415,9 @@ test_that("embedded estimate admits human 500k on a 128 GB host from exact nnz",
   density <- bench_assess_resources(
     data.frame(source = "human", nnz_per_cell = 4112, source_bytes = 14.2e9),
     data.frame(source = "human", n_cells = 500000),
-    memory_mb = budget_mb, vector_limit_mb = Inf, free_disk_bytes = 1e12,
+    memory_mb = budget_mb,
+    vector_limit_mb = Inf,
+    free_disk_bytes = 1e12,
     memory_fraction = 1
   )
   # The source-wide density overstates this prefix, so the preflight alone skips.
@@ -337,29 +439,67 @@ test_that("exact plan nnz overrides a memory-only embedded preflight", {
   src <- names(BENCH_SOURCES)[1]
   # A local non-HDF5 stand-in makes the read fail at once without network access.
   dir.create(file.path(stage, "sources"))
-  writeLines("not hdf5", file.path(stage, "sources",
-    basename(sub("\\?.*$", "", BENCH_SOURCES[[src]]$url))))
+  writeLines(
+    "not hdf5",
+    file.path(
+      stage,
+      "sources",
+      basename(sub("\\?.*$", "", BENCH_SOURCES[[src]]$url))
+    )
+  )
   plan_path <- file.path(stage, "plan.rds")
   saveRDS(list(nnz = 1e6, query_plan_fingerprint = "small-prefix"), plan_path)
   run <- function(reason) {
     output_csv <- file.path(stage, "result", paste0(make.names(reason), ".csv"))
-    write.csv(data.frame(source = src, n_cells = 500000, estimated_nnz = 2e9,
-      memory_budget_mb = 10000, embedded_safe = FALSE, embedded_reason = reason),
-      file.path(stage, "result", "resource_check.csv"), row.names = FALSE)
+    write.csv(
+      data.frame(
+        source = src,
+        n_cells = 500000,
+        estimated_nnz = 2e9,
+        memory_budget_mb = 10000,
+        embedded_safe = FALSE,
+        embedded_reason = reason
+      ),
+      file.path(stage, "result", "resource_check.csv"),
+      row.names = FALSE
+    )
     # The stand-in cannot be read, so getting past the preflight ends in FAILED(read).
-    output <- bench_test_system2(file.path(R.home("bin"), "Rscript"),
-      c(file.path(root, "benchmark_cli.R"), "export", src,
-        "500000", "embedded", "1", "1", stage, output_csv, plan_path),
-      stdout = TRUE, stderr = TRUE,
-      env = c(paste0("BENCH_ROOT=", root), "BENCH_PROFILE=scale", "BENCH_RUN_ID=fixture"))
+    output <- bench_test_system2(
+      file.path(R.home("bin"), "Rscript"),
+      c(
+        file.path(root, "benchmark_cli.R"),
+        "export",
+        src,
+        "500000",
+        "embedded",
+        "1",
+        "1",
+        stage,
+        output_csv,
+        plan_path
+      ),
+      stdout = TRUE,
+      stderr = TRUE,
+      env = c(
+        paste0("BENCH_ROOT=", root),
+        "BENCH_PROFILE=scale",
+        "BENCH_RUN_ID=fixture"
+      )
+    )
     expect_null(attr(output, "status"), info = paste(output, collapse = "\n"))
     tail(read.csv(output_csv), 1L)$status
   }
 
-  expect_true(startsWith(run("estimated memory exceeds safe budget"), "FAILED(read)"))
+  expect_true(startsWith(
+    run("estimated memory exceeds safe budget"),
+    "FAILED(read)"
+  ))
   expect_match(
-    run("estimated memory exceeds safe budget; source download exceeds safe disk budget"),
-    "SKIPPED(resource): preflight:", fixed = TRUE
+    run(
+      "estimated memory exceeds safe budget; source download exceeds safe disk budget"
+    ),
+    "SKIPPED(resource): preflight:",
+    fixed = TRUE
   )
 })
 
@@ -375,19 +515,41 @@ test_that("validation accepts embedded builds the exact plan admitted", {
   # The 128 GB Human 500k supplement: preflight failed on memory only, all five built.
   expect_true(check(rep("OK", 5), rep(FALSE, 5), rep(memory, 5)))
   # The same tier may also skip at preflight, on the exact estimate, or at the cap.
-  expect_true(check(paste0("SKIPPED(resource): preflight: ", memory), FALSE, memory))
-  expect_true(check("SKIPPED(resource): source-tier estimate 1 MiB exceeds budget 0 MiB or sparse-index limit", FALSE, memory))
-  expect_true(check("SKIPPED(resource): killed at the Scale memory cap (cgroup oom_kill, exit 137)", FALSE, memory))
+  expect_true(check(
+    paste0("SKIPPED(resource): preflight: ", memory),
+    FALSE,
+    memory
+  ))
+  expect_true(check(
+    "SKIPPED(resource): source-tier estimate 1 MiB exceeds budget 0 MiB or sparse-index limit",
+    FALSE,
+    memory
+  ))
+  expect_true(check(
+    "SKIPPED(resource): killed at the Scale memory cap (cgroup oom_kill, exit 137)",
+    FALSE,
+    memory
+  ))
   # A preflight skip must still name this tier's reason.
-  expect_error(check(paste0("SKIPPED(resource): preflight: ", disk), FALSE, memory), "do not match")
+  expect_error(
+    check(paste0("SKIPPED(resource): preflight: ", disk), FALSE, memory),
+    "do not match"
+  )
 
   # A binding (non-memory) preflight failure must have skipped with its reason.
   both <- paste(memory, disk, sep = "; ")
-  expect_true(check(paste0("SKIPPED(resource): preflight: ", both), FALSE, both))
+  expect_true(check(
+    paste0("SKIPPED(resource): preflight: ", both),
+    FALSE,
+    both
+  ))
   expect_error(check("OK", FALSE, both), "do not match")
   expect_error(check("OK", FALSE, disk), "do not match")
 
   # A passing tier never skips at preflight.
   expect_true(check("OK", TRUE, "safe"))
-  expect_error(check(paste0("SKIPPED(resource): preflight: ", memory), TRUE, "safe"), "do not match")
+  expect_error(
+    check(paste0("SKIPPED(resource): preflight: ", memory), TRUE, "safe"),
+    "do not match"
+  )
 })

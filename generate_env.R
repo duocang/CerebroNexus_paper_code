@@ -15,12 +15,20 @@ library(rix)
 osmzhlab_reports <- "https://raw.githubusercontent.com/mihem/attic/main/reports"
 
 readme <- readLines(file.path(osmzhlab_reports, "README.md"), warn = FALSE)
-dates <- sort(unique(unlist(regmatches(readme, gregexpr("[0-9]{4}-[0-9]{2}-[0-9]{2}", readme)))))
+dates <- sort(unique(unlist(regmatches(
+  readme,
+  gregexpr("[0-9]{4}-[0-9]{2}-[0-9]{2}", readme)
+))))
 latest_date <- tail(dates, 1)
-if (length(latest_date) == 0 || is.na(latest_date)) stop("Could not determine latest osmzhlab cache date")
+if (length(latest_date) == 0 || is.na(latest_date)) {
+  stop("Could not determine latest osmzhlab cache date")
+}
 cat("Using latest_date:", latest_date, "\n")
 
-pins <- readLines(sprintf("%s/%s/pins.json", osmzhlab_reports, latest_date), warn = FALSE)
+pins <- readLines(
+  sprintf("%s/%s/pins.json", osmzhlab_reports, latest_date),
+  warn = FALSE
+)
 pin_value <- function(name) {
   line <- grep(sprintf('"%s"', name), pins, value = TRUE)
   sub(sprintf('.*"%s"[[:space:]]*:[[:space:]]*"([^"]+)".*', name), "\\1", line)
@@ -118,10 +126,24 @@ nix_lines <- readLines(nix_file)
 bp_start <- grep("BPCells = \\(pkgs.rPackages.buildRPackage \\{", nix_lines)
 bp_end <- grep("^\\s*\\}\\);", nix_lines)
 bp_end <- bp_end[bp_end > bp_start][1]
-if (length(bp_start) != 1 || is.na(bp_end)) stop("Unexpected rix output; BPCells block not found")
+if (length(bp_start) != 1 || is.na(bp_end)) {
+  stop("Unexpected rix output; BPCells block not found")
+}
 block <- nix_lines[bp_start:bp_end]
-field <- function(name) sub(sprintf(".*%s = \"(.*)\";.*", name), "\\1", grep(sprintf("%s = ", name), block, value = TRUE, fixed = TRUE))
-propagated <- grep("propagatedBuildInputs = ", nix_lines[bp_start:bp_end], fixed = TRUE) + bp_start - 1
+field <- function(name) {
+  sub(
+    sprintf(".*%s = \"(.*)\";.*", name),
+    "\\1",
+    grep(sprintf("%s = ", name), block, value = TRUE, fixed = TRUE)
+  )
+}
+propagated <- grep(
+  "propagatedBuildInputs = ",
+  nix_lines[bp_start:bp_end],
+  fixed = TRUE
+) +
+  bp_start -
+  1
 nix_lines <- c(
   nix_lines[1:(bp_start - 1)],
   "    BPCells-src = pkgs.fetchgit {",
@@ -143,7 +165,10 @@ nix_lines <- c(
 
 # --- HDF5 with ROS3 on Linux, for the benchmark's remote-reader measurements ---
 marker <- grep("^let$", nix_lines)
-inputs <- grep("buildInputs = \\[ BPCells rpkgs system_packages \\];", nix_lines)
+inputs <- grep(
+  "buildInputs = \\[ BPCells rpkgs system_packages \\];",
+  nix_lines
+)
 if (length(marker) != 1L || length(inputs) != 1L) {
   stop("Unexpected rix output; cannot apply the HDF5 ROS3 settings")
 }
@@ -151,14 +176,19 @@ nix_lines[inputs] <- paste(
   "    buildInputs = [ BPCells hdf5Ros3 ] ++ rpkgs ++ system_packages;",
   "    shellHook = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''",
   "      export LD_LIBRARY_PATH=\"${hdf5Ros3}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"",
-  "    '';", sep = "\n"
+  "    '';",
+  sep = "\n"
 )
-nix_lines <- append(nix_lines, c(
-  "  hdf5Ros3 = if pkgs.stdenv.hostPlatform.isLinux then",
-  "    pkgs.hdf5.overrideAttrs (old: {",
-  "      buildInputs = (old.buildInputs or []) ++ [ pkgs.curl.dev ];",
-  "      cmakeFlags = (old.cmakeFlags or []) ++ [ \"-DHDF5_ENABLE_ROS3_VFD=ON\" ];",
-  "    }) else pkgs.hdf5;"
-), after = marker + 1L)
+nix_lines <- append(
+  nix_lines,
+  c(
+    "  hdf5Ros3 = if pkgs.stdenv.hostPlatform.isLinux then",
+    "    pkgs.hdf5.overrideAttrs (old: {",
+    "      buildInputs = (old.buildInputs or []) ++ [ pkgs.curl.dev ];",
+    "      cmakeFlags = (old.cmakeFlags or []) ++ [ \"-DHDF5_ENABLE_ROS3_VFD=ON\" ];",
+    "    }) else pkgs.hdf5;"
+  ),
+  after = marker + 1L
+)
 writeLines(nix_lines, nix_file)
 cat("Updated", nix_file, "\n")

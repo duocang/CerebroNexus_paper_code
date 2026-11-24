@@ -5,17 +5,28 @@ source(file.path(testthat::test_path(), "..", "scripts", "select_clones.R"))
 
 counts <- function(...) {
   rows <- list(...)
-  out <- do.call(rbind, lapply(rows, function(r) {
-    data.frame(patient = r[[1]], CTaa = r[[2]], T = r[[3]], N = r[[4]], P = r[[5]], L = 0L,
-      stringsAsFactors = FALSE)
-  }))
+  out <- do.call(
+    rbind,
+    lapply(rows, function(r) {
+      data.frame(
+        patient = r[[1]],
+        CTaa = r[[2]],
+        T = r[[3]],
+        N = r[[4]],
+        P = r[[5]],
+        L = 0L,
+        stringsAsFactors = FALSE
+      )
+    })
+  )
   out[c("T", "N", "P", "L")] <- lapply(out[c("T", "N", "P", "L")], as.integer)
   out
 }
 
 test_that("a patient needs CD8 TCR cells at T, N and P", {
   x <- counts(
-    list("p1", "A_B", 20, 0, 6), list("p1", "C_D", 1, 1, 0),
+    list("p1", "A_B", 20, 0, 6),
+    list("p1", "C_D", 1, 1, 0),
     list("p2", "E_F", 30, 0, 9) # no N cell at all
   )
   expect_equal(eligible_patients(x), "p1")
@@ -25,7 +36,10 @@ test_that("a patient needs CD8 TCR cells at T, N and P", {
 test_that("the blood threshold k is inclusive", {
   base <- list(list("p1", "X_Y", 1, 1, 1))
   at_k <- do.call(counts, c(base, list(list("p1", "A_B", 20, 0, K_BLOOD))))
-  below <- do.call(counts, c(base, list(list("p1", "A_B", 20, 0, K_BLOOD - 1L))))
+  below <- do.call(
+    counts,
+    c(base, list(list("p1", "A_B", 20, 0, K_BLOOD - 1L)))
+  )
   expect_equal(select_primary(at_k)$CTaa, "A_B")
   expect_equal(nrow(select_primary(below)), 0L)
 })
@@ -38,8 +52,10 @@ test_that("only the patient's top T clone can be chosen", {
 
 test_that("ties go to the largest T count, then patient, then CTaa", {
   x <- counts(
-    list("p2", "A_B", 25, 1, 5), list("p1", "Z_Z", 25, 1, 7),
-    list("p1", "C_D", 25, 0, 5), list("p3", "E_F", 24, 1, 50)
+    list("p2", "A_B", 25, 1, 5),
+    list("p1", "Z_Z", 25, 1, 7),
+    list("p1", "C_D", 25, 0, 5),
+    list("p3", "E_F", 24, 1, 50)
   )
   chosen <- select_primary(x)
   expect_equal(chosen$patient, "p1")
@@ -60,7 +76,10 @@ test_that("the control clone has no N or P cell and at least the minimum T count
     list("p1", "I_J", CONTROL_MIN_T - 1L, 0, 0)
   )
   expect_equal(select_control(x, "p1")$CTaa, "E_F")
-  expect_equal(nrow(select_control(x[x$CTaa != "E_F" & x$CTaa != "G_H", ], "p1")), 0L)
+  expect_equal(
+    nrow(select_control(x[x$CTaa != "E_F" & x$CTaa != "G_H", ], "p1")),
+    0L
+  )
 })
 
 test_that("clones use the first alpha and beta chain and count CD8 cells only", {
@@ -95,8 +114,16 @@ test_that("clones use the first alpha and beta chain and count CD8 cells only", 
 })
 
 test_that("a TCR cell name that is not unique in the cell table maps to no cell", {
-  meta <- data.frame(cellID = c("c1", "c1"), dataset.old = "d", cellID.uniq = c("u1", "u2"),
-    stringsAsFactors = FALSE)
-  tcr <- data.frame(Cell_Name = "c1", dataset.old = "d", stringsAsFactors = FALSE)
+  meta <- data.frame(
+    cellID = c("c1", "c1"),
+    dataset.old = "d",
+    cellID.uniq = c("u1", "u2"),
+    stringsAsFactors = FALSE
+  )
+  tcr <- data.frame(
+    Cell_Name = "c1",
+    dataset.old = "d",
+    stringsAsFactors = FALSE
+  )
   expect_true(is.na(tcr_cell_ids(tcr, meta)))
 })
