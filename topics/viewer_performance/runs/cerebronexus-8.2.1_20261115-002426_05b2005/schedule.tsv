@@ -1,0 +1,141 @@
+round	revision	page	dataset	actions	kind	tour	position	host_cpu_pct	host_wait_s	host_idle	ok
+1	candidate	loadData	1m	loadData.switch,loadData.switch_back	page		1	2.9	0.1	TRUE	TRUE
+1	candidate	overview	1m	overview.colour_by,overview.zoom,overview.lasso	page		2	3.4	0.1	TRUE	TRUE
+1	candidate	overview	1m		first_start		3	2.9	0.1	TRUE	TRUE
+1	candidate	overview	1m		first_plot		4	2.5	0.1	TRUE	TRUE
+1	candidate	coordinated_views	1m	coordinated_views.colour_by	page		5	2.6	0.1	TRUE	TRUE
+1	candidate	groups	1m	groups.group,groups.plot_type,groups.percent	page		6	3.7	0	TRUE	TRUE
+1	candidate	geneExpression	1m	geneExpression.gene,geneExpression.genes12	page		7	3.4	0.1	TRUE	TRUE
+1	candidate	trajectory	1m	trajectory.colour_by	page		8	3	0	TRUE	TRUE
+1	candidate	color_management	1m		page		9	2.4	0.1	TRUE	TRUE
+1	candidate	geneIdConversion	1m		page		10	2.5	0	TRUE	TRUE
+1	candidate	about	1m		page		11	3.6	0.1	TRUE	TRUE
+1	candidate	immune_repertoire	ren	immune_repertoire.tab	page		12	2.3	0	TRUE	TRUE
+1	candidate	hla_tcr_motifs	ren	hla_tcr_motifs.colour_by	page		13	4	0.1	TRUE	TRUE
+1	candidate	extra_material	ren	extra_material.content	page		14	3	0.1	TRUE	TRUE
+1	candidate	spatial	cosmx	spatial.section	page		15	2.3	0	TRUE	TRUE
+1	candidate	markerGenes	example	markerGenes.table	page		16	3	0.1	TRUE	TRUE
+1	candidate	mostExpressedGenes	example	mostExpressedGenes.group	page		17	2.6	0.1	TRUE	TRUE
+1	candidate	enrichedPathways	example	enrichedPathways.table	page		18	3.2	0.1	TRUE	TRUE
+1	candidate	trekker	demo_trekker	trekker.colour_by	page		19	2.9	0	TRUE	TRUE
+1	candidate	tour	1m		tour	coordinated_views,groups,geneExpression,trajectory,color_management,geneIdConversion,about	20	6.4	0	TRUE	TRUE
+2	candidate	loadData	1m	loadData.switch,loadData.switch_back	page		21	5.9	0	TRUE	TRUE
+2	candidate	overview	1m	overview.colour_by,overview.zoom,overview.lasso	page		22	2.9	0	TRUE	TRUE
+2	candidate	overview	1m		first_start		23	2.8	0	TRUE	TRUE
+2	candidate	overview	1m		first_plot		24	5.7	0.1	TRUE	TRUE
+2	candidate	coordinated_views	1m	coordinated_views.colour_by	page		25	4	0	TRUE	TRUE
+2	candidate	groups	1m	groups.group,groups.plot_type,groups.percent	page		26	6.1	0	TRUE	TRUE
+2	candidate	geneExpression	1m	geneExpression.gene,geneExpression.genes12	page		27	7.4	0	TRUE	TRUE
+2	candidate	trajectory	1m	trajectory.colour_by	page		28	5.2	0	TRUE	TRUE
+2	candidate	color_management	1m		page		29	4.4	0.1	TRUE	TRUE
+2	candidate	geneIdConversion	1m		page		30	2.5	0	TRUE	TRUE
+2	candidate	about	1m		page		31	5.4	0.1	TRUE	TRUE
+2	candidate	immune_repertoire	ren	immune_repertoire.tab	page		32	3.3	0.1	TRUE	TRUE
+2	candidate	hla_tcr_motifs	ren	hla_tcr_motifs.colour_by	page		33	4.8	0	TRUE	TRUE
+2	candidate	extra_material	ren	extra_material.content	page		34	3.6	0.1	TRUE	TRUE
+2	candidate	spatial	cosmx	spatial.section	page		35	10.6	0	TRUE	TRUE
+2	candidate	markerGenes	example	markerGenes.table	page		36	6.5	0.1	TRUE	TRUE
+2	candidate	mostExpressedGenes	example	mostExpressedGenes.group	page		37	5.7	0.1	TRUE	TRUE
+2	candidate	enrichedPathways	example	enrichedPathways.table	page		38	2.7	0.1	TRUE	TRUE
+2	candidate	trekker	demo_trekker	trekker.colour_by	page		39	3.3	0	TRUE	TRUE
+2	candidate	tour	1m		tour	coordinated_views,groups,geneExpression,trajectory,color_management,geneIdConversion,about	40	2.8	0.1	TRUE	TRUE
+3	candidate	loadData	1m	loadData.switch,loadData.switch_back	page		41	5.3	0.1	TRUE	TRUE
+3	candidate	overview	1m	overview.colour_by,overview.zoom,overview.lasso	page		42	5.2	0.1	TRUE	TRUE
+3	candidate	overview	1m		first_start		43	4	2.1	TRUE	TRUE
+3	candidate	overview	1m		first_plot		44	4.8	0.1	TRUE	TRUE
+3	candidate	coordinated_views	1m	coordinated_views.colour_by	page		45	5.6	0	TRUE	TRUE
+3	candidate	groups	1m	groups.group,groups.plot_type,groups.percent	page		46	5.3	0	TRUE	TRUE
+3	candidate	geneExpression	1m	geneExpression.gene,geneExpression.genes12	page		47	3.5	0.1	TRUE	TRUE
+3	candidate	trajectory	1m	trajectory.colour_by	page		48	3.2	0	TRUE	TRUE
+3	candidate	color_management	1m		page		49	2.9	0	TRUE	TRUE
+3	candidate	geneIdConversion	1m		page		50	3.2	0.1	TRUE	TRUE
+3	candidate	about	1m		page		51	3.2	0	TRUE	TRUE
+3	candidate	immune_repertoire	ren	immune_repertoire.tab	page		52	3	0.1	TRUE	TRUE
+3	candidate	hla_tcr_motifs	ren	hla_tcr_motifs.colour_by	page		53	3.3	0.1	TRUE	TRUE
+3	candidate	extra_material	ren	extra_material.content	page		54	3	0	TRUE	TRUE
+3	candidate	spatial	cosmx	spatial.section	page		55	2.8	0.1	TRUE	TRUE
+3	candidate	markerGenes	example	markerGenes.table	page		56	4.9	0.1	TRUE	TRUE
+3	candidate	mostExpressedGenes	example	mostExpressedGenes.group	page		57	3.2	0.1	TRUE	TRUE
+3	candidate	enrichedPathways	example	enrichedPathways.table	page		58	2.8	0	TRUE	TRUE
+3	candidate	trekker	demo_trekker	trekker.colour_by	page		59	3.1	0.1	TRUE	TRUE
+3	candidate	tour	1m		tour	coordinated_views,groups,geneExpression,trajectory,color_management,geneIdConversion,about	60	2.8	0.1	TRUE	TRUE
+4	candidate	loadData	1m	loadData.switch,loadData.switch_back	page		61	5.4	2.1	TRUE	TRUE
+4	candidate	overview	1m	overview.colour_by,overview.zoom,overview.lasso	page		62	3.1	0	TRUE	TRUE
+4	candidate	overview	1m		first_start		63	2.8	0.1	TRUE	TRUE
+4	candidate	overview	1m		first_plot		64	4.3	0.1	TRUE	TRUE
+4	candidate	coordinated_views	1m	coordinated_views.colour_by	page		65	2.8	0.1	TRUE	TRUE
+4	candidate	groups	1m	groups.group,groups.plot_type,groups.percent	page		66	4.8	0	TRUE	TRUE
+4	candidate	geneExpression	1m	geneExpression.gene,geneExpression.genes12	page		67	4.9	0	TRUE	TRUE
+4	candidate	trajectory	1m	trajectory.colour_by	page		68	6.2	0	TRUE	TRUE
+4	candidate	color_management	1m		page		69	6.8	10.2	TRUE	TRUE
+4	candidate	geneIdConversion	1m		page		70	6.2	0.1	TRUE	TRUE
+4	candidate	about	1m		page		71	4.5	0.1	TRUE	TRUE
+4	candidate	immune_repertoire	ren	immune_repertoire.tab	page		72	4.3	0	TRUE	TRUE
+4	candidate	hla_tcr_motifs	ren	hla_tcr_motifs.colour_by	page		73	3.7	0.1	TRUE	TRUE
+4	candidate	extra_material	ren	extra_material.content	page		74	4.8	0	TRUE	TRUE
+4	candidate	spatial	cosmx	spatial.section	page		75	3.1	0.1	TRUE	TRUE
+4	candidate	markerGenes	example	markerGenes.table	page		76	2.9	0	TRUE	TRUE
+4	candidate	mostExpressedGenes	example	mostExpressedGenes.group	page		77	3	0	TRUE	TRUE
+4	candidate	enrichedPathways	example	enrichedPathways.table	page		78	2.6	0.1	TRUE	TRUE
+4	candidate	trekker	demo_trekker	trekker.colour_by	page		79	2.5	0.1	TRUE	TRUE
+4	candidate	tour	1m		tour	coordinated_views,groups,geneExpression,trajectory,color_management,geneIdConversion,about	80	4.1	0.1	TRUE	TRUE
+5	candidate	loadData	1m	loadData.switch,loadData.switch_back	page		81	4.5	0.1	TRUE	TRUE
+5	candidate	overview	1m	overview.colour_by,overview.zoom,overview.lasso	page		82	3.1	0.1	TRUE	TRUE
+5	candidate	overview	1m		first_start		83	6	0.1	TRUE	TRUE
+5	candidate	overview	1m		first_plot		84	6.2	1.1	TRUE	TRUE
+5	candidate	coordinated_views	1m	coordinated_views.colour_by	page		85	7.5	0	TRUE	TRUE
+5	candidate	groups	1m	groups.group,groups.plot_type,groups.percent	page		86	5.1	0	TRUE	TRUE
+5	candidate	geneExpression	1m	geneExpression.gene,geneExpression.genes12	page		87	4.3	0.1	TRUE	TRUE
+5	candidate	trajectory	1m	trajectory.colour_by	page		88	3.1	0	TRUE	TRUE
+5	candidate	color_management	1m		page		89	2.8	0	TRUE	TRUE
+5	candidate	geneIdConversion	1m		page		90	2.9	0	TRUE	TRUE
+5	candidate	about	1m		page		91	2.6	0.1	TRUE	TRUE
+5	candidate	immune_repertoire	ren	immune_repertoire.tab	page		92	2.6	0	TRUE	TRUE
+5	candidate	hla_tcr_motifs	ren	hla_tcr_motifs.colour_by	page		93	6.4	0.1	TRUE	TRUE
+5	candidate	extra_material	ren	extra_material.content	page		94	2.9	0	TRUE	TRUE
+5	candidate	spatial	cosmx	spatial.section	page		95	2.7	0.1	TRUE	TRUE
+5	candidate	markerGenes	example	markerGenes.table	page		96	2.8	0	TRUE	TRUE
+5	candidate	mostExpressedGenes	example	mostExpressedGenes.group	page		97	2.4	0	TRUE	TRUE
+5	candidate	enrichedPathways	example	enrichedPathways.table	page		98	2.9	0	TRUE	TRUE
+5	candidate	trekker	demo_trekker	trekker.colour_by	page		99	3.1	0	TRUE	TRUE
+5	candidate	tour	1m		tour	coordinated_views,groups,geneExpression,trajectory,color_management,geneIdConversion,about	100	2.7	0	TRUE	TRUE
+6	candidate	loadData	1m	loadData.switch,loadData.switch_back	page		101	3.6	0	TRUE	TRUE
+6	candidate	overview	1m	overview.colour_by,overview.zoom,overview.lasso	page		102	3.6	0.1	TRUE	TRUE
+6	candidate	overview	1m		first_start		103	3.4	0	TRUE	TRUE
+6	candidate	overview	1m		first_plot		104	2.7	0	TRUE	TRUE
+6	candidate	coordinated_views	1m	coordinated_views.colour_by	page		105	2.8	0	TRUE	TRUE
+6	candidate	groups	1m	groups.group,groups.plot_type,groups.percent	page		106	3.9	0.1	TRUE	TRUE
+6	candidate	geneExpression	1m	geneExpression.gene,geneExpression.genes12	page		107	3.8	0	TRUE	TRUE
+6	candidate	trajectory	1m	trajectory.colour_by	page		108	3.9	0.1	TRUE	TRUE
+6	candidate	color_management	1m		page		109	3.2	0.1	TRUE	TRUE
+6	candidate	geneIdConversion	1m		page		110	2.4	0.1	TRUE	TRUE
+6	candidate	about	1m		page		111	2.6	0.1	TRUE	TRUE
+6	candidate	immune_repertoire	ren	immune_repertoire.tab	page		112	2.6	0.1	TRUE	TRUE
+6	candidate	hla_tcr_motifs	ren	hla_tcr_motifs.colour_by	page		113	2.8	0	TRUE	TRUE
+6	candidate	extra_material	ren	extra_material.content	page		114	2.8	0	TRUE	TRUE
+6	candidate	spatial	cosmx	spatial.section	page		115	3.5	0.1	TRUE	TRUE
+6	candidate	markerGenes	example	markerGenes.table	page		116	2.6	0.1	TRUE	TRUE
+6	candidate	mostExpressedGenes	example	mostExpressedGenes.group	page		117	3.9	0.1	TRUE	TRUE
+6	candidate	enrichedPathways	example	enrichedPathways.table	page		118	5.6	0	TRUE	TRUE
+6	candidate	trekker	demo_trekker	trekker.colour_by	page		119	3.1	0.1	TRUE	TRUE
+6	candidate	tour	1m		tour	coordinated_views,groups,geneExpression,trajectory,color_management,geneIdConversion,about	120	2.9	0.1	TRUE	TRUE
+7	candidate	loadData	1m	loadData.switch,loadData.switch_back	page		121	3.8	0.1	TRUE	TRUE
+7	candidate	overview	1m	overview.colour_by,overview.zoom,overview.lasso	page		122	5.1	0.1	TRUE	TRUE
+7	candidate	overview	1m		first_start		123	3.3	0.1	TRUE	TRUE
+7	candidate	overview	1m		first_plot		124	3.4	0	TRUE	TRUE
+7	candidate	coordinated_views	1m	coordinated_views.colour_by	page		125	4.1	0.1	TRUE	TRUE
+7	candidate	groups	1m	groups.group,groups.plot_type,groups.percent	page		126	3.1	0.1	TRUE	TRUE
+7	candidate	geneExpression	1m	geneExpression.gene,geneExpression.genes12	page		127	2.5	0	TRUE	TRUE
+7	candidate	trajectory	1m	trajectory.colour_by	page		128	4.5	0	TRUE	TRUE
+7	candidate	color_management	1m		page		129	2.8	0	TRUE	TRUE
+7	candidate	geneIdConversion	1m		page		130	3.3	0.1	TRUE	TRUE
+7	candidate	about	1m		page		131	4	0	TRUE	TRUE
+7	candidate	immune_repertoire	ren	immune_repertoire.tab	page		132	3.3	0.1	TRUE	TRUE
+7	candidate	hla_tcr_motifs	ren	hla_tcr_motifs.colour_by	page		133	3.5	0.1	TRUE	TRUE
+7	candidate	extra_material	ren	extra_material.content	page		134	7	0	TRUE	TRUE
+7	candidate	spatial	cosmx	spatial.section	page		135	10	0	TRUE	TRUE
+7	candidate	markerGenes	example	markerGenes.table	page		136	5.3	2.1	TRUE	TRUE
+7	candidate	mostExpressedGenes	example	mostExpressedGenes.group	page		137	7	0.1	TRUE	TRUE
+7	candidate	enrichedPathways	example	enrichedPathways.table	page		138	4.3	0	TRUE	TRUE
+7	candidate	trekker	demo_trekker	trekker.colour_by	page		139	8.7	3.1	TRUE	TRUE
+7	candidate	tour	1m		tour	coordinated_views,groups,geneExpression,trajectory,color_management,geneIdConversion,about	140	3.8	0	TRUE	TRUE
