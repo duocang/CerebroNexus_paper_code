@@ -17,6 +17,7 @@ first: a busy machine moves every number.
 import argparse, json, os, re, shutil, socket, statistics, subprocess, sys, tarfile, tempfile, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 import pin   # the one revision of every topic
+import runrecord   # machine facts, idle gate and manifest.tsv shared by the measurement topics
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 # dataset -> (file below --data, scenarios it takes part in)
@@ -183,8 +184,8 @@ def main():
     ap.add_argument("--versions", nargs="+", default=None, help="git revisions to measure (default: the commit in ../cerebronexus.pin); to compare, name each, e.g. master HEAD")
     ap.add_argument("--cerebro-repo", default=os.path.join(os.path.dirname(__file__), "..", "..", "..", "CerebroNexus"))
     ap.add_argument("--datasets", default="allen,cosmx,1m", help="comma list of: " + ", ".join(DATASETS))
-    ap.add_argument("--rounds", type=int, default=3)
-    ap.add_argument("--out", help="CSV file for the rounds (default: results/<date>_<time>.csv here)")
+    ap.add_argument("--rounds", type=int, default=5, help="measured rounds after one warm-up round (5: with fewer no outcome can reach p <= 0.05)")
+    ap.add_argument("--out", help="run folder (default: results/<date>_<time>_<versions>/ here): raw.tsv, manifest.tsv, summary.md")
     ap.add_argument("--work", default=os.environ.get("PERF_WORK", os.path.join(tempfile.gettempdir(), "viewer-perf")))
     ap.add_argument("--rscript", default=shutil.which("Rscript") or "Rscript")
     ap.add_argument("--chrome-args", default="", help='e.g. "--use-adapter-luid=0,84313" for the second GPU')
@@ -194,19 +195,22 @@ def main():
         sys.exit("--data (or PERF_DATA) is required")
     os.makedirs(args.work, exist_ok=True)
     stamp = time.strftime("%Y%m%d_%H%M")
-    out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", stamp + ".csv")
-    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    started = time.strftime("%Y-%m-%d %H:%M:%S")
     repo = os.path.abspath(args.cerebro_repo)
     versions = []   # (label, sha, source folder); a version named twice gets a number
     args.versions = args.versions or [pin.commit()]
     for ref in args.versions:
         sha, src = source_of(repo, ref, args.work)
         label = ref[:9] if re.fullmatch("[0-9a-f]{40}", ref) else ref
-        label = label if args.versions.count(ref) == 1 else "%s#%d" % (ref, sum(1 for v in versions if v[0].split("#")[0] == ref) + 1)
+        label = label if args.versions.count(ref) == 1 else "%s@%d" % (ref, sum(1 for v in versions if v[0].split("@")[0] == ref) + 1)
         versions.append((label, sha, src))
         print("%s = %s" % (label, sha[:9]), flush=True)
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = args.out or os.path.join(here, "results", "%s_%s" % (stamp, "_".join(v[0].replace("@", "-").replace("/", "-") for v in versions)))
+    os.makedirs(out, exist_ok=True)
 
-    rows = []      # (dataset, version, round, measure, ms)
+    rows = []      # (dataset, version, round, measure, ms, host_cpu_pct)
+    busy, failed, chrome = 0, 0, ""
     with sync_playwright() as pw:
         for name in [d for d in args.datasets.split(",") if d]:
             crb = os.path.join(args.data, DATASETS[name][0])
@@ -216,28 +220,42 @@ def main():
             for rnd in range(args.rounds + 1):
                 turn = rnd % len(versions)                       # the order rotates, so none is always first
                 for label, sha, src in versions[turn:] + versions[:turn]:
+                    idle, cpu = runrecord.wait_idle()    # the whole machine quiet before each session
+                    busy += idle is False
                     viewer = Viewer(src, crb, args.work, args.rscript)
                     browser = pw.chromium.launch(channel="chrome", headless=False, args=args.chrome_args.split())
+                    chrome = browser.version
                     try:
                         got = measure(browser, viewer, scenarios)
                     except Exception as error:
                         print("   %s %s round %d failed: %s" % (name, label, rnd, str(error).splitlines()[0][:120]), flush=True)
                         got = {}
+                        failed += rnd > 0
                     finally:
                         browser.close(); viewer.stop()
                     print("%s %s %s: %s" % (name, label, "warm-up" if rnd == 0 else "round %d" % rnd,
                                             json.dumps({k: round(v) for k, v in got.items()})), flush=True)
                     if rnd:
-                        rows += [(name, label, rnd, k, v) for k, v in got.items()]
+                        rows += [(name, label, rnd, k, v, cpu) for k, v in got.items()]
 
-    with open(out, "w", encoding="utf-8") as f:
-        f.write("dataset,version,round,measure,ms\n")
-        for r in rows:
-            f.write("%s,%s,%d,%s,%.1f\n" % r)
-    print("\nrounds written to %s" % out)
+    with open(os.path.join(out, "raw.tsv"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("round\tscenario\trevision\tmetric\tvalue_ms\tstatus\thost_cpu_pct\n")
+        for d, v, rnd, k, ms, cpu in sorted(rows, key=lambda r: (r[2], r[0], r[1], r[3])):
+            f.write("%d\t%s\t%s\t%s\t%.1f\tok\t%s\n" % (rnd, d, v, k, ms, "" if cpu is None else "%.1f" % cpu))
+    data_files = ["%s=%d" % (n, os.path.getsize(os.path.join(args.data, DATASETS[n][0]))) for n in args.datasets.split(",") if n and os.path.exists(os.path.join(args.data, DATASETS[n][0]))]
+    runrecord.write_manifest(os.path.join(out, "manifest.tsv"), dict(
+        run_id=os.path.basename(out), contract="viewer-perf-v1", platform=sys.platform, started=started,
+        revisions=["%s=%s" % (v[0], v[1]) for v in versions], rounds=args.rounds, warmup_rounds=1,
+        datasets=args.datasets, dataset_bytes=data_files, chrome=chrome, chrome_args=args.chrome_args,
+        failed_sessions=failed, host_busy_sessions=busy, host_idle_pct=15,
+        harness_commit=runrecord.harness_commit(here), **runrecord.machine()))
+    print("\nrun record written to %s" % out)
+    compare = os.path.join(here, "compare.R")
+    if os.path.exists(compare):   # the rank-sum verdicts and summary.md (R, shared with the other topics)
+        subprocess.run([args.rscript, compare, out], check=False)
 
     results = {}
-    for d, v, _, k, ms in rows:
+    for d, v, _, k, ms, _cpu in rows:
         results.setdefault((d, k, v), []).append(ms)
     labels = [v[0] for v in versions]
     order = list(SCENARIOS) + ["grid_first", "grid_screen", "restore"]

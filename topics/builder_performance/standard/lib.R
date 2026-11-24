@@ -26,10 +26,6 @@ default_rounds <- 5L
 floor_share <- 0.03
 timer_floor_ms <- 15
 
-read_tsv <- function(path) {
-  utils::read.delim(path, stringsAsFactors = FALSE, comment.char = "#")
-}
-
 # ---- schedule -----------------------------------------------------------------------------------------------
 # Every round measures every scenario once per revision, each in its own fresh R process. Two revisions take
 # turns: which one goes first alternates with the round and the scenario, so that neither always meets the
@@ -140,17 +136,9 @@ compare_raw <- function(
         if (identical(unit, "ms")) timer_floor_ms else timer_floor_ms / 1000,
         na.rm = TRUE
       )
-      p <- rank_sum_p(da[[m]], db[[m]])
-      min_p <- rank_sum_min_p(nrow(da), nrow(db))
-      change <- if (is.na(p)) {
-        "-"
-      } else if (min_p > alpha) {
-        "too few rounds"
-      } else if (p <= alpha && abs(mb - ma) > floor) {
-        (if (mb > ma) "slower" else "faster")
-      } else {
-        "not resolved"
-      }
+      d <- decide(da[[m]], db[[m]], floor, alpha)
+      p <- d$p
+      change <- d$change
       both <- intersect(da$round, db$round)
       rd <- if (paired && length(both)) {
         vapply(
@@ -206,21 +194,6 @@ check_summary <- function(checks) {
 }
 
 # ---- the summary -----------------------------------------------------------------------------------------------
-fmt_num <- function(x, digits = 1L) {
-  ifelse(
-    is.na(x),
-    "-",
-    format(round(x, digits), big.mark = ",", trim = TRUE, nsmall = 0)
-  )
-}
-md_table <- function(df) {
-  c(
-    paste0("| ", paste(names(df), collapse = " | "), " |"),
-    paste0("|", paste(rep("---", ncol(df)), collapse = "|"), "|"),
-    apply(df, 1L, function(r) paste0("| ", paste(r, collapse = " | "), " |"))
-  )
-}
-
 write_summary <- function(
   path,
   info,

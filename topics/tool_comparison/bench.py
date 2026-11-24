@@ -8,6 +8,7 @@ import argparse, csv, datetime, os, platform, statistics, subprocess, sys, time,
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 import pin   # the one revision of every topic
+import runrecord   # harness commit shared by the measurement topics
 import drive, lib
 from lib import HERE
 
@@ -199,7 +200,7 @@ def manifest(run, cnx, started, args):
     old = dict(l.split(chr(9), 1) for l in open(p, encoding="utf-8").read().splitlines()[1:] if chr(9) in l) if os.path.exists(p) else {}
     m = dict(run=os.path.basename(run), cerebronexus_commit=cnx["sha"], cerebronexus_version=cnx["version"], started=old.get("started", started),
              ended=datetime.datetime.now().astimezone().isoformat(timespec="seconds"), host=platform.node(), os=platform.platform(), cpu=platform.processor(),
-             cores=psutil.cpu_count(), ram_gb=round(psutil.virtual_memory().total / 2**30, 1), tiers=args.tiers, tools=args.tools, reps=args.reps, genes=args.genes, **facts, **lib.versions())
+             cores=psutil.cpu_count(), ram_gb=round(psutil.virtual_memory().total / 2**30, 1), harness_commit=runrecord.harness_commit(HERE), host_idle_pct=lib.IDLE_PCT, tiers=args.tiers, tools=args.tools, reps=args.reps, genes=args.genes, **facts, **lib.versions())
     if old:   # a resumed run: keep the tools of the earlier pass, and say which commit made their rows
         m["tools"] = ",".join(dict.fromkeys(old.get("tools", "").split(",") + args.tools.split(",")))
         if old.get("cerebronexus_commit") != cnx["sha"]:
@@ -212,7 +213,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tiers", default="5000,10000,20000,50000,100000,1300000", help="cells; 1300000 is the full data set")
     ap.add_argument("--tools", default=",".join(TOOLS))
-    ap.add_argument("--reps", type=int, default=3, help="pairs of starts per tool and tier")
+    ap.add_argument("--reps", type=int, default=5, help="pairs of starts per tool and tier (5: with fewer nothing can be claimed)")
     ap.add_argument("--genes", type=int, default=20, help="genes in the sweep (0: none)")
     ap.add_argument("--candidate", default=None, help="CerebroNexus revision (default: the commit in ../cerebronexus.pin)")
     ap.add_argument("--cerebro-repo", default=os.path.normpath(os.path.join(HERE, "..", "..", "..", "CerebroNexus")))

@@ -12,7 +12,10 @@ here <- normalizePath(
   winslash = "/"
 )
 topic <- dirname(here)
-source(file.path(dirname(topic), "_shared", "measure", "cli.R"))
+shared <- file.path(dirname(topic), "_shared", "measure")
+for (f in c("cli.R", "lib.R", "proc.R")) {
+  source(file.path(shared, f))
+} # statistics, idle gate, canary, machine facts
 die <- function(...) {
   message("error: ", ...)
   quit(status = 2L)
@@ -21,8 +24,7 @@ opt <- parse_cli(commandArgs(TRUE))
 if (is.null(opt$large_examples)) {
   die("--large-examples DIR is required")
 }
-rounds <- if (is.null(opt$rounds)) 3L else as.integer(opt$rounds)
-on_windows <- .Platform$OS.type == "windows"
+rounds <- if (is.null(opt$rounds)) 5L else as.integer(opt$rounds) # 5: with fewer no outcome can reach p <= 0.05
 repo <- normalizePath(
   if (is.null(opt$cerebro_repo)) {
     file.path(dirname(dirname(dirname(topic))), "CerebroNexus")
@@ -33,9 +35,6 @@ repo <- normalizePath(
 )
 git <- function(...) {
   system2("git", c("-C", repo, ...), stdout = TRUE, stderr = FALSE)
-}
-r_bin <- function(name) {
-  file.path(R.home("bin"), if (on_windows) paste0(name, ".exe") else name)
 }
 cache <- file.path(
   if (on_windows) {
@@ -208,9 +207,13 @@ message(
   " rounds"
 )
 rows <- list()
+canaries <- canary_ms()
 for (round in seq_len(rounds)) {
   for (i in seq_len(nrow(sc))) {
+    gate <- wait_host_idle() # the whole machine quiet before each session
     r <- session(sc[i, ], round)
+    r$host_cpu_pct <- round(gate$cpu_pct, 1)
+    r$host_idle <- isTRUE(gate$idle)
     rows[[length(rows) + 1L]] <- r
     message(sprintf(
       "  %-15s r%d  first %.1f s  repeat %.1f s  peak %.0f MiB  %s",
@@ -222,8 +225,10 @@ for (round in seq_len(rounds)) {
       r$status
     ))
   }
+  canaries <- c(canaries, canary_ms()) # one reading per round
 }
 raw <- do.call(rbind, rows)
+canary_ratio <- max(canaries) / min(canaries)
 utils::write.table(
   raw,
   file.path(run_dir, "raw.tsv"),
@@ -232,7 +237,6 @@ utils::write.table(
   row.names = FALSE
 )
 ok <- raw[raw$status == "ok", ]
-med <- function(x) stats::median(x, na.rm = TRUE)
 scenarios <- do.call(
   rbind,
   lapply(split(ok, ok$scenario), function(d) {
@@ -255,32 +259,36 @@ utils::write.table(
   quote = FALSE,
   row.names = FALSE
 )
-writeLines(
-  c(
-    "key\tvalue",
-    "contract\tapp-export-v1",
-    paste0("version\t", version),
-    paste0("sha\t", sha),
-    paste0("ref\t", ref),
-    paste0("platform\t", R.version$platform),
-    paste0("host\t", Sys.info()[["nodename"]]),
-    paste0("r\t", R.version.string),
-    paste0("rounds\t", rounds),
-    paste0("scenarios\t", paste(sc$scenario, collapse = ",")),
-    paste0(
-      "fixture_md5\t",
-      paste(
-        sprintf(
-          "%s=%s",
-          sc$scenario[sc$source == "fixture"],
-          unname(tools::md5sum(sc$path[sc$source == "fixture"]))
-        ),
-        collapse = ","
-      )
+machine <- machine_facts()
+write_manifest(
+  file.path(run_dir, "manifest.tsv"),
+  list(
+    run_id = run_id,
+    contract = "app-export-v2",
+    version = version,
+    sha = sha,
+    ref = ref,
+    platform = platform_name(),
+    host = Sys.info()[["nodename"]],
+    os = machine$os,
+    cpu = machine$cpu,
+    cores = parallel::detectCores(),
+    mem_total_mib = machine$mem_total_mib,
+    r_version = R.version.string,
+    rounds = rounds,
+    partial = partial,
+    scenarios = sc$scenario,
+    fixtures_md5 = sprintf(
+      "%s=%s",
+      sc$scenario[sc$source == "fixture"],
+      unname(tools::md5sum(sc$path[sc$source == "fixture"]))
     ),
-    paste0("started\t", format(Sys.time(), "%Y-%m-%d %H:%M:%S"))
-  ),
-  file.path(run_dir, "manifest.tsv")
+    canary_ms = round(canaries, 1),
+    canary_ratio = round(canary_ratio, 3),
+    host_idle_pct = host_idle_pct,
+    host_busy_sessions = sum(!raw$host_idle),
+    started = format(Sys.time(), "%Y-%m-%d %H:%M:%S")
+  )
 )
 unlink(work, recursive = TRUE)
 fmt <- function(x) ifelse(is.na(x), "-", formatC(x, format = "f", digits = 1))
@@ -309,6 +317,20 @@ lines <- c(
     rounds
   )
 )
+problems <- character()
+if (canary_ratio > canary_limit) {
+  problems <- sprintf(
+    "the CPU canary moved by a factor %.2f during the run (%s ms): the machine was not steady",
+    canary_ratio,
+    paste(round(canaries), collapse = ", ")
+  )
+}
+if (sum(!raw$host_idle) > 0L) {
+  problems <- c(problems, sprintf("%d sessions started on a busy machine", sum(!raw$host_idle)))
+}
+if (length(problems)) {
+  lines <- c(lines, "", "## Problems", "", paste("-", problems))
+}
 if (any(bad)) {
   lines <- c(
     lines,

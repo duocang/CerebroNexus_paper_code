@@ -1,0 +1,90 @@
+# The verdicts on a viewer_performance run, and its summary.md. Usage (from the root of this repository):
+#   Rscript topics/viewer_performance/compare.R RUN_DIR [--baseline LABEL]
+# RUN_DIR holds raw.tsv and manifest.tsv (written by perf.py). Every revision of the run is compared with the
+# baseline (the first one, or --baseline) per dataset and measure: medians, the difference, the exact rank-sum p over
+# the rounds and slower / faster / not resolved / too few rounds (STANDARDS.md section 4: p <= 0.05 and a
+# difference above 3 % of the baseline's median and above one frame, 16.7 ms). Two copies of one revision
+# (`--versions X X`) give the noise of the machine: nothing smaller than what they show is a result.
+here <- normalizePath(
+  dirname(sub(
+    "^--file=",
+    "",
+    grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]]
+  )),
+  winslash = "/"
+)
+shared <- file.path(dirname(here), "_shared", "measure")
+for (f in c("cli.R", "lib.R")) {
+  source(file.path(shared, f))
+}
+args <- commandArgs(TRUE)
+run <- args[[1L]]
+opt <- parse_cli(args[-1L])
+raw <- read_tsv(file.path(run, "raw.tsv"))
+raw <- raw[raw$status == "ok", , drop = FALSE]
+labels <- unique(raw$revision)
+base <- if (is.null(opt$baseline)) labels[[1L]] else opt$baseline
+if (!base %in% labels) {
+  stop("no revision called ", base, " in ", run, call. = FALSE)
+}
+frame_ms <- 1000 / 60
+lines <- c(sprintf("# %s", basename(run)), "")
+rows <- list()
+for (rev in setdiff(labels, base)) {
+  cmp <- compare_long(
+    raw[raw$revision == base, ],
+    raw[raw$revision == rev, ],
+    by = c("scenario", "metric"),
+    value = "value_ms",
+    floor_share = 0.03,
+    floor_abs = frame_ms
+  )
+  rows[[rev]] <- data.frame(
+    dataset = cmp$scenario,
+    measure = cmp$metric,
+    baseline = fmt_num(cmp$a, 0L),
+    revision = rev,
+    value = fmt_num(cmp$b, 0L),
+    `change (%)` = cmp$delta_pct,
+    p = signif(cmp$p, 2),
+    verdict = cmp$change,
+    check.names = FALSE
+  )
+}
+if (length(rows)) {
+  tab <- do.call(rbind, rows)
+  lines <- c(
+    lines,
+    sprintf("Baseline: %s. Times in ms, medians over the rounds.", base),
+    "",
+    md_table(tab),
+    ""
+  )
+} else {
+  meds <- stats::aggregate(value_ms ~ scenario + metric, raw, med)
+  meds$value_ms <- fmt_num(meds$value_ms, 0L)
+  lines <- c(
+    lines,
+    "One revision: medians over the rounds, in ms.",
+    "",
+    md_table(meds),
+    ""
+  )
+}
+m <- read_tsv(file.path(run, "manifest.tsv"))
+m <- stats::setNames(m$value, m$key)
+problems <- character()
+if (!is.na(m["failed_sessions"]) && as.integer(m["failed_sessions"]) > 0L) {
+  problems <- c(problems, sprintf("%s sessions failed", m["failed_sessions"]))
+}
+if (!is.na(m["host_busy_sessions"]) && as.integer(m["host_busy_sessions"]) > 0L) {
+  problems <- c(problems, sprintf("%s sessions started on a busy machine", m["host_busy_sessions"]))
+}
+if (!is.na(m["rounds"]) && as.integer(m["rounds"]) < 5L) {
+  problems <- c(problems, sprintf("only %s rounds: no verdict can be reached (at least 5 needed)", m["rounds"]))
+}
+if (length(problems)) {
+  lines <- c(lines, "## Problems", "", paste("-", problems), "")
+}
+writeLines(lines, file.path(run, "summary.md"))
+writeLines(lines)

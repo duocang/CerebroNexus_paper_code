@@ -185,7 +185,10 @@ def wait_port_free(port, tries=50):
     return False
 
 
-def wait_idle(limit=30, below=20.0):
+IDLE_PCT = 15.0   # the machine counts as quiet below this share of CPU (STANDARDS.md section 4)
+
+
+def wait_idle(limit=30, below=IDLE_PCT):
     """Wait until the whole machine is below `below` % CPU over 2 s (at most `limit` s). Returns the last reading."""
     t0 = time.perf_counter(); cpu = psutil.cpu_percent(interval=2.0)
     while cpu >= below and time.perf_counter() - t0 < limit:
