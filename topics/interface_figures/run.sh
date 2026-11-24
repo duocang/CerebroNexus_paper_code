@@ -144,5 +144,5 @@ fi
 
 if [ "$step" = all ] || [ "$step" = figures ]; then
   Rscript "$here/scripts/figures.R" "$work/inputs" "$here/results/captures" "$here/figures"
-  Rscript "$here/scripts/check_figures.R" "$here/figures"
+  Rscript "$here/../_shared/check_figures.R" "$here/figures"
 fi

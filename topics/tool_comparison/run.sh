@@ -4,7 +4,7 @@
 # Usage: bash topics/tool_comparison/run.sh <step> [arguments of the step]
 #
 #   run        measure (bench.py; every tool, 6 tiers takes hours; --tiers 5000 --reps 1 --genes 3 for a quick look)
-#   figures    draw figures/ from the newest run in results/ (plot.R)
+#   figures    draw figures/ from the newest run in results/ (plot.R), then check them
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-help}"
@@ -15,7 +15,10 @@ case "$step" in
     [ -x "$py" ] || py=python
     exec "$py" "$here/bench.py" "$@"
     ;;
-  figures) exec Rscript "$here/plot.R" "$@" ;;
+  figures)
+    Rscript "$here/plot.R" "$@"
+    exec Rscript "$here/../_shared/check_figures.R" "$here/figures"
+    ;;
   *)
     sed -n "2,/^set -euo/p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//; \$d"
     [ "$step" = help ] || [ "$step" = -h ] || [ "$step" = --help ] || exit 2

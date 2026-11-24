@@ -8,80 +8,26 @@
 # Okabe-Ito colours, no titles or captions in the files. Nothing is rerun.
 #
 #   Rscript topics/builder_validation/scripts/figures.R          # from the repository root
-#   Rscript topics/interface_figures/scripts/check_figures.R topics/builder_validation/figures
+#   Rscript topics/_shared/check_figures.R topics/builder_validation/figures
 #
 # Use your own R on macOS: Nix's cairo writes spaces as Type 3 fonts.
 
-suppressPackageStartupMessages({
-  library(ggplot2)
-  library(patchwork)
+suppressPackageStartupMessages(library(patchwork))
+shared_figure <- local({
+  f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+  c(
+    if (length(f)) file.path(dirname(sub("^--file=", "", f[[1L]])), "..", "..", "_shared", "figure.R"),
+    file.path("topics", "_shared", "figure.R")
+  )
 })
+source(shared_figure[file.exists(shared_figure)][[1L]])
 
 res <- "topics/builder_validation/results"
 out <- "topics/builder_validation/figures"
 stopifnot(dir.exists(res))
 read <- function(f) utils::read.csv(file.path(res, f), check.names = FALSE)
 
-WIDTH <- 170
-FONT <- "Arial"
-TEXT_PT <- 7
-LINE <- 0.5 / .pt
-
-theme_bv <- function() {
-  theme_classic(base_size = TEXT_PT, base_family = FONT) +
-    theme(
-      text = element_text(size = TEXT_PT, colour = "black"),
-      axis.text = element_text(size = TEXT_PT, colour = "black"),
-      axis.line = element_line(linewidth = LINE),
-      axis.ticks = element_line(linewidth = LINE),
-      axis.ticks.length = unit(1, "mm"),
-      strip.background = element_blank(),
-      strip.text = element_text(size = TEXT_PT),
-      legend.text = element_text(size = TEXT_PT),
-      legend.title = element_text(size = TEXT_PT),
-      legend.key.size = unit(3, "mm"),
-      legend.background = element_blank(),
-      plot.margin = margin(1, 1, 1, 1, "mm"),
-      plot.tag = element_text(size = 8, face = "bold", family = FONT)
-    )
-}
-
-save_figure <- function(name, plot, height) {
-  stopifnot(height <= 225)
-  plot <- plot &
-    theme(plot.tag = element_text(size = 8, face = "bold", family = FONT))
-  dir.create(file.path(out, "qa"), recursive = TRUE, showWarnings = FALSE)
-  f <- file.path(out, name)
-  ggsave(
-    paste0(f, ".pdf"),
-    plot,
-    width = WIDTH,
-    height = height,
-    units = "mm",
-    device = cairo_pdf,
-    bg = "white"
-  )
-  ggsave(
-    paste0(f, ".png"),
-    plot,
-    width = WIDTH,
-    height = height,
-    units = "mm",
-    dpi = 600,
-    device = ragg::agg_png,
-    bg = "white"
-  )
-  ggsave(
-    file.path(out, "qa", paste0(name, ".svg")),
-    plot,
-    width = WIDTH,
-    height = height,
-    units = "mm",
-    device = svglite::svglite,
-    bg = "white"
-  )
-  message("Saved ", f, " (", WIDTH, " x ", height, " mm)")
-}
+save_figure <- function(name, plot, height) save_figure_to(out, name, plot, height)
 
 # --- S11 a: residual per setting ------------------------------------------------
 # All three datasets on 001c4d4dd. A setting with no landmark or corner square in
@@ -162,7 +108,7 @@ s11a <- ggplot(s11, aes(setting, residual)) +
     expand = c(0, 0)
   ) +
   labs(tag = "a") +
-  theme_bv() +
+  theme_gb() +
   theme(
     panel.spacing.x = unit(2, "mm"),
     panel.spacing.y = unit(2, "mm"),
@@ -594,7 +540,7 @@ matrix_plot <- function(experiments) {
     guides(
       fill = guide_legend(nrow = 1, override.aes = list(colour = "grey70"))
     ) +
-    theme_bv() +
+    theme_gb() +
     theme(
       axis.line = element_blank(),
       axis.ticks = element_blank(),

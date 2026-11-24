@@ -5,7 +5,7 @@
 #
 #   run        python perf.py --data <large-examples> [--versions REV ...]   (default: the pin; 5 rounds)
 #   compare    verdicts of a run folder (perf.py does this at its end):  compare results/<run> [--baseline LABEL]
-#   figures    plot.R: draw the figure of run folders:  figures OUT.pdf results/<run> [results/<run> ...]
+#   figures    draw figures/fig-viewer-performance (newest run, or the run folders given), then check it
 #   test       unit test of compare.R
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -14,7 +14,10 @@ step="${1:-help}"
 case "$step" in
   run) exec python "$here/perf.py" "$@" ;;
   compare) exec Rscript "$here/compare.R" "$@" ;;
-  figures) exec Rscript "$here/plot.R" "$@" ;;
+  figures)
+    Rscript "$here/plot.R" "$@"
+    exec Rscript "$here/../_shared/check_figures.R" "$here/figures"
+    ;;
   test) exec Rscript -e "testthat::test_dir(\"$here/tests\")" ;;
   *)
     sed -n "2,/^set -euo/p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//; \$d"

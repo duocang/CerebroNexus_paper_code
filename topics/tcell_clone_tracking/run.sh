@@ -122,10 +122,10 @@ CONF
   Rscript "$here/scripts/figures.R" "$work/inputs" "$here/results" "$here/results/captures" "$here/figures"
   # The rule check needs poppler (pdfinfo, pdffonts).
   if command -v pdffonts >/dev/null; then
-    Rscript "$here/../interface_figures/scripts/check_figures.R" "$here/figures"
+    Rscript "$here/../_shared/check_figures.R" "$here/figures"
   else
     # Nix R with Nix poppler: Nix libraries do not load into a system R.
-    nix-shell -p poppler-utils R --run "Rscript '$here/../interface_figures/scripts/check_figures.R' '$here/figures'"
+    nix-shell -p poppler-utils R --run "Rscript '$here/../_shared/check_figures.R' '$here/figures'"
   fi
   # Resolution of every raster in the PDF as placed (point clouds 300 ppi; the
   # screenshot's ppi must equal the one in qa/screenshot-qa.csv).

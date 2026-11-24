@@ -20,6 +20,7 @@ here <- dirname(normalizePath(
   sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[[1L]]),
   winslash = "/"
 ))
+source(file.path(dirname(here), "_shared", "figure.R")) # constants, save_figure_to
 only_i <- match("--only", args)
 only <- if (is.na(only_i)) "" else args[[only_i + 1L]]
 out_i <- match("--out", args)
@@ -90,7 +91,7 @@ fmt_cells <- function(x) {
 }
 fmt_num <- function(x) format(x, scientific = FALSE, drop0trailing = TRUE)
 
-theme_gb <- theme_classic(base_size = 7, base_family = family) +
+theme_plot <- theme_classic(base_size = 7, base_family = family) +
   theme(
     text = element_text(size = 7, family = family),
     axis.text = element_text(size = 7, colour = "black"),
@@ -110,7 +111,7 @@ theme_gb <- theme_classic(base_size = 7, base_family = family) +
     legend.background = element_blank(),
     legend.key = element_blank()
   )
-theme_tile <- theme_gb +
+theme_tile <- theme_plot +
   theme(axis.line = element_blank(), axis.ticks = element_blank())
 
 export_fig <- function(fig, name, w_mm, h_mm, align = NULL, align_h_mm = h_mm) {
@@ -141,15 +142,7 @@ export_fig <- function(fig, name, w_mm, h_mm, align = NULL, align_h_mm = h_mm) {
       }
     )
   }
-  ggsave(
-    pdf,
-    fig,
-    width = w,
-    height = h,
-    device = grDevices::cairo_pdf,
-    family = family
-  )
-  ggsave(sub("[.]pdf$", ".png", pdf), fig, width = w, height = h, dpi = 300)
+  save_figure_to(out_dir, name, fig, h_mm, width = w_mm)
   message("wrote ", pdf, " (", round(w_mm), " x ", round(h_mm), " mm)")
 }
 
@@ -661,7 +654,7 @@ panel_lines <- function(d, ylab, tag, labels = FALSE) {
     ) +
     scale_y_log10(labels = fmt_num) +
     labs(x = "Cells", y = ylab, tag = tag) +
-    theme_gb
+    theme_plot
   if (labels) {
     g <- g +
       geom_text_repel(
@@ -747,7 +740,7 @@ dashed: started again"
     y = NULL,
     tag = "c"
   ) +
-  theme_gb
+  theme_plot
 
 # ---- d: every colouring by a gene at the full data set, the first gene marked
 gz <- g_ok[g_ok$tier == full, ]
@@ -803,7 +796,7 @@ dots: genes 2-20, bar: median"
     y = NULL,
     tag = "d"
   ) +
-  theme_gb
+  theme_plot
 
 ge <- panel_lines(
   agg(g_ok[g_ok$gene_idx > 1, ], "t_s", c(0.1, 0.9)),

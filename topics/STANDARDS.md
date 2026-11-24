@@ -67,5 +67,5 @@ described in [`viewer_performance/archive/STANDARD-blackbox-v10.md`](viewer_perf
 ## 5. Figures
 
 Figures follow the Genome Biology rules (85 or 170 mm wide, at most 225 mm tall, Arial, 7 pt text, vector PDF with
-embedded fonts, a 300 dpi raster only inside a panel) and are checked by `interface_figures/scripts/check_figures.R`.
+embedded fonts, a 300 dpi raster only inside a panel) and are checked by `_shared/check_figures.R`.
 `targets::tar_make()` redraws the figures whose inputs are committed; the others are drawn by their `run.sh`.

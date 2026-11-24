@@ -55,7 +55,7 @@ scripts/install_cerebronexus.sh 001c4d4dd68a6fc5c2c958d7c0c2a49961671b95 && scri
 scripts/install_cerebronexus.sh 33150d9d7a957607ccf43a0296903e073be2408f && scripts/run_33150d9d7.sh   # *_33150d9d7, S11b display captures
 ```
 
-6. Figures: from the repository root, `Rscript topics/builder_validation/scripts/figures.R` and `Rscript topics/interface_figures/scripts/check_figures.R topics/builder_validation/figures` (they read only `results/`).
+6. Figures: from the repository root, `Rscript topics/builder_validation/scripts/figures.R` and `Rscript topics/_shared/check_figures.R topics/builder_validation/figures` (they read only `results/`).
 
 Logs of the recorded runs are in `results/logs/`.
 
@@ -374,7 +374,7 @@ No versioned archive identifier (for example a Zenodo DOI) exists yet for these 
 
 ```bash
 Rscript topics/builder_validation/scripts/figures.R
-Rscript topics/interface_figures/scripts/check_figures.R topics/builder_validation/figures
+Rscript topics/_shared/check_figures.R topics/builder_validation/figures
 ```
 
 Panel S11b uses `results/D_captures_figS11_fill/`: the identity, rotate 90, flip x and scale 0.6 arrow cases rerun on 33150d9d7 with the display variant of the arrow cells (`D_ARROW_FILL=1`: a 30-px grid filling the arrow at least 14 px inside its outline, plus one cell just inside the tip so the Viewer's fitted view holds the whole arrow, labelled tail, shaft or head) and point size 18 (`D_ARROW_FILL=1 D_POINT_SIZE=18 D_DATA=D_figS11_fill D_CAPTURES=D_captures_figS11_fill D_ARROW=identity,rotate_90,flip_x,scale_0.6 Rscript scripts/D_spatial_transforms.R arrow`; log `results/logs/D_arrow_figS11_fill.log`). Environment: `results/environment_figS11.txt`. Display captures are not measured: large points cover the corner squares, so the residuals shown are from `D_arrow_001c4d4dd.csv`. The Viewer drew the regions in its default palette (the `group_colors` set on the object were not carried through the Builder). S12 shows each row on the last revision it ran on (33150d9d7 where run, otherwise 001c4d4dd). The captions are in `supplement.md` of the manuscript draft.

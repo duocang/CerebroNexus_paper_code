@@ -9,19 +9,16 @@
 # tables come from <data-dir>. The Linked views status row is an unmodified
 # crop of the Viewer capture; every scatter is redrawn from the coordinates.
 
-suppressPackageStartupMessages({
-  library(ggplot2)
-  library(patchwork)
+suppressPackageStartupMessages(library(patchwork))
+shared_figure <- local({
+  f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+  c(
+    if (length(f)) file.path(dirname(sub("^--file=", "", f[[1L]])), "..", "..", "_shared", "figure.R"),
+    file.path("topics", "_shared", "figure.R")
+  )
 })
+source(shared_figure[file.exists(shared_figure)][[1L]])
 
-WIDTH <- 170
-MAX_HEIGHT <- 225
-FONT <- "Arial"
-TEXT_PT <- 7
-TAG_PT <- 8
-MIN_PT <- 6
-LINE <- 0.5 / .pt
-TXT <- TEXT_PT / .pt
 OTHER <- "#C5C8CB"
 SITES <- c(T = "#D55E00", N = "#009E73", P = "#0072B2")
 SITE_LABELS <- c(T = "Tumour (T)", N = "Adjacent normal (N)", P = "Blood (P)")
@@ -42,32 +39,6 @@ STATES <- c(
   Mix = "#999999"
 )
 
-theme_gb <- function() {
-  theme_classic(base_size = TEXT_PT, base_family = FONT) +
-    theme(
-      text = element_text(size = TEXT_PT, colour = "black"),
-      axis.text = element_text(size = TEXT_PT, colour = "black"),
-      axis.title = element_text(size = TEXT_PT),
-      legend.text = element_text(size = TEXT_PT),
-      legend.title = element_text(size = TEXT_PT),
-      strip.text = element_text(size = TEXT_PT),
-      strip.background = element_blank(),
-      axis.line = element_line(linewidth = LINE),
-      axis.ticks = element_line(linewidth = LINE),
-      axis.ticks.length = unit(1, "mm"),
-      legend.key.size = unit(3, "mm"),
-      legend.background = element_blank(),
-      plot.margin = margin(1, 1, 1, 1, "mm"),
-      plot.tag = element_text(size = TAG_PT, face = "bold", family = FONT),
-      plot.tag.position = c(0, 1),
-      plot.tag.location = "plot"
-    )
-}
-theme_embedding <- function() {
-  theme_gb() + theme(axis.text = element_blank(), axis.ticks = element_blank())
-}
-# Point clouds are the only raster parts of the PDF, at 300 dpi.
-raster_points <- function(...) ggrastr::rasterise(geom_point(...), dpi = 300)
 
 state_of <- function(meta_cluster) {
   state <- sub("^CD[48]\\.c[0-9]+\\.([^.]+)\\..*$", "\\1", meta_cluster)
@@ -357,44 +328,13 @@ draw_tcell_figure <- function(inputs, data_dir, captures, out) {
     bottom +
     plot_layout(heights = unit(c(68, strip_h, 72), c("null", "mm", "null")))
   height <- 68 + strip_h + 72 + 8
-  stopifnot(height <= MAX_HEIGHT)
-  plot <- plot &
-    theme(plot.tag = element_text(size = TAG_PT, face = "bold", family = FONT))
   name <- "fig-tcell-clone-tracking"
-  ggsave(
-    file.path(out, paste0(name, ".pdf")),
-    plot,
-    width = WIDTH,
-    height = height,
-    units = "mm",
-    device = cairo_pdf,
-    bg = "white"
-  )
-  ggsave(
-    file.path(out, "qa", paste0(name, ".svg")),
-    plot,
-    width = WIDTH,
-    height = height,
-    units = "mm",
-    device = svglite::svglite,
-    bg = "white"
-  )
-  ggsave(
-    file.path(out, paste0(name, ".png")),
-    plot,
-    width = WIDTH,
-    height = height,
-    units = "mm",
-    dpi = 300,
-    device = ragg::agg_png,
-    bg = "white"
-  )
+  save_figure_to(out, name, plot, height)
   utils::write.csv(
     do.call(rbind, QA),
     file.path(out, "qa", "screenshot-qa.csv"),
     row.names = FALSE
   )
-  message("Saved ", name, " (", WIDTH, " x ", round(height, 1), " mm)")
   file.path(out, paste0(name, c(".pdf", ".png")))
 }
 
