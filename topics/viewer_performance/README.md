@@ -69,6 +69,6 @@ in mind. A measure that does not apply to a revision (no Enlarge in `master`) is
 ## Older results
 
 `archive/` keeps what the earlier, much larger harness produced (`archive/runs`, the figure, its README and
-STANDARD). That harness itself is the git tag `viewer-perf-standard-blackbox-v10`. Its three helper files in
-`standard/` (`cli.R`, `lib.R`, `proc.R`, with the sampler) stay because `builder_performance` and `app_export`
-source them.
+STANDARD). That harness itself is the git tag `viewer-perf-standard-blackbox-v10`. Its helpers that
+`builder_performance` and `app_export` still use are in [`../_shared/measure`](../_shared/measure); the whole of the
+earlier code is in `archive/harness-blackbox-v10/`.

@@ -563,16 +563,10 @@ card <- do.call(
   })
 )
 card <- card[card$present, ]
+cells_label <- function(n) paste0(format(n, big.mark = ","), " cells")
 card$block <- factor(
-  ifelse(
-    card$tier == common,
-    paste0(format(common, big.mark = ","), " cells"),
-    "1,306,127 cells"
-  ),
-  levels = c(
-    paste0(format(common, big.mark = ","), " cells"),
-    "1,306,127 cells"
-  )
+  ifelse(card$tier == common, cells_label(common), cells_label(full)),
+  levels = unique(c(cells_label(common), cells_label(full)))
 )
 card$tool <- factor(card$tool, levels = rev(tools))
 card$metric <- factor(card$metric, levels = metric_names)

@@ -342,22 +342,19 @@ if (sum(!raw$host_idle) > 0L) {
     sprintf("%d sessions started on a busy machine", sum(!raw$host_idle))
   )
 }
-if (length(problems)) {
-  lines <- c(lines, "", "## Problems", "", paste("-", problems))
-}
 if (any(bad)) {
-  lines <- c(
-    lines,
-    "",
-    "## Problems",
-    "",
+  problems <- c(
+    problems,
     sprintf(
-      "- %s round %d: %s",
+      "%s round %d: %s",
       raw$scenario[bad],
       raw$round[bad],
       raw$error[bad]
     )
   )
+}
+if (length(problems)) {
+  lines <- c(lines, "", "## Problems", "", paste("-", problems))
 }
 writeLines(lines, file.path(run_dir, "summary.md"))
 message("written ", run_dir)

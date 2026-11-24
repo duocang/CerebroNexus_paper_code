@@ -1,5 +1,5 @@
 # T-cell clone tracking figure. It is redrawn from the committed tables in
-# data/ and captures/ plus the per-cell plot inputs that prepare_inputs.R reads
+# results/ and results/captures/ plus the per-cell plot inputs that prepare_inputs.R reads
 # from the 398K-cell CRB (too large to commit). Set TCELL_INPUTS to the folder
 # holding tcell.rds (run.sh figures writes it to $TCELL_WORK/inputs); without
 # it this topic adds no targets.

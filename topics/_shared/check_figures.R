@@ -1,6 +1,6 @@
 # Check the drawn figures against the Genome Biology rules.
 #
-#   Rscript scripts/check_figures.R <figures-dir>
+#   Rscript topics/_shared/check_figures.R <figures-dir>
 #
 # Reads the PDFs (page size, embedded fonts, file size), their SVG twins in
 # qa/ (every font size and stroke width, in pt) and qa/screenshot-qa.csv (the
@@ -75,76 +75,86 @@ if (file.exists(shots_file)) {
     "cut_text"
   )])
 
-  # Screenshots as placed in the PDFs: the crops are drawn without interpolation
-  # (point layers rasterised by ggrastr are interpolated), matched to the QA
-  # record by figure and pixel size.
-  placed <- do.call(
-    rbind,
-    lapply(pdfs, function(pdf) {
-      lines <- system2("pdfimages", c("-list", shQuote(pdf)), stdout = TRUE)[
-        -(1:2)
-      ]
-      if (!length(lines)) {
-        return(NULL)
-      }
-      f <- do.call(rbind, strsplit(trimws(lines), "\\s+"))
-      f <- f[f[, 3] == "image" & f[, 10] == "no", , drop = FALSE]
-      data.frame(
-        id = rep(sub("^(figS?[0-9]+).*$", "\\1", basename(pdf)), nrow(f)),
-        px_w = as.integer(f[, 4]),
-        px_h = as.integer(f[, 5]),
-        pdf_ppi = as.integer(f[, 13])
-      )
-    })
-  )
-  # "Figure 3" -> fig03, "Supplementary Figure S2" -> figS02.
-  n <- sub("^.*Figure ", "", shots$figure)
-  shots$id <- sprintf(
-    "fig%s%02d",
-    sub("[0-9]+$", "", n),
-    as.integer(sub("^S", "", n))
-  )
-  # Crops of the same pixel size in one figure pair up in drawing order.
-  nth <- function(d) {
-    ave(seq_len(nrow(d)), d$id, d$px_w, d$px_h, FUN = seq_along)
-  }
-  shots$k <- nth(shots)
-  placed$k <- nth(placed)
-  placement <- merge(
-    shots,
-    placed,
-    by = c("id", "px_w", "px_h", "k"),
-    all = TRUE,
-    sort = FALSE
-  )
-  placement$figure[is.na(placement$figure)] <- placement$id[is.na(
-    placement$figure
-  )]
-  placement$printed_min_pt <- round(
-    placement$min_text_pt * placement$ppi / placement$pdf_ppi,
-    2
-  )
-  placement <- placement[
-    order(placement$id, placement$panel),
-    c(
-      "figure",
-      "panel",
-      "capture",
-      "width_mm",
-      "px_w",
-      "px_h",
-      "ppi",
-      "pdf_ppi",
-      "min_text_pt",
-      "printed_min_pt"
+  # The placement check needs the pixel size of every crop in the record (px_w, px_h); a record without them
+  # (a figure with its own screenshot QA) is checked on resolution and text size only.
+  if (all(c("px_w", "px_h") %in% names(shots))) {
+    # Screenshots as placed in the PDFs: the crops are drawn without interpolation
+    # (point layers rasterised by ggrastr are interpolated), matched to the QA
+    # record by figure and pixel size.
+    placed <- do.call(
+      rbind,
+      lapply(pdfs, function(pdf) {
+        lines <- system2("pdfimages", c("-list", shQuote(pdf)), stdout = TRUE)[
+          -(1:2)
+        ]
+        if (!length(lines)) {
+          return(NULL)
+        }
+        f <- do.call(rbind, strsplit(trimws(lines), "\\s+"))
+        f <- f[f[, 3] == "image" & f[, 10] == "no", , drop = FALSE]
+        data.frame(
+          id = rep(
+            sub("^(figS?[0-9]+).*$", "\\1", sub("[.]pdf$", "", basename(pdf))),
+            nrow(f)
+          ),
+          px_w = as.integer(f[, 4]),
+          px_h = as.integer(f[, 5]),
+          pdf_ppi = as.integer(f[, 13])
+        )
+      })
     )
-  ]
-  write.csv(
-    placement,
-    file.path(dir, "qa", "screenshot-placement.csv"),
-    row.names = FALSE
-  )
-  print(placement)
+    # "Figure 3" -> fig03, "Supplementary Figure S2" -> figS02.
+    # A record named after its PDF (fig-tcell-clone-tracking) is matched by that name.
+    is_fig <- grepl("Figure ", shots$figure, fixed = TRUE)
+    shots$id <- shots$figure
+    n <- sub("^.*Figure ", "", shots$figure[is_fig])
+    shots$id[is_fig] <- sprintf(
+      "fig%s%02d",
+      sub("[0-9]+$", "", n),
+      as.integer(sub("^S", "", n))
+    )
+    # Crops of the same pixel size in one figure pair up in drawing order.
+    nth <- function(d) {
+      ave(seq_len(nrow(d)), d$id, d$px_w, d$px_h, FUN = seq_along)
+    }
+    shots$k <- nth(shots)
+    placed$k <- nth(placed)
+    placement <- merge(
+      shots,
+      placed,
+      by = c("id", "px_w", "px_h", "k"),
+      all = TRUE,
+      sort = FALSE
+    )
+    placement$figure[is.na(placement$figure)] <- placement$id[is.na(
+      placement$figure
+    )]
+    placement$printed_min_pt <- round(
+      placement$min_text_pt * placement$ppi / placement$pdf_ppi,
+      2
+    )
+    placement <- placement[
+      order(placement$id, placement$panel),
+      c(
+        "figure",
+        "panel",
+        "capture",
+        "width_mm",
+        "px_w",
+        "px_h",
+        "ppi",
+        "pdf_ppi",
+        "min_text_pt",
+        "printed_min_pt"
+      )
+    ]
+    write.csv(
+      placement,
+      file.path(dir, "qa", "screenshot-placement.csv"),
+      row.names = FALSE
+    )
+    print(placement)
+  }
 }
 problems <- c(
   # 170 mm (double column) or 85 mm (single column); cairo_pdf rounds the page to whole points: 170 mm = 481.9 pt -> 481 pt.
@@ -164,17 +174,21 @@ problems <- c(
       # Every crop in the QA record is in its PDF and every crop in a PDF is in
       # the record; each is placed at the recorded ppi (1% allows for the page
       # rounding above), so its text prints at the recorded size.
-      with(placement, paste(figure, panel)[is.na(pdf_ppi) | is.na(ppi)]),
-      with(
-        placement,
-        paste(figure, panel)[
-          !is.na(pdf_ppi) &
-            !is.na(ppi) &
-            (abs(pdf_ppi / ppi - 1) > 0.01 |
-              pdf_ppi < 300 |
-              (!is.na(printed_min_pt) & printed_min_pt < 6))
-        ]
-      )
+      if (!is.null(placement)) {
+        with(placement, paste(figure, panel)[is.na(pdf_ppi) | is.na(ppi)])
+      },
+      if (!is.null(placement)) {
+        with(
+          placement,
+          paste(figure, panel)[
+            !is.na(pdf_ppi) &
+              !is.na(ppi) &
+              (abs(pdf_ppi / ppi - 1) > 0.01 |
+                pdf_ppi < 300 |
+                (!is.na(printed_min_pt) & printed_min_pt < 6))
+          ]
+        )
+      }
     )
   }
 )

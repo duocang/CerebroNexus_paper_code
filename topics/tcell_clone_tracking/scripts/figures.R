@@ -97,6 +97,8 @@ draw_tcell_figure <- function(inputs, data_dir, captures, out) {
       crop_css = paste(round(rect), collapse = " "),
       width_mm = round(width_mm, 1),
       height_mm = round(rect[4] * scale, 1),
+      px_w = px[3],
+      px_h = px[4],
       ppi = round(px[3] / (width_mm / 25.4)),
       min_text_pt = round(
         if (any(inside)) min(t$px[inside]) * scale * .pt else NA_real_,
@@ -240,6 +242,14 @@ draw_tcell_figure <- function(inputs, data_dir, captures, out) {
     Tem.GZMK = 23,
     Trm.ZNF683 = 25
   )
+  unknown <- setdiff(unique(as.character(shown$state)), names(shapes))
+  if (length(unknown)) {
+    stop(
+      "no point shape for the meta-cluster(s): ",
+      paste(unknown, collapse = ", "),
+      call. = FALSE
+    )
+  }
   shown$state <- factor(
     shown$state,
     levels = intersect(names(shapes), unique(shown$state))

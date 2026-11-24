@@ -50,11 +50,33 @@ long <- function(r, metric) {
     value = r$raw[[metric]]
   )
 }
+differ <- Filter(
+  function(k) !identical(unname(a$manifest[k]), unname(b$manifest[k])),
+  c(
+    "platform",
+    "host",
+    "cpu",
+    "mem_total_mib",
+    "r_version",
+    "rounds",
+    "scenarios",
+    "fixtures_md5"
+  )
+)
 lines <- c(
   sprintf("# %s (A) against %s (B)", a$id, b$id),
   "",
   if (identical(a$manifest[["sha"]], b$manifest[["sha"]])) {
     "A and B are of one revision: every difference below is the noise of the machine."
+  } else {
+    ""
+  },
+  if (length(differ)) {
+    paste0(
+      "The runs differ in: ",
+      paste(differ, collapse = ", "),
+      ". Do not compare them."
+    )
   } else {
     ""
   },

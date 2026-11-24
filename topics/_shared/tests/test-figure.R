@@ -38,3 +38,77 @@ test_that("save_figure_to writes pdf, png and the qa svg, and refuses a figure t
   ))))
   expect_error(save_figure_to(out, "fig-tall", p, MAX_HEIGHT + 1))
 })
+
+test_that("check_figures.R passes a figure with no screenshots and one with a screenshot record in either format", {
+  skip_if(
+    !nzchar(Sys.which("pdfinfo")) || !nzchar(Sys.which("pdfimages")),
+    "poppler is not installed"
+  )
+  run_check <- function(out) {
+    system2(
+      file.path(R.home("bin"), "Rscript"),
+      c(shQuote(file.path(shared, "check_figures.R")), shQuote(out)),
+      stdout = TRUE,
+      stderr = TRUE
+    )
+  }
+  passes <- function(out) {
+    any(grepl("All figures pass", run_check(out), fixed = TRUE))
+  }
+  out <- tempfile("fig-")
+  img <- array(stats::runif(1200 * 600 * 3), c(600, 1200, 3))
+  p <- ggplot() +
+    annotation_raster(img, 0, 1200, -600, 0, interpolate = FALSE) +
+    coord_fixed(xlim = c(0, 1200), ylim = c(-600, 0), expand = FALSE) +
+    theme_void()
+  save_figure_to(out, "fig-toy", p, 42.5, width = SINGLE)
+  expect_true(passes(out)) # no record
+  ppi <- round(1200 / (SINGLE / 25.4))
+  # a record that names its figure by its PDF and carries the pixel size
+  utils::write.csv(
+    data.frame(
+      figure = "fig-toy",
+      panel = "a",
+      capture = "x",
+      width_mm = SINGLE,
+      height_mm = 42.5,
+      px_w = 1200L,
+      px_h = 600L,
+      ppi = ppi,
+      min_text_pt = 7,
+      below_6pt = "",
+      cut_text = ""
+    ),
+    file.path(out, "qa", "screenshot-qa.csv"),
+    row.names = FALSE
+  )
+  expect_true(passes(out))
+  # a record without pixel sizes (the builder_validation format): resolution and text size only
+  utils::write.csv(
+    data.frame(
+      figure = "fig-toy",
+      panel = "a",
+      ppi = 400,
+      min_text_pt = NA_real_,
+      below_6pt = FALSE,
+      cut_text = FALSE
+    ),
+    file.path(out, "qa", "screenshot-qa.csv"),
+    row.names = FALSE
+  )
+  expect_true(passes(out))
+  # a crop recorded below 300 ppi fails
+  utils::write.csv(
+    data.frame(
+      figure = "fig-toy",
+      panel = "a",
+      ppi = 200,
+      min_text_pt = 7,
+      below_6pt = FALSE,
+      cut_text = FALSE
+    ),
+    file.path(out, "qa", "screenshot-qa.csv"),
+    row.names = FALSE
+  )
+  expect_false(passes(out))
+})

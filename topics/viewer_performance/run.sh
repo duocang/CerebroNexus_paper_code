@@ -16,7 +16,13 @@ case "$step" in
   compare) exec Rscript "$here/scripts/compare.R" "$@" ;;
   figures)
     Rscript "$here/scripts/plot.R" "$@"
-    exec Rscript "$here/../_shared/check_figures.R" "$here/figures"
+    out="$here/figures"
+    prev=""
+    for a in "$@"; do
+      [ "$prev" = "--out" ] && out="$a"
+      prev="$a"
+    done
+    exec Rscript "$here/../_shared/check_figures.R" "$out"
     ;;
   test) exec Rscript -e "testthat::test_dir(\"$here/tests\")" ;;
   *)

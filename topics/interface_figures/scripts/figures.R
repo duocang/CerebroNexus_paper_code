@@ -154,8 +154,6 @@ shot_height <- function(rect, width_mm) rect[4] * width_mm / rect[3]
 
 # --- drawn panels -----------------------------------------------------------
 
-raster_points <- function(...) ggrastr::rasterise(geom_point(...), dpi = 600)
-
 # One cloud of cells. `colour` is a value per cell (mapped through `palette`
 # when given); `sel` marks the cells drawn on top in `sel_colour`, which may
 # itself be one value per selected cell.

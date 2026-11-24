@@ -66,7 +66,7 @@ data/ env/         inputs and environments, not committed
 
 ## Figures
 
-`Rscript plot.R` draws two files into `figures/` (170 mm wide, Arial 7 pt, vector PDF with embedded fonts and a 300 dpi PNG):
+`run.sh figures` (`scripts/plot.R`) draws two files into `figures/` (170 mm wide, Arial 7 pt, vector PDF with embedded fonts and a 300 dpi PNG):
 `fig-tool-timing` (scorecard at 100,000 and 1.3 M cells, and how start, colouring by a gene, memory and build time grow with the number of cells)
 and `fig-tool-capability` (what each viewer does with the default import call, and how well a selection can be taken out of it;
 from `features/`, not from `bench.py`). The text size is 7 pt at least.

@@ -1,4 +1,4 @@
-# Redraw the paper figures from the result tables committed under topics/*/data/:
+# Redraw the paper figures from the result tables committed under topics/*/results/:
 #   Rscript -e 'targets::tar_make()'
 # Each topics/<topic>/ has functions.R (helpers) and targets.R (one target list).
 # Benchmark harnesses run separately (topics/<topic>/run.sh).
