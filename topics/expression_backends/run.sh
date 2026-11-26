@@ -16,5 +16,5 @@ Measurement modes download and cache the complete source files on first use.
 See topics/expression_backends/README.md before interpreting historical records.
 HELP
     ;;
-  *) exec bash "$here/scripts/run.sh" "$@" ;;
+  *) bash "$here/scripts/run.sh" "$@" ;;
 esac
