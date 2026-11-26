@@ -1,5 +1,5 @@
 # The verdicts on a viewer_performance run, and its summary.md. Usage (from the root of this repository):
-#   Rscript topics/viewer_performance/scripts/compare.R RUN_DIR [--baseline LABEL]
+#   Rscript topics/viewer_performance/scripts/spatial/compare.R RUN_DIR [--baseline LABEL]
 # RUN_DIR holds raw.tsv and manifest.tsv (written by perf.py). Every revision of the run is compared with the
 # baseline (the first one, or --baseline) per dataset and measure: medians, the difference, the exact rank-sum p over
 # the rounds and slower / faster / not resolved / too few rounds (STANDARDS.md section 4: p <= 0.05 and a
@@ -13,7 +13,7 @@ here <- normalizePath(
   )),
   winslash = "/"
 )
-shared <- file.path(dirname(dirname(here)), "_shared", "measure")
+shared <- file.path(dirname(dirname(dirname(here))), "_shared", "measure")
 for (f in c("cli.R", "lib.R")) {
   source(file.path(shared, f))
 }

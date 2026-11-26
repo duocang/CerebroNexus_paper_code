@@ -108,6 +108,6 @@ test_that("the comparison topics default to the pin", {
       fixed = TRUE
     )
   }
-  expect_true(has("viewer_performance/scripts/perf.py", "pin.commit()"))
+  expect_true(has("viewer_performance/scripts/spatial/perf.py", "pin.commit()"))
   expect_true(has("tool_comparison/scripts/bench.py", "pin.commit()"))
 })

@@ -1,6 +1,6 @@
 """Viewer speed: how long the main things take in one or more revisions of CerebroNexus.
 
-    python topics/viewer_performance/scripts/perf.py --data ../data/large-examples                      # the pin
+    python topics/viewer_performance/scripts/spatial/perf.py --data ../data/large-examples                      # the pin
     python topics/viewer_performance/perf.py --data ../data/large-examples --versions master HEAD   # a comparison
 
 Every round starts a Viewer of each version (taking turns, so each meets the same state of the machine), opens a
@@ -15,7 +15,7 @@ checkout (--cerebro-repo, default ../CerebroNexus) and the prepared datasets (se
 first: a busy machine moves every number.
 """
 import argparse, json, os, re, shutil, socket, statistics, subprocess, sys, tarfile, tempfile, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_shared"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "_shared"))
 import pin   # the one revision of every topic
 import runrecord   # machine facts, idle gate and manifest.tsv shared by the measurement topics
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
@@ -186,7 +186,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=os.environ.get("PERF_DATA"), help="folder with 1m/, cosmx/, allen/, eae/ (PERF_DATA)")
     ap.add_argument("--versions", nargs="+", default=None, help="git revisions to measure (default: the commit in ../cerebronexus.pin); to compare, name each, e.g. master HEAD")
-    ap.add_argument("--cerebro-repo", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "CerebroNexus"))
+    ap.add_argument("--cerebro-repo", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "CerebroNexus"))
     ap.add_argument("--datasets", default="allen,cosmx,1m", help="comma list of: " + ", ".join(DATASETS))
     ap.add_argument("--rounds", type=int, default=5, help="measured rounds after one warm-up round (5: with fewer no outcome can reach p <= 0.05)")
     ap.add_argument("--out", help="run folder (default: results/<date>_<time>_<versions>/ here): raw.tsv, manifest.tsv, summary.md")
@@ -210,7 +210,7 @@ def main():
         versions.append((label, sha, src))
         print("%s = %s" % (label, sha[:9]), flush=True)
     here = os.path.dirname(os.path.abspath(__file__))
-    topic = os.path.dirname(here)
+    topic = os.path.dirname(os.path.dirname(here))
     out = args.out or os.path.join(topic, "results", "%s_%s" % (stamp, "_".join(v[0].replace("@", "-").replace("/", "-") for v in versions)))
     os.makedirs(out, exist_ok=True)
 
