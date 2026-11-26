@@ -1,0 +1,457 @@
+{
+  "name": "xenium-rgb",
+  "file": "xenium-rgb.png",
+  "sha256": "08f88571dd8d80e79df5de06b85578503136b4994cb5215abc7ad74b31934b37",
+  "viewport": {
+    "width": 1024,
+    "height": 1096,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 239.5,
+      "y": 550.5,
+      "w": 172.9688,
+      "h": 14,
+      "px": 14,
+      "text": "Toggle navigation"
+    },
+    {
+      "x": 180.375,
+      "y": 45.8594,
+      "w": 27.625,
+      "h": 12,
+      "px": 9,
+      "text": "v8.4.10"
+    },
+    {
+      "x": 14,
+      "y": 64.8594,
+      "w": 48.25,
+      "h": 19,
+      "px": 14,
+      "text": "Dataset"
+    },
+    {
+      "x": 27,
+      "y": 100.8594,
+      "w": 136.5,
+      "h": 19,
+      "px": 14,
+      "text": "Mouse brain (Xenium)"
+    },
+    {
+      "x": 60.8438,
+      "y": 167.8594,
+      "w": 56.5469,
+      "h": 19,
+      "px": 14,
+      "text": "Data info"
+    },
+    {
+      "x": 60.8438,
+      "y": 208.8594,
+      "w": 62.3594,
+      "h": 19,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 60.8438,
+      "y": 249.8594,
+      "w": 77.75,
+      "h": 19,
+      "px": 14,
+      "text": "Linked views"
+    },
+    {
+      "x": 60.8438,
+      "y": 290.8594,
+      "w": 44.7812,
+      "h": 19,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 60.8594,
+      "y": 331.8594,
+      "w": 42.8906,
+      "h": 19,
+      "px": 14,
+      "text": "Spatial"
+    },
+    {
+      "x": 60.8438,
+      "y": 372.8594,
+      "w": 101.5781,
+      "h": 19,
+      "px": 14,
+      "text": "Gene expression"
+    },
+    {
+      "x": 60.8438,
+      "y": 413.8594,
+      "w": 120.3281,
+      "h": 19,
+      "px": 14,
+      "text": "Gene ID conversion"
+    },
+    {
+      "x": 60.8438,
+      "y": 454.8594,
+      "w": 126.9375,
+      "h": 19,
+      "px": 14,
+      "text": "Colour management"
+    },
+    {
+      "x": 60.8438,
+      "y": 495.8594,
+      "w": 38.1406,
+      "h": 19,
+      "px": 14,
+      "text": "About"
+    },
+    {
+      "x": 14,
+      "y": 990,
+      "w": 63.1406,
+      "h": 16,
+      "px": 12,
+      "text": "Preferences"
+    },
+    {
+      "x": 14,
+      "y": 1022.25,
+      "w": 97.7344,
+      "h": 17,
+      "px": 13,
+      "text": "GPU acceleration"
+    },
+    {
+      "x": 13,
+      "y": 1048,
+      "w": 999.2344,
+      "h": 19,
+      "px": 14,
+      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+    },
+    {
+      "x": 14,
+      "y": 1056.25,
+      "w": 68.2188,
+      "h": 17,
+      "px": 13,
+      "text": "Cell tooltips"
+    },
+    {
+      "x": 13,
+      "y": 1082,
+      "w": 1234.0156,
+      "h": 19,
+      "px": 14,
+      "text": "Show brief information on hover in all cell views and the HL"
+    },
+    {
+      "x": 256,
+      "y": 38.75,
+      "w": 56.2969,
+      "h": 24,
+      "px": 18,
+      "text": "Spatial"
+    },
+    {
+      "x": 321.2969,
+      "y": 42.625,
+      "w": 325.8906,
+      "h": 16,
+      "px": 12.5,
+      "text": "Explore spatial organization, expression, and tissue context"
+    },
+    {
+      "x": 945.5625,
+      "y": 41,
+      "w": 25.4375,
+      "h": 19,
+      "px": 14,
+      "text": "Info"
+    },
+    {
+      "x": 269,
+      "y": 231,
+      "w": 85.3906,
+      "h": 19,
+      "px": 14,
+      "text": "FOV / section"
+    },
+    {
+      "x": 282,
+      "y": 264,
+      "w": 19.2969,
+      "h": 19,
+      "px": 14,
+      "text": "fov"
+    },
+    {
+      "x": 507.6562,
+      "y": 231,
+      "w": 57.1562,
+      "h": 19,
+      "px": 14,
+      "text": "Plot type"
+    },
+    {
+      "x": 520.6562,
+      "y": 264,
+      "w": 126.125,
+      "h": 19,
+      "px": 14,
+      "text": "Co-expression (RGB)"
+    },
+    {
+      "x": 746.3281,
+      "y": 87,
+      "w": 112.875,
+      "h": 19,
+      "px": 14,
+      "text": "Red channel gene"
+    },
+    {
+      "x": 759.3281,
+      "y": 120,
+      "w": 47.0625,
+      "h": 19,
+      "px": 14,
+      "text": "Slc17a7"
+    },
+    {
+      "x": 746.3281,
+      "y": 159,
+      "w": 126.5156,
+      "h": 19,
+      "px": 14,
+      "text": "Green channel gene"
+    },
+    {
+      "x": 759.3281,
+      "y": 192,
+      "w": 32.5312,
+      "h": 19,
+      "px": 14,
+      "text": "Gad1"
+    },
+    {
+      "x": 746.3281,
+      "y": 231,
+      "w": 116.375,
+      "h": 19,
+      "px": 14,
+      "text": "Blue channel gene"
+    },
+    {
+      "x": 759.3281,
+      "y": 264,
+      "w": 32.5312,
+      "h": 19,
+      "px": 14,
+      "text": "Gad2"
+    },
+    {
+      "x": 269,
+      "y": 301,
+      "w": 119.1719,
+      "h": 19,
+      "px": 14,
+      "text": "Background image"
+    },
+    {
+      "x": 291,
+      "y": 334,
+      "w": 107.5938,
+      "h": 17,
+      "px": 13,
+      "text": "Tissue background"
+    },
+    {
+      "x": 412.5938,
+      "y": 334,
+      "w": 9.2031,
+      "h": 17,
+      "px": 13,
+      "text": "×"
+    },
+    {
+      "x": 813.9688,
+      "y": 334.5,
+      "w": 34.2656,
+      "h": 17,
+      "px": 13,
+      "text": "Share"
+    },
+    {
+      "x": 901.2344,
+      "y": 334.25,
+      "w": 49.7656,
+      "h": 17,
+      "px": 13,
+      "text": "Settings"
+    },
+    {
+      "x": 281.0469,
+      "y": 385.125,
+      "w": 129.8594,
+      "h": 14,
+      "px": 10.5,
+      "text": "Selection workspace"
+    },
+    {
+      "x": 418.9062,
+      "y": 385.375,
+      "w": 218.875,
+      "h": 15,
+      "px": 11.5,
+      "text": "Drag on the plot to create an active cohort."
+    },
+    {
+      "x": 276,
+      "y": 427.375,
+      "w": 51.1875,
+      "h": 15,
+      "px": 11.5,
+      "text": "R: Slc17a7"
+    },
+    {
+      "x": 363.1875,
+      "y": 427.375,
+      "w": 40.25,
+      "h": 15,
+      "px": 11.5,
+      "text": "G: Gad1"
+    },
+    {
+      "x": 439.4375,
+      "y": 427.375,
+      "w": 38.9531,
+      "h": 15,
+      "px": 11.5,
+      "text": "B: Gad2"
+    },
+    {
+      "x": 269,
+      "y": 462,
+      "w": 19.9844,
+      "h": 17,
+      "px": 13,
+      "text": "fov"
+    },
+    {
+      "x": 264,
+      "y": 1064.5,
+      "w": 229,
+      "h": 19,
+      "px": 14,
+      "text": "fov view with 2000 points; 0 selected."
+    },
+    {
+      "x": 286,
+      "y": 1032.5,
+      "w": 94.4688,
+      "h": 19,
+      "px": 14,
+      "text": "Moran's I 0.537"
+    }
+  ],
+  "surfaces": [
+    {
+      "tag": "canvas",
+      "id": "cv-cv-a",
+      "cls": "cv-layer-overlay",
+      "x": 265,
+      "y": 488.5,
+      "w": 714,
+      "h": 576,
+      "pixel_width": 2142
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 265,
+      "y": 488.5,
+      "w": 714,
+      "h": 576,
+      "pixel_width": 2142
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-interaction-layer",
+      "x": 265,
+      "y": 488.5,
+      "w": 714,
+      "h": 576,
+      "pixel_width": 2142
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-mini-a",
+      "cls": "cv-mini",
+      "x": 885,
+      "y": 970.5,
+      "w": 84,
+      "h": 84,
+      "pixel_width": 252
+    }
+  ],
+  "overlays": [
+    {
+      "x": 947,
+      "y": 494.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 520.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 546.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 572.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 598.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 624.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 650.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 277,
+      "y": 1030.5,
+      "w": 112.4688,
+      "h": 22
+    }
+  ],
+  "page_text": "Skip to main content\nToggle navigation\nv8.4.10\nDataset\nMouse brain (Xenium)\n Data info\n Projection\n Linked views\n Groups\n Spatial\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: Canvas.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nSpatial\nExplore spatial organization, expression, and tissue context.\nInfo\nFOV / section\nfov\nPlot type\nCo-expression (RGB)\nRed channel gene\nSlc17a7\nGreen channel gene\nGad1\nBlue channel gene\nGad2\nBackground image\nTissue background\n×\nShare\nSettings\nSELECTION WORKSPACE\nDrag on the plot to create an active cohort.\nR: Slc17a7\nG: Gad1\nB: Gad2\nfov\nfov view with 2000 points; 0 selected.\nMoran's I 0.537\nGene for blue..."
+}

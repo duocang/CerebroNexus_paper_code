@@ -1,0 +1,367 @@
+{
+  "name": "hla-associations",
+  "file": "hla-associations.png",
+  "sha256": "c9a26b4338b5d6efee602ca67cf48b5e030d6f79d7a939d309b863c7174c6e8e",
+  "viewport": {
+    "width": 1024,
+    "height": 720,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 239.5,
+      "y": 362.5,
+      "w": 172.9688,
+      "h": 14,
+      "px": 14,
+      "text": "Toggle navigation"
+    },
+    {
+      "x": 180.375,
+      "y": 45.8594,
+      "w": 27.625,
+      "h": 12,
+      "px": 9,
+      "text": "v8.4.10"
+    },
+    {
+      "x": 14,
+      "y": 64.8594,
+      "w": 48.25,
+      "h": 19,
+      "px": 14,
+      "text": "Dataset"
+    },
+    {
+      "x": 27,
+      "y": 100.8594,
+      "w": 68.5781,
+      "h": 19,
+      "px": 14,
+      "text": "HLA & TCR"
+    },
+    {
+      "x": 60.8438,
+      "y": 167.8594,
+      "w": 56.5469,
+      "h": 19,
+      "px": 14,
+      "text": "Data info"
+    },
+    {
+      "x": 60.8438,
+      "y": 208.8594,
+      "w": 62.3594,
+      "h": 19,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 60.8438,
+      "y": 249.8594,
+      "w": 77.75,
+      "h": 19,
+      "px": 14,
+      "text": "Linked views"
+    },
+    {
+      "x": 60.8438,
+      "y": 290.8594,
+      "w": 44.7812,
+      "h": 19,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 60.8438,
+      "y": 331.8594,
+      "w": 115.9844,
+      "h": 19,
+      "px": 14,
+      "text": "Immune repertoire"
+    },
+    {
+      "x": 60.8594,
+      "y": 372.8594,
+      "w": 113.9219,
+      "h": 19,
+      "px": 14,
+      "text": "HLA & TCR Motifs"
+    },
+    {
+      "x": 60.8438,
+      "y": 413.8594,
+      "w": 101.5781,
+      "h": 19,
+      "px": 14,
+      "text": "Gene expression"
+    },
+    {
+      "x": 60.8438,
+      "y": 454.8594,
+      "w": 120.3281,
+      "h": 19,
+      "px": 14,
+      "text": "Gene ID conversion"
+    },
+    {
+      "x": 60.8438,
+      "y": 495.8594,
+      "w": 126.9375,
+      "h": 19,
+      "px": 14,
+      "text": "Colour management"
+    },
+    {
+      "x": 60.8438,
+      "y": 536.8594,
+      "w": 38.1406,
+      "h": 19,
+      "px": 14,
+      "text": "About"
+    },
+    {
+      "x": 14,
+      "y": 614,
+      "w": 63.1406,
+      "h": 16,
+      "px": 12,
+      "text": "Preferences"
+    },
+    {
+      "x": 14,
+      "y": 646.25,
+      "w": 97.7344,
+      "h": 17,
+      "px": 13,
+      "text": "GPU acceleration"
+    },
+    {
+      "x": 13,
+      "y": 672,
+      "w": 861.3594,
+      "h": 19,
+      "px": 14,
+      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+    },
+    {
+      "x": 14,
+      "y": 680.25,
+      "w": 68.2188,
+      "h": 17,
+      "px": 13,
+      "text": "Cell tooltips"
+    },
+    {
+      "x": 13,
+      "y": 706,
+      "w": 1234.0156,
+      "h": 19,
+      "px": 14,
+      "text": "Show brief information on hover in all cell views and the HL"
+    },
+    {
+      "x": 256,
+      "y": 38.75,
+      "w": 151.1406,
+      "h": 24,
+      "px": 18,
+      "text": "HLA & TCR Motifs"
+    },
+    {
+      "x": 416.1406,
+      "y": 42.625,
+      "w": 368.0469,
+      "h": 16,
+      "px": 12.5,
+      "text": "Exploratory HLA context and association — not inferred restr"
+    },
+    {
+      "x": 945.5625,
+      "y": 41,
+      "w": 25.4375,
+      "h": 19,
+      "px": 14,
+      "text": "Info"
+    },
+    {
+      "x": 269,
+      "y": 87,
+      "w": 39.3594,
+      "h": 19,
+      "px": 14,
+      "text": "Chain:"
+    },
+    {
+      "x": 282,
+      "y": 120,
+      "w": 23.7344,
+      "h": 19,
+      "px": 14,
+      "text": "TRB"
+    },
+    {
+      "x": 507.6562,
+      "y": 87,
+      "w": 98.75,
+      "h": 19,
+      "px": 14,
+      "text": "Network scope:"
+    },
+    {
+      "x": 520.6562,
+      "y": 120,
+      "w": 46.1562,
+      "h": 19,
+      "px": 14,
+      "text": "All cells"
+    },
+    {
+      "x": 746.3281,
+      "y": 87,
+      "w": 61.8281,
+      "h": 19,
+      "px": 14,
+      "text": "Colour by"
+    },
+    {
+      "x": 759.3281,
+      "y": 120,
+      "w": 77.7812,
+      "h": 19,
+      "px": 14,
+      "text": "Motif cluster"
+    },
+    {
+      "x": 813.9688,
+      "y": 162.5,
+      "w": 34.2656,
+      "h": 17,
+      "px": 13,
+      "text": "Share"
+    },
+    {
+      "x": 901.2344,
+      "y": 162.25,
+      "w": 49.7656,
+      "h": 17,
+      "px": 13,
+      "text": "Settings"
+    },
+    {
+      "x": 281.0469,
+      "y": 213.125,
+      "w": 129.8594,
+      "h": 14,
+      "px": 10.5,
+      "text": "Selection workspace"
+    },
+    {
+      "x": 418.9062,
+      "y": 213.375,
+      "w": 218.875,
+      "h": 15,
+      "px": 11.5,
+      "text": "Drag on the plot to create an active cohort."
+    },
+    {
+      "x": 271,
+      "y": 257,
+      "w": 93.3594,
+      "h": 19,
+      "px": 14,
+      "text": "Motif Network"
+    },
+    {
+      "x": 396.3594,
+      "y": 257,
+      "w": 86.625,
+      "h": 19,
+      "px": 14,
+      "text": "Network data"
+    },
+    {
+      "x": 514.9844,
+      "y": 257,
+      "w": 113.4688,
+      "h": 19,
+      "px": 14,
+      "text": "HLA Associations"
+    },
+    {
+      "x": 660.4531,
+      "y": 257,
+      "w": 66.7188,
+      "h": 19,
+      "px": 14,
+      "text": "Data & QC"
+    },
+    {
+      "x": 272,
+      "y": 313,
+      "w": 406.7656,
+      "h": 17,
+      "px": 13,
+      "text": "Selected repertoire - read the contrast as suggestive, not a"
+    },
+    {
+      "x": 272,
+      "y": 313,
+      "w": 697.1406,
+      "h": 231.5,
+      "px": 13,
+      "text": "Cells were sorted for binding to a pooled dCODE dextramer pa"
+    },
+    {
+      "x": 272,
+      "y": 599,
+      "w": 150.5781,
+      "h": 17,
+      "px": 13,
+      "text": "Descriptive overlap only."
+    },
+    {
+      "x": 272,
+      "y": 599,
+      "w": 656.6875,
+      "h": 56,
+      "px": 13,
+      "text": "The selected node/motif is locked to the Hamming-1 graph ove"
+    },
+    {
+      "x": 256,
+      "y": 693.5,
+      "w": 67.2812,
+      "h": 19,
+      "px": 14,
+      "text": "HLA allele:"
+    },
+    {
+      "x": 510,
+      "y": 693.5,
+      "w": 83.9219,
+      "h": 19,
+      "px": 14,
+      "text": "Feature type:"
+    },
+    {
+      "x": 530,
+      "y": 714.5,
+      "w": 108.2031,
+      "h": 19,
+      "px": 14,
+      "text": "Motif component"
+    },
+    {
+      "x": 700.5,
+      "y": 693.5,
+      "w": 101.1406,
+      "h": 19,
+      "px": 14,
+      "text": "Locked feature:"
+    }
+  ],
+  "surfaces": [],
+  "overlays": [],
+  "page_text": "Skip to main content\nToggle navigation\nv8.4.10\nDataset\nHLA & TCR\n Data info\n Projection\n Linked views\n Groups\n Immune repertoire\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nHLA & TCR Motifs\nExploratory HLA context and association — not inferred restriction.\nInfo\nChain:\nTRB\nNetwork scope:\nAll cells\nColour by\nMotif cluster\nShare\nSettings\nSELECTION WORKSPACE\nDrag on the plot to create an active cohort.\nMotif Network\nNetwork data\nHLA Associations\nData & QC\nSelected repertoire - read the contrast as suggestive, not as a test. Cells were sorted for binding to a pooled dCODE dextramer panel, so this repertoire is antigen-SELECTED -- which is exactly why its motif network is legible where an unselected repertoire's is not. It is therefore not an unbiased sample of the donors' repertoires: which receptors are present was decided by the panel. The donor HLA genotypes are the published ones (table S1 of the source paper), measured independently of these cells, so they are not circular with the selection -- but that is a narrower claim than it sounds. Independent genotypes remove circularity; they do not remove ASCERTAINMENT: the repertoire being compared was itself captured by the panel, the panel's reagents are restricted by particular alleles, and there are four donors, so donor and panel remain confounded with genotype. Read a carrier contrast here as suggestive, not as a test. IMPORTANT: the per-cell dextramer_* columns are 10x's RAW BINDER CALLS for a reagent, not validated peptide specificity. Dextramer staining is strongly cross-reactive here -- for most cells the bound reagent's HLA restriction is not even among the alleles that donor carries (see the restriction_in_genotype column, and colour the projection by it). Treat them as a reagent label, not as biology, and do not read the HLA associations as being driven by them.\nDescriptive overlap only. The selected node/motif is locked to the Hamming-1 graph over ALL cells, whatever the network scope. Counts are donor-level only with complete donor mapping, otherwise sample-level. No p-value or restriction claim is produced.\nHLA allele:\nHLA-A*02:01\nFeature type: \nMotif component\nCDR3 node\nLocked feature: \nTRBV19::M13_4 (12 CDR3)\nObserved overlap summary \nHLA status\tAnalysis units\tUnits with feature\tObserved feature prevalence\n\t\t\t\ncarrier\t2\t2\t100.0%\nnon-carrier\t2\t0\t0.0%\nuntyped\t0\t0\t—\nPer-unit breadth and cell fraction \n\nFractions are of the cells and clonotypes present IN THIS DATA SET for each unit, which holds only receptors that bound a reagent in the panel - not of the unit's full repertoire.\n\nanalysis_unit\tunit_type\thla_status\tfeature_present\tn_cells\tn_feature_cells\tn_unique_clonotypes\tn_feature_clonotypes\tunique_clonotype_fraction\tcell_fraction\n\t\t\t\t\t\t\t\t\t\ndonor1\tdonor\tcarrier\ttrue\t492\t54\t201\t7\t0.0348\t0.1098\ndonor2\tdonor\tcarrier\ttrue\t510\t44\t156\t8\t0.0513\t0.0863\ndonor3\tdonor\tnon-carrier\tfalse\t473\t0\t299\t0\t0\t0\ndonor4\tdonor\tnon-carrier\tfalse\t525\t0\t121\t0\t0\t0\nShowing 1 to 4 of 4 entries\nPrevious\n1\nNext\nAnalysis-unit × HLA allele matrix \n\n1 = carrier, 0 = locus-typed non-carrier, blank = locus untyped.\n\nanalysis_unit\tunit_type\tHLA-A*01:01\tHLA-A*02:01\tHLA-A*03:01\tHLA-A*11:01\tHLA-A*24:02\tHLA-A*29:02\tHLA-B*07:02\tHLA-B*08:01\tHLA-B*35:01\tHLA-B*35:02\tHLA-B*44:03\tHLA-B*57:01\n\t\t\t\t\t\t\t\t\t\t\t\t\t\ndonor1\tdonor\t0\t1\t0\t1\t0\t0\t\t\t1\t\t\t\ndonor2\tdonor\t1\t1\t0\t0\t0\t0\t\t1\t\t\t\t\ndonor3\tdonor\t0\t0\t0\t0\t1\t1\t0\t0\t0\t1\t1\t0\ndonor4\tdonor\t0\t0\t1\t0\t0\t0\t1\t0\t0\t0\t0\t1\nShowing 1 to 4 of 4 entries\nPrevious\n1\nNext\nType to search a motif or CDR3..."
+}

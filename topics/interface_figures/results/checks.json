@@ -1,0 +1,91 @@
+{
+  "cerebronexus": {
+    "version": "8.4.10",
+    "commit": ""
+  },
+  "rules": {
+    "hla_strict": "cells whose TRB has the genes TRBV19.None.TRBJ1-5.TRBC1 and the CDR3 CASSIYSNQPQHF",
+    "hla_gene": "cells whose CTgene is TRAV27.TRAJ42.TRAC_TRBV19.None.TRBJ2-7.TRBC2",
+    "xenium": "cells with UMAP 1 in [-4.165, 0.447] and UMAP 2 >= 6.67",
+    "ren": "the saved selection results/selections/ren-linked-local.json, kept and checked against the Ren data"
+  },
+  "ren": {
+    "data": "prepared",
+    "cells": 1462702,
+    "tcr_cells": 220968,
+    "receptor_records": 503432,
+    "selected": 13556,
+    "selected_tcr": 6569,
+    "selected_no_tcr": 6987,
+    "trb_sharing": {
+      "Private": 157507,
+      "Public (within-group)": 1462,
+      "Public (cross-group)": 553
+    }
+  },
+  "hla": {
+    "cells": 2000,
+    "strict": 2,
+    "gene": 55,
+    "strict_by_donor": {
+      "donor1": 1,
+      "donor2": 1
+    },
+    "gene_by_donor": {
+      "donor1": 32,
+      "donor2": 23
+    },
+    "gene_trb_cdr3": 5,
+    "largest_cdr3": 41,
+    "gene_clone_column": 4
+  },
+  "xenium": {
+    "cells": 2000,
+    "selected": 197,
+    "clusters": 24
+  },
+  "e18": {
+    "data": "prepared",
+    "cells": 1306127
+  },
+  "viewer_pages": {
+    "hla_motif_points": 23,
+    "hla_motifs": 2,
+    "hla_allele": "HLA-A*02:01",
+    "hla_locked_feature": "TRBV19::M13_4 (12 CDR3)",
+    "hla_donor_table": [
+      {
+        "donor": "donor1",
+        "unit": "donor",
+        "hla_status": "carrier",
+        "feature_present": "true",
+        "cells": "492",
+        "feature_cells": "54"
+      },
+      {
+        "donor": "donor2",
+        "unit": "donor",
+        "hla_status": "carrier",
+        "feature_present": "true",
+        "cells": "510",
+        "feature_cells": "44"
+      },
+      {
+        "donor": "donor3",
+        "unit": "donor",
+        "hla_status": "non-carrier",
+        "feature_present": "false",
+        "cells": "473",
+        "feature_cells": "0"
+      },
+      {
+        "donor": "donor4",
+        "unit": "donor",
+        "hla_status": "non-carrier",
+        "feature_present": "false",
+        "cells": "525",
+        "feature_cells": "0"
+      }
+    ]
+  }
+}

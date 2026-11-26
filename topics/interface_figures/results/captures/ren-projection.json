@@ -1,0 +1,555 @@
+{
+  "name": "ren-projection",
+  "file": "ren-projection.png",
+  "sha256": "d9b73a13d1ee3520857ebea3c42bce9858505a24cbd45e463ffb0480c139e2a7",
+  "viewport": {
+    "width": 1024,
+    "height": 720,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 239.5,
+      "y": 362.5,
+      "w": 172.9688,
+      "h": 14,
+      "px": 14,
+      "text": "Toggle navigation"
+    },
+    {
+      "x": 180.375,
+      "y": 45.8594,
+      "w": 27.625,
+      "h": 12,
+      "px": 9,
+      "text": "v8.4.10"
+    },
+    {
+      "x": 14,
+      "y": 64.8594,
+      "w": 48.25,
+      "h": 19,
+      "px": 14,
+      "text": "Dataset"
+    },
+    {
+      "x": 27,
+      "y": 100.8594,
+      "w": 275.9531,
+      "h": 19,
+      "px": 14,
+      "text": "Ren et al. COVID-19 atlas (1.46M + TCR/BCR)"
+    },
+    {
+      "x": 60.8438,
+      "y": 167.8594,
+      "w": 56.5469,
+      "h": 19,
+      "px": 14,
+      "text": "Data info"
+    },
+    {
+      "x": 60.8594,
+      "y": 208.8594,
+      "w": 64.5312,
+      "h": 19,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 60.8438,
+      "y": 249.8594,
+      "w": 77.75,
+      "h": 19,
+      "px": 14,
+      "text": "Linked views"
+    },
+    {
+      "x": 60.8438,
+      "y": 290.8594,
+      "w": 44.7812,
+      "h": 19,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 60.8438,
+      "y": 331.8594,
+      "w": 84.1094,
+      "h": 19,
+      "px": 14,
+      "text": "Extra material"
+    },
+    {
+      "x": 60.8438,
+      "y": 372.8594,
+      "w": 115.9844,
+      "h": 19,
+      "px": 14,
+      "text": "Immune repertoire"
+    },
+    {
+      "x": 60.8438,
+      "y": 413.8594,
+      "w": 111.6406,
+      "h": 19,
+      "px": 14,
+      "text": "HLA & TCR Motifs"
+    },
+    {
+      "x": 60.8438,
+      "y": 454.8594,
+      "w": 101.5781,
+      "h": 19,
+      "px": 14,
+      "text": "Gene expression"
+    },
+    {
+      "x": 60.8438,
+      "y": 495.8594,
+      "w": 120.3281,
+      "h": 19,
+      "px": 14,
+      "text": "Gene ID conversion"
+    },
+    {
+      "x": 60.8438,
+      "y": 536.8594,
+      "w": 126.9375,
+      "h": 19,
+      "px": 14,
+      "text": "Colour management"
+    },
+    {
+      "x": 60.8438,
+      "y": 577.8594,
+      "w": 38.1406,
+      "h": 19,
+      "px": 14,
+      "text": "About"
+    },
+    {
+      "x": 14,
+      "y": 614,
+      "w": 63.1406,
+      "h": 16,
+      "px": 12,
+      "text": "Preferences"
+    },
+    {
+      "x": 14,
+      "y": 646.25,
+      "w": 97.7344,
+      "h": 17,
+      "px": 13,
+      "text": "GPU acceleration"
+    },
+    {
+      "x": 13,
+      "y": 672,
+      "w": 1007.5781,
+      "h": 19,
+      "px": 14,
+      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+    },
+    {
+      "x": 14,
+      "y": 680.25,
+      "w": 68.2188,
+      "h": 17,
+      "px": 13,
+      "text": "Cell tooltips"
+    },
+    {
+      "x": 13,
+      "y": 706,
+      "w": 1234.0156,
+      "h": 19,
+      "px": 14,
+      "text": "Show brief information on hover in all cell views and the HL"
+    },
+    {
+      "x": 256,
+      "y": 38.75,
+      "w": 84.6562,
+      "h": 24,
+      "px": 18,
+      "text": "Projection"
+    },
+    {
+      "x": 349.6562,
+      "y": 42.625,
+      "w": 459.3594,
+      "h": 16,
+      "px": 12.5,
+      "text": "Explore cells in dimensional-reduction space and colour them"
+    },
+    {
+      "x": 945.5625,
+      "y": 41,
+      "w": 25.4375,
+      "h": 19,
+      "px": 14,
+      "text": "Info"
+    },
+    {
+      "x": 269,
+      "y": 87,
+      "w": 64.5312,
+      "h": 19,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 282,
+      "y": 120,
+      "w": 25.9375,
+      "h": 19,
+      "px": 14,
+      "text": "tsne"
+    },
+    {
+      "x": 627,
+      "y": 87,
+      "w": 61.8281,
+      "h": 19,
+      "px": 14,
+      "text": "Colour by"
+    },
+    {
+      "x": 640,
+      "y": 120,
+      "w": 68.5312,
+      "h": 19,
+      "px": 14,
+      "text": "major_type"
+    },
+    {
+      "x": 813.9688,
+      "y": 162.5,
+      "w": 34.2656,
+      "h": 17,
+      "px": 13,
+      "text": "Share"
+    },
+    {
+      "x": 901.2344,
+      "y": 162.25,
+      "w": 49.7656,
+      "h": 17,
+      "px": 13,
+      "text": "Settings"
+    },
+    {
+      "x": 281.0469,
+      "y": 213.125,
+      "w": 129.8594,
+      "h": 14,
+      "px": 10.5,
+      "text": "Selection workspace"
+    },
+    {
+      "x": 418.9062,
+      "y": 213.375,
+      "w": 218.875,
+      "h": 15,
+      "px": 11.5,
+      "text": "Drag on the plot to create an active cohort."
+    },
+    {
+      "x": 276,
+      "y": 252,
+      "w": 6.5938,
+      "h": 15,
+      "px": 11.5,
+      "text": "B"
+    },
+    {
+      "x": 287.5938,
+      "y": 252,
+      "w": 44.1406,
+      "h": 15,
+      "px": 11.5,
+      "text": "(403700)"
+    },
+    {
+      "x": 367.7344,
+      "y": 252,
+      "w": 21.3906,
+      "h": 15,
+      "px": 11.5,
+      "text": "CD4"
+    },
+    {
+      "x": 394.125,
+      "y": 252,
+      "w": 44.1406,
+      "h": 15,
+      "px": 11.5,
+      "text": "(260141)"
+    },
+    {
+      "x": 474.2656,
+      "y": 252,
+      "w": 21.3906,
+      "h": 15,
+      "px": 11.5,
+      "text": "CD8"
+    },
+    {
+      "x": 500.6562,
+      "y": 252,
+      "w": 44.1406,
+      "h": 15,
+      "px": 11.5,
+      "text": "(374454)"
+    },
+    {
+      "x": 580.7969,
+      "y": 252,
+      "w": 15.1875,
+      "h": 15,
+      "px": 11.5,
+      "text": "DC"
+    },
+    {
+      "x": 600.9844,
+      "y": 252,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(13684)"
+    },
+    {
+      "x": 674.9219,
+      "y": 252,
+      "w": 15.375,
+      "h": 15,
+      "px": 11.5,
+      "text": "Epi"
+    },
+    {
+      "x": 695.2969,
+      "y": 252,
+      "w": 31.75,
+      "h": 15,
+      "px": 11.5,
+      "text": "(5652)"
+    },
+    {
+      "x": 763.0469,
+      "y": 252,
+      "w": 32.2344,
+      "h": 15,
+      "px": 11.5,
+      "text": "Macro"
+    },
+    {
+      "x": 800.2812,
+      "y": 252,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(21471)"
+    },
+    {
+      "x": 874.2188,
+      "y": 252,
+      "w": 24.9688,
+      "h": 15,
+      "px": 11.5,
+      "text": "Mast"
+    },
+    {
+      "x": 904.1875,
+      "y": 252,
+      "w": 19.3438,
+      "h": 15,
+      "px": 11.5,
+      "text": "(17)"
+    },
+    {
+      "x": 276,
+      "y": 275.25,
+      "w": 28.9688,
+      "h": 15,
+      "px": 11.5,
+      "text": "Mega"
+    },
+    {
+      "x": 309.9688,
+      "y": 275.25,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(13056)"
+    },
+    {
+      "x": 383.9062,
+      "y": 275.25,
+      "w": 30.3125,
+      "h": 15,
+      "px": 11.5,
+      "text": "Mono"
+    },
+    {
+      "x": 419.2188,
+      "y": 275.25,
+      "w": 44.1406,
+      "h": 15,
+      "px": 11.5,
+      "text": "(294788)"
+    },
+    {
+      "x": 499.3594,
+      "y": 275.25,
+      "w": 21.125,
+      "h": 15,
+      "px": 11.5,
+      "text": "Neu"
+    },
+    {
+      "x": 525.4844,
+      "y": 275.25,
+      "w": 31.75,
+      "h": 15,
+      "px": 11.5,
+      "text": "(3531)"
+    },
+    {
+      "x": 593.2344,
+      "y": 275.25,
+      "w": 15.2812,
+      "h": 15,
+      "px": 11.5,
+      "text": "NK"
+    },
+    {
+      "x": 613.5156,
+      "y": 275.25,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(59062)"
+    },
+    {
+      "x": 687.4531,
+      "y": 275.25,
+      "w": 35.7188,
+      "h": 15,
+      "px": 11.5,
+      "text": "Plasma"
+    },
+    {
+      "x": 728.1719,
+      "y": 275.25,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(13146)"
+    },
+    {
+      "x": 269,
+      "y": 306.5,
+      "w": 25.6875,
+      "h": 17,
+      "px": 13,
+      "text": "tsne"
+    },
+    {
+      "x": 264,
+      "y": 688,
+      "w": 258.2812,
+      "h": 19,
+      "px": 14,
+      "text": "tsne view with 1462702 points; 0 selected."
+    }
+  ],
+  "surfaces": [
+    {
+      "tag": "canvas",
+      "id": "cv-cv-a",
+      "cls": "cv-layer-overlay",
+      "x": 265,
+      "y": 333,
+      "w": 714,
+      "h": 355,
+      "pixel_width": 2142
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-interaction-layer",
+      "x": 265,
+      "y": 333,
+      "w": 714,
+      "h": 355,
+      "pixel_width": 2142
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 265,
+      "y": 333,
+      "w": 714,
+      "h": 355,
+      "pixel_width": 2142
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-mini-a",
+      "cls": "cv-mini",
+      "x": 885,
+      "y": 594,
+      "w": 84,
+      "h": 84,
+      "pixel_width": 252
+    }
+  ],
+  "overlays": [
+    {
+      "x": 947,
+      "y": 339,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 365,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 391,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 417,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 443,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 469,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 495,
+      "w": 26,
+      "h": 22
+    }
+  ],
+  "page_text": "Skip to main content\nToggle navigation\nv8.4.10\nDataset\nRen et al. COVID-19 atlas (1.46M + TCR/BCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: WebGL2.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nProjection\nExplore cells in dimensional-reduction space and colour them by registered groups.\nInfo\nProjection\ntsne\nColour by\nmajor_type\nShare\nSettings\nSELECTION WORKSPACE\nDrag on the plot to create an active cohort.\nB\n(403700)\nCD4\n(260141)\nCD8\n(374454)\nDC\n(13684)\nEpi\n(5652)\nMacro\n(21471)\nMast\n(17)\nMega\n(13056)\nMono\n(294788)\nNeu\n(3531)\nNK\n(59062)\nPlasma\n(13146)\ntsne\ntsne view with 1462702 points; 0 selected.\nSelect…"
+}

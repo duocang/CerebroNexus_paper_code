@@ -1,0 +1,809 @@
+{
+  "name": "ren-linked-local",
+  "file": "ren-linked-local.png",
+  "sha256": "b6124a7c9498ee8cda73b1aa8b943ab21bfbc062ed7101ebe7d5a760ca965739",
+  "viewport": {
+    "width": 1024,
+    "height": 720,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 239.5,
+      "y": 362.5,
+      "w": 172.9688,
+      "h": 14,
+      "px": 14,
+      "text": "Toggle navigation"
+    },
+    {
+      "x": 180.375,
+      "y": 45.8594,
+      "w": 27.625,
+      "h": 12,
+      "px": 9,
+      "text": "v8.4.10"
+    },
+    {
+      "x": 14,
+      "y": 64.8594,
+      "w": 48.25,
+      "h": 19,
+      "px": 14,
+      "text": "Dataset"
+    },
+    {
+      "x": 27,
+      "y": 100.8594,
+      "w": 275.9531,
+      "h": 19,
+      "px": 14,
+      "text": "Ren et al. COVID-19 atlas (1.46M + TCR/BCR)"
+    },
+    {
+      "x": 60.8438,
+      "y": 167.8594,
+      "w": 56.5469,
+      "h": 19,
+      "px": 14,
+      "text": "Data info"
+    },
+    {
+      "x": 60.8438,
+      "y": 208.8594,
+      "w": 62.3594,
+      "h": 19,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 60.8594,
+      "y": 249.8594,
+      "w": 80.3281,
+      "h": 19,
+      "px": 14,
+      "text": "Linked views"
+    },
+    {
+      "x": 60.8438,
+      "y": 290.8594,
+      "w": 44.7812,
+      "h": 19,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 60.8438,
+      "y": 331.8594,
+      "w": 84.1094,
+      "h": 19,
+      "px": 14,
+      "text": "Extra material"
+    },
+    {
+      "x": 60.8438,
+      "y": 372.8594,
+      "w": 115.9844,
+      "h": 19,
+      "px": 14,
+      "text": "Immune repertoire"
+    },
+    {
+      "x": 60.8438,
+      "y": 413.8594,
+      "w": 111.6406,
+      "h": 19,
+      "px": 14,
+      "text": "HLA & TCR Motifs"
+    },
+    {
+      "x": 60.8438,
+      "y": 454.8594,
+      "w": 101.5781,
+      "h": 19,
+      "px": 14,
+      "text": "Gene expression"
+    },
+    {
+      "x": 60.8438,
+      "y": 495.8594,
+      "w": 120.3281,
+      "h": 19,
+      "px": 14,
+      "text": "Gene ID conversion"
+    },
+    {
+      "x": 60.8438,
+      "y": 536.8594,
+      "w": 126.9375,
+      "h": 19,
+      "px": 14,
+      "text": "Colour management"
+    },
+    {
+      "x": 60.8438,
+      "y": 577.8594,
+      "w": 38.1406,
+      "h": 19,
+      "px": 14,
+      "text": "About"
+    },
+    {
+      "x": 14,
+      "y": 614,
+      "w": 63.1406,
+      "h": 16,
+      "px": 12,
+      "text": "Preferences"
+    },
+    {
+      "x": 14,
+      "y": 646.25,
+      "w": 97.7344,
+      "h": 17,
+      "px": 13,
+      "text": "GPU acceleration"
+    },
+    {
+      "x": 13,
+      "y": 672,
+      "w": 1007.5781,
+      "h": 19,
+      "px": 14,
+      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+    },
+    {
+      "x": 14,
+      "y": 680.25,
+      "w": 68.2188,
+      "h": 17,
+      "px": 13,
+      "text": "Cell tooltips"
+    },
+    {
+      "x": 13,
+      "y": 706,
+      "w": 1234.0156,
+      "h": 19,
+      "px": 14,
+      "text": "Show brief information on hover in all cell views and the HL"
+    },
+    {
+      "x": 256,
+      "y": 38.75,
+      "w": 105.375,
+      "h": 24,
+      "px": 18,
+      "text": "Linked views"
+    },
+    {
+      "x": 370.375,
+      "y": 42.625,
+      "w": 701.2031,
+      "h": 16,
+      "px": 12.5,
+      "text": "1,462,702 cells · 2 linked spaces (tsne (expression) · Clona"
+    },
+    {
+      "x": 945.5625,
+      "y": 41,
+      "w": 25.4375,
+      "h": 19,
+      "px": 14,
+      "text": "Info"
+    },
+    {
+      "x": 269,
+      "y": 87,
+      "w": 61.8281,
+      "h": 19,
+      "px": 14,
+      "text": "Colour by"
+    },
+    {
+      "x": 282,
+      "y": 119,
+      "w": 68.5312,
+      "h": 19,
+      "px": 14,
+      "text": "major_type"
+    },
+    {
+      "x": 507.6562,
+      "y": 87,
+      "w": 64.5312,
+      "h": 19,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 529.6562,
+      "y": 120,
+      "w": 24.0781,
+      "h": 17,
+      "px": 13,
+      "text": "tsne"
+    },
+    {
+      "x": 567.7344,
+      "y": 120,
+      "w": 9.2031,
+      "h": 17,
+      "px": 13,
+      "text": "×"
+    },
+    {
+      "x": 746.3281,
+      "y": 87,
+      "w": 83.2656,
+      "h": 19,
+      "px": 14,
+      "text": "Clonal layout"
+    },
+    {
+      "x": 788.5469,
+      "y": 111.3125,
+      "w": 30.3906,
+      "h": 19,
+      "px": 14,
+      "text": "Rank"
+    },
+    {
+      "x": 788.125,
+      "y": 126,
+      "w": 31.2344,
+      "h": 19,
+      "px": 14,
+      "text": "stack"
+    },
+    {
+      "x": 885.4531,
+      "y": 111.3125,
+      "w": 64.2344,
+      "h": 19,
+      "px": 14,
+      "text": "Expansion"
+    },
+    {
+      "x": 898.4531,
+      "y": 126,
+      "w": 38.2344,
+      "h": 19,
+      "px": 14,
+      "text": "bands"
+    },
+    {
+      "x": 269,
+      "y": 159,
+      "w": 125.7656,
+      "h": 19,
+      "px": 14,
+      "text": "Cross-view highlight"
+    },
+    {
+      "x": 476.6094,
+      "y": 159,
+      "w": 121.9062,
+      "h": 19,
+      "px": 14,
+      "text": "Background images"
+    },
+    {
+      "x": 815.0312,
+      "y": 162.25,
+      "w": 32.2031,
+      "h": 17,
+      "px": 13,
+      "text": "Share"
+    },
+    {
+      "x": 901.2344,
+      "y": 162.25,
+      "w": 49.7656,
+      "h": 17,
+      "px": 13,
+      "text": "Settings"
+    },
+    {
+      "x": 277,
+      "y": 214.375,
+      "w": 36.2031,
+      "h": 15,
+      "px": 11.5,
+      "text": "13,556"
+    },
+    {
+      "x": 321.2031,
+      "y": 214.375,
+      "w": 100.8594,
+      "h": 15,
+      "px": 11.5,
+      "text": "/ 1,462,702 selected"
+    },
+    {
+      "x": 439.0625,
+      "y": 214.375,
+      "w": 54.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "CD8 · 91%"
+    },
+    {
+      "x": 511,
+      "y": 214.375,
+      "w": 55.75,
+      "h": 15,
+      "px": 11.5,
+      "text": "From TSNE"
+    },
+    {
+      "x": 583.75,
+      "y": 213.75,
+      "w": 49.5156,
+      "h": 15,
+      "px": 11,
+      "text": "TCR 6,569"
+    },
+    {
+      "x": 852.2344,
+      "y": 213,
+      "w": 34.5312,
+      "h": 17,
+      "px": 13,
+      "text": "Focus"
+    },
+    {
+      "x": 932.9844,
+      "y": 213,
+      "w": 31.0156,
+      "h": 17,
+      "px": 13,
+      "text": "Clear"
+    },
+    {
+      "x": 276,
+      "y": 252,
+      "w": 6.5938,
+      "h": 15,
+      "px": 11.5,
+      "text": "B"
+    },
+    {
+      "x": 287.5938,
+      "y": 252,
+      "w": 44.1406,
+      "h": 15,
+      "px": 11.5,
+      "text": "(403700)"
+    },
+    {
+      "x": 367.7344,
+      "y": 252,
+      "w": 21.3906,
+      "h": 15,
+      "px": 11.5,
+      "text": "CD4"
+    },
+    {
+      "x": 394.125,
+      "y": 252,
+      "w": 44.1406,
+      "h": 15,
+      "px": 11.5,
+      "text": "(260141)"
+    },
+    {
+      "x": 474.2656,
+      "y": 252,
+      "w": 21.3906,
+      "h": 15,
+      "px": 11.5,
+      "text": "CD8"
+    },
+    {
+      "x": 500.6562,
+      "y": 252,
+      "w": 44.1406,
+      "h": 15,
+      "px": 11.5,
+      "text": "(374454)"
+    },
+    {
+      "x": 580.7969,
+      "y": 252,
+      "w": 15.1875,
+      "h": 15,
+      "px": 11.5,
+      "text": "DC"
+    },
+    {
+      "x": 600.9844,
+      "y": 252,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(13684)"
+    },
+    {
+      "x": 674.9219,
+      "y": 252,
+      "w": 15.375,
+      "h": 15,
+      "px": 11.5,
+      "text": "Epi"
+    },
+    {
+      "x": 695.2969,
+      "y": 252,
+      "w": 31.75,
+      "h": 15,
+      "px": 11.5,
+      "text": "(5652)"
+    },
+    {
+      "x": 763.0469,
+      "y": 252,
+      "w": 32.2344,
+      "h": 15,
+      "px": 11.5,
+      "text": "Macro"
+    },
+    {
+      "x": 800.2812,
+      "y": 252,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(21471)"
+    },
+    {
+      "x": 874.2188,
+      "y": 252,
+      "w": 24.9688,
+      "h": 15,
+      "px": 11.5,
+      "text": "Mast"
+    },
+    {
+      "x": 904.1875,
+      "y": 252,
+      "w": 19.3438,
+      "h": 15,
+      "px": 11.5,
+      "text": "(17)"
+    },
+    {
+      "x": 276,
+      "y": 275.25,
+      "w": 28.9688,
+      "h": 15,
+      "px": 11.5,
+      "text": "Mega"
+    },
+    {
+      "x": 309.9688,
+      "y": 275.25,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(13056)"
+    },
+    {
+      "x": 383.9062,
+      "y": 275.25,
+      "w": 30.3125,
+      "h": 15,
+      "px": 11.5,
+      "text": "Mono"
+    },
+    {
+      "x": 419.2188,
+      "y": 275.25,
+      "w": 44.1406,
+      "h": 15,
+      "px": 11.5,
+      "text": "(294788)"
+    },
+    {
+      "x": 499.3594,
+      "y": 275.25,
+      "w": 21.125,
+      "h": 15,
+      "px": 11.5,
+      "text": "Neu"
+    },
+    {
+      "x": 525.4844,
+      "y": 275.25,
+      "w": 31.75,
+      "h": 15,
+      "px": 11.5,
+      "text": "(3531)"
+    },
+    {
+      "x": 593.2344,
+      "y": 275.25,
+      "w": 15.2812,
+      "h": 15,
+      "px": 11.5,
+      "text": "NK"
+    },
+    {
+      "x": 613.5156,
+      "y": 275.25,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(59062)"
+    },
+    {
+      "x": 687.4531,
+      "y": 275.25,
+      "w": 35.7188,
+      "h": 15,
+      "px": 11.5,
+      "text": "Plasma"
+    },
+    {
+      "x": 728.1719,
+      "y": 275.25,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(13146)"
+    },
+    {
+      "x": 265,
+      "y": 307.75,
+      "w": 104.25,
+      "h": 17,
+      "px": 13,
+      "text": "tsne (expression)"
+    },
+    {
+      "x": 558.5781,
+      "y": 308.875,
+      "w": 40.4219,
+      "h": 15,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 264,
+      "y": 682.5,
+      "w": 366.3125,
+      "h": 19,
+      "px": 14,
+      "text": "tsne (expression) view with 1462702 points; 13556 selected."
+    },
+    {
+      "x": 635,
+      "y": 307.75,
+      "w": 141.0781,
+      "h": 17,
+      "px": 13,
+      "text": "Clonal expansion (TCR)"
+    },
+    {
+      "x": 928.5781,
+      "y": 308.875,
+      "w": 40.4219,
+      "h": 15,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 634,
+      "y": 682.5,
+      "w": 403.5625,
+      "h": 19,
+      "px": 14,
+      "text": "Clonal expansion (TCR) view with 1462702 points; 13556 selec"
+    },
+    {
+      "x": 256,
+      "y": 702.5,
+      "w": 76.7656,
+      "h": 16,
+      "px": 12.5,
+      "text": "Composition"
+    },
+    {
+      "x": 332.7656,
+      "y": 703.5,
+      "w": 66.8594,
+      "h": 15,
+      "px": 11,
+      "text": "by major_type"
+    },
+    {
+      "x": 513.3281,
+      "y": 702.5,
+      "w": 158.8594,
+      "h": 16,
+      "px": 12.5,
+      "text": "Top clonotypes in selection"
+    },
+    {
+      "x": 672.1875,
+      "y": 703.5,
+      "w": 148.8125,
+      "h": 15,
+      "px": 11,
+      "text": "6,569 of 13,556 carry a receptor"
+    }
+  ],
+  "surfaces": [
+    {
+      "tag": "canvas",
+      "id": "cv-cv-a",
+      "cls": "cv-layer-overlay",
+      "x": 265,
+      "y": 335.5,
+      "w": 344,
+      "h": 347,
+      "pixel_width": 1032
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-interaction-layer",
+      "x": 265,
+      "y": 335.5,
+      "w": 344,
+      "h": 347,
+      "pixel_width": 1032
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 265,
+      "y": 335.5,
+      "w": 344,
+      "h": 347,
+      "pixel_width": 1032
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-cv-b",
+      "cls": "cv-layer-overlay",
+      "x": 635,
+      "y": 335.5,
+      "w": 344,
+      "h": 347,
+      "pixel_width": 1032
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-interaction-layer",
+      "x": 635,
+      "y": 335.5,
+      "w": 344,
+      "h": 347,
+      "pixel_width": 1032
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 635,
+      "y": 335.5,
+      "w": 344,
+      "h": 347,
+      "pixel_width": 1032
+    }
+  ],
+  "overlays": [
+    {
+      "x": 577,
+      "y": 341.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 577,
+      "y": 367.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 577,
+      "y": 393.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 577,
+      "y": 419.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 577,
+      "y": 445.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 577,
+      "y": 471.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 577,
+      "y": 497.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 577,
+      "y": 523.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 577,
+      "y": 549.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 341.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 367.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 393.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 419.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 445.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 471.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 497.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 523.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 549.5,
+      "w": 26,
+      "h": 22
+    }
+  ],
+  "page_text": "Skip to main content\nToggle navigation\nv8.4.10\nDataset\nRen et al. COVID-19 atlas (1.46M + TCR/BCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: WebGL2.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nLinked views\n1,462,702 cells · 2 linked spaces (tsne (expression) · Clonal expansion (TCR)) · 220,968 receptor-bearing cells, 125,978 clonotypes\nInfo\nColour by\nmajor_type\nProjection\ntsne\n×\nClonal layout\nRank\nstack\nExpansion\nbands\nCross-view highlight \nBackground images \nShare\nSettings\n13,556\n/ 1,462,702 selected\nCD8 · 91%\nFrom TSNE\nTCR 6,569\n Focus\n Clear\nB\n(403700)\nCD4\n(260141)\nCD8\n(374454)\nDC\n(13684)\nEpi\n(5652)\nMacro\n(21471)\nMast\n(17)\nMega\n(13056)\nMono\n(294788)\nNeu\n(3531)\nNK\n(59062)\nPlasma\n(13146)\ntsne (expression)\nEnlarge\ntsne (expression) view with 1462702 points; 13556 selected.\nClonal expansion (TCR)\nEnlarge\nClonal expansion (TCR) view with 1462702 points; 13556 selected.\nComposition by major_type\nCD8\n12340\nCD4\n1159\nNK\n57\nTop clonotypes in selection 6,569 of 13,556 carry a receptor\n#\tCLONOTYPE\tIN SEL.\tCLONE SIZE\t% OF SEL.\n1\tCAEIQNLRGGGADGLTF_CASSWDRGAANTGELFF +1\t182\t664\t1.3%\n2\tCALSEYDSNNQGGKLIF_CATDPDHNGGQYF +2\t101\t497\t0.7%\n3\tCAVRPYRDDKIIF_CASSSRLAGSTDTQYF +5\t88\t290\t0.6%\n4\tCVVSAWEDNARLMF_CASRPSGRGADTQYF +1\t82\t302\t0.6%\n5\tCALSDNTGFQKLVF_CASSDPEETQYF\t72\t642\t0.5%\n6\tCAAHVQLNDMRF_CASSPGANNNEQFF +3\t61\t204\t0.4%\n7\tCVVKGRDDKIIF_CASSIIPGVLQFF\t53\t483\t0.4%\n8\tCAAPGAGSYQLTF_CASSQWSATNEKLFF +6\t53\t336\t0.4%\nClick a clonotype row to select all its cells across every panel.\n\nPlot of selected cells\n\n info\nVariable to compare:\nsample\nSVG\nPNG\n0\n50\n100\n150\n200\n250\n300\n350\nNumber of cells\nS-HC001\nS-HC002\nS-HC003\nS-HC004\nS-HC005\nS-HC006\nS-HC007\nS-HC008\nS-HC009\nS-HC010\nS-HC011\nS-HC012\nS-HC013\nS-HC014\nS-HC015\nS-HC016\nS-HC017\nS-HC018-1\nS-HC018-2\nS-HC019-1\nS-HC019-2\nS-HC020-2\nS-HC021\nS-HC022\nS-HC023\nS-HC024\nS-HC025\nS-M001\nS-M005\nS-M006\nS-M009-1\nS-M009-2\nS-M010-1\nS-M010-6\nS-M011\nS-M012\nS-M013\nS-M014\nS-M015\nS-M016\nS-M017\nS-M018\nS-M019\nS-M020\nS-M021\nS-M022\nS-M023\nS-M024\nS-M025\nS-M026-1\nS-M026-2\nS-M026-3\nS-M027\nS-M028\nS-M029\nS-M030\nS-M031-1\nS-M032\nS-M034\nS-M035-1\nS-M036-1\nS-M036-2\nS-M037\nS-M038\nS-M039-1\nS-M040-1\nS-M040-2\nS-M041-1\nS-M041-2\nS-M042-1\nS-M042-2\nS-M043-1\nS-M043-2\nS-M044-1\nS-M044-2\nS-M045\nS-M046\nS-M047\nS-M048\nS-M049\nS-M050\nS-M051\nS-M052\nS-M053\nS-M054\nS-M055\nS-M056\nS-M058-2\nS-M059-2\nS-M060-1\nS-M060-2\nS-M061-1\nS-M061-2\nS-M062-2\nS-M063-2\nS-M064\nS-M065\nS-M066\nS-M067\nS-M068\nS-M069\nS-M070\nS-M071\nS-M072\nS-M073\nS-M074-1\nS-M074-2\nS-M075\nS-M076-1\nS-M076-2\nS-M077\nS-M078\nS-M079\nS-S001-2\nS-S001-3\nS-S013\nS-S014\nS-S015\nS-S016\nS-S017\nS-S018\nS-S019\nS-S020\nS-S021-3\nS-S021-4\nS-S021-5\nS-S023\nS-S024\nS-S025\nS-S026\nS-S027\nS-S028\nS-S029\nS-S030\nS-S031\nS-S032-1\nS-S032-2\nS-S032-3\nS-S033\nS-S034\nS-S035-1\nS-S035-2\nS-S035-3\nS-S035-4\nS-S036-1\nS-S036-2\nS-S036-3\nS-S037\nS-S038\nS-S039\nS-S040\nS-S041\nS-S042\nS-S043\nS-S044\nS-S045\nS-S046\nS-S047\nS-S048\nS-S049\nS-S050\nS-S051\nS-S052\nS-S053\nS-S054\nS-S055\nS-S056\nS-S057\nS-S059\nS-S060\nS-S061\nS-S062\nS-S063\nS-S064\nS-S065\nS-S066\nS-S067\nS-S068\nS-S069-1\nS-S069-3\nS-S070-2\nS-S070-3\nS-S073-2\nS-S074-2\nS-S075-2\nS-S076-2\nS-S077\nS-S078\nS-S079\nS-S080\nS-S081\nS-S082\nS-S083\nS-S084\nS-S085-1\nS-S085-2\nS-S086-1\nS-S086-2\nS-S087-1\nS-S087-2\nS-S088-1\nS-S088-2\nS-S089-1\nS-S089-2\nS-S090-1\nS-S090-2\nS-S091\nS-S092\n\nTable of selected cells\n\n info\nAutomatically format numbers: \n \nHighlight values with colours: \n13,556 selected cells\nShow table\nSelect…"
+}

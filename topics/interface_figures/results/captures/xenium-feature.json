@@ -1,0 +1,441 @@
+{
+  "name": "xenium-feature",
+  "file": "xenium-feature.png",
+  "sha256": "583c79b13dbb62b012883ebe8cb13ce6fe51005bcafc87470ee6a6eff1158392",
+  "viewport": {
+    "width": 1024,
+    "height": 960,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 239.5,
+      "y": 482.5,
+      "w": 172.9688,
+      "h": 14,
+      "px": 14,
+      "text": "Toggle navigation"
+    },
+    {
+      "x": 180.375,
+      "y": 45.8594,
+      "w": 27.625,
+      "h": 12,
+      "px": 9,
+      "text": "v8.4.10"
+    },
+    {
+      "x": 14,
+      "y": 64.8594,
+      "w": 48.25,
+      "h": 19,
+      "px": 14,
+      "text": "Dataset"
+    },
+    {
+      "x": 27,
+      "y": 100.8594,
+      "w": 136.5,
+      "h": 19,
+      "px": 14,
+      "text": "Mouse brain (Xenium)"
+    },
+    {
+      "x": 60.8438,
+      "y": 167.8594,
+      "w": 56.5469,
+      "h": 19,
+      "px": 14,
+      "text": "Data info"
+    },
+    {
+      "x": 60.8438,
+      "y": 208.8594,
+      "w": 62.3594,
+      "h": 19,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 60.8438,
+      "y": 249.8594,
+      "w": 77.75,
+      "h": 19,
+      "px": 14,
+      "text": "Linked views"
+    },
+    {
+      "x": 60.8438,
+      "y": 290.8594,
+      "w": 44.7812,
+      "h": 19,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 60.8594,
+      "y": 331.8594,
+      "w": 42.8906,
+      "h": 19,
+      "px": 14,
+      "text": "Spatial"
+    },
+    {
+      "x": 60.8438,
+      "y": 372.8594,
+      "w": 101.5781,
+      "h": 19,
+      "px": 14,
+      "text": "Gene expression"
+    },
+    {
+      "x": 60.8438,
+      "y": 413.8594,
+      "w": 120.3281,
+      "h": 19,
+      "px": 14,
+      "text": "Gene ID conversion"
+    },
+    {
+      "x": 60.8438,
+      "y": 454.8594,
+      "w": 126.9375,
+      "h": 19,
+      "px": 14,
+      "text": "Colour management"
+    },
+    {
+      "x": 60.8438,
+      "y": 495.8594,
+      "w": 38.1406,
+      "h": 19,
+      "px": 14,
+      "text": "About"
+    },
+    {
+      "x": 14,
+      "y": 854,
+      "w": 63.1406,
+      "h": 16,
+      "px": 12,
+      "text": "Preferences"
+    },
+    {
+      "x": 14,
+      "y": 886.25,
+      "w": 97.7344,
+      "h": 17,
+      "px": 13,
+      "text": "GPU acceleration"
+    },
+    {
+      "x": 13,
+      "y": 912,
+      "w": 999.2344,
+      "h": 19,
+      "px": 14,
+      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+    },
+    {
+      "x": 14,
+      "y": 920.25,
+      "w": 68.2188,
+      "h": 17,
+      "px": 13,
+      "text": "Cell tooltips"
+    },
+    {
+      "x": 13,
+      "y": 946,
+      "w": 1234.0156,
+      "h": 19,
+      "px": 14,
+      "text": "Show brief information on hover in all cell views and the HL"
+    },
+    {
+      "x": 256,
+      "y": 38.75,
+      "w": 56.2969,
+      "h": 24,
+      "px": 18,
+      "text": "Spatial"
+    },
+    {
+      "x": 321.2969,
+      "y": 42.625,
+      "w": 325.8906,
+      "h": 16,
+      "px": 12.5,
+      "text": "Explore spatial organization, expression, and tissue context"
+    },
+    {
+      "x": 945.5625,
+      "y": 41,
+      "w": 25.4375,
+      "h": 19,
+      "px": 14,
+      "text": "Info"
+    },
+    {
+      "x": 269,
+      "y": 87,
+      "w": 85.3906,
+      "h": 19,
+      "px": 14,
+      "text": "FOV / section"
+    },
+    {
+      "x": 282,
+      "y": 120,
+      "w": 19.2969,
+      "h": 19,
+      "px": 14,
+      "text": "fov"
+    },
+    {
+      "x": 507.6562,
+      "y": 87,
+      "w": 57.1562,
+      "h": 19,
+      "px": 14,
+      "text": "Plot type"
+    },
+    {
+      "x": 520.6562,
+      "y": 120,
+      "w": 108.7969,
+      "h": 19,
+      "px": 14,
+      "text": "ImageFeaturePlot"
+    },
+    {
+      "x": 746.3281,
+      "y": 87,
+      "w": 86.1094,
+      "h": 19,
+      "px": 14,
+      "text": "Feature/Gene"
+    },
+    {
+      "x": 759.3281,
+      "y": 120,
+      "w": 47.0625,
+      "h": 19,
+      "px": 14,
+      "text": "Slc17a7"
+    },
+    {
+      "x": 269,
+      "y": 157,
+      "w": 119.1719,
+      "h": 19,
+      "px": 14,
+      "text": "Background image"
+    },
+    {
+      "x": 291,
+      "y": 190,
+      "w": 107.5938,
+      "h": 17,
+      "px": 13,
+      "text": "Tissue background"
+    },
+    {
+      "x": 412.5938,
+      "y": 190,
+      "w": 9.2031,
+      "h": 17,
+      "px": 13,
+      "text": "×"
+    },
+    {
+      "x": 813.9688,
+      "y": 190.5,
+      "w": 34.2656,
+      "h": 17,
+      "px": 13,
+      "text": "Share"
+    },
+    {
+      "x": 901.2344,
+      "y": 190.25,
+      "w": 49.7656,
+      "h": 17,
+      "px": 13,
+      "text": "Settings"
+    },
+    {
+      "x": 281.0469,
+      "y": 241.125,
+      "w": 129.8594,
+      "h": 14,
+      "px": 10.5,
+      "text": "Selection workspace"
+    },
+    {
+      "x": 418.9062,
+      "y": 241.375,
+      "w": 218.875,
+      "h": 15,
+      "px": 11.5,
+      "text": "Drag on the plot to create an active cohort."
+    },
+    {
+      "x": 278,
+      "y": 328,
+      "w": 55.1562,
+      "h": 16,
+      "px": 12,
+      "text": "Moran's I:"
+    },
+    {
+      "x": 337.1562,
+      "y": 328,
+      "w": 28.4844,
+      "h": 16,
+      "px": 12,
+      "text": "0.613"
+    },
+    {
+      "x": 258,
+      "y": 288.75,
+      "w": 14.25,
+      "h": 15,
+      "px": 11,
+      "text": "0.0"
+    },
+    {
+      "x": 528.25,
+      "y": 288.75,
+      "w": 14.25,
+      "h": 15,
+      "px": 11,
+      "text": "7.4"
+    },
+    {
+      "x": 550.5,
+      "y": 288.75,
+      "w": 36.9844,
+      "h": 15,
+      "px": 11,
+      "text": "Slc17a7"
+    },
+    {
+      "x": 269,
+      "y": 326,
+      "w": 46.6562,
+      "h": 17,
+      "px": 13,
+      "text": "Slc17a7"
+    },
+    {
+      "x": 264,
+      "y": 928.5,
+      "w": 256.7656,
+      "h": 19,
+      "px": 14,
+      "text": "Slc17a7 view with 2000 points; 0 selected."
+    },
+    {
+      "x": 286,
+      "y": 896.5,
+      "w": 94.4688,
+      "h": 19,
+      "px": 14,
+      "text": "Moran's I 0.537"
+    }
+  ],
+  "surfaces": [
+    {
+      "tag": "canvas",
+      "id": "cv-cv-a",
+      "cls": "cv-layer-overlay",
+      "x": 265,
+      "y": 352.5,
+      "w": 714,
+      "h": 576,
+      "pixel_width": 2142
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 265,
+      "y": 352.5,
+      "w": 714,
+      "h": 576,
+      "pixel_width": 2142
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-interaction-layer",
+      "x": 265,
+      "y": 352.5,
+      "w": 714,
+      "h": 576,
+      "pixel_width": 2142
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-mini-a",
+      "cls": "cv-mini",
+      "x": 885,
+      "y": 834.5,
+      "w": 84,
+      "h": 84,
+      "pixel_width": 252
+    }
+  ],
+  "overlays": [
+    {
+      "x": 947,
+      "y": 358.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 384.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 410.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 436.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 462.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 488.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 947,
+      "y": 514.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 277,
+      "y": 894.5,
+      "w": 112.4688,
+      "h": 22
+    }
+  ],
+  "page_text": "Skip to main content\nToggle navigation\nv8.4.10\nDataset\nMouse brain (Xenium)\n Data info\n Projection\n Linked views\n Groups\n Spatial\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: Canvas.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nSpatial\nExplore spatial organization, expression, and tissue context.\nInfo\nFOV / section\nfov\nPlot type\nImageFeaturePlot\nFeature/Gene\nSlc17a7\nBackground image\nTissue background\n×\nShare\nSettings\nSELECTION WORKSPACE\nDrag on the plot to create an active cohort.\nMoran's I:\n0.613\n0.0\n7.4\nSlc17a7\nSlc17a7\nSlc17a7 view with 2000 points; 0 selected.\nMoran's I 0.537\nGene for blue..."
+}

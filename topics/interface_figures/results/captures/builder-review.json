@@ -1,0 +1,471 @@
+{
+  "name": "builder-review",
+  "file": "builder-review.png",
+  "sha256": "ffbc47ed5ee78d8b02f5347d686e911d628954d0c8a67fed23aa0a559eafa388",
+  "viewport": {
+    "width": 1024,
+    "height": 720,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 130.1875,
+      "y": 48.4531,
+      "w": 36.75,
+      "h": 10,
+      "px": 8.96,
+      "text": "v8.4.10"
+    },
+    {
+      "x": 32,
+      "y": 37.5,
+      "w": 140.875,
+      "h": 19,
+      "px": 14,
+      "text": "CerebroNexus Builder"
+    },
+    {
+      "x": 694.2031,
+      "y": 30.5,
+      "w": 107.6094,
+      "h": 19,
+      "px": 14,
+      "text": "No project saved"
+    },
+    {
+      "x": 847.5625,
+      "y": 30,
+      "w": 34.625,
+      "h": 19,
+      "px": 14,
+      "text": "Open"
+    },
+    {
+      "x": 936.4375,
+      "y": 30,
+      "w": 29.375,
+      "h": 19,
+      "px": 14,
+      "text": "Save"
+    },
+    {
+      "x": 120.9219,
+      "y": 88.1406,
+      "w": 7.9531,
+      "h": 15,
+      "px": 11,
+      "text": "✓"
+    },
+    {
+      "x": 167.1406,
+      "y": 78.7656,
+      "w": 27.5938,
+      "h": 17,
+      "px": 13,
+      "text": "Data"
+    },
+    {
+      "x": 149.2969,
+      "y": 98.5312,
+      "w": 63.2812,
+      "h": 15,
+      "px": 11,
+      "text": "Add datasets"
+    },
+    {
+      "x": 342.4219,
+      "y": 88.1406,
+      "w": 7.9531,
+      "h": 15,
+      "px": 11,
+      "text": "✓"
+    },
+    {
+      "x": 381.4062,
+      "y": 78.7656,
+      "w": 58.3281,
+      "h": 17,
+      "px": 13,
+      "text": "Configure"
+    },
+    {
+      "x": 370.7969,
+      "y": 98.5312,
+      "w": 79.5625,
+      "h": 15,
+      "px": 11,
+      "text": "Set each dataset"
+    },
+    {
+      "x": 578.4219,
+      "y": 88.7969,
+      "w": 6.3281,
+      "h": 15,
+      "px": 11,
+      "text": "3"
+    },
+    {
+      "x": 605.9844,
+      "y": 80.375,
+      "w": 41.3906,
+      "h": 17,
+      "px": 13,
+      "text": "Review"
+    },
+    {
+      "x": 605.9844,
+      "y": 97.2344,
+      "w": 68.4688,
+      "h": 15,
+      "px": 11,
+      "text": "Resolve issues"
+    },
+    {
+      "x": 808.6406,
+      "y": 88.7969,
+      "w": 6.3281,
+      "h": 15,
+      "px": 11,
+      "text": "4"
+    },
+    {
+      "x": 836.2031,
+      "y": 80.375,
+      "w": 30.0625,
+      "h": 17,
+      "px": 13,
+      "text": "Build"
+    },
+    {
+      "x": 836.2031,
+      "y": 97.2344,
+      "w": 67.2969,
+      "h": 15,
+      "px": 11,
+      "text": "Create output"
+    },
+    {
+      "x": 33,
+      "y": 141.7969,
+      "w": 63.625,
+      "h": 15,
+      "px": 11,
+      "text": "Datasets"
+    },
+    {
+      "x": 240.3438,
+      "y": 141.7969,
+      "w": 7.6562,
+      "h": 15,
+      "px": 11,
+      "text": "3"
+    },
+    {
+      "x": 44.625,
+      "y": 187.5,
+      "w": 6.3281,
+      "h": 15,
+      "px": 11,
+      "text": "1"
+    },
+    {
+      "x": 70.5938,
+      "y": 185.2031,
+      "w": 138.3125,
+      "h": 17,
+      "px": 13,
+      "text": "Complete Viewer demo"
+    },
+    {
+      "x": 70.5938,
+      "y": 204.7031,
+      "w": 122.4688,
+      "h": 13,
+      "px": 11,
+      "text": "180 cells · Example"
+    },
+    {
+      "x": 90.5938,
+      "y": 224,
+      "w": 46.1562,
+      "h": 16,
+      "px": 12,
+      "text": "Checked"
+    },
+    {
+      "x": 155.4688,
+      "y": 225.2969,
+      "w": 56.9688,
+      "h": 15,
+      "px": 11,
+      "text": "Not cached"
+    },
+    {
+      "x": 44.625,
+      "y": 269.4062,
+      "w": 6.3281,
+      "h": 15,
+      "px": 11,
+      "text": "2"
+    },
+    {
+      "x": 70.5938,
+      "y": 267.1094,
+      "w": 122.375,
+      "h": 17,
+      "px": 13,
+      "text": "Trekker spatial demo"
+    },
+    {
+      "x": 70.5938,
+      "y": 286.6094,
+      "w": 135.3594,
+      "h": 13,
+      "px": 11,
+      "text": "5,020 cells · Example"
+    },
+    {
+      "x": 90.5938,
+      "y": 305.9062,
+      "w": 46.1562,
+      "h": 16,
+      "px": 12,
+      "text": "Checked"
+    },
+    {
+      "x": 155.4688,
+      "y": 307.2031,
+      "w": 56.9688,
+      "h": 15,
+      "px": 11,
+      "text": "Not cached"
+    },
+    {
+      "x": 44.625,
+      "y": 351.3125,
+      "w": 6.3281,
+      "h": 15,
+      "px": 11,
+      "text": "3"
+    },
+    {
+      "x": 70.5938,
+      "y": 349.0156,
+      "w": 159.4219,
+      "h": 17,
+      "px": 13,
+      "text": "Visium breast cancer demo"
+    },
+    {
+      "x": 70.5938,
+      "y": 368.5156,
+      "w": 122.4688,
+      "h": 13,
+      "px": 11,
+      "text": "405 cells · Example"
+    },
+    {
+      "x": 90.5938,
+      "y": 387.8125,
+      "w": 46.1562,
+      "h": 16,
+      "px": 12,
+      "text": "Checked"
+    },
+    {
+      "x": 155.4688,
+      "y": 389.1094,
+      "w": 56.9688,
+      "h": 15,
+      "px": 11,
+      "text": "Not cached"
+    },
+    {
+      "x": 119.1719,
+      "y": 454.9219,
+      "w": 66.4062,
+      "h": 21,
+      "px": 16,
+      "text": "Add files"
+    },
+    {
+      "x": 42,
+      "y": 478.1094,
+      "w": 218.5,
+      "h": 15,
+      "px": 11,
+      "text": "RDS, H5AD, H5MU, QS2, SPATIALDATA (ZIP)"
+    },
+    {
+      "x": 33,
+      "y": 514.4062,
+      "w": 212.8906,
+      "h": 30.3906,
+      "px": 11,
+      "text": "QS unavailable. Use RDS or QS2 or H5AD or H5MU or SPATIALDAT"
+    },
+    {
+      "x": 33,
+      "y": 548.375,
+      "w": 33.9531,
+      "h": 15,
+      "px": 11,
+      "text": "Details"
+    },
+    {
+      "x": 289.5625,
+      "y": 147.3594,
+      "w": 283.5625,
+      "h": 37,
+      "px": 28,
+      "text": "Review before building"
+    },
+    {
+      "x": 289.5625,
+      "y": 190.7188,
+      "w": 362.7344,
+      "h": 19,
+      "px": 14,
+      "text": "Resolve blocking issues, then confirm the output summary."
+    },
+    {
+      "x": 306.5625,
+      "y": 252.7188,
+      "w": 53.625,
+      "h": 16,
+      "px": 12,
+      "text": "3 datasets"
+    },
+    {
+      "x": 380.1875,
+      "y": 252.7188,
+      "w": 162.4531,
+      "h": 16,
+      "px": 12,
+      "text": "Creates CRB files + Viewer app"
+    },
+    {
+      "x": 314.1094,
+      "y": 314.9688,
+      "w": 8.8906,
+      "h": 17,
+      "px": 13,
+      "text": "✓"
+    },
+    {
+      "x": 342.5625,
+      "y": 312.7188,
+      "w": 207.2031,
+      "h": 21,
+      "px": 16,
+      "text": "Everything is ready to build"
+    },
+    {
+      "x": 289.5625,
+      "y": 369.7188,
+      "w": 62.6719,
+      "h": 21,
+      "px": 16,
+      "text": "Datasets"
+    },
+    {
+      "x": 306.5625,
+      "y": 420.7969,
+      "w": 153.8125,
+      "h": 19,
+      "px": 14,
+      "text": "Complete Viewer demo"
+    },
+    {
+      "x": 476.375,
+      "y": 422.2969,
+      "w": 108.3125,
+      "h": 16,
+      "px": 12,
+      "text": "180 cells · 164 genes"
+    },
+    {
+      "x": 306.5625,
+      "y": 485.1875,
+      "w": 137.375,
+      "h": 19,
+      "px": 14,
+      "text": "Trekker spatial demo"
+    },
+    {
+      "x": 459.9375,
+      "y": 486.6875,
+      "w": 121.25,
+      "h": 16,
+      "px": 12,
+      "text": "5,020 cells · 200 genes"
+    },
+    {
+      "x": 306.5625,
+      "y": 549.5781,
+      "w": 177.4688,
+      "h": 19,
+      "px": 14,
+      "text": "Visium breast cancer demo"
+    },
+    {
+      "x": 500.0312,
+      "y": 551.0781,
+      "w": 111.9375,
+      "h": 16,
+      "px": 12,
+      "text": "405 cells · 300 genes"
+    },
+    {
+      "x": 289.5625,
+      "y": 626.2812,
+      "w": 52.7188,
+      "h": 21,
+      "px": 16,
+      "text": "Output"
+    },
+    {
+      "x": 289.5625,
+      "y": 661.6719,
+      "w": 386.1094,
+      "h": 21,
+      "px": 16,
+      "text": "Creates a new release folder. Existing releases are kept."
+    },
+    {
+      "x": 289.5625,
+      "y": 700.6719,
+      "w": 53.6562,
+      "h": 21,
+      "px": 16,
+      "text": "Creates"
+    },
+    {
+      "x": 289.5625,
+      "y": 674,
+      "w": 159.4531,
+      "h": 21,
+      "px": 16,
+      "text": "Configuration checked"
+    },
+    {
+      "x": 688.7656,
+      "y": 675,
+      "w": 113.5469,
+      "h": 19,
+      "px": 14,
+      "text": "Back to Configure"
+    },
+    {
+      "x": 844.3125,
+      "y": 675,
+      "w": 111.125,
+      "h": 19,
+      "px": 14,
+      "text": "Continue to Build"
+    }
+  ],
+  "surfaces": [],
+  "overlays": [],
+  "page_text": "Skip to workspace\nv8.4.10\nCerebroNexus Builder\nNo project saved\nOpen\nSave\n✓\nData\nAdd datasets\n✓\nConfigure\nSet each dataset\n3\nReview\nResolve issues\n4\nBuild\nCreate output\nDATASETS\n3\n1\nComplete Viewer demo\n180 cells · Example\nChecked\nNot cached\n2\nTrekker spatial demo\n5,020 cells · Example\nChecked\nNot cached\n3\nVisium breast cancer demo\n405 cells · Example\nChecked\nNot cached\nAdd files\nRDS, H5AD, H5MU, QS2, SPATIALDATA (ZIP)\nQS unavailable. Use RDS or QS2 or H5AD or H5MU or SPATIALDATA (ZIP).\nDetails\nReview before building\n\nResolve blocking issues, then confirm the output summary.\n\n3 datasets\nCreates CRB files + Viewer app\n✓\nEverything is ready to build\nDatasets\nComplete Viewer demo\n180 cells · 164 genes\nTrekker spatial demo\n5,020 cells · 200 genes\nVisium breast cancer demo\n405 cells · 300 genes\nOutput\n\nCreates a new release folder. Existing releases are kept.\n\nCreates\n3 CRB files + Viewer app\n\nConfiguration checked\n\nBack to Configure\nContinue to Build\nOpened review step."
+}

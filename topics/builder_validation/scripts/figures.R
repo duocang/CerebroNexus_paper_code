@@ -30,7 +30,9 @@ shared_figure <- local({
 })
 source(shared_figure[file.exists(shared_figure)][[1L]])
 
-res <- "topics/builder_validation/results"
+# The figures show the validation history of earlier revisions (001c4d4dd, 33150d9d7), so they read the result files
+# of those runs, kept in archive/results/; results/ holds the runs on the pin.
+res <- "topics/builder_validation/archive/results"
 out <- "topics/builder_validation/figures"
 stopifnot(dir.exists(res))
 read <- function(f) utils::read.csv(file.path(res, f), check.names = FALSE)
