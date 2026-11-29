@@ -23,5 +23,5 @@ history (the branch `backup/pre-refactor-20261129` is the last commit that has t
 
 ```bash
 bash redraw_figures.sh                                                                             # figures from committed results
-Rscript -e 'for (d in Sys.glob(c("topics/_shared/tests", "topics/*/tests"))) testthat::test_dir(d)'   # the tests of each harness
+Rscript -e 'for (d in Sys.glob("topics/*/tests")) testthat::test_dir(d)'   # the tests of each harness
 ```

@@ -53,7 +53,7 @@ of rules they follow.
 Run all tests from the repository root:
 
 ```bash
-Rscript -e 'for (d in Sys.glob(c("topics/_shared/tests", "topics/*/tests"))) testthat::test_dir(d)'
+Rscript -e 'for (d in Sys.glob("topics/*/tests")) testthat::test_dir(d)'
 ```
 
 ## Notes
