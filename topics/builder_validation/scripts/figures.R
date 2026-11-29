@@ -134,27 +134,32 @@ s11a <- ggplot(s11, aes(setting, residual)) +
     yintercept = 3,
     linetype = "22",
     linewidth = LINE,
-    colour = "grey50"
+    colour = LIMIT
   ) +
-  geom_point(size = 1.3, colour = "#0072B2") +
+  geom_point(size = 1.6, colour = ACCENT) +
   facet_grid(page ~ dataset, scales = "free_x", space = "free_x") +
   scale_x_discrete(NULL) +
   scale_y_log10(
-    "Max residual (source-image px)",
-    breaks = c(0.1, 0.3, 1, 3, 10),
-    labels = c("0.1", "0.3", "1", "3", "10"),
-    limits = c(0.05, 10),
+    NULL,
+    breaks = c(0.1, 0.3, 1, 3),
+    labels = c("0.1", "0.3", "1", "3"),
+    limits = c(0.07, 4), # the 3 px tolerance and every residual, no more
     expand = c(0, 0)
   ) +
-  labs(tag = "a") +
+  labs(tag = "a", title = "Max residual (source-image px; dashed: 3 px)") +
   theme_gb() +
+  theme_clean("y") +
   theme(
     panel.spacing.x = unit(2, "mm"),
-    panel.spacing.y = unit(2, "mm"),
-    panel.grid.major.y = element_line(colour = "grey90", linewidth = LINE),
-    axis.text.x = element_text(angle = 50, hjust = 1, vjust = 1)
+    panel.spacing.y = unit(5, "mm"), # the two pages read as two panels, not one axis
+    axis.text.x = element_text(
+      angle = 50,
+      hjust = 1,
+      vjust = 1,
+      colour = TICK_TEXT
+    )
   )
-stopifnot(max(s11$residual) < 10)
+stopifnot(max(s11$residual) < 4, min(s11$residual) > 0.07) # inside the axis
 
 # --- S11 b: the Visium H&E crop on the Spatial page under four settings ---------
 # Captures in D_captures/ are 1090 x 704 px; rows 1..28 hold the pane title bar,
@@ -194,7 +199,7 @@ image_plot <- function(case, label) {
       ymin = 0,
       ymax = h,
       fill = NA,
-      colour = "grey60",
+      colour = "grey80",
       linewidth = LINE
     ) +
     annotate(
@@ -229,33 +234,17 @@ bs[[1]] <- bs[[1]] +
     plot.tag = element_text(size = 8, face = "bold", family = FONT),
     plot.tag.position = c(0, 1)
   )
-landmark_key <- ggplot() +
-  annotate(
-    "text",
-    x = 0,
-    y = 0,
-    label = "Coloured discs: 5 H&E image landmarks (corners + centre); dots: Visium spots",
-    hjust = 0,
-    size = TEXT_PT / .pt,
-    family = FONT
-  ) +
-  coord_cartesian(
-    xlim = c(0, 100),
-    ylim = c(-1, 1),
-    expand = FALSE,
-    clip = "off"
-  ) +
-  theme_void(base_family = FONT)
 
 s11b <- wrap_plots(bs, nrow = 1)
+# what the coloured discs and dots in b are ("5 H&E image landmarks, corners and centre; dots: Visium spots") goes in
+# the caption, as every explanation does; the figure keeps the data
 s11_fig <- wrap_plots(
   s11a,
   s11b,
-  landmark_key,
   ncol = 1,
-  heights = c(95, 42, 4)
+  heights = c(95, 42)
 )
-save_figure("figS11-builder-transforms", s11_fig, 152)
+save_figure("figS11-builder-transforms", s11_fig, 148)
 
 # Print size of the captures for check_figures.R (qa/screenshot-qa.csv).
 shots <- data.frame(
@@ -268,11 +257,12 @@ shots <- data.frame(
 )
 
 # --- S12: overview of every validation row in the run --------------------------
-STATUS <- c(
-  "Pass" = "#009E73",
-  "Explicit error (rejected or refused)" = "#56B4E9",
-  "Fail" = "#D55E00",
-  "Info (no pass criterion)" = "#BBBBBB"
+# the outcome colours every figure uses (_shared/figure.R)
+OUTCOME <- c(
+  "Pass" = STATUS[["pass"]],
+  "Explicit error (rejected or refused)" = STATUS[["refused"]],
+  "Fail" = STATUS[["fail"]],
+  "Info (no pass criterion)" = STATUS[["info"]]
 )
 pretty_id <- function(x) {
   x <- gsub("_", " ", x)
@@ -466,7 +456,7 @@ for (i in seq_len(nrow(d))) {
 }
 
 m <- do.call(rbind, cells)
-m$status <- factor(m$status, names(STATUS))
+m$status <- factor(m$status, names(OUTCOME))
 # A cell holding two runs is split: restore | abort for C, Visium | PBMC App for E.
 m$k <- ave(seq_len(nrow(m)), m$experiment, m$row, FUN = seq_along)
 m$x <- 1 + ifelse(m$n_parts == 2, ifelse(m$k == 1, -0.22, 0.22), 0)
@@ -484,28 +474,26 @@ matrix_plot <- function(experiments) {
     geom_tile(
       aes(width = w),
       height = 0.8,
-      colour = "grey70",
+      colour = "white",
       linewidth = LINE,
       show.legend = TRUE
     ) +
     facet_grid(experiment ~ ., scales = "free_y", space = "free_y") +
     scale_x_continuous(
       NULL,
-      breaks = 1,
-      labels = "Result",
+      breaks = NULL,
       limits = c(0.5, 1.5),
-      expand = c(0, 0),
-      position = "top"
+      expand = c(0, 0)
     ) +
     scale_y_discrete(NULL) +
     scale_fill_manual(
       NULL,
-      values = STATUS,
+      values = OUTCOME,
       limits = levels(m$status),
       drop = FALSE
     ) +
     guides(
-      fill = guide_legend(nrow = 1, override.aes = list(colour = "grey70"))
+      fill = guide_legend(nrow = 1, override.aes = list(colour = NA))
     ) +
     theme_gb() +
     theme(
