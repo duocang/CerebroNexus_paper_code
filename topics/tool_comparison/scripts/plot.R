@@ -3,7 +3,7 @@
 # panel labels 8 pt bold, lines >= 0.25 pt, Okabe-Ito colours, no title, vector PDF with embedded fonts, PNG preview):
 #
 #   figures/fig-tool-timing.pdf      what a run of bench.py measured: where each viewer stands (a), how start, colouring
-#                                    by a gene, memory and build time grow with the number of cells (b-g)
+#                                    by a gene, memory and build time grow with the number of cells (b, c, f, g), the full data set (d, e)
 #   figures/fig-tool-capability.pdf  what each viewer does with the data it is given (Task 1) and how well its selections
 #                                    can be taken out of it (Task 2), drawn from results/capability/<latest>/
 #   figures/fig-tool-deploy.pdf      Supplementary Figure S13 (Task 4): build and start-to-view times (a) and deployment
@@ -55,13 +55,21 @@ tools <- c(
   cellxgene = "cellxgene",
   vitessce = "Vitessce"
 )
+# The colours every figure of the paper shares (_shared/figure.R): CerebroNexus the accent, embedded a lighter tint of
+# it drawn dashed, the other viewers cool colours, each with its own shape; heat maps in one hue, dark = better.
 cols <- c(
-  "CerebroNexus (HDF5)" = "#D55E00",
-  "CerebroNexus (embedded)" = "#E69F00",
-  "ShinyCell" = "#009E73",
-  "iSEE" = "#56B4E9",
-  "cellxgene" = "#7F7F7F",
-  "Vitessce" = "#CC79A7"
+  "CerebroNexus (HDF5)" = ACCENT,
+  "CerebroNexus (embedded)" = ACCENT_LIGHT,
+  TOOL_COLS
+)
+seq_blues <- SEQ_BLUES
+ltys <- c(
+  "CerebroNexus (HDF5)" = "solid",
+  "CerebroNexus (embedded)" = "22",
+  "ShinyCell" = "solid",
+  "iSEE" = "solid",
+  "cellxgene" = "solid",
+  "Vitessce" = "solid"
 )
 shapes <- c(
   "CerebroNexus (HDF5)" = 16,
@@ -74,6 +82,9 @@ shapes <- c(
 sh <- function(x) x # one name for a tool everywhere in the figure
 lab <- function(x) factor(tools[x], levels = tools)
 is_cnx <- function(x) grepl("^CerebroNexus", x)
+bold_cnx <- function(x) {
+  parse(text = ifelse(is_cnx(x), sprintf("bold('%s')", x), sprintf("'%s'", x)))
+}
 SZ <- 7 / ggplot2::.pt # a 7 pt text in geom_text units
 fmt_cells <- function(x) {
   ifelse(
@@ -106,6 +117,14 @@ theme_plot <- theme_classic(base_size = 7, base_family = family) +
   )
 theme_tile <- theme_plot +
   theme(axis.line = element_blank(), axis.ticks = element_blank())
+# grid lines on the value axis (theme_clean() of _shared/figure.R draws them too; these are for the panels that keep
+# their own axes)
+grid_y <- theme(
+  panel.grid.major.y = element_line(colour = GRID, linewidth = 0.25)
+)
+grid_x <- theme(
+  panel.grid.major.x = element_line(colour = GRID, linewidth = 0.25)
+)
 
 export_fig <- function(fig, name, w_mm, h_mm, align = NULL, align_h_mm = h_mm) {
   stopifnot(w_mm <= 170.5, h_mm <= 225)
@@ -290,7 +309,7 @@ if (only %in% c("", "capability")) {
   ]
   sel$y <- nr + 1 - match(sel$tool, ord)
   sel$txt <- ifelse(is.na(sel$jaccard), "", sprintf("%.2f", sel$jaccard))
-  sel$dark <- !is.na(sel$jaccard) & sel$jaccard < 0.45
+  sel$dark <- !is.na(sel$jaccard) & sel$jaccard < 0.6 # black text on the light half of the scale
   yb <- -0.8
   yt <- nr + 1.3 # the grey blocks span the column labels below and the headers above
   blocks <- data.frame(x0 = c(a0, b0), x1 = c(a1, b1))
@@ -340,13 +359,13 @@ if (only %in% c("", "capability")) {
     geom_polygon(
       data = full,
       aes(x, y, group = id),
-      fill = "#009E73",
+      fill = STATUS[["pass"]],
       colour = NA
     ) +
     geom_polygon(
       data = half,
       aes(x, y, group = id),
-      fill = "#E69F00",
+      fill = STATUS[["manual"]],
       colour = NA
     ) +
     geom_polygon(
@@ -359,7 +378,7 @@ if (only %in% c("", "capability")) {
       data = dup[dup$grade == "rejected", ],
       aes(c, y),
       shape = 23,
-      fill = "#0072B2",
+      fill = STATUS[["refused"]],
       colour = "white",
       size = 2.0,
       stroke = 0.25
@@ -368,7 +387,7 @@ if (only %in% c("", "capability")) {
       data = dup[dup$grade == "silent", ],
       aes(c, y),
       shape = 25,
-      fill = "#D55E00",
+      fill = STATUS[["fail"]],
       colour = "white",
       size = 2.0,
       stroke = 0.25
@@ -377,7 +396,7 @@ if (only %in% c("", "capability")) {
       data = score,
       aes(x = xs, xend = xs + n * bar, y = y, yend = y),
       linewidth = 2.4,
-      colour = "#009E73",
+      colour = STATUS[["pass"]],
       lineend = "butt"
     ) +
     geom_text(
@@ -411,13 +430,13 @@ if (only %in% c("", "capability")) {
     geom_polygon(
       data = kf,
       aes(x, y, group = id),
-      fill = "#009E73",
+      fill = STATUS[["pass"]],
       colour = NA
     ) +
     geom_polygon(
       data = kh,
       aes(x, y, group = id),
-      fill = "#E69F00",
+      fill = STATUS[["manual"]],
       colour = NA
     ) +
     geom_polygon(
@@ -430,7 +449,7 @@ if (only %in% c("", "capability")) {
       data = kd[1, ],
       aes(x, y),
       shape = 23,
-      fill = "#0072B2",
+      fill = STATUS[["refused"]],
       colour = "white",
       size = 2.0,
       stroke = 0.25
@@ -439,7 +458,7 @@ if (only %in% c("", "capability")) {
       data = kd[2, ],
       aes(x, y),
       shape = 25,
-      fill = "#D55E00",
+      fill = STATUS[["fail"]],
       colour = "white",
       size = 2.0,
       stroke = 0.25
@@ -502,7 +521,7 @@ if (only %in% c("", "capability")) {
     ) +
     scale_colour_manual(
       values = c(
-        manual = "#E69F00",
+        manual = STATUS[["manual"]],
         absent = "#B0B0B0",
         `TRUE` = "black",
         `FALSE` = "white"
@@ -510,7 +529,7 @@ if (only %in% c("", "capability")) {
       guide = "none"
     ) +
     scale_fill_gradientn(
-      colours = c("#F6E8C3", "#DFC27D", "#80CDC1", "#35978F", "#01665E"),
+      colours = rev(seq_blues),
       limits = c(0, 1),
       na.value = "#EFEFEF",
       breaks = c(0, 0.5, 1),
@@ -537,7 +556,7 @@ if (only %in% c("", "capability")) {
       legend.margin = margin(0, 0, 0, 0),
       legend.justification = "right"
     )
-  export_fig(g1, "fig-tool-capability", 170, 100)
+  export_fig(g1, "fig-tool-capability", 170, 82)
 }
 # =============================================================================================== timing figure
 if (only %in% c("", "timing")) {
@@ -634,7 +653,7 @@ if (only %in% c("", "timing")) {
     })
   )
   card <- card[card$present, ]
-  cells_label <- function(n) paste0(format(n, big.mark = ","), " cells")
+  cells_label <- function(n) paste0(fmt_cells(n), "\ncells")
   card$block <- factor(
     ifelse(card$tier == common, cells_label(common), cells_label(full)),
     levels = unique(c(cells_label(common), cells_label(full)))
@@ -650,20 +669,20 @@ if (only %in% c("", "timing")) {
       ifelse(card$v >= 10, sprintf("%.1f", card$v), sprintf("%.2f", card$v))
     )
   )
-  card$light <- card$rank <= 2 |
-    card$rank >= 5 |
-    (!is.na(card$rank) &
-      card$rank == max(card$rank, na.rm = TRUE) &
-      card$tier == full)
-  ga2 <- ggplot(card, aes(metric, tool, fill = rank)) +
+  # rank scaled within its block (0 = best, 1 = worst), so the worst of three and the worst of six look the same;
+  # one hue from dark (best) to light (worst), and white text on the darker half
+  n_in_block <- ave(card$tier, card$tier, FUN = length) / length(metric_names)
+  card$rel <- (card$rank - 1) / (n_in_block - 1)
+  card$light <- !is.na(card$rel) & card$rel < 0.5
+  ga2 <- ggplot(card, aes(metric, tool, fill = rel)) +
     geom_tile(width = 0.97, height = 0.94, colour = NA) +
     geom_text(aes(label = txt, colour = light), size = SZ, family = family) +
     facet_grid(block ~ ., scales = "free_y", space = "free_y", switch = "y") +
     scale_fill_gradientn(
-      colours = c("#01665E", "#5AB4AC", "#F5F5F5", "#E6C79A", "#B8741A"),
-      limits = c(1, 6),
-      na.value = "#EDEDED",
-      breaks = c(1, 6),
+      colours = seq_blues,
+      limits = c(0, 1),
+      na.value = "#E5E5E5",
+      breaks = c(0, 1),
       labels = c("best", "worst"),
       name = "Rank among the tools shown"
     ) +
@@ -674,7 +693,7 @@ if (only %in% c("", "timing")) {
     scale_x_discrete(position = "top", expand = c(0, 0), labels = function(x) {
       paste0(x, "\n", unit_names[match(x, metric_names)])
     }) +
-    scale_y_discrete(expand = c(0, 0)) +
+    scale_y_discrete(expand = c(0, 0), labels = bold_cnx) +
     labs(tag = "a") +
     theme_tile +
     theme(
@@ -683,73 +702,144 @@ if (only %in% c("", "timing")) {
       strip.text.y.left = element_text(
         angle = 0,
         hjust = 1,
+        lineheight = 0.9,
         face = "bold",
-        size = 7
+        size = 7,
+        margin = margin(r = 1)
       ),
       legend.position = "bottom",
+      legend.justification = "right",
       legend.key.height = unit(2, "mm"),
-      legend.key.width = unit(14, "mm"),
+      legend.key.width = unit(7, "mm"), # a colour bar is five keys long: 35 mm
       legend.title.position = "top",
+      legend.margin = margin(0, 4, 0, 0, "mm"),
       legend.title = element_text(size = 7),
       legend.text = element_text(size = 7),
-      legend.margin = margin(0, 0, 0, 0),
       panel.spacing.y = unit(2, "mm")
     )
 
-  # ---- b, e, f, g: lines over the number of cells; CerebroNexus drawn heavier; the label of each line at its right end
-  panel_lines <- function(d, ylab, tag, labels = FALSE) {
+  # ---- b, c, f, g: lines over the number of cells; CerebroNexus drawn heavier; the label of each line at its right end
+  # The numbers of cells up to the largest common one are equally spaced (a category axis, not a scale). The full data
+  # set is 13 times the one before it, so it stands after a gap, the axis is broken there, and no line crosses the
+  # break (nothing was measured in between): the full data set is drawn as points only.
+  x_of <- function(t) {
+    x <- match(t, tiers)
+    x[t == full] <- length(tiers) + 0.6
+    x
+  }
+  x_brk <- length(tiers) - 0.2
+  brk_grob <- grid::segmentsGrob(
+    x0 = unit(0.5, "npc") + unit(c(-0.9, -0.1), "mm"),
+    x1 = unit(0.5, "npc") + unit(c(-0.1, 0.7), "mm"),
+    y0 = unit(0, "npc") - unit(0.9, "mm"),
+    y1 = unit(0, "npc") + unit(0.9, "mm"),
+    gp = grid::gpar(col = "black", lwd = 0.9)
+  )
+  panel_lines <- function(d, ylab, tag, unit) {
     d$cnx <- is_cnx(d$tool)
-    d$x <- match(d$tier, tiers) # the numbers of cells are equally spaced: a category axis, not a scale
+    d$x <- x_of(d$tier)
+    main <- d[d$tier != full, ]
     g <- ggplot(d, aes(x, y, colour = tool, group = tool)) +
-      geom_linerange(
+      geom_errorbar(
         aes(ymin = lo, ymax = hi),
+        width = 0.2,
         linewidth = 0.25,
         show.legend = FALSE
       ) +
-      geom_line(aes(linewidth = cnx)) +
-      geom_point(aes(shape = tool, size = cnx), stroke = 0.4, fill = "white") +
-      scale_linewidth_manual(values = c(`TRUE` = 0.75, `FALSE` = 0.4)) +
-      scale_size_manual(values = c(`TRUE` = 1.8, `FALSE` = 1.3)) +
+      geom_line(
+        data = main,
+        aes(linewidth = cnx, linetype = tool, alpha = cnx)
+      ) +
+      geom_point(
+        aes(shape = tool, size = cnx, alpha = cnx),
+        stroke = 0.4,
+        fill = "white"
+      ) +
+      annotation_custom(
+        brk_grob,
+        xmin = x_brk,
+        xmax = x_brk,
+        ymin = 0,
+        ymax = 0
+      ) + # 0 is -Inf on the log axis: its bottom
+      scale_linewidth_manual(values = c(`TRUE` = 0.8, `FALSE` = 0.4)) +
+      scale_size_manual(values = c(`TRUE` = 1.8, `FALSE` = 1.2)) +
+      scale_alpha_manual(
+        values = c(`TRUE` = 1, `FALSE` = 0.8),
+        guide = "none"
+      ) +
       scale_colour_manual(values = cols, limits = names(cols)) +
       scale_shape_manual(values = shapes, limits = names(shapes)) +
+      scale_linetype_manual(values = ltys, limits = names(ltys)) +
       scale_x_continuous(
-        breaks = seq_along(tiers),
+        breaks = x_of(tiers),
         labels = fmt_cells(tiers),
         expand = expansion(add = c(0.35, 0.35))
       ) +
       scale_y_log10(labels = fmt_num) +
-      labs(x = "Cells", y = ylab, tag = tag) +
-      theme_plot
-    if (labels) {
+      coord_cartesian(clip = "off") +
+      labs(x = "Cells", y = NULL, title = ylab, tag = tag) +
+      theme_plot +
+      grid_y +
+      theme_clean("y")
+    # the full data set stands alone after the break: CerebroNexus (HDF5) with its value, every other viewer with how
+    # many times that value it is, in the empty gap left of the points; labels closer than a text line are spread apart
+    fd <- d[d$tier == full, ]
+    ref <- fd$y[fd$tool == "CerebroNexus (HDF5)"]
+    if (nrow(fd) && length(ref) == 1L) {
+      num <- function(v) {
+        vapply(
+          v,
+          function(x) {
+            sprintf(
+              if (x >= 10) {
+                "%.0f"
+              } else if (x >= 1) {
+                "%.1f"
+              } else {
+                "%.2f"
+              },
+              x
+            )
+          },
+          ""
+        )
+      }
+      fd$lab <- ifelse(
+        fd$cnx,
+        paste(num(fd$y), unit),
+        paste0(num(fd$y / ref), "×")
+      )
+      fd <- fd[order(fd$y), ]
+      ly <- log10(fd$y)
+      span <- diff(range(log10(c(d$lo, d$hi, d$y)), na.rm = TRUE))
+      for (k in seq_along(ly)[-1]) {
+        ly[k] <- max(ly[k], ly[k - 1L] + 0.085 * span)
+      }
+      fd$ly <- 10^ly
       g <- g +
-        geom_text_repel(
-          data = do.call(
-            rbind,
-            lapply(split(d, d$tool), function(x) x[which.min(x$tier), ])
-          ),
-          aes(label = sh(as.character(tool))),
+        geom_text(
+          data = fd,
+          aes(x = x - 0.22, y = ly, label = lab),
           size = SZ,
           family = family,
           hjust = 1,
-          direction = "y",
-          nudge_x = -0.15,
-          segment.size = 0.2,
-          segment.color = "grey60",
-          box.padding = 0.1,
-          min.segment.length = 0.1,
-          xlim = c(-Inf, NA),
-          seed = 1
+          show.legend = FALSE
         )
     }
     g
   }
   gb2 <- panel_lines(
     agg(ok[ok$kind == "first", ], "t_total_s"),
-    "Launch to first plot,\nfirst start (s)",
-    "b"
+    "First start (s)",
+    "b",
+    "s"
   )
 
-  # ---- c: the full data set, when the server answered (open) and when the plot was on screen (filled)
+  # tool names on the category axes of d and e in two lines, so they take less width
+  wrap_tool <- function(x) sub(" (", "\n(", sh(as.character(x)), fixed = TRUE)
+
+  # ---- d: the full data set, when the server answered (open) and when the plot was on screen (filled)
   ob <- ok[ok$tier == full, ]
   ob <- do.call(
     rbind,
@@ -816,19 +906,22 @@ if (only %in% c("", "timing")) {
     scale_x_log10(labels = fmt_num, expand = expansion(mult = c(0.06, 0.06))) +
     scale_y_continuous(
       breaks = seq_along(levels(ob$tool)),
-      labels = sh(levels(ob$tool)),
+      labels = wrap_tool(levels(ob$tool)),
       expand = expansion(add = c(0.45, 0.45))
     ) +
     labs(
-      x = paste0("Time at ", fmt_cells(full), " cells (s)"),
+      x = "Time (s)",
       y = NULL,
-      tag = "c"
+      title = paste0("Start at ", fmt_cells(full), " cells"),
+      tag = "d"
     ) +
     theme_plot +
     key_theme +
+    grid_x +
+    theme_clean("x") +
     theme(legend.box = "vertical", legend.spacing.y = unit(0.5, "mm"))
 
-  # ---- d: every colouring by a gene at the full data set, the first gene marked
+  # ---- e: every colouring by a gene at the full data set, the first gene marked
   gz <- g_ok[g_ok$tier == full, ]
   gz$tool <- factor(
     tools[gz$tool],
@@ -873,46 +966,47 @@ if (only %in% c("", "timing")) {
         )
       )
     ) +
-    scale_y_discrete(labels = sh, expand = expansion(add = c(0.45, 0.45))) +
+    scale_y_discrete(
+      labels = wrap_tool,
+      expand = expansion(add = c(0.45, 0.45))
+    ) +
     scale_x_log10(labels = fmt_num) +
     labs(
-      x = paste0("Colour by a gene at ", fmt_cells(full), " cells (s)"),
+      x = "Time (s)",
       y = NULL,
-      tag = "d"
+      title = paste0("Colour by a gene at ", fmt_cells(full), " cells"),
+      tag = "e"
     ) +
     theme_plot +
     key_theme +
+    grid_x +
+    theme_clean("x") +
     theme(legend.key.width = unit(3, "mm"))
 
   ge <- panel_lines(
     agg(g_ok[g_ok$gene_idx > 1, ], "t_s", c(0.1, 0.9)),
-    "Later genes (s;\nmedian, 10-90 %)",
-    "e"
+    "Later genes (s)",
+    "c",
+    "s"
   )
   gf <- panel_lines(
     agg(ok[ok$kind == "first", ], "mem"),
-    "Peak memory, server +\nbrowser (GiB)",
-    "f"
+    "Peak memory (GiB)",
+    "f",
+    "GiB"
   )
   gg <- panel_lines(
     agg(bd[!is.na(bd$build_s), ], "build_s"),
-    "Build time\n(s)",
-    "g"
+    "Build time (s)",
+    "g",
+    "s"
   )
 
-  design <- c(
-    "BBBBBBCCCCCC",
-    "BBBBBBCCCCCC",
-    "BBBBBBCCCCCC",
-    "DDDDDDEEEEEE",
-    "DDDDDDEEEEEE",
-    "DDDDDDEEEEEE",
-    "FFFFFFGGGGGG",
-    "FFFFFFGGGGGG",
-    "FFFFFFGGGGGG"
-  )
-  bottom <- (gb2 + gc + gd + ge + gf + gg) +
-    plot_layout(design = paste(design, collapse = "\n"))
+  # b, c: how start and later genes grow with the number of cells; d, e: the full data set, in a lower row (three
+  # tools on a category axis need less height than a line plot); f, g: memory and build time
+  row_h <- c(1, 0.7, 1)
+  bottom <- (gb2 + ge + gc + gd + gf + gg) +
+    plot_layout(ncol = 2, byrow = TRUE, heights = row_h)
   leg_plot <- gb2 +
     scale_colour_manual(
       name = NULL,
@@ -926,9 +1020,16 @@ if (only %in% c("", "timing")) {
       limits = names(shapes),
       labels = sh
     ) +
+    scale_linetype_manual(
+      name = NULL,
+      values = ltys,
+      limits = names(ltys),
+      labels = sh
+    ) +
     guides(
       colour = guide_legend(nrow = 2, byrow = TRUE),
       shape = guide_legend(nrow = 2, byrow = TRUE),
+      linetype = guide_legend(nrow = 2, byrow = TRUE),
       linewidth = "none",
       size = "none"
     ) +
@@ -948,14 +1049,16 @@ if (only %in% c("", "timing")) {
   fig2 <- wrap_elements(full = ga2) /
     bottom /
     wrap_elements(full = leg) +
-    plot_layout(heights = c(3.2, 9, 0.7))
+    plot_layout(heights = c(3.2, 3 * sum(row_h), 0.7))
+  # rows b-c and f-g as tall as when every row was; the lower d-e row makes the figure shorter
+  fig_h <- 205 * (3.2 + 3 * sum(row_h) + 0.7) / 12.9
   export_fig(
     fig2,
     "fig-tool-timing",
     170,
-    205,
+    fig_h,
     align = bottom,
-    align_h_mm = 205 * 9 / 12.2
+    align_h_mm = fig_h * 3 * sum(row_h) / (3.2 + 3 * sum(row_h) + 0.7)
   )
 }
 
@@ -998,12 +1101,13 @@ if (only %in% c("", "deploy")) {
     vitessce = "Vitessce"
   )
   t4_cols <- c(
-    "CerebroNexus" = "#D55E00",
-    "CerebroNexus with login" = "#E69F00",
-    "ShinyCell" = "#009E73",
-    "iSEE" = "#56B4E9",
-    "cellxgene" = "#7F7F7F",
-    "Vitessce" = "#CC79A7"
+    # the colours of fig-tool-timing
+    "CerebroNexus" = cols[["CerebroNexus (HDF5)"]],
+    "CerebroNexus with login" = cols[["CerebroNexus (embedded)"]],
+    "ShinyCell" = cols[["ShinyCell"]],
+    "iSEE" = cols[["iSEE"]],
+    "cellxgene" = cols[["cellxgene"]],
+    "Vitessce" = cols[["Vitessce"]]
   )
 
   dep_times <- t4_deploy
@@ -1047,21 +1151,22 @@ if (only %in% c("", "deploy")) {
       limits = c(0, NA),
       expand = expansion(mult = c(0, 0.06))
     ) +
-    scale_y_discrete(NULL) +
+    scale_y_discrete(NULL, labels = bold_cnx) +
     scale_colour_manual(values = t4_cols, guide = "none") +
     labs(tag = "a") +
     theme_plot +
+    grid_x +
+    theme_clean("x") +
     theme(
       panel.spacing = unit(4, "mm"),
-      panel.grid.major.x = element_line(colour = "grey90", linewidth = 0.25),
-      strip.text = element_text(size = 7, face = "bold")
+      strip.text = element_text(size = 7, face = "bold", hjust = 0)
     )
 
-  good <- "#009E73"
-  manual_col <- "#E69F00"
-  none_col <- "#D9D9D9"
-  bad <- "#D55E00"
-  neutral <- "#56B4E9"
+  good <- STATUS[["pass"]]
+  manual_col <- STATUS[["manual"]]
+  none_col <- STATUS[["absent"]]
+  bad <- STATUS[["fail"]]
+  neutral <- "#56B4E9" # by design, neither good nor bad
   mk_cell <- function(tool, capability, label, fill, dark_text = TRUE) {
     data.frame(
       tool = tool,
@@ -1158,7 +1263,7 @@ if (only %in% c("", "deploy")) {
       guide = "none"
     ) +
     scale_x_discrete(NULL, position = "top", expand = c(0, 0)) +
-    scale_y_discrete(NULL, expand = c(0, 0)) +
+    scale_y_discrete(NULL, expand = c(0, 0), labels = bold_cnx) +
     labs(tag = "b") +
     theme_tile +
     theme(
