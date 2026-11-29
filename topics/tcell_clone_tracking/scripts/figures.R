@@ -209,12 +209,18 @@ draw_tcell_figure <- function(inputs, data_dir, captures, out) {
       name = NULL
     ) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
-    labs(x = "Sites the clone is seen at", y = "CD8 clones (CTaa)", tag = "b") +
+    labs(
+      x = "Sites the clone is seen at",
+      y = NULL,
+      title = "CD8 clones (CTaa)",
+      tag = "b"
+    ) +
     theme_gb() +
+    theme_clean("y") +
     theme(
       legend.position = c(0.98, 0.98),
       legend.justification = c(1, 1),
-      axis.text.x = element_text(angle = 45, hjust = 1)
+      axis.text.x = element_text(angle = 45, hjust = 1, colour = TICK_TEXT)
     )
 
   # d: published pseudotime (rank-scaled, as the Viewer shows it) of every
@@ -267,7 +273,7 @@ draw_tcell_figure <- function(inputs, data_dir, captures, out) {
     geom_hline(
       yintercept = 3.5,
       linewidth = LINE,
-      colour = "grey70",
+      colour = LIMIT,
       linetype = "dashed"
     ) +
     geom_point(
@@ -288,21 +294,21 @@ draw_tcell_figure <- function(inputs, data_dir, captures, out) {
     labs(
       x = "CD8 pseudotime (rank-scaled, as in the Viewer)",
       y = NULL,
-      tag = "d",
-      caption = if (nrow(off)) {
-        sprintf(
-          "Off the continuum: %s",
-          paste(sprintf("%s (%s)", off$state, off$site), collapse = ", ")
-        )
-      }
+      tag = "d"
     ) +
     theme_gb() +
+    theme_clean("x") +
     theme(
       legend.position = "bottom",
-      legend.margin = margin(0, 0, 0, 0),
-      plot.caption = element_text(size = TEXT_PT, hjust = 0),
-      plot.caption.position = "plot"
+      legend.margin = margin(0, 0, 0, 0)
     )
+  # The cells of the clone off the continuum are named in the figure legend of the manuscript, not in the figure.
+  if (nrow(off)) {
+    message(
+      "Off the continuum (for the figure legend): ",
+      paste(sprintf("%s (%s)", off$state, off$site), collapse = ", ")
+    )
+  }
 
   # e: cells per site of both clones; the control has none in N or P.
   cov <- rbind(
@@ -325,8 +331,9 @@ draw_tcell_figure <- function(inputs, data_dir, captures, out) {
     facet_wrap(~clone, nrow = 1) +
     scale_fill_manual(values = SITES, guide = "none") +
     scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
-    labs(x = "Site", y = "CD8 cells of the clone", tag = "e") +
-    theme_gb()
+    labs(x = "Site", y = NULL, title = "CD8 cells of the clone", tag = "e") +
+    theme_gb() +
+    theme_clean("y")
 
   rect <- status_row("tcell-linked-primary")
   strip_w <- 150 # its smallest interface text prints at >= 6 pt
