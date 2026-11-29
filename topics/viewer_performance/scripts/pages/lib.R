@@ -1465,28 +1465,22 @@ plot_runs <- function(
   } # a time limit means nothing on another metric
   n <- length(keys)
   k <- length(runs)
-  pal <- rep(
-    c(
-      "#0072B2",
-      "#E69F00",
-      "#009E73",
-      "#CC79A7",
-      "#56B4E9",
-      "#D55E00",
-      "#F0E442",
-      "#000000"
-    ),
-    length.out = k
+  # The runs are in version order: the newest in the full colour, the earlier ones in greys from light (oldest) to
+  # darker, so the figure reads as "now against before" and the order of the earlier runs still shows.
+  pal <- c(
+    if (k > 1L) grDevices::colorRampPalette(c("#C2C2C2", "#7F7F7F"))(k - 1L),
+    "#D55E00" # ACCENT of _shared/figure.R (base graphics here, so the colours are written out)
   )
   grey <- "#595959"
   # Sizes in points: 482 pt = 170 mm wide, at most 637.8 pt = 225 mm tall.
   width_pt <- 482
   max_pt <- 637.8
-  row_pt <- max(9, 2 + 2.4 * k)
-  n_leg <- k + length(threshold)
-  leg_cols <- min(n_leg, 4L)
-  top_pt <- 19 + 11 * ceiling(n_leg / leg_cols)
-  chrome_pt <- top_pt + 34 # legend on top (four entries per line), axis and its title below
+  row_pt <- max(9, 2 + 3 * k)
+  # one run needs no legend (what a dot and a line are goes in the caption); several get one line per four versions
+  leg_cols <- min(k, 4L)
+  top_pt <- if (k > 1L) 4 + 11 * ceiling(k / leg_cols) else 0
+  head_pt <- 10 # room above the rows for the label of the time limit
+  chrome_pt <- top_pt + head_pt + 24 # legend, the time-limit label, then the axis and its title below
   ncol <- if (n * row_pt + chrome_pt <= max_pt) 1L else 2L
   col <- split_rows(is_page, ncol)
   rows_per_col <- max(tabulate(col, ncol))
@@ -1510,7 +1504,7 @@ plot_runs <- function(
       mfrow = c(1L, ncol),
       xpd = FALSE
     )
-    off <- if (k > 1L) seq(0.3, -0.3, length.out = k) else 0
+    off <- if (k > 1L) seq(0.22, -0.22, length.out = k) else 0
     ticks <- c(1, 3, 10, 30, 100, 300, 1000, 3000, 10000, 30000, 1e5)
     ticks <- ticks[ticks >= xlim[[1L]] & ticks <= xlim[[2L]]]
     sw <- function(s, font = 1) {
@@ -1528,7 +1522,7 @@ plot_runs <- function(
     for (cc in seq_len(ncol)) {
       rows <- which(col == cc)
       m <- length(rows)
-      graphics::par(mai = c(34 / 72, label_in, 0.02, 0.05))
+      graphics::par(mai = c(24 / 72, label_in, head_pt / 72, 0.05))
       y <- rev(seq_len(m)) + (rows_per_col - m)
       graphics::plot(
         NA,
@@ -1540,31 +1534,55 @@ plot_runs <- function(
         xlab = "",
         ylab = ""
       )
-      graphics::abline(v = ticks, col = "#E6E6E6", lwd = 0.5)
-      graphics::abline(
-        h = y[is_page[rows]] + 0.5,
-        col = "#D0D0D0",
-        lwd = 0.5,
-        lty = 3
-      )
+      # every other page with its actions on a light band, across the labels too: the rows of a long table stay
+      # easy to follow without separator lines
+      band <- cumsum(is_page[rows]) %% 2L == 0L
+      usr <- graphics::par("usr")
+      graphics::par(xpd = NA)
+      if (any(band)) {
+        graphics::rect(
+          graphics::grconvertX(
+            graphics::grconvertX(10^usr[[1L]], "user", "inches") -
+              label_in +
+              0.01,
+            "inches",
+            "user"
+          ),
+          y[band] - 0.5,
+          10^usr[[2L]],
+          y[band] + 0.5,
+          col = "#F3F3F3", # BAND
+          border = NA
+        )
+      }
+      graphics::par(xpd = FALSE)
+      graphics::abline(v = ticks, col = "#E5E5E5", lwd = 0.5)
       if (length(threshold)) {
-        graphics::abline(v = threshold, col = grey, lwd = 0.8, lty = "22")
+        graphics::abline(v = threshold, col = "#999999", lwd = 0.6, lty = "22")
+        graphics::par(xpd = NA)
+        graphics::text(
+          threshold,
+          rows_per_col + 0.5,
+          fmt_ms(threshold),
+          pos = 3,
+          offset = 0.15,
+          col = grey
+        )
+        graphics::par(xpd = FALSE)
       }
       graphics::axis(
         1,
         at = ticks,
         labels = fmt_ms(ticks),
         lwd = 0.5,
-        lwd.ticks = 0.5
+        lwd.ticks = 0,
+        col.axis = "#4D4D4D",
+        mgp = c(0, -0.15, 0)
       )
       graphics::mtext(
-        if (ranged) {
-          "Click (or page load) to final frame (log scale)"
-        } else {
-          paste(metric, "(log scale)")
-        },
+        if (ranged) "Click or page load to final frame" else metric,
         side = 1,
-        line = 1.3,
+        line = 0.55, # a line is 0.2 in here (the device's default 12 pt), not 7 pt
         cex = 1
       )
       # labels left-aligned in the margin: page name bold, its actions indented; dataset in grey before the axis
@@ -1612,43 +1630,35 @@ plot_runs <- function(
             y + off[[j]],
             hi[rows, j],
             y + off[[j]],
-            col = grDevices::adjustcolor(pal[[j]], 0.55),
-            lwd = 0.8
+            col = grDevices::adjustcolor(pal[[j]], 0.5),
+            lwd = 1.2
           )
         }
         graphics::points(
           val[rows, j],
           y + off[[j]],
           pch = 19,
-          cex = 0.45,
+          cex = 0.7,
           col = pal[[j]]
         )
       }
     }
-    graphics::par(xpd = NA)
-    th <- length(threshold)
-    graphics::legend(
-      graphics::grconvertX(0.5, "ndc", "user"),
-      graphics::grconvertY(1, "ndc", "user"),
-      legend = c(labs, if (th) paste(fmt_ms(threshold), "threshold")),
-      col = c(pal, rep(grey, th)),
-      pch = c(rep(19, k), rep(NA, th)),
-      lty = c(rep(NA, k), rep("22", th)),
-      lwd = c(rep(NA, k), rep(0.8, th)),
-      seg.len = 1.6,
-      y.intersp = 0.8,
-      title.adj = 0.5,
-      pt.cex = 0.6,
-      ncol = leg_cols,
-      bty = "n",
-      xjust = 0.5,
-      yjust = 1,
-      title = if (ranged) {
-        "CerebroNexus (dot = median over rounds; line = fastest to slowest round)"
-      } else {
-        "CerebroNexus (median over rounds)"
-      }
-    )
+    if (k > 1L) {
+      graphics::par(xpd = NA)
+      graphics::legend(
+        graphics::grconvertX(1, "ndc", "user"),
+        graphics::grconvertY(1, "ndc", "user"),
+        legend = labs,
+        col = pal,
+        pch = 19,
+        pt.cex = 0.7,
+        y.intersp = 0.8,
+        ncol = leg_cols,
+        bty = "n",
+        xjust = 1,
+        yjust = 1
+      )
+    }
   }
   grDevices::cairo_pdf(
     paste0(stem, ".pdf"),

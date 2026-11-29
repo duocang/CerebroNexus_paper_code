@@ -232,8 +232,12 @@ in mind. A measure that does not apply to a revision (no Enlarge in `master`) is
 
 ## Older results
 
-The runs of the pages suite on earlier revisions (5.3.1 to 8.4.10) and the earlier copy of the harness
-(`harness-blackbox-v10`) are in Git history (branch `backup/pre-refactor-20261129`); `scripts/pages/plot.R` draws
-any run folder given as a path. The standard the pages suite follows is the git tag
+`results/pages/` keeps two earlier runs beside the newest one, and `fig-viewer-pages` draws every complete run there:
+5.3.1 (2026-10-29, the slowest of the earlier runs, 5.4 times the 8.5.7 times as a geometric mean over the 12 rows
+every run has) and 8.0.0 (2026-11-14). They were measured on their own dates, not in turns with 8.5.7, so the figure
+shows how the revisions developed; only a paired run (`--ref A --baseline B`) supports "faster" or "slower". A page
+or action a run did not measure has no dot for it. The other runs of the pages suite on earlier revisions (5.3.1 to
+8.4.10) and the earlier copy of the harness (`harness-blackbox-v10`) are in Git history (branch
+`backup/pre-refactor-20261129`); `scripts/pages/plot.R` draws any run folder given as a path. The standard the pages suite follows is the git tag
 `viewer-perf-standard-blackbox-v10`; its helpers that `builder_performance` and `app_export` use are in
 [`../_shared/measure`](../_shared/measure).

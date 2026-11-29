@@ -4,7 +4,8 @@
 #   Rscript topics/viewer_performance/scripts/pages/plot.R RUN [RUN ...] [--out FILE.pdf] [--metric NAME] [--threshold MS[,MS]] [--allow-font-substitute]
 #
 # RUN is a folder name under topics/viewer_performance/results/pages/ (e.g. 20261129-055652_8.5.7_58427f0)
-# or a path to a run folder. Without RUN, the newest complete run in results/pages/ is drawn.
+# or a path to a run folder. Without RUN, every complete run in results/pages/ is drawn (the newest and the earlier
+# runs kept beside it for comparison).
 # The legend names each run by its CerebroNexus version, adding the date when two runs share a version
 # (and the start time when they share the date too). Runs are drawn by version, then date. --metric is a column of
 # pages.tsv (default visual_complete_ms; e.g. server_busy_ms, r_peak_mib). Writes a PDF and a PNG
@@ -53,13 +54,13 @@ if (!length(args)) {
   cand <- list.dirs(runs_root, recursive = FALSE, full.names = TRUE)
   cand <- cand[
     file.exists(file.path(cand, "pages.tsv")) &
-      !grepl("(_partial|^_)", basename(cand))
+      !grepl("(_partial|_base|^_)", basename(cand))
   ]
   if (!length(cand)) {
     message("no complete run in ", runs_root)
     quit(save = "no", status = 2L)
   }
-  args <- cand[order(basename(cand))][[length(cand)]]
+  args <- cand # results/pages/ holds the runs the figure shows: the newest and the earlier ones kept beside it
 }
 runs <- lapply(args, read_run, runs_root = runs_root)
 dir.create(dirname(out), recursive = TRUE, showWarnings = FALSE)
