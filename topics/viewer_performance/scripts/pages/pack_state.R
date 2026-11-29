@@ -9,7 +9,8 @@
 # usage: pack_state.R LIB CRB   (prints the state on one line)
 `%||%` <- function(a, b) if (is.null(a)) b else a
 args <- commandArgs(trailingOnly = TRUE)
-lib <- args[[1L]]; crb <- args[[2L]]
+lib <- args[[1L]]
+crb <- args[[2L]]
 .libPaths(c(lib, .libPaths()))
 suppressPackageStartupMessages(library(CerebroNexus))
 ns <- asNamespace("CerebroNexus")
@@ -18,7 +19,9 @@ state <- if (!exists("validateViewerPack", envir = ns)) {
 } else if (!dir.exists(sub("[.]crb$", ".viewer", crb))) {
   "none"
 } else {
-  check <- tryCatch(validateViewerPack(crb, full = FALSE), error = function(e) list(valid = FALSE, reason = conditionMessage(e)))
+  check <- tryCatch(validateViewerPack(crb, full = FALSE), error = function(e) {
+    list(valid = FALSE, reason = conditionMessage(e))
+  })
   outdated <- get0(".viewerPackImmuneOutdated", envir = ns, inherits = FALSE)
   if (!isTRUE(check$valid)) {
     paste("invalid:", check$reason %||% "unknown")

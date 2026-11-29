@@ -11,7 +11,12 @@ import runrecord   # the idle gate shared by the measurement topics (the caller 
 from PIL import Image
 
 SCRIPTS = os.path.dirname(os.path.abspath(__file__))
-HERE = os.path.dirname(SCRIPTS)   # the topic folder: data/, env/, results/, features/
+HERE = os.path.dirname(SCRIPTS)   # the topic folder: env/, results/, figures/, scripts/
+SHARED = os.path.abspath(os.path.join(HERE, "..", "_shared"))
+if SHARED not in sys.path:
+    sys.path.insert(0, SHARED)
+import revision
+DATA_DIR = os.path.abspath(os.environ.get("CNX_TC_DATA", os.path.join(HERE, "..", "..", "..", "data", "tool-comparison")))
 RSCRIPT = os.environ.get("TC_RSCRIPT", "C:/R/R-4.6.1/bin/Rscript.exe")
 RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe")
 PY = sys.executable
@@ -26,21 +31,25 @@ SPREAD_GRID, SPREAD_BLOCK_INK, SPREAD_BLOCKS = 8, 0.002, 16
 
 
 # ----------------------------------------------------------------------------- environments
-def r_env(cnx_lib=None, cache=None):
+def r_env(cnx=None, cache=None):
     """R environment: the user library env/rlib (ShinyCell, iSEE, dependencies), the CerebroNexus library of this
-    run in front of it, and a cache directory of its own (CerebroNexus keeps its first view there)."""
+    run in front of it, and runtime SHA/version variables for assert_cerebronexus()."""
     e = dict(os.environ)
     base = os.path.join(HERE, "env", "rlib")
+    cnx_lib = cnx["lib"] if isinstance(cnx, dict) else cnx
     libs = ";".join(x for x in (cnx_lib, base) if x)
     e.update(LANGUAGE="en", LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8", R_LIBS=libs, R_LIBS_USER=libs, R_LIBS_SITE="",
-             R_PROFILE_USER="", R_ENVIRON_USER="")
+             R_PROFILE_USER="", R_ENVIRON_USER="", CNX_TC_DATA=DATA_DIR)
+    if isinstance(cnx, dict):
+        e["CNX_EXPECTED_SHA"] = cnx["sha"]
+        e["CNX_EXPECTED_VERSION"] = cnx["version"]
     if cache:
         e["R_USER_CACHE_DIR"] = cache
     return e
 
 
 def py_env():
-    e = dict(os.environ); e.update(PYTHONIOENCODING="utf-8", PYTHONUTF8="1"); return e
+    e = dict(os.environ); e.update(PYTHONIOENCODING="utf-8", PYTHONUTF8="1", CNX_TC_DATA=DATA_DIR); return e
 
 
 def cellxgene_env():
@@ -59,22 +68,15 @@ def P(script, *args):
 
 
 # ----------------------------------------------------------------------------- the CerebroNexus under test
-def install_cerebronexus(repo, ref="HEAD"):
-    """Install `ref` of the CerebroNexus checkout from `git archive` into data/cnx/lib/<sha12> (only committed code is measured).
-    Returns dict(lib, sha, version). An interrupted install is redone."""
-    sha = subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "--quiet", ref + "^{commit}"], capture_output=True, text=True).stdout.strip()
-    if not sha:
-        raise SystemExit(f"cannot resolve {ref} in {repo}")
-    src = os.path.join(HERE, "data", "cnx", "src", sha[:12]); lib = os.path.join(HERE, "data", "cnx", "lib", sha[:12])
-    if not os.path.exists(os.path.join(lib, "CerebroNexus", "R", "CerebroNexus.rdb")):
-        remove_tree(lib); remove_tree(src); os.makedirs(src); os.makedirs(lib)
-        tar = os.path.join(tempfile.gettempdir(), f"cnx_{sha[:12]}.tar")
-        subprocess.run(["git", "-C", repo, "archive", "--format=tar", "-o", tar, sha], check=True)
-        subprocess.run(["tar", "-xf", tar, "-C", src], check=True); os.remove(tar)
-        print("installing CerebroNexus", sha[:12], flush=True)
-        if subprocess.run([RBIN, "CMD", "INSTALL", "--no-docs", "--no-multiarch", f"--library={lib}", src], env=r_env()).returncode:
-            raise SystemExit("R CMD INSTALL failed")
-    return dict(lib=lib, sha=sha, version=re.search(r"^Version:\s*(\S+)", open(os.path.join(src, "DESCRIPTION")).read(), re.M).group(1))
+def install_cerebronexus(repo=None, ref=None, allow_dirty=False):
+    """Install `ref` of the CerebroNexus checkout via topics/_shared/revision.py into isolated <sha12> library."""
+    return revision.install_cerebronexus(
+        ref=ref,
+        repo=repo,
+        rbin=RBIN,
+        extra_libs=[os.path.join(HERE, "env", "rlib")],
+        allow_dirty=allow_dirty,
+    )
 
 
 def versions():

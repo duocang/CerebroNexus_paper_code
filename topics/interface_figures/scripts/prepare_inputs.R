@@ -264,7 +264,8 @@ checks <- list(
 
 # ---- Ren COVID-19 atlas (Figures 1, 3, S1) -----------------------------------
 prepared <- function(name) {
-  dirs <- Sys.glob(file.path(cache, name, "cerebro-v*"))
+  # run-demo.R writes <cache>/<name>/prepared (older revisions: cerebro-v<N>)
+  dirs <- Sys.glob(file.path(cache, name, c("prepared", "cerebro-v*")))
   dirs <- dirs[file.exists(file.path(dirs, "demo-version"))]
   if (!length(dirs)) {
     stop(
@@ -277,7 +278,8 @@ prepared <- function(name) {
       call. = FALSE
     )
   }
-  dirs[which.max(as.integer(sub(".*-v", "", basename(dirs))))]
+  version <- suppressWarnings(as.integer(sub(".*-v", "", basename(dirs))))
+  dirs[which.max(ifelse(is.na(version), Inf, version))]
 }
 ren_dir <- prepared("ren")
 ren_crb <- setdiff(

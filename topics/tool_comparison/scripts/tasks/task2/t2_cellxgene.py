@@ -8,9 +8,9 @@ from t2_common import *
 S = load_sets()
 sname, route = sys.argv[1], sys.argv[2]; reps = int(sys.argv[3]) if len(sys.argv) > 3 else 3
 st = S[sname]; PORT = 8842
-h5 = {"S1": "data/raw/pbmc3k.h5ad", "S2": "data/inputs/I2.h5ad"}[sname]
+h5 = {"S1": os.path.join(harness.DATA_DIR, "raw", "pbmc3k.h5ad"), "S2": os.path.join(harness.DATA_DIR, "inputs", "I2.h5ad")}[sname]
 col = {"S1": ("louvain", "B cells"), "S2": ("CTaa", st["label"].split("'")[1])}[sname]
-UGD = os.path.join(HERE, "data", "builds", "t2", "cx_ugd")
+UGD = os.path.join(harness.DATA_DIR, "builds", "t2", "cx_ugd"); os.makedirs(UGD, exist_ok=True)
 if route == "region":
     steps = ["lasso tool", "calibrate data->pixel on a screenshot of the canvas (fit quality recorded)", "lasso drag along the (margin-expanded) convex hull of the target cells",
              "name the user generated data directory (dialog)", "Create new category 'sel'", "'+' add label 'S' and 'Add label & assign N cells'", "read the cell IDs of label S from the annotation CSV the server wrote"]
@@ -21,7 +21,7 @@ for rep in range(1, reps + 1):
     row = dict(tool="cellxgene", set=sname, set_definition=st["label"], route=("region (lasso)" if route == "region" else "attribute (category value)"),
                export_route="annotation CSV written by the server (no browser download in 1.3.0)", route_steps=steps, repeat=rep, status="ok")
     before = set(glob.glob(os.path.join(UGD, "*.csv")))
-    srv = start_server(dict(cmd=[os.path.join(HERE, "env", "py", "Scripts", "cellxgene.exe"), "launch", os.path.join(HERE, h5), "--host", "127.0.0.1", "--port", str(PORT),
+    srv = start_server(dict(cmd=[os.path.join(HERE, "env", "py", "Scripts", "cellxgene.exe"), "launch", h5, "--host", "127.0.0.1", "--port", str(PORT),
                                  "--disable-gene-sets-save", "--user-generated-data-dir", UGD], env=harness.cellxgene_env()), PORT)
     br = harness.BrowserRun(); pg = br.page
     try:
@@ -46,7 +46,7 @@ for rep in range(1, reps + 1):
             pg.locator(f"[data-testid='{cname}:category-select']").click(force=True); time.sleep(1)
             pg.locator(f"[data-testid='categorical-value-select-{cname}-{val}']").click(force=True); time.sleep(2)
         row["ui_selected_text"] = pg.evaluate("() => (document.body.innerText.match(/umap: [0-9,]+ out of [0-9,]+ cells/) || [null])[0]")
-        pg.screenshot(path=os.path.join(HERE, "results", "evidence", "task2", f"cellxgene_{sname}_{route}_{rep}_selection.png"))
+        pg.screenshot(path=os.path.join(EVID_DIR, f"cellxgene_{sname}_{route}_{rep}_selection.png"))
         pg.locator("[data-testid='open-annotation-dialog']").click(); time.sleep(1)
         pg.locator(".bp3-dialog input").first.click(); pg.keyboard.type("sel", delay=40)
         pg.get_by_role("button", name="Create new category").last.click(); time.sleep(2)

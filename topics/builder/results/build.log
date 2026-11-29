@@ -1,0 +1,238 @@
+date: 2026-11-29T02:25:47+0100 
+CerebroNexus 8.5.7 from /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/lib-builder/CerebroNexus 
+installed commit: 58427f08ee3cfd9bb03024d46aef222faa797a24  version: 8.5.7 
+pinned commit:    58427f08ee3cfd9bb03024d46aef222faa797a24  version: 8.5.7  ref: feat/builder-large-h5ad 
+Builder runtime files (31): core/bundle_path_contract.R publish.R app_bundle.R report.R coordinator.R access.R notify.R io.R project.R ../viewer/core/viewer_content_contract.R ../viewer/core/spatial_coordinate_contract.R ../viewer/core/spatial_coordinate_transform.R spatial.R manifest.R content_tables.R content_immune.R content_spatial.R content.R profile.R inspect.R recommend.R adapters.R preview.R extras.R analysis.R marker_import.R build.R state.R review.R workflow.R plan.R
+
+==== visium_spatialdata (visium_spatialdata_0.7.1.zip) ====
+Builder reader: SpatialData (zip) 
+Seurat object: 6484 cells x 31053 features; assays RNA ; images ST8059048,ST8059050 
+Group candidates: region, library_id 
+Reductions: spatial_xy 
+  default organism:  mm
+  default assay:     RNA
+  default layer:     counts
+  default groups:    region
+  default default_group: region
+  default reductions: spatial_xy
+  default default_reduction: <none>
+Source pictures placed for sections: ST8059048, ST8059050 
+[02:26:26] Start collecting data...
+[02:26:28] Adding expression data (embedded)...
+[02:26:28] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium SpatialData sample
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: 6,484
+number of genes: 31,053
+grouping variables (1): region
+cell cycle variables (0): 
+projections (1): spatial_xy
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:ST8059048, ST8059050
+
+[02:26:28] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/out/builder/work/visium_spatialdata/stage/01-visium-spatiald-c58d04f2-visium-spatialdata.crb
+[02:26:30] Done!
+Output: CRB files + Viewer App 
+Build state: success ; publishable: TRUE 
+List of 15
+ $ input               : chr "visium_spatialdata_0.7.1.zip"
+ $ input_sha256        : chr "aabaabe06cdaf41472d8718eeba2fb44cf516a1952b63165cb408b1f4f222a3b"
+ $ file                : chr "visium_spatialdata.crb"
+ $ bytes               : num 47599868
+ $ sha256              : chr "b120a024705c98ca781e37f68181a4c59253345bf1db640891dde24dbe5dc151"
+ $ cells               : int 6484
+ $ features            : int 31053
+ $ prot_features       : int 0
+ $ spatial_sections    : int 2
+ $ section_names       : chr "ST8059048;ST8059050"
+ $ projections         : chr "spatial_xy"
+ $ cerebronexus_commit : chr "58427f08ee3cfd9bb03024d46aef222faa797a24"
+ $ cerebronexus_version: chr "8.5.7"
+ $ pin_commit          : chr "58427f08ee3cfd9bb03024d46aef222faa797a24"
+ $ pin_version         : chr "8.5.7"
+
+==== minipbcite (minipbcite.h5mu) ====
+Warning: Feature names cannot have underscores ('_'), replacing with dashes ('-')
+Builder reader: h5mu 
+Seurat object: 411 cells x 56 features; assays RNA ; images  
+Group candidates: leiden, celltype 
+Reductions: PCA, UMAP 
+  default organism:  <none>
+  default assay:     RNA
+  default layer:     data
+  default groups:    leiden, celltype
+  default default_group: leiden
+  default reductions: UMAP
+  default default_reduction: <none>
+  configured organism: hg
+  configured assay:  RNA
+  configured layer:  data
+  configured groups: leiden, celltype
+  configured default_group: leiden
+  configured reductions: UMAP
+  configured default_reduction: <none>
+[02:26:40] Start collecting data...
+[02:26:40] Adding expression data (embedded)...
+[02:26:40] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: minipbcite CITE-seq
+organism: hg
+date of analysis: 
+date of export: 2026-11-29
+number of cells: 411
+number of genes: 56
+grouping variables (2): leiden, celltype
+cell cycle variables (0): 
+projections (1): UMAP
+trees (0): 
+most expressed genes: 
+marker genes:
+  - scanpy: t-test_overestim_var (1): leiden
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:
+
+[02:26:40] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/out/builder/work/minipbcite/stage/01-minipbcite-cite-seq-minipbcite.crb
+[02:26:40] Done!
+Output: CRB only 
+Build state: success ; publishable: TRUE 
+List of 15
+ $ input               : chr "minipbcite.h5mu"
+ $ input_sha256        : chr "44b665aeb174acfa585d0775ee926c74219a9a68f0bfb66c5a9aad9f5da12167"
+ $ file                : chr "minipbcite.crb"
+ $ bytes               : num 5370097
+ $ sha256              : chr "d31e21d941c6464d073476c168dd360824153a62763c5a5ba9aafa9b207ffee2"
+ $ cells               : int 411
+ $ features            : int 56
+ $ prot_features       : int 29
+ $ spatial_sections    : int 0
+ $ section_names       : chr ""
+ $ projections         : chr "UMAP"
+ $ cerebronexus_commit : chr "58427f08ee3cfd9bb03024d46aef222faa797a24"
+ $ cerebronexus_version: chr "8.5.7"
+ $ pin_commit          : chr "58427f08ee3cfd9bb03024d46aef222faa797a24"
+ $ pin_version         : chr "8.5.7"
+                                          input
+visium_spatialdata visium_spatialdata_0.7.1.zip
+minipbcite                      minipbcite.h5mu
+                                                                       input_sha256
+visium_spatialdata aabaabe06cdaf41472d8718eeba2fb44cf516a1952b63165cb408b1f4f222a3b
+minipbcite         44b665aeb174acfa585d0775ee926c74219a9a68f0bfb66c5a9aad9f5da12167
+                                     file    bytes
+visium_spatialdata visium_spatialdata.crb 47599868
+minipbcite                 minipbcite.crb  5370097
+                                                                             sha256
+visium_spatialdata b120a024705c98ca781e37f68181a4c59253345bf1db640891dde24dbe5dc151
+minipbcite         d31e21d941c6464d073476c168dd360824153a62763c5a5ba9aafa9b207ffee2
+                   cells features prot_features spatial_sections
+visium_spatialdata  6484    31053             0                2
+minipbcite           411       56            29                0
+                         section_names projections
+visium_spatialdata ST8059048;ST8059050  spatial_xy
+minipbcite                                    UMAP
+                                        cerebronexus_commit
+visium_spatialdata 58427f08ee3cfd9bb03024d46aef222faa797a24
+minipbcite         58427f08ee3cfd9bb03024d46aef222faa797a24
+                   cerebronexus_version
+visium_spatialdata                8.5.7
+minipbcite                        8.5.7
+                                                 pin_commit pin_version
+visium_spatialdata 58427f08ee3cfd9bb03024d46aef222faa797a24       8.5.7
+minipbcite         58427f08ee3cfd9bb03024d46aef222faa797a24       8.5.7
+
+R version 4.6.1 (2026-06-24)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Europe/Berlin
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] CerebroNexus_8.5.7
+
+loaded via a namespace (and not attached):
+  [1] pbapply_1.7-5               gridExtra_2.3.1            
+  [3] rlang_1.3.0                 magrittr_2.0.5             
+  [5] shinydashboard_0.7.3        RcppAnnoy_0.0.23           
+  [7] otel_0.3.0                  matrixStats_1.5.0          
+  [9] ggridges_0.5.7              compiler_4.6.1             
+ [11] png_0.1-9                   vctrs_0.7.3                
+ [13] reshape2_1.4.5              stringr_1.6.0              
+ [15] pkgconfig_2.0.3             fastmap_1.2.0              
+ [17] XVector_0.52.0              promises_1.5.0             
+ [19] purrr_1.2.2                 bit_4.6.0                  
+ [21] jsonlite_2.0.0              later_1.4.8                
+ [23] rhdf5filters_1.24.1         DelayedArray_0.38.2        
+ [25] Rhdf5lib_2.0.0              irlba_2.4.1                
+ [27] parallel_4.6.1              cluster_2.1.8.2            
+ [29] R6_2.6.1                    ica_1.0-3                  
+ [31] stringi_1.8.9               RColorBrewer_1.1-3         
+ [33] parallelly_1.50.0           GenomicRanges_1.64.0       
+ [35] scattermore_1.2             Rcpp_1.1.2                 
+ [37] Seqinfo_1.2.0               assertthat_0.2.1           
+ [39] SummarizedExperiment_1.42.0 future.apply_1.21.0        
+ [41] charport_0.2.0              IRanges_2.46.0             
+ [43] sctransform_0.4.3           httpuv_1.6.17              
+ [45] Matrix_1.7-5                igraph_2.3.4               
+ [47] tidyselect_1.2.1            dichromat_2.0-1            
+ [49] abind_1.4-8                 codetools_0.2-20           
+ [51] listenv_1.1.0               plyr_1.8.9                 
+ [53] lattice_0.22-9              tibble_3.3.1               
+ [55] Biobase_2.72.0              shiny_1.15.0               
+ [57] S7_1.0.0                    Rtsne_0.17                 
+ [59] future_1.82.0               fastDummies_1.7.6          
+ [61] RcppParallel_6.2.1          pillar_1.11.1              
+ [63] MatrixGenerics_1.24.0       Seurat_6.0.0               
+ [65] KernSmooth_2.23-26          stats4_4.6.1               
+ [67] shinyjs_2.1.1               generics_0.1.4             
+ [69] RcppHNSW_0.7.0              sp_2.2-4                   
+ [71] S4Vectors_0.50.3            ggplot2_4.0.4              
+ [73] scales_1.4.0                globals_0.20.0             
+ [75] xtable_1.8-8                qs2_0.4.0                  
+ [77] glue_1.8.1                  tools_4.6.1                
+ [79] RSpectra_0.16-2             RANN_2.6.3                 
+ [81] fs_2.1.0                    dotCall64_1.2              
+ [83] cowplot_1.2.0               rhdf5_2.56.1               
+ [85] grid_4.6.1                  SingleCellExperiment_1.34.0
+ [87] patchwork_1.3.2             cli_3.6.6                  
+ [89] spam_2.11-4                 S4Arrays_1.12.1            
+ [91] arrow_26.0.1.1              dplyr_1.2.1                
+ [93] uwot_0.2.5                  gtable_0.3.6               
+ [95] pls_2.9-0                   digest_0.6.39              
+ [97] progressr_1.1.0             BiocGenerics_0.58.1        
+ [99] SparseArray_1.12.3          ggrepel_0.9.8              
+[101] SeuratObject_5.4.0          farver_2.1.2               
+[103] htmltools_0.5.9             lifecycle_1.0.5            
+[105] httr_1.4.9                  mime_0.13                  
+[107] bit64_4.8.6                 MASS_7.3-65                
+exit status: 0

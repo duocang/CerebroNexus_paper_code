@@ -1,0 +1,40 @@
+[20:09:17] Calculating most expressed genes and mean expression for each group...
+[20:09:17] Processing group: cluster
+[20:09:18] Most expressed genes and mean expression calculation completed.
+[20:09:18] Initializing Cerebro object...
+[20:09:18] Writing expression matrix to TENx HDF5 file: C:/Users/wangx/Projects/CerebroNexus_paper_code/topics/tool_comparison/results/20261124-200734_9f54114/art/cerebronexus_h5_5000\.crb-stage-58a427ac1c4e/cerebro_e18_5000.h5
+[20:09:20] Collecting available meta data...
+[20:09:20] Extracting all meta data columns...
+[20:09:20] Extracting dimensional reductions...
+[20:09:20] Will export the following dimensional reductions: UMAP
+[20:09:20] Extracting tables of most expressed genes...
+[20:09:20] Extracting tables of mean expression...
+[20:09:20] No trajectories to extract...
+[20:09:20] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.4.10
+experiment name: e18_5000
+organism: Human
+date of analysis: 
+date of export: 2026-11-24
+number of cells: NULL
+number of genes: NULL
+grouping variables (1): cluster
+cell cycle variables (0): 
+projections (1): UMAP
+trees (0): 
+most expressed genes: cluster
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:
+
+[20:09:20] Saving Cerebro object to: C:\Users\wangx\Projects\CerebroNexus_paper_code\topics\tool_comparison\results\20261124-200734_9f54114\art\cerebronexus_h5_5000/cerebro_e18_5000.crb
+[20:09:20] Done!
+Successfully exported: cerebro_e18_5000.crb
+RESULT: [1] "C:\\Users\\wangx\\Projects\\CerebroNexus_paper_code\\topics\\tool_comparison\\results\\20261124-200734_9f54114\\art\\cerebronexus_h5_5000/cerebro_e18_5000.crb" 
+FILES: cerebro_e18_5000.crb, cerebro_e18_5000.h5 

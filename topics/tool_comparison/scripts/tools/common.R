@@ -12,7 +12,21 @@ read_h5ad_sce <- function(path) {
   }
   sce
 }
-default_genes <- function(sce, file = "data/inputs/default_genes.txt") {
+tc_data_dir <- function(...) {
+  base <- Sys.getenv(
+    "CNX_TC_DATA",
+    normalizePath(
+      file.path("..", "..", "..", "data", "tool-comparison"),
+      winslash = "/",
+      mustWork = FALSE
+    )
+  )
+  file.path(base, ...)
+}
+default_genes <- function(
+  sce,
+  file = tc_data_dir("inputs", "default_genes.txt")
+) {
   g <- if (file.exists(file)) readLines(file) else character(0)
   g <- g[g %in% rownames(sce)]
   if (length(g) < 2) {

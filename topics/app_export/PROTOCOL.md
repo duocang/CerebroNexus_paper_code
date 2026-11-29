@@ -1,7 +1,7 @@
 # How App export is measured
 
 The rules that `scripts/` implements, so that two runs in `results/` can be compared. How to run it is in
-[README.md](README.md). It follows the shared rules in [`../STANDARDS.md`](../STANDARDS.md) (the earlier harness: [`../viewer_performance/archive/STANDARD-blackbox-v10.md`](../viewer_performance/archive/STANDARD-blackbox-v10.md)) where the
+[README.md](README.md). It follows the shared rules in [`../STANDARDS.md`](../STANDARDS.md) (the earlier harness: git tag `viewer-perf-standard-blackbox-v10`) where the
 two measure the same kind of thing (a run is one CerebroNexus revision, installed from `git archive`, rounds,
 medians over the rounds that finished) and differs where the object differs: this topic times a function call
 that writes a folder, not a page in a browser.
@@ -65,7 +65,7 @@ results/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_partial]/
 of [`../STANDARDS.md`](../STANDARDS.md) section 4: the exact rank-sum test over the rounds gives p <= 0.05 **and** the
 medians differ by more than 3 % and more than 15 ms (`slower` / `faster`), else `not resolved`; with fewer than 5
 rounds `too few rounds`. CPU, peak memory and output size are reported, not judged. Two runs of one revision
-(`--candidate X` twice) give the noise of the machine: nothing smaller than that is a result.
+(`--ref X` twice) give the noise of the machine: nothing smaller than that is a result.
 
 ## 6. What this topic does not measure
 

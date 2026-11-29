@@ -6,7 +6,24 @@ crb <- a[[2L]]
 out <- a[[3L]]
 res <- a[[4L]]
 label <- a[[5L]]
+expected_sha <- if (length(a) >= 6L) {
+  a[[6L]]
+} else {
+  Sys.getenv("CNX_EXPECTED_SHA", "")
+}
+expected_ver <- if (length(a) >= 7L) {
+  a[[7L]]
+} else {
+  Sys.getenv("CNX_EXPECTED_VERSION", "")
+}
+.libPaths(c(lib, .libPaths()))
+here_w <- dirname(normalizePath(
+  sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]]),
+  winslash = "/"
+))
+source(file.path(dirname(dirname(here_w)), "_shared", "revision.R"))
 suppressPackageStartupMessages(library(CerebroNexus, lib.loc = lib))
+assert_cerebronexus(expected_sha, expected_ver)
 export <- function() {
   t0 <- proc.time()[["elapsed"]]
   err <- tryCatch(

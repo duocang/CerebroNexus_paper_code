@@ -417,9 +417,8 @@ out <- do.call(rbind, rows)
 utils::write.csv(
   out,
   file.path(
-    bv_root,
-    "results",
-    Sys.getenv("A_OUT", paste0("A_malformed_inputs_", bv_suffix, ".csv"))
+    bv_results_dir,
+    Sys.getenv("A_OUT", "A_malformed_inputs.csv")
   ),
   row.names = FALSE
 )

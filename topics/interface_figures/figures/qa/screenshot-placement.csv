@@ -1,12 +1,12 @@
 "figure","panel","capture","width_mm","px_w","px_h","ppi","pdf_ppi","min_text_pt","printed_min_pt"
-"Figure 1","a","ren-projection",164,2223,2020,344,344,6.61,6.61
-"Figure 2","a","builder-configure",164,2136,888,331,331,7.21,7.21
-"Figure 2","b","builder-review",164,2136,1384,331,331,7.86,7.86
-"Figure 3","status","ren-linked-local",95,1153,117,308,308,7.74,7.74
-"Figure 4","a","xenium-cluster",50,2034,1324,1033,1033,NA,NA
-"Figure 4","b","xenium-feature",50,2034,1370,1033,1033,NA,NA
-"Figure 4","c","xenium-rgb",50,2034,1370,1033,1033,NA,NA
-"Figure 5","status","hla-10",96,1432,117,379,379,6.29,6.29
-"Figure 6","a","hla-motif",164,2142,966,332,332,NA,NA
-"Figure 7","status","hla-293",80,1042,117,331,331,7.21,7.21
-"Supplementary Figure S2","","e18-projection",170,2223,2089,332,333,6.85,6.83
+"Figure 1","a","ren-projection",164,2223,2089,344,344,6.61,6.61
+"Figure 2","a","builder-configure",164,2136,873,331,331,7.21,7.21
+"Figure 2","b","builder-review",164,2136,1369,331,331,7.86,7.86
+"Figure 3","status","ren-linked-local",95,1187,108,317,317,7.51,7.51
+"Figure 4","a","xenium-cluster",50,1954,1185,993,993,NA,NA
+"Figure 4","b","xenium-feature",50,2004,1317,1018,1018,NA,NA
+"Figure 4","c","xenium-rgb",50,2004,1317,1018,1018,NA,NA
+"Figure 5","status","hla-10",96,1474,108,390,390,6.11,6.11
+"Figure 6","a","hla-motif",164,2142,1047,332,332,NA,NA
+"Figure 7","status","hla-293",80,1064,108,338,338,7.06,7.06
+"Supplementary Figure S2","","e18-projection",170,2223,2093,332,333,6.85,6.83

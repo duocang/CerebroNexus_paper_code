@@ -2,8 +2,8 @@ data/
 env/
 __pycache__/
 *.pyc
-results/*/art/
-results/*/cache/
-results/*/logs/
-results/*/screens/
+results/**/art/
+results/**/cache/
+results/**/logs/
+results/**/screens/
 results/_smoke*/

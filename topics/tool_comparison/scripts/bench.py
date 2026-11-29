@@ -1,16 +1,16 @@
 """Tool comparison: build, start, start again and colour-by-gene time of five viewers on the same data. See README.md.
 
-    python bench.py [--tiers 5000,...,1300000] [--tools a,b] [--reps 3] [--genes 20] [--candidate REF] [--resume RUN_DIR]
+    python bench.py [--tiers 5000,...,1300000] [--tools a,b] [--reps 3] [--genes 20] --ref REF [--resume RUN_DIR]
 
-CerebroNexus is installed from the checkout next to this repository: the commit in ../cerebronexus.pin, or --candidate REF; its commit goes into the run's manifest.
+CerebroNexus is installed from the checkout next to this repository: the commit --ref REF names (no default; --candidate is the old name); its commit goes into the run's manifest.
 """
 import argparse, csv, datetime, os, platform, statistics, subprocess, sys, time, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_shared"))
-import pin   # the one revision of every topic
+import revision
 import runrecord   # harness commit shared by the measurement topics
 import drive, lib
-from lib import HERE
+from lib import HERE, DATA_DIR
 
 TIERS = (5000, 10000, 20000, 50000, 100000, 500000, 1300000)   # the first N cells of the E18 data; 1.3 M is all of it (1,306,127)
 FULL = 1300000
@@ -215,19 +215,22 @@ def main():
     ap.add_argument("--tools", default=",".join(TOOLS))
     ap.add_argument("--reps", type=int, default=5, help="pairs of starts per tool and tier (5: with fewer nothing can be claimed)")
     ap.add_argument("--genes", type=int, default=20, help="genes in the sweep (0: none)")
-    ap.add_argument("--candidate", default=None, help="CerebroNexus revision (default: the commit in ../cerebronexus.pin)")
+    ap.add_argument("--ref", default=None, help="CerebroNexus revision (required unless --candidate or CNX_RESOLVED_SHA is set)")
+    ap.add_argument("--candidate", default=None, help="alias for --ref")
+    ap.add_argument("--allow-dirty", action="store_true", help="allow measuring committed HEAD when branch worktree has uncommitted edits")
     ap.add_argument("--cerebro-repo", default=os.path.normpath(os.path.join(HERE, "..", "..", "..", "CerebroNexus")))
     ap.add_argument("--resume", default=None, help="continue this run folder: finished tiers and tools are skipped")
     a = ap.parse_args()
-    cnx = lib.install_cerebronexus(a.cerebro_repo, a.candidate or pin.commit())
+    cnx = lib.install_cerebronexus(a.cerebro_repo, a.ref or a.candidate, allow_dirty=a.allow_dirty)
     started = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
-    run = os.path.abspath(a.resume) if a.resume else os.path.join(HERE, "results", f"{datetime.datetime.now():%Y%m%d-%H%M%S}_{cnx['sha'][:7]}")
+    run_id = revision.format_run_id(cnx["version"], cnx["sha"], dirty=cnx["dirty"])
+    run = os.path.abspath(a.resume) if a.resume else os.path.join(HERE, "results", "timing", run_id)
     for d in ("logs", "screens", "cache", "art"):
         os.makedirs(os.path.join(run, d), exist_ok=True)
-    env = lambda cache: lib.r_env(cnx["lib"], cache)
-    genes = open(os.path.join(HERE, "data", "inputs", "sweep_genes.txt")).read().split()[:a.genes]
+    env = lambda cache: lib.r_env(cnx, cache)
+    genes = open(os.path.join(DATA_DIR, "inputs", "sweep_genes.txt")).read().split()[:a.genes]
     for tier in map(int, a.tiers.split(",")):
-        inp = os.path.join(HERE, "data", "inputs", f"e18_{tier}.h5ad")
+        inp = os.path.join(DATA_DIR, "inputs", f"e18_{tier}.h5ad")
         for tool in a.tools.split(","):
             if finished(run, tier, tool):
                 continue

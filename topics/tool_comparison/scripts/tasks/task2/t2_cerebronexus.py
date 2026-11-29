@@ -14,8 +14,8 @@ sname = sys.argv[1]; reps = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 route = sys.argv[3] if len(sys.argv) > 3 else "region"
 assert route in ("region", "region-box", "attribute")
 st = S[sname]; PORT = 8841
-crb = {"S1": os.path.join(HERE, "data", "builds", "pilot_cerebronexus_default_I1", "cerebro_pbmc3k.crb"),
-       "S2": os.path.join(HERE, "data", "builds", "t1", "cn_I2_seurat", "I2_seurat.crb")}[sname]
+crb = {"S1": os.path.join(harness.DATA_DIR, "builds", "t1", "cn_I1_h5ad", "cerebro_pbmc3k.crb"),
+       "S2": os.path.join(harness.DATA_DIR, "builds", "t1", "cn_I2_seurat", "I2_seurat.crb")}[sname]
 proj = {"S1": "UMAP", "S2": "umap"}[sname]
 group, level = {"S1": ("louvain", "B cells"), "S2": ("CTaa", st["label"].split("'")[1])}[sname]
 tag = {"region": "", "region-box": "box_", "attribute": "attribute_"}[route]          # region file names are unchanged from the first run
@@ -27,7 +27,7 @@ else:
     steps = ["open Projection tab", f"set Projection = {proj}", "Settings > Group filters", f"open the '{group}' filter, click None, tick '{level}' only, close Settings",
              "lasso drag around the whole plot area, inset 2 px from the canvas edge (the filter decides which cells can be selected)", *common[1:]]
 srv = start_server(harness.R("cerebronexus_serve.R", crb, PORT, "embedded"), PORT)
-logdir = os.path.join(HERE, "results", "evidence", "task2"); os.makedirs(logdir, exist_ok=True)
+logdir = EVID_DIR; os.makedirs(logdir, exist_ok=True)
 try:
     for rep in range(1, reps + 1):
         row = dict(tool="CerebroNexus", set=sname, set_definition=st["label"],

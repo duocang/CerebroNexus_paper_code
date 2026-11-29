@@ -2,9 +2,13 @@
 # noise of the machine. Run from the root of this repository:
 #   Rscript -e 'testthat::test_dir("topics/viewer_performance/tests")'
 library(testthat)
-topic <- if (file.exists(file.path(getwd(), "scripts", "spatial", "compare.R"))) {
+topic <- if (
+  file.exists(file.path(getwd(), "scripts", "spatial", "compare.R"))
+) {
   getwd()
-} else if (file.exists(file.path(getwd(), "..", "scripts", "spatial", "compare.R"))) {
+} else if (
+  file.exists(file.path(getwd(), "..", "scripts", "spatial", "compare.R"))
+) {
   normalizePath(file.path(getwd(), ".."))
 } else {
   normalizePath(file.path(getwd(), "topics", "viewer_performance"))
@@ -50,7 +54,11 @@ fake_run <- function(rounds = 5L, revisions = "X@1=a,X@2=a,Y=b") {
 run_compare <- function(d, ...) {
   system2(
     file.path(R.home("bin"), "Rscript"),
-    c(shQuote(file.path(topic, "scripts", "spatial", "compare.R")), shQuote(d), ...),
+    c(
+      shQuote(file.path(topic, "scripts", "spatial", "compare.R")),
+      shQuote(d),
+      ...
+    ),
     stdout = TRUE,
     stderr = TRUE
   )

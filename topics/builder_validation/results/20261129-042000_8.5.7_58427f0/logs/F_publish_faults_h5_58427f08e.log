@@ -1,0 +1,3037 @@
+
+==== C00_no_fault ====
+[03:46:59] Start collecting data...
+[03:47:03] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:47:03] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C00_no_fault/.cbr-ca37ca69b77aba4a/stages/s-c0bb845712788/01-visium-v1-visium.crb
+[03:47:06] Done!
+[03:48:19] Start collecting data...
+[03:48:32] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:48:32] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C00_no_fault/.cbr-ca37ca69b77aba4a/stages/s-c0bb872d95551/01-visium-v2-visium.crb
+[03:48:37] Done!
+List of 28
+ $ case                           : chr "C00_no_fault"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "none"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr ""
+ $ publish_v2_succeeded           : logi TRUE
+ $ after_fault_release            : chr "v2"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v2"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v2"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 204
+
+==== C01_verify_app_fails__restore ====
+[03:50:22] Start collecting data...
+[03:50:28] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:50:28] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C01_verify_app_fails__restore/.cbr-f7bc971b8ef40b79/stages/s-c0bb84e590576/01-visium-v1-visium.crb
+[03:50:35] Done!
+[03:51:08] Start collecting data...
+[03:51:11] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:51:11] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C01_verify_app_fails__restore/.cbr-f7bc971b8ef40b79/stages/s-c0bb869cc660/01-visium-v2-visium.crb
+[03:51:15] Done!
+List of 28
+ $ case                           : chr "C01_verify_app_fails"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "coordinator App verification, before the release lock"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Parent App verification failed: injected: App verification failed"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 75.2
+
+==== C01_verify_app_fails__abort ====
+[03:51:28] Start collecting data...
+[03:51:32] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:51:32] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C01_verify_app_fails__abort/.cbr-cf20dbeb8bea7701/stages/s-c0bb84cb25011/01-visium-v1-visium.crb
+[03:51:34] Done!
+[03:51:55] Start collecting data...
+[03:52:01] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:52:01] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C01_verify_app_fails__abort/.cbr-cf20dbeb8bea7701/stages/s-c0bb859cbe5d5/01-visium-v2-visium.crb
+[03:52:04] Done!
+List of 28
+ $ case                           : chr "C01_verify_app_fails"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "coordinator App verification, before the release lock"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Parent App verification failed: injected: App verification failed"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 51
+
+==== C02_payload_check_fails_before_rename__restore ====
+[03:52:21] Start collecting data...
+[03:52:26] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:52:26] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C02_payload_check_fails_before_rename__restore/.cbr-960bf0130fc94b45/stages/s-c0bb876b596b/01-visium-v1-visium.crb
+[03:52:29] Done!
+[03:52:43] Start collecting data...
+[03:52:46] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:52:46] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C02_payload_check_fails_before_rename__restore/.cbr-960bf0130fc94b45/stages/s-c0bb819fc971e/01-visium-v2-visium.crb
+[03:52:48] Done!
+List of 28
+ $ case                           : chr "C02_payload_check_fails_before_rename"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "payload verification after the v1 backup was made, before v2 is installed"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Publication verification failed; the prior release was restored."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 50.1
+
+==== C02_payload_check_fails_before_rename__abort ====
+[03:53:08] Start collecting data...
+[03:53:13] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:53:13] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C02_payload_check_fails_before_rename__abort/.cbr-0272d8a351f63c67/stages/s-c0bb85aa50245/01-visium-v1-visium.crb
+[03:53:15] Done!
+[03:53:31] Start collecting data...
+[03:53:36] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:53:36] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C02_payload_check_fails_before_rename__abort/.cbr-0272d8a351f63c67/stages/s-c0bb877966803/01-visium-v2-visium.crb
+[03:53:37] Done!
+List of 28
+ $ case                           : chr "C02_payload_check_fails_before_rename"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "payload verification after the v1 backup was made, before v2 is installed"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Publication verification failed; the prior release was restored."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 46.7
+
+==== C03_install_move_fails__restore ====
+[03:53:55] Start collecting data...
+[03:54:01] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:54:01] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C03_install_move_fails__restore/.cbr-be405869b737fc6b/stages/s-c0bb831710b6d/01-visium-v1-visium.crb
+[03:54:03] Done!
+[03:54:18] Start collecting data...
+[03:54:21] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:54:21] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C03_install_move_fails__restore/.cbr-be405869b737fc6b/stages/s-c0bb871c12c1a/01-visium-v2-visium.crb
+[03:54:23] Done!
+List of 28
+ $ case                           : chr "C03_install_move_fails"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "promotion: moving the v2 stage onto the release path"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Publication failed; the prior release was restored. Native file operation: action=\"install prepared release\";"| __truncated__
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 46.5
+
+==== C03_install_move_fails__abort ====
+[03:54:42] Start collecting data...
+[03:54:46] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:54:46] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C03_install_move_fails__abort/.cbr-f9d9afb1c9b7c9c9/stages/s-c0bb84cbd97f4/01-visium-v1-visium.crb
+[03:54:47] Done!
+[03:55:02] Start collecting data...
+[03:55:05] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:55:05] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C03_install_move_fails__abort/.cbr-f9d9afb1c9b7c9c9/stages/s-c0bb85030f799/01-visium-v2-visium.crb
+[03:55:07] Done!
+List of 28
+ $ case                           : chr "C03_install_move_fails"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "promotion: moving the v2 stage onto the release path"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Publication failed; the prior release was restored. Native file operation: action=\"install prepared release\";"| __truncated__
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 43
+
+==== C04_error_after_backup_move__restore ====
+[03:55:25] Start collecting data...
+[03:55:29] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:55:29] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C04_error_after_backup_move__restore/.cbr-68316b0acf39e01a/stages/s-c0bb89c743ec/01-visium-v1-visium.crb
+[03:55:31] Done!
+[03:55:47] Start collecting data...
+[03:55:50] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:55:50] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C04_error_after_backup_move__restore/.cbr-68316b0acf39e01a/stages/s-c0bb852aaa842/01-visium-v2-visium.crb
+[03:55:52] Done!
+List of 28
+ $ case                           : chr "C04_error_after_backup_move"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "error thrown right after v1 was moved to the backup"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "injected failure at old_to_backup [cleanup: This release requires recovery and cannot be aborted.]"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moving"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moving. The previous release backup was preserved: /home/wang/tmp"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-68316b0acf39e01a/backup/.cerebro-builder-release-v1 | .cbr-68316b0acf39e01a/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: The release lock is not safely recoverable; manual inspection is required."
+ $ final_release                  : chr "absent"
+ $ final_crb_readable             : logi NA
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 0
+ $ final_expression_readable      : logi NA
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "old_moving"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during old_moving. The previous release backup was preserved: /home/wang/tmp"| __truncated__
+ $ control_files                  : int 450
+ $ control_backups                : int 4
+ $ control_stages                 : int 1
+ $ control_listing                : chr ".cbr-68316b0acf39e01a/backup/.cerebro-builder-release-v1 | .cbr-68316b0acf39e01a/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 39.6
+
+==== C04_error_after_backup_move__abort ====
+[03:56:05] Start collecting data...
+[03:56:09] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:56:09] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C04_error_after_backup_move__abort/.cbr-dc7b646f16ce4133/stages/s-c0bb895b6c98/01-visium-v1-visium.crb
+[03:56:12] Done!
+[03:56:28] Start collecting data...
+[03:56:31] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:56:31] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C04_error_after_backup_move__abort/.cbr-dc7b646f16ce4133/stages/s-c0bb832226dc7/01-visium-v2-visium.crb
+[03:56:33] Done!
+List of 28
+ $ case                           : chr "C04_error_after_backup_move"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "error thrown right after v1 was moved to the backup"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "injected failure at old_to_backup [cleanup: This release requires recovery and cannot be aborted.]"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moving"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moving. The previous release backup was preserved: /home/wang/tmp"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-dc7b646f16ce4133/backup/.cerebro-builder-release-v1 | .cbr-dc7b646f16ce4133/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: The release lock is not safely recoverable; manual inspection is required."
+ $ final_release                  : chr "absent"
+ $ final_crb_readable             : logi NA
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 0
+ $ final_expression_readable      : logi NA
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "old_moving"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during old_moving. The previous release backup was preserved: /home/wang/tmp"| __truncated__
+ $ control_files                  : int 450
+ $ control_backups                : int 4
+ $ control_stages                 : int 1
+ $ control_listing                : chr ".cbr-dc7b646f16ce4133/backup/.cerebro-builder-release-v1 | .cbr-dc7b646f16ce4133/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 41.5
+
+==== C05_error_after_old_moved_phase__restore ====
+[03:56:47] Start collecting data...
+[03:56:50] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:56:50] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C05_error_after_old_moved_phase__restore/.cbr-420a83d182a53611/stages/s-c0bb83a6dc5ed/01-visium-v1-visium.crb
+[03:56:51] Done!
+[03:57:06] Start collecting data...
+[03:57:10] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:57:10] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C05_error_after_old_moved_phase__restore/.cbr-420a83d182a53611/stages/s-c0bb810c90b72/01-visium-v2-visium.crb
+[03:57:12] Done!
+List of 28
+ $ case                           : chr "C05_error_after_old_moved_phase"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "error thrown after the old_moved journal phase"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "injected failure at old_moved [cleanup: This release requires recovery and cannot be aborted.]"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moved"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moved. The previous release backup was preserved: /home/wang/tmp_"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-420a83d182a53611/backup/.cerebro-builder-release-v1 | .cbr-420a83d182a53611/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: The release lock is not safely recoverable; manual inspection is required."
+ $ final_release                  : chr "absent"
+ $ final_crb_readable             : logi NA
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 0
+ $ final_expression_readable      : logi NA
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "old_moved"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during old_moved. The previous release backup was preserved: /home/wang/tmp_"| __truncated__
+ $ control_files                  : int 450
+ $ control_backups                : int 4
+ $ control_stages                 : int 1
+ $ control_listing                : chr ".cbr-420a83d182a53611/backup/.cerebro-builder-release-v1 | .cbr-420a83d182a53611/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 39.1
+
+==== C05_error_after_old_moved_phase__abort ====
+[03:57:25] Start collecting data...
+[03:57:28] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:57:28] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C05_error_after_old_moved_phase__abort/.cbr-bf25c203de735eff/stages/s-c0bb8bfe1c6a/01-visium-v1-visium.crb
+[03:57:30] Done!
+[03:57:44] Start collecting data...
+[03:57:46] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:57:46] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C05_error_after_old_moved_phase__abort/.cbr-bf25c203de735eff/stages/s-c0bb83b51b2ac/01-visium-v2-visium.crb
+[03:57:48] Done!
+List of 28
+ $ case                           : chr "C05_error_after_old_moved_phase"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "error thrown after the old_moved journal phase"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "injected failure at old_moved [cleanup: This release requires recovery and cannot be aborted.]"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moved"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moved. The previous release backup was preserved: /home/wang/tmp_"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-bf25c203de735eff/backup/.cerebro-builder-release-v1 | .cbr-bf25c203de735eff/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: The release lock is not safely recoverable; manual inspection is required."
+ $ final_release                  : chr "absent"
+ $ final_crb_readable             : logi NA
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 0
+ $ final_expression_readable      : logi NA
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "old_moved"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during old_moved. The previous release backup was preserved: /home/wang/tmp_"| __truncated__
+ $ control_files                  : int 450
+ $ control_backups                : int 4
+ $ control_stages                 : int 1
+ $ control_listing                : chr ".cbr-bf25c203de735eff/backup/.cerebro-builder-release-v1 | .cbr-bf25c203de735eff/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 35.1
+
+==== C06_post_install_check_fails__restore ====
+[03:58:00] Start collecting data...
+[03:58:04] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:58:04] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C06_post_install_check_fails__restore/.cbr-b3b429880a01a9b1/stages/s-c0bb87ba298c/01-visium-v1-visium.crb
+[03:58:05] Done!
+[03:58:17] Start collecting data...
+[03:58:20] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:58:20] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C06_post_install_check_fails__restore/.cbr-b3b429880a01a9b1/stages/s-c0bb85959a943/01-visium-v2-visium.crb
+[03:58:21] Done!
+List of 28
+ $ case                           : chr "C06_post_install_check_fails"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "payload verification after v2 was installed"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Publication verification failed; the prior release was restored."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 42.2
+
+==== C06_post_install_check_fails__abort ====
+[03:58:43] Start collecting data...
+[03:58:48] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:58:48] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C06_post_install_check_fails__abort/.cbr-b3dabbf5452987c8/stages/s-c0bb827346049/01-visium-v1-visium.crb
+[03:58:50] Done!
+[03:59:06] Start collecting data...
+[03:59:09] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:59:09] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C06_post_install_check_fails__abort/.cbr-b3dabbf5452987c8/stages/s-c0bb840cc69d4/01-visium-v2-visium.crb
+[03:59:11] Done!
+List of 28
+ $ case                           : chr "C06_post_install_check_fails"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "payload verification after v2 was installed"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Publication verification failed; the prior release was restored."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 46.5
+
+==== C07_error_after_new_published__restore ====
+[03:59:30] Start collecting data...
+[03:59:33] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:59:33] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C07_error_after_new_published__restore/.cbr-7ab208231a4211ac/stages/s-c0bb84f5a11e3/01-visium-v1-visium.crb
+[03:59:35] Done!
+[03:59:48] Start collecting data...
+[03:59:52] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[03:59:52] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C07_error_after_new_published__restore/.cbr-7ab208231a4211ac/stages/s-c0bb8c242a8a/01-visium-v2-visium.crb
+[03:59:54] Done!
+List of 28
+ $ case                           : chr "C07_error_after_new_published"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "error thrown after the new_published journal phase"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "injected failure at new_published [cleanup: This release requires recovery and cannot be aborted.]"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v2"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "new_published"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during new_published. The previous release backup was preserved: /home/wang/"| __truncated__
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-7ab208231a4211ac/backup/.cerebro-builder-release-v1 | .cbr-7ab208231a4211ac/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: The release lock is not safely recoverable; manual inspection is required."
+ $ final_release                  : chr "v2"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v2"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "new_published"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during new_published. The previous release backup was preserved: /home/wang/"| __truncated__
+ $ control_files                  : int 226
+ $ control_backups                : int 3
+ $ control_stages                 : int 0
+ $ control_listing                : chr ".cbr-7ab208231a4211ac/backup/.cerebro-builder-release-v1 | .cbr-7ab208231a4211ac/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 46.2
+
+==== C07_error_after_new_published__abort ====
+[04:00:15] Start collecting data...
+[04:00:20] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:00:20] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C07_error_after_new_published__abort/.cbr-ce5379e1681b85d1/stages/s-c0bb848e9502f/01-visium-v1-visium.crb
+[04:00:22] Done!
+[04:00:36] Start collecting data...
+[04:00:39] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:00:39] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C07_error_after_new_published__abort/.cbr-ce5379e1681b85d1/stages/s-c0bb877616bd3/01-visium-v2-visium.crb
+[04:00:42] Done!
+List of 28
+ $ case                           : chr "C07_error_after_new_published"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "error thrown after the new_published journal phase"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "injected failure at new_published [cleanup: This release requires recovery and cannot be aborted.]"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v2"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "new_published"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during new_published. The previous release backup was preserved: /home/wang/"| __truncated__
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-ce5379e1681b85d1/backup/.cerebro-builder-release-v1 | .cbr-ce5379e1681b85d1/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: The release lock is not safely recoverable; manual inspection is required."
+ $ final_release                  : chr "v2"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v2"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "new_published"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during new_published. The previous release backup was preserved: /home/wang/"| __truncated__
+ $ control_files                  : int 226
+ $ control_backups                : int 3
+ $ control_stages                 : int 0
+ $ control_listing                : chr ".cbr-ce5379e1681b85d1/backup/.cerebro-builder-release-v1 | .cbr-ce5379e1681b85d1/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 101
+
+==== C08_restore_also_fails__restore ====
+[04:02:09] Start collecting data...
+[04:02:24] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:02:24] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C08_restore_also_fails__restore/.cbr-087e85197851e230/stages/s-c0bb81fec2f33/01-visium-v1-visium.crb
+[04:02:31] Done!
+[04:03:18] Start collecting data...
+[04:03:22] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:03:22] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C08_restore_also_fails__restore/.cbr-087e85197851e230/stages/s-c0bb83ea63479/01-visium-v2-visium.crb
+[04:03:24] Done!
+List of 28
+ $ case                           : chr "C08_restore_also_fails"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "install move fails and the restore move fails too"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Publication and restoration failed. Preserved backup: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/pap"| __truncated__
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "recovery_required"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during recovery_required. The previous release backup was preserved: /home/w"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-087e85197851e230/backup/.cerebro-builder-release-v1 | .cbr-087e85197851e230/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: The release lock is not safely recoverable; manual inspection is required."
+ $ final_release                  : chr "absent"
+ $ final_crb_readable             : logi NA
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 0
+ $ final_expression_readable      : logi NA
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "recovery_required"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during recovery_required. The previous release backup was preserved: /home/w"| __truncated__
+ $ control_files                  : int 450
+ $ control_backups                : int 4
+ $ control_stages                 : int 1
+ $ control_listing                : chr ".cbr-087e85197851e230/backup/.cerebro-builder-release-v1 | .cbr-087e85197851e230/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 99.8
+
+==== C08_restore_also_fails__abort ====
+[04:03:36] Start collecting data...
+[04:03:39] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:03:39] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C08_restore_also_fails__abort/.cbr-15399ca21db87824/stages/s-c0bb83fafc33b/01-visium-v1-visium.crb
+[04:03:40] Done!
+[04:03:55] Start collecting data...
+[04:03:59] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:03:59] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/C08_restore_also_fails__abort/.cbr-15399ca21db87824/stages/s-c0bb842715e7d/01-visium-v2-visium.crb
+[04:04:00] Done!
+List of 28
+ $ case                           : chr "C08_restore_also_fails"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "install move fails and the restore move fails too"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Publication and restoration failed. Preserved backup: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/pap"| __truncated__
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "recovery_required"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during recovery_required. The previous release backup was preserved: /home/w"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-15399ca21db87824/backup/.cerebro-builder-release-v1 | .cbr-15399ca21db87824/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: The release lock is not safely recoverable; manual inspection is required."
+ $ final_release                  : chr "absent"
+ $ final_crb_readable             : logi NA
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 0
+ $ final_expression_readable      : logi NA
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "recovery_required"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during recovery_required. The previous release backup was preserved: /home/w"| __truncated__
+ $ control_files                  : int 450
+ $ control_backups                : int 4
+ $ control_stages                 : int 1
+ $ control_listing                : chr ".cbr-15399ca21db87824/backup/.cerebro-builder-release-v1 | .cbr-15399ca21db87824/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 36.9
+
+==== K1_kill_before_lock__restore ====
+[04:04:13] Start collecting data...
+[04:04:16] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:04:16] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K1_kill_before_lock__restore/.cbr-286697ee8cd545e6/stages/s-c0bb838bacb13/01-visium-v1-visium.crb
+[04:04:17] Done!
+List of 28
+ $ case                           : chr "K1_kill_before_lock"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "SIGKILL after verification, before publication starts"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 797545 killed (SIGKILL) at progress:publish; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "prepared"
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr "An earlier release was interrupted during prepared. No previous-release backup is present."
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-286697ee8cd545e6/journal.rds | .cbr-286697ee8cd545e6/lock/owner.rds | .cbr-286697ee8cd545e6/stages/s-c2b69ccb3c57"
+ $ recover_result                 : chr "recovered=TRUE state="
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 59.3
+
+==== K1_kill_before_lock__abort ====
+[04:05:13] Start collecting data...
+[04:05:16] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:05:16] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K1_kill_before_lock__abort/.cbr-deee0bdecbf190d4/stages/s-c0bb831ea109e/01-visium-v1-visium.crb
+[04:05:19] Done!
+List of 28
+ $ case                           : chr "K1_kill_before_lock"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "SIGKILL after verification, before publication starts"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 798069 killed (SIGKILL) at progress:publish; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "prepared"
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr "An earlier release was interrupted during prepared. No previous-release backup is present."
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-deee0bdecbf190d4/journal.rds | .cbr-deee0bdecbf190d4/lock/owner.rds | .cbr-deee0bdecbf190d4/stages/s-c2d754612fdf6"
+ $ recover_result                 : chr "recovered=TRUE state="
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 92.1
+
+==== K2_kill_old_moving__restore ====
+[04:06:45] Start collecting data...
+[04:06:49] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:06:49] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K2_kill_old_moving__restore/.cbr-f90e1631fa1a8b73/stages/s-c0bb8274f6728/01-visium-v1-visium.crb
+[04:06:51] Done!
+List of 28
+ $ case                           : chr "K2_kill_old_moving"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "SIGKILL with journal at old_moving, before v1 is moved"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 798817 killed (SIGKILL) at old_moving; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moving"
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr "An earlier release was interrupted during old_moving. No previous-release backup is present."
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-f90e1631fa1a8b73/journal.rds | .cbr-f90e1631fa1a8b73/lock/owner.rds | .cbr-f90e1631fa1a8b73/stages/s-c30614eba7e7e"
+ $ recover_result                 : chr "recovered=TRUE state="
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 55.3
+
+==== K2_kill_old_moving__abort ====
+[04:07:40] Start collecting data...
+[04:07:42] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:07:42] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K2_kill_old_moving__abort/.cbr-45e5b58cf499c3c1/stages/s-c0bb8415d7c8c/01-visium-v1-visium.crb
+[04:07:46] Done!
+List of 28
+ $ case                           : chr "K2_kill_old_moving"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "SIGKILL with journal at old_moving, before v1 is moved"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 799273 killed (SIGKILL) at old_moving; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moving"
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr "An earlier release was interrupted during old_moving. No previous-release backup is present."
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-45e5b58cf499c3c1/journal.rds | .cbr-45e5b58cf499c3c1/lock/owner.rds | .cbr-45e5b58cf499c3c1/stages/s-c32296ad7233"
+ $ recover_result                 : chr "recovered=TRUE state="
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 53.8
+
+==== K3_kill_after_backup__restore ====
+[04:08:33] Start collecting data...
+[04:08:36] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:08:36] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K3_kill_after_backup__restore/.cbr-97103f7d5ffeee25/stages/s-c0bb86661cf18/01-visium-v1-visium.crb
+[04:08:39] Done!
+List of 28
+ $ case                           : chr "K3_kill_after_backup"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "SIGKILL right after v1 was moved to the backup"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 799754 killed (SIGKILL) at move:old_to_backup; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moving"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moving. The previous release backup was preserved: /home/wang/tmp"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-97103f7d5ffeee25/backup/.cerebro-builder-release-v1 | .cbr-97103f7d5ffeee25/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "recovered=TRUE state="
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 56.1
+
+==== K3_kill_after_backup__abort ====
+[04:09:30] Start collecting data...
+[04:09:33] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:09:33] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K3_kill_after_backup__abort/.cbr-f822cb798533c044/stages/s-c0bb8a964c9d/01-visium-v1-visium.crb
+[04:09:36] Done!
+List of 28
+ $ case                           : chr "K3_kill_after_backup"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "SIGKILL right after v1 was moved to the backup"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 800382 killed (SIGKILL) at move:old_to_backup; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moving"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moving. The previous release backup was preserved: /home/wang/tmp"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-f822cb798533c044/backup/.cerebro-builder-release-v1 | .cbr-f822cb798533c044/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: A preserved prior release cannot be discarded by abort."
+ $ final_release                  : chr "absent"
+ $ final_crb_readable             : logi NA
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 0
+ $ final_expression_readable      : logi NA
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "recovering_abort"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during recovering_abort. The previous release backup was preserved: /home/wa"| __truncated__
+ $ control_files                  : int 449
+ $ control_backups                : int 4
+ $ control_stages                 : int 1
+ $ control_listing                : chr ".cbr-f822cb798533c044/backup/.cerebro-builder-release-v1 | .cbr-f822cb798533c044/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 59.7
+
+==== K4_kill_old_moved__restore ====
+[04:10:30] Start collecting data...
+[04:10:33] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:10:33] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K4_kill_old_moved__restore/.cbr-a61181b4fa058814/stages/s-c0bb82b3dd48/01-visium-v1-visium.crb
+[04:10:35] Done!
+List of 28
+ $ case                           : chr "K4_kill_old_moved"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "SIGKILL with v1 in backup and v2 not installed"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 801782 killed (SIGKILL) at old_moved; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moved"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moved. The previous release backup was preserved: /home/wang/tmp_"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-a61181b4fa058814/backup/.cerebro-builder-release-v1 | .cbr-a61181b4fa058814/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "recovered=TRUE state="
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 57.2
+
+==== K4_kill_old_moved__abort ====
+[04:11:27] Start collecting data...
+[04:11:32] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:11:32] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K4_kill_old_moved__abort/.cbr-efd12e38bb7ee58c/stages/s-c0bb818897eb6/01-visium-v1-visium.crb
+[04:11:33] Done!
+List of 28
+ $ case                           : chr "K4_kill_old_moved"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "SIGKILL with v1 in backup and v2 not installed"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 802635 killed (SIGKILL) at old_moved; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moved"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moved. The previous release backup was preserved: /home/wang/tmp_"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-efd12e38bb7ee58c/backup/.cerebro-builder-release-v1 | .cbr-efd12e38bb7ee58c/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: A preserved prior release cannot be discarded by abort."
+ $ final_release                  : chr "absent"
+ $ final_crb_readable             : logi NA
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 0
+ $ final_expression_readable      : logi NA
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "recovering_abort"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during recovering_abort. The previous release backup was preserved: /home/wa"| __truncated__
+ $ control_files                  : int 449
+ $ control_backups                : int 4
+ $ control_stages                 : int 1
+ $ control_listing                : chr ".cbr-efd12e38bb7ee58c/backup/.cerebro-builder-release-v1 | .cbr-efd12e38bb7ee58c/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 57.8
+
+==== K5_kill_new_published__restore ====
+[04:12:25] Start collecting data...
+[04:12:27] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:12:27] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K5_kill_new_published__restore/.cbr-1bd53aa3b037c9b3/stages/s-c0bb819373e93/01-visium-v1-visium.crb
+[04:12:29] Done!
+List of 28
+ $ case                           : chr "K5_kill_new_published"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "SIGKILL after v2 was installed, before completion"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 803094 killed (SIGKILL) at new_published; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v2"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "new_published"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during new_published. The previous release backup was preserved: /home/wang/"| __truncated__
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-1bd53aa3b037c9b3/backup/.cerebro-builder-release-v1 | .cbr-1bd53aa3b037c9b3/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "recovered=TRUE state="
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 64.5
+
+==== K5_kill_new_published__abort ====
+[04:13:30] Start collecting data...
+[04:13:33] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:13:33] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/K5_kill_new_published__abort/.cbr-3abf1693b0e05fc8/stages/s-c0bb8244df3f0/01-visium-v1-visium.crb
+[04:13:36] Done!
+List of 28
+ $ case                           : chr "K5_kill_new_published"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "SIGKILL after v2 was installed, before completion"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 803813 killed (SIGKILL) at new_published; exit status -9"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v2"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "new_published"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during new_published. The previous release backup was preserved: /home/wang/"| __truncated__
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-3abf1693b0e05fc8/backup/.cerebro-builder-release-v1 | .cbr-3abf1693b0e05fc8/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: A preserved prior release cannot be discarded by abort."
+ $ final_release                  : chr "v2"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v2"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "recovering_abort"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during recovering_abort. The previous release backup was preserved: /home/wa"| __truncated__
+ $ control_files                  : int 225
+ $ control_backups                : int 3
+ $ control_stages                 : int 0
+ $ control_listing                : chr ".cbr-3abf1693b0e05fc8/backup/.cerebro-builder-release-v1 | .cbr-3abf1693b0e05fc8/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 66.3
+
+==== X1_error_after_backup_then_exit__restore ====
+[04:14:35] Start collecting data...
+[04:14:39] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:14:39] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/X1_error_after_backup_then_exit__restore/.cbr-3fbb84690c3a767e/stages/s-c0bb87888b3/01-visium-v1-visium.crb
+[04:14:42] Done!
+List of 28
+ $ case                           : chr "X1_error_after_backup_then_exit"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "error thrown right after v1 was moved to the backup, in a child that then exits (as C04, owner gone)"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 805020 threw at exit:move:old_to_backup and exited; exit status 1"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moving"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moving. The previous release backup was preserved: /home/wang/tmp"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-3fbb84690c3a767e/backup/.cerebro-builder-release-v1 | .cbr-3fbb84690c3a767e/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "recovered=TRUE state="
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 68.9
+
+==== X1_error_after_backup_then_exit__abort ====
+[04:15:44] Start collecting data...
+[04:15:48] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:15:48] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/X1_error_after_backup_then_exit__abort/.cbr-2d304e09f3ef91e7/stages/s-c0bb81497a1ae/01-visium-v1-visium.crb
+[04:15:51] Done!
+List of 28
+ $ case                           : chr "X1_error_after_backup_then_exit"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "error thrown right after v1 was moved to the backup, in a child that then exits (as C04, owner gone)"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 806132 threw at exit:move:old_to_backup and exited; exit status 1"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "absent"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "old_moving"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during old_moving. The previous release backup was preserved: /home/wang/tmp"| __truncated__
+ $ control_files_before_recovery  : int 450
+ $ control_listing_before_recovery: chr ".cbr-2d304e09f3ef91e7/backup/.cerebro-builder-release-v1 | .cbr-2d304e09f3ef91e7/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: A preserved prior release cannot be discarded by abort."
+ $ final_release                  : chr "absent"
+ $ final_crb_readable             : logi NA
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 0
+ $ final_expression_readable      : logi NA
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "recovering_abort"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during recovering_abort. The previous release backup was preserved: /home/wa"| __truncated__
+ $ control_files                  : int 449
+ $ control_backups                : int 4
+ $ control_stages                 : int 1
+ $ control_listing                : chr ".cbr-2d304e09f3ef91e7/backup/.cerebro-builder-release-v1 | .cbr-2d304e09f3ef91e7/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 61.2
+
+==== X2_error_after_new_published_then_exit__restore ====
+[04:16:46] Start collecting data...
+[04:16:49] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:16:49] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/X2_error_after_new_published_then_exit__restore/.cbr-cb1dd315d0070b7e/stages/s-c0bb8b46b2d/01-visium-v1-visium.crb
+[04:16:51] Done!
+List of 28
+ $ case                           : chr "X2_error_after_new_published_then_exit"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "error thrown after new_published, in a child that then exits (as C07, owner gone)"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 806696 threw at new_published and exited; exit status 1"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v2"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "new_published"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during new_published. The previous release backup was preserved: /home/wang/"| __truncated__
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-cb1dd315d0070b7e/backup/.cerebro-builder-release-v1 | .cbr-cb1dd315d0070b7e/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "recovered=TRUE state="
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 68.9
+
+==== X2_error_after_new_published_then_exit__abort ====
+[04:17:56] Start collecting data...
+[04:18:07] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:18:07] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/X2_error_after_new_published_then_exit__abort/.cbr-78aa818768de01e5/stages/s-c0bb81052a3e7/01-visium-v1-visium.crb
+[04:18:11] Done!
+List of 28
+ $ case                           : chr "X2_error_after_new_published_then_exit"
+ $ recovery_action                : chr "abort"
+ $ fault                          : chr "error thrown after new_published, in a child that then exits (as C07, owner gone)"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "child pid 807703 threw at new_published and exited; exit status 1"
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v2"
+ $ discover_state                 : chr "recovery_required"
+ $ discover_phase                 : chr "new_published"
+ $ discover_backup_exists         : logi TRUE
+ $ discover_message               : chr "An earlier release was interrupted during new_published. The previous release backup was preserved: /home/wang/"| __truncated__
+ $ control_files_before_recovery  : int 226
+ $ control_listing_before_recovery: chr ".cbr-78aa818768de01e5/backup/.cerebro-builder-release-v1 | .cbr-78aa818768de01e5/backup/build-report.json | .cb"| __truncated__
+ $ recover_result                 : chr "error: A preserved prior release cannot be discarded by abort."
+ $ final_release                  : chr "v2"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v2"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "recovery_required"
+ $ final_phase                    : chr "recovering_abort"
+ $ final_backup_exists            : logi TRUE
+ $ final_message                  : chr "An earlier release was interrupted during recovering_abort. The previous release backup was preserved: /home/wa"| __truncated__
+ $ control_files                  : int 225
+ $ control_backups                : int 3
+ $ control_stages                 : int 0
+ $ control_listing                : chr ".cbr-78aa818768de01e5/backup/.cerebro-builder-release-v1 | .cbr-78aa818768de01e5/backup/build-report.json | .cb"| __truncated__
+ $ seconds                        : num 185
+
+==== T1_tamper_stage_before_publish ====
+[04:21:03] Start collecting data...
+[04:21:09] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:21:09] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T1_tamper_stage_before_publish/.cbr-9d76e600b2db28df/stages/s-c0bb87350676f/01-visium-v1-visium.crb
+[04:21:15] Done!
+[04:21:52] Start collecting data...
+[04:21:57] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:21:57] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T1_tamper_stage_before_publish/.cbr-9d76e600b2db28df/stages/s-c0bb85294d0ad/01-visium-v2-visium.crb
+[04:22:00] Done!
+List of 28
+ $ case                           : chr "T1_tamper_stage_before_publish"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "one byte appended to the staged v2 CRB after the build, before publish"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Parent App verification failed: The staged App copied content differs from frozen input."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 88.7
+
+==== T2_tamper_stage_after_record ====
+[04:22:27] Start collecting data...
+[04:22:30] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:22:30] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T2_tamper_stage_after_record/.cbr-79e694d617c6599a/stages/s-c0bb8787aa923/01-visium-v1-visium.crb
+[04:22:32] Done!
+[04:22:44] Start collecting data...
+[04:22:47] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:22:47] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T2_tamper_stage_after_record/.cbr-79e694d617c6599a/stages/s-c0bb85a0163e9/01-visium-v2-visium.crb
+[04:22:48] Done!
+List of 28
+ $ case                           : chr "T2_tamper_stage_after_record"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "one byte appended to the staged v2 CRB after the ownership record, before the release lock"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "The verified stage changed before publication."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 34.2
+
+==== T3_tamper_stage_mid_publish ====
+[04:23:01] Start collecting data...
+[04:23:04] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:23:04] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T3_tamper_stage_mid_publish/.cbr-57e925e2a05145c9/stages/s-c0bb82b61f76e/01-visium-v1-visium.crb
+[04:23:06] Done!
+[04:23:19] Start collecting data...
+[04:23:21] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:23:21] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T3_tamper_stage_mid_publish/.cbr-57e925e2a05145c9/stages/s-c0bb86a583b85/01-visium-v2-visium.crb
+[04:23:23] Done!
+List of 28
+ $ case                           : chr "T3_tamper_stage_mid_publish"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "one byte appended to the staged v2 CRB after v1 was moved to the backup"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Publication verification failed; the prior release was restored."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 35.9
+
+==== T4_tamper_published_v1 ====
+[04:23:37] Start collecting data...
+[04:23:40] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:23:40] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T4_tamper_published_v1/.cbr-4f6160827f3ab40e/stages/s-c0bb81eed4469/01-visium-v1-visium.crb
+[04:23:42] Done!
+[04:23:52] Start collecting data...
+[04:23:55] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:23:55] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T4_tamper_published_v1/.cbr-4f6160827f3ab40e/stages/s-c0bb8f95f2da/01-visium-v2-visium.crb
+[04:23:56] Done!
+List of 28
+ $ case                           : chr "T4_tamper_published_v1"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "one byte appended to the published v1 CRB after v2 was planned and built"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "The release changed after Review; nothing was published."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "other (Visium v1)"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "other (Visium v1)"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 31.9
+
+==== T5_foreign_file_in_release ====
+[04:24:09] Start collecting data...
+[04:24:12] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:24:12] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T5_foreign_file_in_release/.cbr-6e459cc026c2f7c9/stages/s-c0bb81e73ea94/01-visium-v1-visium.crb
+[04:24:14] Done!
+List of 28
+ $ case                           : chr "T5_foreign_file_in_release"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "a foreign file written into the published v1 release before v2 is prepared"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "The output directory contains foreign release entries: notes.txt. They were preserved."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "other (Visium v1)"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "other (Visium v1)"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 22.2
+
+==== T6_tamper_stage_h5_before_publish ====
+[04:24:31] Start collecting data...
+[04:24:35] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:24:35] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T6_tamper_stage_h5_before_publish/.cbr-fc6780a6217ac267/stages/s-c0bb8331f90c5/01-visium-v1-visium.crb
+[04:24:36] Done!
+[04:24:46] Start collecting data...
+[04:24:48] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:24:48] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T6_tamper_stage_h5_before_publish/.cbr-fc6780a6217ac267/stages/s-c0bb86c4806ab/01-visium-v2-visium.crb
+[04:24:50] Done!
+List of 28
+ $ case                           : chr "T6_tamper_stage_h5_before_publish"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "one byte appended to the staged v2 .h5 sidecar after the build, before publish"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "Parent App verification failed: The staged App copied content differs from frozen input."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "v1"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "v1"
+ $ final_crb_readable             : logi TRUE
+ $ final_crb_experiment           : chr "Visium v1"
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi TRUE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 29.8
+
+==== T7_tamper_published_v1_h5 ====
+[04:25:01] Start collecting data...
+[04:25:04] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:25:04] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T7_tamper_published_v1_h5/.cbr-8b50ee64dbe63c0b/stages/s-c0bb83497af78/01-visium-v1-visium.crb
+[04:25:06] Done!
+[04:25:15] Start collecting data...
+[04:25:18] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium v2
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[04:25:18] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/C_h5_58427f08e/T7_tamper_published_v1_h5/.cbr-8b50ee64dbe63c0b/stages/s-c0bb8720914b7/01-visium-v2-visium.crb
+[04:25:19] Done!
+List of 28
+ $ case                           : chr "T7_tamper_published_v1_h5"
+ $ recovery_action                : chr "restore"
+ $ fault                          : chr "one byte appended to the published v1 .h5 sidecar after v2 was planned and built"
+ $ v1_published                   : logi TRUE
+ $ publish_v2_error               : chr "The release changed after Review; nothing was published."
+ $ publish_v2_succeeded           : logi FALSE
+ $ after_fault_release            : chr "other (unreadable CRB)"
+ $ discover_state                 : chr "ready"
+ $ discover_phase                 : logi NA
+ $ discover_backup_exists         : logi FALSE
+ $ discover_message               : chr ""
+ $ control_files_before_recovery  : int 0
+ $ control_listing_before_recovery: chr ""
+ $ recover_result                 : chr "not needed: recovered=FALSE state=ready"
+ $ final_release                  : chr "other (unreadable CRB)"
+ $ final_crb_readable             : logi FALSE
+ $ final_crb_experiment           : logi NA
+ $ final_h5_sidecars              : int 1
+ $ final_expression_readable      : logi FALSE
+ $ final_state                    : chr "ready"
+ $ final_phase                    : logi NA
+ $ final_backup_exists            : logi FALSE
+ $ final_message                  : chr ""
+ $ control_files                  : int 0
+ $ control_backups                : int 0
+ $ control_stages                 : int 0
+ $ control_listing                : chr ""
+ $ seconds                        : num 29.5
+                                                                                  case
+C00_no_fault                                                              C00_no_fault
+C01_verify_app_fails__restore                                     C01_verify_app_fails
+C01_verify_app_fails__abort                                       C01_verify_app_fails
+C02_payload_check_fails_before_rename__restore   C02_payload_check_fails_before_rename
+C02_payload_check_fails_before_rename__abort     C02_payload_check_fails_before_rename
+C03_install_move_fails__restore                                 C03_install_move_fails
+C03_install_move_fails__abort                                   C03_install_move_fails
+C04_error_after_backup_move__restore                       C04_error_after_backup_move
+C04_error_after_backup_move__abort                         C04_error_after_backup_move
+C05_error_after_old_moved_phase__restore               C05_error_after_old_moved_phase
+C05_error_after_old_moved_phase__abort                 C05_error_after_old_moved_phase
+C06_post_install_check_fails__restore                     C06_post_install_check_fails
+C06_post_install_check_fails__abort                       C06_post_install_check_fails
+C07_error_after_new_published__restore                   C07_error_after_new_published
+C07_error_after_new_published__abort                     C07_error_after_new_published
+C08_restore_also_fails__restore                                 C08_restore_also_fails
+C08_restore_also_fails__abort                                   C08_restore_also_fails
+K1_kill_before_lock__restore                                       K1_kill_before_lock
+K1_kill_before_lock__abort                                         K1_kill_before_lock
+K2_kill_old_moving__restore                                         K2_kill_old_moving
+K2_kill_old_moving__abort                                           K2_kill_old_moving
+K3_kill_after_backup__restore                                     K3_kill_after_backup
+K3_kill_after_backup__abort                                       K3_kill_after_backup
+K4_kill_old_moved__restore                                           K4_kill_old_moved
+K4_kill_old_moved__abort                                             K4_kill_old_moved
+K5_kill_new_published__restore                                   K5_kill_new_published
+K5_kill_new_published__abort                                     K5_kill_new_published
+X1_error_after_backup_then_exit__restore               X1_error_after_backup_then_exit
+X1_error_after_backup_then_exit__abort                 X1_error_after_backup_then_exit
+X2_error_after_new_published_then_exit__restore X2_error_after_new_published_then_exit
+X2_error_after_new_published_then_exit__abort   X2_error_after_new_published_then_exit
+T1_tamper_stage_before_publish                          T1_tamper_stage_before_publish
+T2_tamper_stage_after_record                              T2_tamper_stage_after_record
+T3_tamper_stage_mid_publish                                T3_tamper_stage_mid_publish
+T4_tamper_published_v1                                          T4_tamper_published_v1
+T5_foreign_file_in_release                                  T5_foreign_file_in_release
+T6_tamper_stage_h5_before_publish                    T6_tamper_stage_h5_before_publish
+T7_tamper_published_v1_h5                                    T7_tamper_published_v1_h5
+                                                recovery_action
+C00_no_fault                                            restore
+C01_verify_app_fails__restore                           restore
+C01_verify_app_fails__abort                               abort
+C02_payload_check_fails_before_rename__restore          restore
+C02_payload_check_fails_before_rename__abort              abort
+C03_install_move_fails__restore                         restore
+C03_install_move_fails__abort                             abort
+C04_error_after_backup_move__restore                    restore
+C04_error_after_backup_move__abort                        abort
+C05_error_after_old_moved_phase__restore                restore
+C05_error_after_old_moved_phase__abort                    abort
+C06_post_install_check_fails__restore                   restore
+C06_post_install_check_fails__abort                       abort
+C07_error_after_new_published__restore                  restore
+C07_error_after_new_published__abort                      abort
+C08_restore_also_fails__restore                         restore
+C08_restore_also_fails__abort                             abort
+K1_kill_before_lock__restore                            restore
+K1_kill_before_lock__abort                                abort
+K2_kill_old_moving__restore                             restore
+K2_kill_old_moving__abort                                 abort
+K3_kill_after_backup__restore                           restore
+K3_kill_after_backup__abort                               abort
+K4_kill_old_moved__restore                              restore
+K4_kill_old_moved__abort                                  abort
+K5_kill_new_published__restore                          restore
+K5_kill_new_published__abort                              abort
+X1_error_after_backup_then_exit__restore                restore
+X1_error_after_backup_then_exit__abort                    abort
+X2_error_after_new_published_then_exit__restore         restore
+X2_error_after_new_published_then_exit__abort             abort
+T1_tamper_stage_before_publish                          restore
+T2_tamper_stage_after_record                            restore
+T3_tamper_stage_mid_publish                             restore
+T4_tamper_published_v1                                  restore
+T5_foreign_file_in_release                              restore
+T6_tamper_stage_h5_before_publish                       restore
+T7_tamper_published_v1_h5                               restore
+                                                   after_fault_release
+C00_no_fault                                                        v2
+C01_verify_app_fails__restore                                       v1
+C01_verify_app_fails__abort                                         v1
+C02_payload_check_fails_before_rename__restore                      v1
+C02_payload_check_fails_before_rename__abort                        v1
+C03_install_move_fails__restore                                     v1
+C03_install_move_fails__abort                                       v1
+C04_error_after_backup_move__restore                            absent
+C04_error_after_backup_move__abort                              absent
+C05_error_after_old_moved_phase__restore                        absent
+C05_error_after_old_moved_phase__abort                          absent
+C06_post_install_check_fails__restore                               v1
+C06_post_install_check_fails__abort                                 v1
+C07_error_after_new_published__restore                              v2
+C07_error_after_new_published__abort                                v2
+C08_restore_also_fails__restore                                 absent
+C08_restore_also_fails__abort                                   absent
+K1_kill_before_lock__restore                                        v1
+K1_kill_before_lock__abort                                          v1
+K2_kill_old_moving__restore                                         v1
+K2_kill_old_moving__abort                                           v1
+K3_kill_after_backup__restore                                   absent
+K3_kill_after_backup__abort                                     absent
+K4_kill_old_moved__restore                                      absent
+K4_kill_old_moved__abort                                        absent
+K5_kill_new_published__restore                                      v2
+K5_kill_new_published__abort                                        v2
+X1_error_after_backup_then_exit__restore                        absent
+X1_error_after_backup_then_exit__abort                          absent
+X2_error_after_new_published_then_exit__restore                     v2
+X2_error_after_new_published_then_exit__abort                       v2
+T1_tamper_stage_before_publish                                      v1
+T2_tamper_stage_after_record                                        v1
+T3_tamper_stage_mid_publish                                         v1
+T4_tamper_published_v1                               other (Visium v1)
+T5_foreign_file_in_release                           other (Visium v1)
+T6_tamper_stage_h5_before_publish                                   v1
+T7_tamper_published_v1_h5                       other (unreadable CRB)
+                                                   discover_state
+C00_no_fault                                                ready
+C01_verify_app_fails__restore                               ready
+C01_verify_app_fails__abort                                 ready
+C02_payload_check_fails_before_rename__restore              ready
+C02_payload_check_fails_before_rename__abort                ready
+C03_install_move_fails__restore                             ready
+C03_install_move_fails__abort                               ready
+C04_error_after_backup_move__restore            recovery_required
+C04_error_after_backup_move__abort              recovery_required
+C05_error_after_old_moved_phase__restore        recovery_required
+C05_error_after_old_moved_phase__abort          recovery_required
+C06_post_install_check_fails__restore                       ready
+C06_post_install_check_fails__abort                         ready
+C07_error_after_new_published__restore          recovery_required
+C07_error_after_new_published__abort            recovery_required
+C08_restore_also_fails__restore                 recovery_required
+C08_restore_also_fails__abort                   recovery_required
+K1_kill_before_lock__restore                    recovery_required
+K1_kill_before_lock__abort                      recovery_required
+K2_kill_old_moving__restore                     recovery_required
+K2_kill_old_moving__abort                       recovery_required
+K3_kill_after_backup__restore                   recovery_required
+K3_kill_after_backup__abort                     recovery_required
+K4_kill_old_moved__restore                      recovery_required
+K4_kill_old_moved__abort                        recovery_required
+K5_kill_new_published__restore                  recovery_required
+K5_kill_new_published__abort                    recovery_required
+X1_error_after_backup_then_exit__restore        recovery_required
+X1_error_after_backup_then_exit__abort          recovery_required
+X2_error_after_new_published_then_exit__restore recovery_required
+X2_error_after_new_published_then_exit__abort   recovery_required
+T1_tamper_stage_before_publish                              ready
+T2_tamper_stage_after_record                                ready
+T3_tamper_stage_mid_publish                                 ready
+T4_tamper_published_v1                                      ready
+T5_foreign_file_in_release                                  ready
+T6_tamper_stage_h5_before_publish                           ready
+T7_tamper_published_v1_h5                                   ready
+                                                                                                                   recover_result
+C00_no_fault                                                                              not needed: recovered=FALSE state=ready
+C01_verify_app_fails__restore                                                             not needed: recovered=FALSE state=ready
+C01_verify_app_fails__abort                                                               not needed: recovered=FALSE state=ready
+C02_payload_check_fails_before_rename__restore                                            not needed: recovered=FALSE state=ready
+C02_payload_check_fails_before_rename__abort                                              not needed: recovered=FALSE state=ready
+C03_install_move_fails__restore                                                           not needed: recovered=FALSE state=ready
+C03_install_move_fails__abort                                                             not needed: recovered=FALSE state=ready
+C04_error_after_backup_move__restore            error: The release lock is not safely recoverable; manual inspection is required.
+C04_error_after_backup_move__abort              error: The release lock is not safely recoverable; manual inspection is required.
+C05_error_after_old_moved_phase__restore        error: The release lock is not safely recoverable; manual inspection is required.
+C05_error_after_old_moved_phase__abort          error: The release lock is not safely recoverable; manual inspection is required.
+C06_post_install_check_fails__restore                                                     not needed: recovered=FALSE state=ready
+C06_post_install_check_fails__abort                                                       not needed: recovered=FALSE state=ready
+C07_error_after_new_published__restore          error: The release lock is not safely recoverable; manual inspection is required.
+C07_error_after_new_published__abort            error: The release lock is not safely recoverable; manual inspection is required.
+C08_restore_also_fails__restore                 error: The release lock is not safely recoverable; manual inspection is required.
+C08_restore_also_fails__abort                   error: The release lock is not safely recoverable; manual inspection is required.
+K1_kill_before_lock__restore                                                                                recovered=TRUE state=
+K1_kill_before_lock__abort                                                                                  recovered=TRUE state=
+K2_kill_old_moving__restore                                                                                 recovered=TRUE state=
+K2_kill_old_moving__abort                                                                                   recovered=TRUE state=
+K3_kill_after_backup__restore                                                                               recovered=TRUE state=
+K3_kill_after_backup__abort                                        error: A preserved prior release cannot be discarded by abort.
+K4_kill_old_moved__restore                                                                                  recovered=TRUE state=
+K4_kill_old_moved__abort                                           error: A preserved prior release cannot be discarded by abort.
+K5_kill_new_published__restore                                                                              recovered=TRUE state=
+K5_kill_new_published__abort                                       error: A preserved prior release cannot be discarded by abort.
+X1_error_after_backup_then_exit__restore                                                                    recovered=TRUE state=
+X1_error_after_backup_then_exit__abort                             error: A preserved prior release cannot be discarded by abort.
+X2_error_after_new_published_then_exit__restore                                                             recovered=TRUE state=
+X2_error_after_new_published_then_exit__abort                      error: A preserved prior release cannot be discarded by abort.
+T1_tamper_stage_before_publish                                                            not needed: recovered=FALSE state=ready
+T2_tamper_stage_after_record                                                              not needed: recovered=FALSE state=ready
+T3_tamper_stage_mid_publish                                                               not needed: recovered=FALSE state=ready
+T4_tamper_published_v1                                                                    not needed: recovered=FALSE state=ready
+T5_foreign_file_in_release                                                                not needed: recovered=FALSE state=ready
+T6_tamper_stage_h5_before_publish                                                         not needed: recovered=FALSE state=ready
+T7_tamper_published_v1_h5                                                                 not needed: recovered=FALSE state=ready
+                                                         final_release
+C00_no_fault                                                        v2
+C01_verify_app_fails__restore                                       v1
+C01_verify_app_fails__abort                                         v1
+C02_payload_check_fails_before_rename__restore                      v1
+C02_payload_check_fails_before_rename__abort                        v1
+C03_install_move_fails__restore                                     v1
+C03_install_move_fails__abort                                       v1
+C04_error_after_backup_move__restore                            absent
+C04_error_after_backup_move__abort                              absent
+C05_error_after_old_moved_phase__restore                        absent
+C05_error_after_old_moved_phase__abort                          absent
+C06_post_install_check_fails__restore                               v1
+C06_post_install_check_fails__abort                                 v1
+C07_error_after_new_published__restore                              v2
+C07_error_after_new_published__abort                                v2
+C08_restore_also_fails__restore                                 absent
+C08_restore_also_fails__abort                                   absent
+K1_kill_before_lock__restore                                        v1
+K1_kill_before_lock__abort                                          v1
+K2_kill_old_moving__restore                                         v1
+K2_kill_old_moving__abort                                           v1
+K3_kill_after_backup__restore                                       v1
+K3_kill_after_backup__abort                                     absent
+K4_kill_old_moved__restore                                          v1
+K4_kill_old_moved__abort                                        absent
+K5_kill_new_published__restore                                      v1
+K5_kill_new_published__abort                                        v2
+X1_error_after_backup_then_exit__restore                            v1
+X1_error_after_backup_then_exit__abort                          absent
+X2_error_after_new_published_then_exit__restore                     v1
+X2_error_after_new_published_then_exit__abort                       v2
+T1_tamper_stage_before_publish                                      v1
+T2_tamper_stage_after_record                                        v1
+T3_tamper_stage_mid_publish                                         v1
+T4_tamper_published_v1                               other (Visium v1)
+T5_foreign_file_in_release                           other (Visium v1)
+T6_tamper_stage_h5_before_publish                                   v1
+T7_tamper_published_v1_h5                       other (unreadable CRB)
+                                                final_crb_experiment
+C00_no_fault                                               Visium v2
+C01_verify_app_fails__restore                              Visium v1
+C01_verify_app_fails__abort                                Visium v1
+C02_payload_check_fails_before_rename__restore             Visium v1
+C02_payload_check_fails_before_rename__abort               Visium v1
+C03_install_move_fails__restore                            Visium v1
+C03_install_move_fails__abort                              Visium v1
+C04_error_after_backup_move__restore                            <NA>
+C04_error_after_backup_move__abort                              <NA>
+C05_error_after_old_moved_phase__restore                        <NA>
+C05_error_after_old_moved_phase__abort                          <NA>
+C06_post_install_check_fails__restore                      Visium v1
+C06_post_install_check_fails__abort                        Visium v1
+C07_error_after_new_published__restore                     Visium v2
+C07_error_after_new_published__abort                       Visium v2
+C08_restore_also_fails__restore                                 <NA>
+C08_restore_also_fails__abort                                   <NA>
+K1_kill_before_lock__restore                               Visium v1
+K1_kill_before_lock__abort                                 Visium v1
+K2_kill_old_moving__restore                                Visium v1
+K2_kill_old_moving__abort                                  Visium v1
+K3_kill_after_backup__restore                              Visium v1
+K3_kill_after_backup__abort                                     <NA>
+K4_kill_old_moved__restore                                 Visium v1
+K4_kill_old_moved__abort                                        <NA>
+K5_kill_new_published__restore                             Visium v1
+K5_kill_new_published__abort                               Visium v2
+X1_error_after_backup_then_exit__restore                   Visium v1
+X1_error_after_backup_then_exit__abort                          <NA>
+X2_error_after_new_published_then_exit__restore            Visium v1
+X2_error_after_new_published_then_exit__abort              Visium v2
+T1_tamper_stage_before_publish                             Visium v1
+T2_tamper_stage_after_record                               Visium v1
+T3_tamper_stage_mid_publish                                Visium v1
+T4_tamper_published_v1                                     Visium v1
+T5_foreign_file_in_release                                 Visium v1
+T6_tamper_stage_h5_before_publish                          Visium v1
+T7_tamper_published_v1_h5                                       <NA>

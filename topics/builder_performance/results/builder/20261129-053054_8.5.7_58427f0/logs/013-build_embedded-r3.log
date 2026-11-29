@@ -1,0 +1,27 @@
+[05:41:06] Start collecting data...
+[05:41:07] Adding expression data (embedded)...
+[05:41:07] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Perf
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: 100,000
+number of genes: 27,998
+grouping variables (3): sample, cluster, cell_type
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:
+
+[05:41:07] Saving Cerebro object to: C:/Users/wangx/Projects/CerebroNexus_paper_code/topics/builder_performance/results/cerebronexus-8.5.7_20261129-053054_58427f0/work/013-build_embedded-r3/stage-1/01-perf-ds.crb
+[05:41:09] Done!

@@ -1,9 +1,9 @@
 # Builder validation on real data
 
-- **Version**: pin
+- **Version**: `--ref`
 - **Platform**: Linux (WSL)
 - **Run**: `bash topics/builder_validation/run.sh help`
-- **Results**: `results/` (a new run writes here; the runs of 2026-10-27 to 2026-11-13 are in `archive/`)
+- **Results**: `results/<run>/` (a new run writes a new folder; earlier runs are in Git history)
 - **Figures**: `figures/`
 
 Six experiments test the CerebroNexus Builder headlessly, through the functions its tests and its Shiny server call, on real inputs (Visium, Xenium, PBMC, a cellxgene h5ad):
@@ -17,7 +17,7 @@ Six experiments test the CerebroNexus Builder headlessly, through the functions 
 | E | authorization boundary and data leakage of the exported App (`THREAT_MODEL.md`) | `E_security.csv` |
 | F | cell selection, cross-view mapping and sidecars | `F_*.csv` |
 
-Every result file carries the first 9 characters of the pinned commit as suffix; nothing in the scripts names a commit or a version, `scripts/common.R` stops a run when the installed commit is not the pin. The findings and tables of the earlier runs (6.0.0 and the fixes up to 8.3.0) are in [`archive/README-2026-10-27-to-8.3.0.md`](archive/README-2026-10-27-to-8.3.0.md).
+Every run writes to its own folder `results/<YYYYMMDD-HHMMSS>_<version>_<sha7>/` with plain file names; nothing in the scripts names a commit or a version, and `scripts/common.R` stops a run (`assert_cerebronexus()`) when the loaded CerebroNexus is not the commit `--ref` resolved to. The findings and tables of the earlier runs (6.0.0 and the fixes up to 8.3.0) are in Git history (branch `backup/pre-refactor-20261129`, `archive/README-2026-10-27-to-8.3.0.md`).
 
 ## How the Builder is driven
 
@@ -47,8 +47,8 @@ All builds use the embedded expression backend and output "CRB files + Viewer Ap
 
 1. **Work folders**: `env/` (CerebroNexus source and library) and `data/` (inputs, builds, releases) are git-ignored; create them as plain directories or as symlinks to a larger disk. The Builder refuses symbolic links in source and output paths.
 2. **Inputs**: download `pbmc3k.h5ad` to `data/raw/` and unzip the Xenium outs bundle to `data/raw/xenium/brain/` (only `cell_feature_matrix.h5`, `cells.csv.gz`, `experiment.xenium` and `morphology_mip.ome.tif` are used, 222 MB; they can be read out of the remote zip with range requests). `stxBrain.SeuratData` and EBImage are needed too. Then `run.sh prepare`.
-3. **Run**: `run.sh run [A B C D E F]` installs the pinned commit into `env/rlib` when `env/installed.txt` does not hold it (`scripts/install_cerebronexus.sh [commit] [local clone or URL]`; `CN_REPO=<local clone>` when the commit is on no remote), then runs the experiments in order. R packages and Chrome for chromote are recorded in `results/environment_*.txt`.
-4. **Figures**: `run.sh figures` draws S11 and S12 from `results/` into `figures/` and checks them (`scripts/figures.R`, `_shared/check_figures.R`).
+3. **Run**: `run.sh run --ref REF [A B C D E F]` resolves `REF` in the CerebroNexus checkout beside this repository (or `--cerebro-repo DIR`), installs that commit into its own library (`_shared/revision.sh`), then runs the experiments in order into a new `results/<run>/`. R packages and Chrome for chromote are recorded in `results/environment_*.txt`.
+4. **Figures**: `run.sh figures` draws S11 and S12 from the newest `results/<run>/` into `figures/` and checks them (`scripts/figures.R`, `_shared/check_figures.R`).
 
 Logs are in `results/logs/`. Use your own R on macOS (Nix's cairo writes spaces as Type 3 fonts).
 

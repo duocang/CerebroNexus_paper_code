@@ -3,15 +3,19 @@ import json, os, subprocess, sys, time
 import numpy as np
 import anndata as ad
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-sys.path.insert(0, os.path.join(HERE, "scripts", "run")); sys.path.insert(0, os.path.join(HERE, "scripts", "run", "task2"))
+sys.path.insert(0, os.path.join(HERE, "scripts", "tasks")); sys.path.insert(0, os.path.join(HERE, "scripts", "tasks", "task2"))
 import harness, calib
 import warnings; warnings.filterwarnings("ignore")
 
 
+CAP_DIR = os.environ.get("TC_CAP_DIR", os.path.join(HERE, "results", "capability", "latest"))
+EVID_DIR = os.path.join(CAP_DIR, "evidence", "task2"); os.makedirs(EVID_DIR, exist_ok=True)
+
+
 def load_sets():
     """Truth sets and the UMAP coordinates of their datasets."""
-    a1 = ad.read_h5ad(os.path.join(HERE, "data", "raw", "pbmc3k.h5ad"))
-    a2 = ad.read_h5ad(os.path.join(HERE, "data", "inputs", "I2.h5ad"))
+    a1 = ad.read_h5ad(os.path.join(harness.DATA_DIR, "raw", "pbmc3k.h5ad"))
+    a2 = ad.read_h5ad(os.path.join(harness.DATA_DIR, "inputs", "I2.h5ad"))
     s1 = set(a1.obs_names[a1.obs["louvain"].astype(str) == "B cells"])
     vc = a2.obs["CTaa"].dropna().astype(str).value_counts()
     top = sorted(vc[vc == vc.max()].index)[0]
@@ -60,5 +64,5 @@ def drag_polygon(page, pts, steps=6):
 
 
 def save_row(row, name):
-    d = os.path.join(HERE, "results", "task2"); os.makedirs(d, exist_ok=True)
+    d = os.path.join(CAP_DIR, "task2"); os.makedirs(d, exist_ok=True)
     json.dump(row, open(os.path.join(d, name + ".json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)

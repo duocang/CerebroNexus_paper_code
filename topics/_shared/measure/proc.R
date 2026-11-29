@@ -1,6 +1,6 @@
 # Machine checks shared by the measurement topics: the platform, the machine facts for the run record,
 # the whole-machine idle gate and the CPU canary. (The Viewer sampler is in
-# viewer_performance/archive/harness-blackbox-v10.)
+# the git tag viewer-perf-standard-blackbox-v10.)
 
 on_windows <- .Platform$OS.type == "windows"
 

@@ -1,0 +1,10 @@
+CerebroNexus version: 8.4.10 
+##---------------------------------------------------------------------------##
+## Launching CerebroNexus
+##---------------------------------------------------------------------------##
+Loading required package: shiny
+
+Listening on http://127.0.0.1:8812
+[2026-11-24 20:09:30.588386] CRB cache hit: cerebro_e18_5000.crb
+[2026-11-24 20:09:30.620855] Checking the h5 checksum in the background: C:/Users/wangx/Projects/CerebroNexus_paper_code/topics/tool_comparison/results/20261124-200734_9f54114/art/cerebronexus_h5_5000/cerebro_e18_5000.h5
+[2026-11-24 20:09:30.643599] Data loaded; expression backend will attach on first use.

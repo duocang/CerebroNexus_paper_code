@@ -256,22 +256,25 @@ write_config <- function(config, cells, file, source = NULL) {
 linked_status <- function(b) {
   selbar <- js(b, "document.getElementById('cv-selbar').innerText")
   text <- js(b, "document.body.innerText")
+  # "Composition by tissue_site" / "T" / "24" before 8.5; since then
+  # "Selected cells · by tissue_site" / "T" / "24 · 71%".
+  head <- "(?:Composition|Selected cells \\x{00b7}) by tissue_site\\n"
   composition <- regmatches(
     text,
     regexpr(
-      "Composition by tissue_site\\n(?:[TNPL]\\n[0-9,]+\\n)+",
+      paste0(head, "(?:[TNPL]\\n[0-9,]+(?: \\x{00b7} [0-9.]+%)?\\n)+"),
       text,
       perl = TRUE
     )
   )
   sites <- if (length(composition)) {
     parts <- strsplit(
-      sub("^Composition by tissue_site\\n", "", composition),
+      sub(paste0("^", head), "", composition, perl = TRUE),
       "\n",
       fixed = TRUE
     )[[1]]
     stats::setNames(
-      as.integer(gsub(",", "", parts[c(FALSE, TRUE)])),
+      as.integer(gsub(",", "", sub(" .*$", "", parts[c(FALSE, TRUE)]))),
       parts[c(TRUE, FALSE)]
     )
   } else {

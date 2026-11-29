@@ -1,6 +1,13 @@
 # Usage: cerebronexus_build.R <in.h5ad> <outdir> <embedded|h5> <groups> [nUMI] [nGene]
-a <- commandArgs(TRUE)
+here <- dirname(normalizePath(
+  sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]]),
+  winslash = "/"
+))
+source(file.path(dirname(dirname(dirname(here))), "_shared", "revision.R"))
 suppressMessages(library(CerebroNexus))
+assert_cerebronexus()
+
+a <- commandArgs(TRUE)
 dir.create(a[2], recursive = TRUE, showWarnings = FALSE)
 mode <- a[3]
 args <- list(h5ad_file = a[1], result_dir = a[2], groups = a[4])

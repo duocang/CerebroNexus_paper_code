@@ -1,40 +1,44 @@
-# NOTE (pinned-revision rerun): this script draws from the result files of the revisions up to 33150d9d7, which
-# stay in results/ as history; it was not changed for the run on the pin (README, "Rerun on the pinned revision").
-# Panel S11b uses the arrow display captures of 33150d9d7, which cannot be reproduced on the pin.
+#!/usr/bin/env Rscript
 # Supplementary Figures S11 (background-image alignment under spatial transforms) and
-# S12 (overview of every validation row, on the last revision it ran on), drawn from
-# results/ to the Genome Biology rules of the other figures: 170 mm wide, Arial
-# embedded (cairo_pdf), 7 pt text, 8 pt bold panel labels, lines >= 0.25 pt,
+# S12 (overview of every validation row), drawn from results/<latest_run>/ to the Genome Biology rules:
+# 170 mm wide, Arial embedded (cairo_pdf), 7 pt text, 8 pt bold panel labels, lines >= 0.25 pt,
 # Okabe-Ito colours, no titles or captions in the files. Nothing is rerun.
 #
-#   Rscript topics/builder_validation/scripts/figures.R          # from the repository root
+#   Rscript topics/builder_validation/scripts/figures.R [--run DIR] [--out DIR]
 #   Rscript topics/_shared/check_figures.R topics/builder_validation/figures
-#
-# Use your own R on macOS: Nix's cairo writes spaces as Type 3 fonts.
 
+options(warn = 1)
 suppressPackageStartupMessages(library(patchwork))
-shared_figure <- local({
-  f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
-  c(
-    if (length(f)) {
-      file.path(
-        dirname(sub("^--file=", "", f[[1L]])),
-        "..",
-        "..",
-        "_shared",
-        "figure.R"
-      )
-    },
-    file.path("topics", "_shared", "figure.R")
-  )
-})
-source(shared_figure[file.exists(shared_figure)][[1L]])
 
-# The figures show the validation history of earlier revisions (001c4d4dd, 33150d9d7), so they read the result files
-# of those runs, kept in archive/results/; results/ holds the runs on the pin.
-res <- "topics/builder_validation/archive/results"
-out <- "topics/builder_validation/figures"
+here <- local({
+  f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+  if (length(f)) {
+    dirname(dirname(normalizePath(
+      sub("^--file=", "", f[[1L]]),
+      winslash = "/"
+    )))
+  } else {
+    normalizePath("topics/builder_validation", winslash = "/")
+  }
+})
+source(file.path(dirname(here), "_shared", "figure.R"))
+source(file.path(dirname(here), "_shared", "revision.R"))
+
+args <- commandArgs(trailingOnly = TRUE)
+arg_val <- function(flag, default = "") {
+  i <- match(flag, args)
+  if (is.na(i)) default else args[[i + 1L]]
+}
+res <- arg_val("--run", "")
+if (!nzchar(res)) {
+  res <- latest_complete_run(
+    file.path(here, "results"),
+    "A_malformed_inputs.csv"
+  )
+}
+out <- arg_val("--out", file.path(here, "figures"))
 stopifnot(dir.exists(res))
+message("builder_validation run: ", res)
 read <- function(f) utils::read.csv(file.path(res, f), check.names = FALSE)
 
 save_figure <- function(name, plot, height) {
@@ -42,11 +46,28 @@ save_figure <- function(name, plot, height) {
 }
 
 # --- S11 a: residual per setting ------------------------------------------------
-# All three datasets on 001c4d4dd. A setting with no landmark or corner square in
-# view is drawn at the "not in view" row (none on this revision).
 NOT_IN_VIEW <- 3e4
 residuals <- function(file, dataset, in_view) {
+  p <- file.path(res, file)
+  if (!file.exists(p)) {
+    return(data.frame(
+      dataset = character(),
+      case = character(),
+      page = character(),
+      residual = numeric()
+    ))
+  }
   d <- read(file)
+  if (!all(c(in_view, "max_residual_image_px") %in% names(d))) {
+    message("note: skipping ", file, " (no measured residuals in this run)")
+    return(data.frame(
+      dataset = character(),
+      case = character(),
+      page = character(),
+      residual = numeric()
+    ))
+  }
+  d <- d[!is.na(d[[in_view]]), , drop = FALSE]
   data.frame(
     dataset = dataset,
     case = d$case,
@@ -55,22 +76,23 @@ residuals <- function(file, dataset, in_view) {
   )
 }
 s11 <- rbind(
-  residuals(
-    "D_spatial_transforms_001c4d4dd.csv",
-    "Synthetic landmarks",
-    "discs_in_view"
-  ),
-  residuals("D_arrow_001c4d4dd.csv", "Arrow fixture", "corner_squares_in_view"),
-  residuals("D_multisection_001c4d4dd.csv", "Multi-section", "discs_in_view")
+  residuals("D_spatial_transforms.csv", "Synthetic landmarks", "discs_in_view"),
+  residuals("D_visium_crop.csv", "Visium H&E crop", "discs_in_view"),
+  residuals("D_multisection.csv", "Multi-section", "discs_in_view")
 )
-stopifnot(!anyNA(s11$residual))
-# The shipped example preset (rotation 28 against a 0 image) and the fixture shown
-# without its flip y are negative controls, not settings; drop them.
+stopifnot(nrow(s11) > 0, !anyNA(s11$residual))
+# The Visium fixture shown without its flip_y is an unaligned negative control (394 px), not an alignment setting; drop it.
 s11 <- s11[
   !s11$case %in%
-    c("arrow_example_preset_rotation_28", "arrow_fixture_as_is_identity"),
+    c(
+      "visium_crop_fixture_as_is_identity",
+      "arrow_example_preset_rotation_28",
+      "arrow_fixture_as_is_identity"
+    ),
 ]
-s11$case[s11$case == "arrow_example_as_configured"] <- "arrow_example"
+s11$case[
+  s11$case == "visium_crop_example_as_configured"
+] <- "visium_crop_example"
 settings <- c(
   identity = "identity",
   translate = "translate",
@@ -94,13 +116,18 @@ settings <- c(
   section_a_2_fov_1 = "a_2: flip x, scale",
   section_b_1_fov_1 = "b_1: rotate 90, dy"
 )
-s11$setting <- settings[sub("^(synthetic|arrow|multisection)_", "", s11$case)]
+s11$setting <- settings[sub(
+  "^(synthetic|visium_crop|multisection)_",
+  "",
+  s11$case
+)]
 stopifnot(!anyNA(s11$setting))
 s11$setting <- factor(s11$setting, unique(unname(settings)))
-s11$dataset <- factor(
-  s11$dataset,
-  c("Synthetic landmarks", "Arrow fixture", "Multi-section")
+present_ds <- intersect(
+  c("Synthetic landmarks", "Visium H&E crop", "Multi-section"),
+  unique(s11$dataset)
 )
+s11$dataset <- factor(s11$dataset, present_ds)
 
 s11a <- ggplot(s11, aes(setting, residual)) +
   geom_hline(
@@ -129,31 +156,25 @@ s11a <- ggplot(s11, aes(setting, residual)) +
   )
 stopifnot(max(s11$residual) < 10)
 
-# --- S11 b: the arrow fixture on the Spatial page under four settings -----------
-# Display captures of the same four settings on 33150d9d7 (D_ARROW_FILL=1,
-# D_POINT_SIZE=18; results/D_captures_figS11_fill/): the cells fill the arrow on a
-# 30-px grid, all inside it, and are coloured by region in the Viewer's default
-# palette. The residuals in the titles come from the formal point-size-5 run of
-# the outline fixture (panel a), since large points cover the corner squares
-# that are measured.
-# Captures are 1090 x 683 px (device scale 1); the same box, the whole plot
-# canvas, is cut from each.
-CROP <- list(x = 1:1090, y = 29:652)
+# --- S11 b: the Visium H&E crop on the Spatial page under four settings ---------
+# Captures in D_captures/ are 1090 x 704 px; rows 1..28 hold the pane title bar,
+# rows 29..704 hold the plot canvas with zero interface text inside the crop.
+CROP <- list(x = 1:1090, y = 29:704)
 capture <- function(case) {
   img <- png::readPNG(file.path(
     res,
-    "D_captures_figS11_fill",
-    paste0("arrow_", case, "_spatial.png")
+    "D_captures",
+    paste0("visium_crop_", case, "_spatial.png")
   ))
-  stopifnot(dim(img)[1] == 683, dim(img)[2] == 1090)
+  stopifnot(dim(img)[1] == 704, dim(img)[2] == 1090)
   img[CROP$y, CROP$x, 1:3]
 }
-arrow <- read("D_arrow_001c4d4dd.csv")
+vcrop <- read("D_visium_crop.csv")
 IMG_MM <- 40
 image_plot <- function(case, label) {
   img <- capture(case)
-  r <- arrow$max_residual_image_px[
-    arrow$case == paste0("arrow_", case) & arrow$page == "spatial"
+  r <- vcrop$max_residual_image_px[
+    vcrop$case == paste0("visium_crop_", case) & vcrop$page == "spatial"
   ]
   h <- dim(img)[1]
   w <- dim(img)[2]
@@ -179,8 +200,8 @@ image_plot <- function(case, label) {
     annotate(
       "text",
       x = 0,
-      y = h + 12,
-      label = sprintf("%s: %.1f px", label, r),
+      y = h + 14,
+      label = sprintf("%s: %.2f px", label, r),
       hjust = 0,
       vjust = 0,
       size = TEXT_PT / .pt,
@@ -188,7 +209,7 @@ image_plot <- function(case, label) {
     ) +
     coord_fixed(
       xlim = c(0, w),
-      ylim = c(0, h + 60),
+      ylim = c(0, h + 65),
       expand = FALSE,
       clip = "off"
     ) +
@@ -208,42 +229,35 @@ bs[[1]] <- bs[[1]] +
     plot.tag = element_text(size = 8, face = "bold", family = FONT),
     plot.tag.position = c(0, 1)
   )
-# Region colours as drawn by the Viewer (sampled from the captures).
-REGION <- c(tail = "#4C78A8", shaft = "#E07B39", head = "#59A14F")
-# Key entries laid out by label length (x in characters of 7-pt text).
-key <- data.frame(r = names(REGION), w = nchar(names(REGION)) + 5)
-key$x <- 17 + cumsum(c(0, utils::head(key$w, -1)))
-region_key <- ggplot(key) +
-  geom_point(aes(x, 0), colour = REGION, size = 1.6) +
-  geom_text(
-    aes(x + 1, 0, label = r),
+landmark_key <- ggplot() +
+  annotate(
+    "text",
+    x = 0,
+    y = 0,
+    label = "Coloured discs: 5 H&E image landmarks (corners + centre); dots: Visium spots",
     hjust = 0,
     size = TEXT_PT / .pt,
     family = FONT
   ) +
-  annotate(
-    "text",
-    x = 15.5,
-    y = 0,
-    label = "Cells by region:",
-    hjust = 1,
-    size = TEXT_PT / .pt,
-    family = FONT
-  ) +
   coord_cartesian(
-    xlim = c(0, 130),
+    xlim = c(0, 100),
     ylim = c(-1, 1),
     expand = FALSE,
     clip = "off"
   ) +
   theme_void(base_family = FONT)
-s11b <- wrap_plots(bs, nrow = 1)
-s11 <- wrap_plots(s11a, s11b, region_key, ncol = 1, heights = c(95, 40, 4))
-save_figure("figS11-builder-transforms", s11, 150)
 
-# Print size of the captures for check_figures.R (qa/screenshot-qa.csv). The
-# arrow fixture's own TOP/RIGHT/BOTTOM labels are image content, not interface
-# text; no interface text is inside the crop.
+s11b <- wrap_plots(bs, nrow = 1)
+s11_fig <- wrap_plots(
+  s11a,
+  s11b,
+  landmark_key,
+  ncol = 1,
+  heights = c(95, 42, 4)
+)
+save_figure("figS11-builder-transforms", s11_fig, 152)
+
+# Print size of the captures for check_figures.R (qa/screenshot-qa.csv).
 shots <- data.frame(
   figure = "figS11-builder-transforms",
   panel = paste("b", panels),
@@ -253,14 +267,12 @@ shots <- data.frame(
   cut_text = FALSE
 )
 
-# --- S12: every validation row, on the last revision it ran on ----------------
-REVS <- c("001c4d4dd", "33150d9d7")
+# --- S12: overview of every validation row in the run --------------------------
 STATUS <- c(
   "Pass" = "#009E73",
   "Explicit error (rejected or refused)" = "#56B4E9",
   "Fail" = "#D55E00",
-  "Info (no pass criterion)" = "#BBBBBB",
-  "Not run" = "white"
+  "Info (no pass criterion)" = "#BBBBBB"
 )
 pretty_id <- function(x) {
   x <- gsub("_", " ", x)
@@ -271,43 +283,36 @@ pretty_id <- function(x) {
 }
 
 cells <- list()
-add <- function(experiment, row, revision, status, part = "", n_parts = 1) {
+add <- function(experiment, row, status, part = "", n_parts = 1) {
   cells[[length(cells) + 1]] <<- data.frame(
-    experiment,
-    row,
-    revision,
-    status,
-    part,
-    n_parts
+    experiment = experiment,
+    row = row,
+    status = status,
+    part = part,
+    n_parts = n_parts,
+    stringsAsFactors = FALSE
   )
 }
 
-# A: an explicit error stops the build; "silent output" published a CRB equal to
-# its source (README, section A).
-for (rev in REVS) {
-  d <- read(sprintf("A_malformed_inputs_%s.csv", rev))
-  stopifnot(
-    nrow(d) == 20,
-    all(d$outcome %in% c("explicit error", "silent output"))
+# A: malformed inputs
+d <- read("A_malformed_inputs.csv")
+stopifnot(
+  nrow(d) == 20,
+  all(d$outcome %in% c("explicit error", "silent output"))
+)
+for (i in seq_len(nrow(d))) {
+  add(
+    "A",
+    pretty_id(d$case[i]),
+    if (d$outcome[i] == "explicit error") {
+      "Explicit error (rejected or refused)"
+    } else {
+      "Pass"
+    }
   )
-  for (i in seq_len(nrow(d))) {
-    add(
-      "A",
-      pretty_id(d$case[i]),
-      rev,
-      if (d$outcome[i] == "explicit error") {
-        "Explicit error (rejected or refused)"
-      } else {
-        "Pass"
-      }
-    )
-  }
 }
 
-# C and C with HDF5 output: pass when the intended release is in place (v2
-# without a fault, v1 after a restore); explicit error when v2 was refused and v1
-# kept, or when recovery itself refused with a message (abort of a preserved
-# release; "not safely recoverable" while the publishing process is alive).
+# C and C-h5: publication faults and recovery
 c_status <- function(d) {
   ok_release <- d$final_release %in%
     c("v1", "v2") &
@@ -334,37 +339,19 @@ c_status <- function(d) {
   stopifnot(!any(st == "Fail"))
   st
 }
-c_files <- list(
-  C = c(
-    "001c4d4dd" = "C_publish_faults_001c4d4dd.csv",
-    "33150d9d7" = "C_publish_faults_33150d9d7.csv"
-  ),
-  "C-h5" = c(
-    "001c4d4dd" = "F_publish_faults_h5.csv",
-    "33150d9d7" = "F_publish_faults_h5_33150d9d7.csv"
-  )
-)
+c_files <- c(C = "C_publish_faults.csv", "C-h5" = "F_publish_faults_h5.csv")
 for (ex in names(c_files)) {
-  for (rev in REVS) {
-    d <- read(c_files[[ex]][[rev]])
-    d$status <- c_status(d)
-    for (case in unique(d$case)) {
-      r <- d[d$case == case, ]
-      for (j in seq_len(nrow(r))) {
-        add(
-          ex,
-          pretty_id(case),
-          rev,
-          r$status[j],
-          r$recovery_action[j],
-          nrow(r)
-        )
-      }
+  d <- read(c_files[[ex]])
+  d$status <- c_status(d)
+  for (case in unique(d$case)) {
+    r <- d[d$case == case, ]
+    for (j in seq_len(nrow(r))) {
+      add(ex, pretty_id(case), r$status[j], r$recovery_action[j], nrow(r))
     }
   }
 }
 
-# E: the verdict column of the run; "info (none)" is a run without a criterion.
+# E: security / authorization boundary
 e_labels <- c(
   E01 = "GET / without login",
   E02 = "private files by URL, traversal",
@@ -394,32 +381,24 @@ e_labels <- c(
   E24b = "credentials database removed",
   E25 = "App without login"
 )
-for (rev in REVS) {
-  d <- read(
-    if (rev == "001c4d4dd") {
-      "E_security.csv"
-    } else {
-      sprintf("E_security_%s.csv", rev)
-    }
-  )
-  stopifnot(nrow(d) == 40)
-  d$id <- sub(" .*", "", d$test)
-  d$status <- c(
-    pass = "Pass",
-    fail = "Fail",
-    info = "Info (no pass criterion)",
-    "info (none)" = "Info (no pass criterion)"
-  )[d$result]
-  stopifnot(!anyNA(d$status), all(d$id %in% names(e_labels)))
-  for (id in unique(d$id)) {
-    r <- d[d$id == id, ]
-    for (j in seq_len(nrow(r))) {
-      add("E", paste(id, e_labels[[id]]), rev, r$status[j], r$app[j], nrow(r))
-    }
+d <- read("E_security.csv")
+stopifnot(nrow(d) == 40)
+d$id <- sub(" .*", "", d$test)
+d$status <- c(
+  pass = "Pass",
+  fail = "Fail",
+  info = "Info (no pass criterion)",
+  "info (none)" = "Info (no pass criterion)"
+)[d$result]
+stopifnot(!anyNA(d$status), all(d$id %in% names(e_labels)))
+for (id in unique(d$id)) {
+  r <- d[d$id == id, ]
+  for (j in seq_len(nrow(r))) {
+    add("E", paste(id, e_labels[[id]]), r$status[j], r$app[j], nrow(r))
   }
 }
 
-# F1: one row per predeclared set, over the App variants it ran on (all agree).
+# F1: cell selection
 d <- read("F_selection.csv")
 f1_labels <- c(
   complete = "complete set (180)",
@@ -452,74 +431,50 @@ for (set in names(f1_labels)) {
       nrow(r),
       if (nrow(r) > 1) "s" else ""
     ),
-    "001c4d4dd",
     r$status[1]
-  )
-  add(
-    "F1",
-    sprintf(
-      "%s, %d App%s",
-      f1_labels[[set]],
-      nrow(r),
-      if (nrow(r) > 1) "s" else ""
-    ),
-    "33150d9d7",
-    "Not run"
   )
 }
 
-# F2: one row per App variant, all set x space rows.
+# F2: cross-view mapping
 d <- read("F_mapping.csv")
 for (v in unique(d$variant)) {
   r <- d[d$variant == v, ]
   lab <- sprintf("%s: %d sets x spaces", pretty_id(v), nrow(r))
-  add("F2", lab, "001c4d4dd", if (all(r$mapped_sets_equal)) "Pass" else "Fail")
-  add("F2", lab, "33150d9d7", "Not run")
+  add("F2", lab, if (all(r$mapped_sets_equal)) "Pass" else "Fail")
 }
 
-# F3: sidecar faults; a fault that should be refused and was is an explicit error.
-for (rev in REVS) {
-  d <- read(
-    if (rev == "001c4d4dd") {
-      "F_hdf5_faults.csv"
-    } else {
-      sprintf("F_hdf5_faults_%s.csv", rev)
-    }
+# F3: sidecar faults
+d <- read("F_hdf5_faults.csv")
+stopifnot(nrow(d) == 12)
+st <- ifelse(
+  grepl("^fail", d$result),
+  "Fail",
+  ifelse(
+    d$result == "pass" & grepl("^rejected", d$expected),
+    "Explicit error (rejected or refused)",
+    ifelse(d$result == "pass", "Pass", NA)
   )
-  stopifnot(nrow(d) == 12)
-  st <- ifelse(
-    grepl("^fail", d$result),
-    "Fail",
-    ifelse(
-      d$result == "pass" & grepl("^rejected", d$expected),
-      "Explicit error (rejected or refused)",
-      ifelse(d$result == "pass", "Pass", NA)
-    )
-  )
-  stopifnot(!anyNA(st))
-  lab <- paste0(
-    c(h5 = ".h5", immune_qs2 = ".immune.qs2")[d$sidecar],
-    ": ",
-    sub("level6", "level-6", pretty_id(d$case))
-  )
-  for (i in seq_len(nrow(d))) {
-    add("F3", lab[i], rev, st[i])
-  }
+)
+stopifnot(!anyNA(st))
+lab <- paste0(
+  c(h5 = ".h5", immune_qs2 = ".immune.qs2")[d$sidecar],
+  ": ",
+  sub("level6", "level-6", pretty_id(d$case))
+)
+for (i in seq_len(nrow(d))) {
+  add("F3", lab[i], st[i])
 }
 
 m <- do.call(rbind, cells)
-m <- m[m$status != "Not run", ]
-# Each row shows its result on the last revision it ran on (33150d9d7 where run).
-latest <- ave(match(m$revision, REVS), m$experiment, m$row, FUN = max)
-m <- m[match(m$revision, REVS) == latest, ]
-m$status <- factor(m$status, setdiff(names(STATUS), "Not run"))
+m$status <- factor(m$status, names(STATUS))
 # A cell holding two runs is split: restore | abort for C, Visium | PBMC App for E.
 m$k <- ave(seq_len(nrow(m)), m$experiment, m$row, FUN = seq_along)
 m$x <- 1 + ifelse(m$n_parts == 2, ifelse(m$k == 1, -0.22, 0.22), 0)
 m$w <- ifelse(m$n_parts == 2, 0.42, 0.86)
-print(table(m$experiment, m$revision))
 print(table(m$experiment, m$status))
-print(m[m$status == "Fail", c("experiment", "row", "revision", "part")])
+if (any(m$status == "Fail")) {
+  print(m[m$status == "Fail", c("experiment", "row", "part")])
+}
 
 matrix_plot <- function(experiments) {
   d <- m[m$experiment %in% experiments, ]
@@ -571,17 +526,7 @@ s12 <- wrap_plots(
 save_figure("figS12-builder-validation-overview", s12, 200)
 
 utils::write.csv(
-  rbind(
-    shots,
-    data.frame(
-      figure = "figS12-builder-validation-overview",
-      panel = NA,
-      ppi = NA,
-      min_text_pt = NA,
-      below_6pt = FALSE,
-      cut_text = FALSE
-    )[0, ]
-  ),
+  shots,
   file.path(out, "qa", "screenshot-qa.csv"),
   row.names = FALSE
 )

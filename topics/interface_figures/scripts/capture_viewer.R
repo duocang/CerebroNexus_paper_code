@@ -144,7 +144,13 @@ STEPS$xenium <- function() {
   b <- open_dataset(XENIUM, HEIGHT_SPATIAL)
   show_tab(b, "spatial")
   wait_idle(b, 6)
-  set_input(b, "spatial_projection_to_display", "fov")
+  # The Moran's I readout (8.5) sits inside the crop and prints below 6 pt; it is not part of the figure.
+  js(
+    b,
+    "(function(){var s=document.createElement('style');s.textContent='.cv-moran-badge,.spatial-moran-overlay{display:none !important}';document.head.appendChild(s);return true;})()"
+  )
+  # The Sections field (one section: the single view); spatial_projection_to_display before 8.5.
+  set_input(b, "spatial_projection_sections", "fov")
   set_input(b, "spatial_projection_plot_type", "ImageDimPlot")
   wait_idle(b, 4)
   set_input(b, "spatial_projection_point_color", "cluster")

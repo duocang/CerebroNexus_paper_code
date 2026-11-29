@@ -7,7 +7,7 @@ S = load_sets()
 PORT = 8844
 res = {}
 for sname, art in (("S1", "sc_I1_sce_rewritten_w1"), ("S2", "sc_I2_seurat_orig_w0")):
-    srv = start_server(harness.R("serve_shiny_dir.R", os.path.join(HERE, "data", "builds", "t1", art), PORT), PORT)
+    srv = start_server(harness.R("serve_shiny_dir.R", os.path.join(harness.DATA_DIR, "builds", "t1", art), PORT), PORT)
     br = harness.BrowserRun(); pg = br.page
     try:
         pg.goto(f"http://127.0.0.1:{PORT}/"); time.sleep(6)

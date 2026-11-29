@@ -1,0 +1,10 @@
+警告信息:
+1: 程序包'chromote'是用R版本4.6.2 来建造的 
+2: 程序包'processx'是用R版本4.6.2 来建造的 
+3: 程序包'jsonlite'是用R版本4.6.2 来建造的 
+frames: screenshot
+  overview                     first_plot ok         visual=  2188 v90=  1864 first_plot=  2188 loader=   74 trail= 14480 ws_max=    16015 frames=34 frame_ms=88
+renderer: ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11); webgpu; Chrome/158.0.8127.38
+[1] TRUE
+  overview                     first_plot server_busy= 18671 chrome_busy= 16922
+1m overview r5: 1 rows, R peak 893 MiB, Chrome peak 928 MiB

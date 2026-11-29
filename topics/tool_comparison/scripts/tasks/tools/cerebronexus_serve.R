@@ -1,9 +1,19 @@
 # Usage: cerebronexus_serve.R <crb> <port>
-# launchCerebro() of the merged build (tmp/应急, 6.0.0) has no expression_matrix_* arguments: an H5 sidecar next to the .crb is found by the Viewer.
-# launchCerebro() returns a shiny app object; its `...` go to shiny::shinyApp, so host/port go to runApp.
-a <- commandArgs(TRUE)
+# Serves a CRB with the requested CerebroNexus revision after asserting both version and commit SHA.
+here <- dirname(normalizePath(
+  sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]]),
+  winslash = "/"
+))
+source(file.path(
+  dirname(dirname(dirname(dirname(here)))),
+  "_shared",
+  "revision.R"
+))
 suppressMessages(library(CerebroNexus))
-stopifnot(as.character(packageVersion("CerebroNexus")) == "6.0.0")
+v <- assert_cerebronexus()
+cat("CerebroNexus version:", v$version, "sha:", v$sha, "\n")
+
+a <- commandArgs(TRUE)
 app <- launchCerebro(mode = "closed", crb_file_to_load = a[1])
 shiny::runApp(
   app,

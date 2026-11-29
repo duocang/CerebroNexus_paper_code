@@ -4,21 +4,24 @@ Route: .h5ad -> Zarr (optimize_adata) -> VitessceConfig/AnnDataWrapper with ever
 import json, os, sys, time, importlib.util, warnings, subprocess
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-sys.path.insert(0, os.path.join(HERE, "scripts", "run")); import harness
+sys.path.insert(0, os.path.join(HERE, "scripts", "tasks")); import harness
 import anndata as ad, numpy as np, vitessce
 from vitessce import VitessceConfig, ViewType as vt, CoordinationType as ct, AnnDataWrapper
 OUT = sys.argv[1]
+CAP = os.environ.get("TC_CAP_DIR", os.path.dirname(OUT))
+EVID = os.path.join(CAP, "evidence", "task1"); os.makedirs(EVID, exist_ok=True)
 spec = importlib.util.spec_from_file_location("vu", os.path.join(os.path.dirname(vitessce.__file__), "data_utils", "anndata.py"))
 du = importlib.util.module_from_spec(spec); spec.loader.exec_module(du)
-FILES = {"I1": "data/raw/pbmc3k.h5ad", "I2": "data/inputs/I2.h5ad", "I3": "data/raw/visium_hne_adata.h5ad", "I4": "data/inputs/I4.h5ad"}
+FILES = {"I1": os.path.join(harness.DATA_DIR, "raw", "pbmc3k.h5ad"), "I2": os.path.join(harness.DATA_DIR, "inputs", "I2.h5ad"),
+         "I3": os.path.join(harness.DATA_DIR, "raw", "visium_hne_adata.h5ad"), "I4": os.path.join(harness.DATA_DIR, "inputs", "I4.h5ad")}
 CLUSTER = {"I1": "louvain", "I2": "seurat_clusters", "I3": "cluster", "I4": "louvain"}
 PORT = 8831
 for ds, f in FILES.items():
     row = dict(tool="Vitessce", dataset=ds, route="optimize_adata -> write_zarr -> AnnDataWrapper (paths by hand)", workaround=False)
     paths_by_hand = []
-    art = os.path.join(HERE, "data", "builds", "t1", f"vit_{ds}"); os.makedirs(art, exist_ok=True)
+    art = os.path.join(harness.DATA_DIR, "builds", "t1", f"vit_{ds}"); os.makedirs(art, exist_ok=True)
     try:
-        a = ad.read_h5ad(os.path.join(HERE, f))
+        a = ad.read_h5ad(f)
         row["n_cells"], row["n_genes"] = a.n_obs, a.n_vars
         row["unique_cell_names"] = bool(a.obs_names.is_unique)
         row["obsm_keys_in_file"] = list(a.obsm.keys())
@@ -60,10 +63,10 @@ for ds, f in FILES.items():
         row["spatial_in_file"] = "spatial" in a.obsm
         row["images_in_file"] = "spatial" in a.uns
         # serve and read what the page shows
-        sp = dict(cmd=[harness.PY, os.path.join(HERE, "scripts", "run", "serve_vitessce.py"), art, str(PORT)], env=harness.py_env())
+        sp = dict(cmd=[harness.PY, os.path.join(HERE, "scripts", "tasks", "serve_vitessce.py"), art, str(PORT)], env=harness.py_env())
         p = subprocess.Popen(sp["cmd"], cwd=HERE, env=sp["env"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(2)
         br = harness.BrowserRun(); br.page.goto(f"http://127.0.0.1:{PORT}/"); time.sleep(10)
-        shot = os.path.join(HERE, "results", "evidence", "task1", f"vitessce_{ds}.png"); br.page.screenshot(path=shot); row["screenshot"] = os.path.relpath(shot, HERE)
+        shot = os.path.join(EVID, f"vitessce_{ds}.png"); br.page.screenshot(path=shot); row["screenshot"] = os.path.relpath(shot, HERE)
         row["page_text"] = br.page.evaluate("() => document.body.innerText")[:500]
         row["console_errors"] = br.console[:5]
         br.close(); harness.kill_tree(p)

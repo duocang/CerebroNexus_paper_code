@@ -21,7 +21,6 @@ shared <- file.path(dirname(topic), "_shared")
 for (f in c("cli.R", "install.R")) {
   source(file.path(shared, "measure", f))
 }
-source(file.path(shared, "pin.R"))
 opt <- parse_cli(commandArgs(TRUE))
 if (is.null(opt$from) || is.null(opt$out)) {
   stop(
@@ -38,32 +37,26 @@ if (!file.exists(rds)) {
     call. = FALSE
   )
 }
-repo <- normalizePath(
-  if (is.null(opt$cerebro_repo)) {
-    file.path(dirname(dirname(topic)), "..", "CerebroNexus")
-  } else {
-    opt$cerebro_repo
-  },
-  winslash = "/"
-)
-cache <- file.path(
-  if (.Platform$OS.type == "windows") {
-    Sys.getenv("LOCALAPPDATA")
-  } else {
-    file.path(Sys.getenv("HOME"), ".cache")
-  },
-  "cerebronexus-app-export"
-)
-rev <- install_revision(
-  repo,
-  if (is.null(opt$candidate)) read_pin()$commit else opt$candidate,
-  cache
+repo <- if (is.null(opt$cerebro_repo)) {
+  NULL
+} else {
+  normalizePath(opt$cerebro_repo, winslash = "/")
+}
+cache <- cnx_default_cache()
+cand_ref <- if (!is.null(opt$ref)) opt$ref else opt$candidate
+rev <- install_cerebronexus(
+  ref = cand_ref,
+  repo = repo,
+  cache = cache,
+  allow_dirty = isTRUE(opt$allow_dirty)
 )
 message("writing with CerebroNexus ", rev$version, " (", rev$s12, ")")
+.libPaths(c(rev$lib, .libPaths()))
 suppressPackageStartupMessages({
   library(CerebroNexus, lib.loc = rev$lib)
   library(Seurat)
 })
+assert_cerebronexus(rev$sha, rev$version)
 seurat <- readRDS(rds)
 for (mode in c("embedded", "h5")) {
   dir <- file.path(opt$out, paste0(mode, "_100k"))

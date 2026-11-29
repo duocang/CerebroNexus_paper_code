@@ -1,0 +1,12 @@
+警告信息:
+1: 程序包'chromote'是用R版本4.6.2 来建造的 
+2: 程序包'processx'是用R版本4.6.2 来建造的 
+3: 程序包'jsonlite'是用R版本4.6.2 来建造的 
+frames: screenshot
+renderer: ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11); webgpu; Chrome/158.0.8127.38
+  mostExpressedGenes           cold     ok         visual=   337 v90=   337 first_plot=    NA loader=    0 trail=  3033 ws_max=    12941 frames=10 frame_ms=72
+  mostExpressedGenes.group     action   ok         visual=   213 v90=   213 first_plot=    NA loader=    0 trail=    86 ws_max=    11153 frames=12 frame_ms=74
+[1] TRUE
+  mostExpressedGenes           cold     server_busy=  3163 chrome_busy=  4039
+  mostExpressedGenes.group     action   server_busy=  1050 chrome_busy=   499
+example mostExpressedGenes r3: 2 rows, R peak 536 MiB, Chrome peak 709 MiB

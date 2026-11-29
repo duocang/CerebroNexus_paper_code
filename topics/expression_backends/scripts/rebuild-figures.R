@@ -721,6 +721,18 @@ save_pdf_png <- function(plot, stem, height_pt) {
     scale = 1,
     bg = "white"
   )
+  # SVG twin that _shared/check_figures.R reads text sizes and stroke widths from.
+  qa_dir <- file.path(dirname(stem), "qa")
+  dir.create(qa_dir, recursive = TRUE, showWarnings = FALSE)
+  ggsave(
+    file.path(qa_dir, paste0(basename(stem), ".svg")),
+    plot,
+    device = svglite::svglite,
+    width = width_mm,
+    height = height_mm,
+    units = "mm",
+    bg = "white"
+  )
   # 300 dpi RGB preview of the same layout.
   ggsave(
     paste0(stem, ".png"),

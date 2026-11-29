@@ -1,0 +1,717 @@
+
+==== visium ====
+[02:35:26] Start collecting data...
+[02:35:26] Adding expression data (embedded)...
+[02:35:26] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Visium anterior1
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: 2,696
+number of genes: 31,053
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:anterior1
+
+[02:35:26] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/B/visium/.cbr-ada242013564a73d/stages/s-b26407383a9e8/01-visium-anterior1-visium.crb
+[02:35:27] Done!
+List of 45
+ $ id                     : chr "visium"
+ $ input                  : chr "visium_anterior1.rds"
+ $ input_sha256           : chr "7a92eda1686d86cbe75534c58debf539ced0dbea3f745c03e465e4beefea8cff"
+ $ route_error            : chr ""
+ $ route_warnings         : chr ""
+ $ seconds_profile        : num 7.83
+ $ seconds_to_plan        : num 11.7
+ $ seconds_to_build       : num 17.6
+ $ seconds_to_publish     : num 22.3
+ $ published              : logi TRUE
+ $ crb                    : chr "01-visium-anterior1-visium.crb"
+ $ crb_bytes              : num 29851047
+ $ layer                  : chr "data"
+ $ http_status            : int 200
+ $ viewer_loaded          : logi TRUE
+ $ spatial_page           : logi TRUE
+ $ image_listed           : logi TRUE
+ $ viewer_error           : chr ""
+ $ viewer_seconds         : num 17.3
+ $ painted_points         : int 1025
+ $ truth_matrix           : chr "Spatial/data"
+ $ n_cells                : int 2696
+ $ n_genes                : int 31053
+ $ cells_identical_order  : logi TRUE
+ $ genes_identical_order  : logi TRUE
+ $ expr_max_abs_diff      : num 0
+ $ expr_values_compared   : num 83718888
+ $ projections            : chr "umap"
+ $ projections_compared   : chr "umap"
+ $ projection_max_abs_diff: num 0
+ $ groups                 : chr "seurat_clusters;Spatial_snn_res.0.5;cluster"
+ $ groups_compared        : chr "seurat_clusters;Spatial_snn_res.0.5;cluster"
+ $ group_label_mismatches : int 0
+ $ meta_rows_aligned      : logi TRUE
+ $ spatial_sections       : chr "anterior1"
+ $ coords_compared        : int 2696
+ $ coord_max_abs_diff     : num 0
+ $ coord_ids_match        : logi TRUE
+ $ image_published        : logi TRUE
+ $ image_file             : chr "u332999b13348704a136276b9105153c9.png"
+ $ image_dims             : chr "599x600x3"
+ $ image_dims_equal       : logi TRUE
+ $ image_max_abs_diff_8bit: num 0
+ $ image_bytes_identical  : logi TRUE
+ $ seconds_total          : num 47.7
+
+==== xenium ====
+[02:36:06] Start collecting data...
+[02:36:06] Adding expression data (embedded)...
+[02:36:07] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Xenium brain
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: 36,602
+number of genes: 248
+grouping variables (3): seurat_clusters, Spatial_snn_res.0.5, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:fov
+
+[02:36:07] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/B/xenium/.cbr-fb315fbf6eba5176/stages/s-b264027532baa/01-xenium-brain-xenium.crb
+[02:36:07] Done!
+List of 45
+ $ id                     : chr "xenium"
+ $ input                  : chr "xenium_brain.rds"
+ $ input_sha256           : chr "71f9f7fa34ed71a3c369a9ad38d062f685e2406b9fbc6cb6e40943793f636f6b"
+ $ route_error            : chr ""
+ $ route_warnings         : chr ""
+ $ seconds_profile        : num 2.81
+ $ seconds_to_plan        : num 4.67
+ $ seconds_to_build       : num 8.23
+ $ seconds_to_publish     : num 13.6
+ $ published              : logi TRUE
+ $ crb                    : chr "01-xenium-brain-xenium.crb"
+ $ crb_bytes              : num 6628006
+ $ layer                  : chr "data"
+ $ http_status            : int 200
+ $ viewer_loaded          : logi TRUE
+ $ spatial_page           : logi TRUE
+ $ image_listed           : logi TRUE
+ $ viewer_error           : chr ""
+ $ viewer_seconds         : num 16.3
+ $ painted_points         : int 7321
+ $ truth_matrix           : chr "Spatial/data"
+ $ n_cells                : int 36602
+ $ n_genes                : int 248
+ $ cells_identical_order  : logi TRUE
+ $ genes_identical_order  : logi TRUE
+ $ expr_max_abs_diff      : num 0
+ $ expr_values_compared   : num 9077296
+ $ projections            : chr "umap"
+ $ projections_compared   : chr "umap"
+ $ projection_max_abs_diff: num 0
+ $ groups                 : chr "seurat_clusters;Spatial_snn_res.0.5;cluster"
+ $ groups_compared        : chr "seurat_clusters;Spatial_snn_res.0.5;cluster"
+ $ group_label_mismatches : int 0
+ $ meta_rows_aligned      : logi TRUE
+ $ spatial_sections       : chr "fov"
+ $ coords_compared        : int 36602
+ $ coord_max_abs_diff     : num 0
+ $ coord_ids_match        : logi TRUE
+ $ image_published        : logi TRUE
+ $ image_file             : chr "ufe73abbc141a07abbb84258c098eae2f.png"
+ $ image_dims             : chr "1040x1602"
+ $ image_dims_equal       : logi TRUE
+ $ image_max_abs_diff_8bit: num 0
+ $ image_bytes_identical  : logi TRUE
+ $ seconds_total          : num 31.5
+
+==== pbmc_seurat ====
+[02:36:32] Start collecting data...
+[02:36:32] Adding expression data (embedded)...
+[02:36:32] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: PBMC Seurat
+organism: hg
+date of analysis: 
+date of export: 2026-11-29
+number of cells: 80
+number of genes: 230
+grouping variables (4): seurat_clusters, sample, RNA_snn_res.0.8, RNA_snn_res.0.5
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+  - cerebro_seurat (1): seurat_clusters
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:
+
+[02:36:32] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/B/pbmc_seurat/.cbr-6dd7eb1a29464618/stages/s-b264043e12576/01-pbmc-seurat-pbmc-seurat.crb
+[02:36:32] Done!
+List of 42
+ $ id                     : chr "pbmc_seurat"
+ $ input                  : chr "pbmc_seurat.rds"
+ $ input_sha256           : chr "2d2eb1930210acbdf9905221a03fd7ae7582c886431dbfe4fb4b23a4d69caeaa"
+ $ route_error            : chr ""
+ $ route_warnings         : chr ""
+ $ seconds_profile        : num 0.028
+ $ seconds_to_plan        : num 0.078
+ $ seconds_to_build       : num 2.02
+ $ seconds_to_publish     : num 5.8
+ $ published              : logi TRUE
+ $ crb                    : chr "01-pbmc-seurat-pbmc-seurat.crb"
+ $ crb_bytes              : num 38577
+ $ layer                  : chr "data"
+ $ http_status            : int 200
+ $ viewer_loaded          : logi TRUE
+ $ spatial_page           : logi FALSE
+ $ image_listed           : logi NA
+ $ viewer_error           : chr ""
+ $ viewer_seconds         : num 11.1
+ $ painted_points         : int 80
+ $ truth_matrix           : chr "RNA/data"
+ $ n_cells                : int 80
+ $ n_genes                : int 230
+ $ cells_identical_order  : logi TRUE
+ $ genes_identical_order  : logi TRUE
+ $ expr_max_abs_diff      : num 0
+ $ expr_values_compared   : num 18400
+ $ projections            : chr "umap"
+ $ projections_compared   : chr "umap"
+ $ projection_max_abs_diff: num 0
+ $ groups                 : chr "seurat_clusters;sample;RNA_snn_res.0.8;RNA_snn_res.0.5"
+ $ groups_compared        : chr "seurat_clusters;sample;RNA_snn_res.0.8;RNA_snn_res.0.5"
+ $ group_label_mismatches : int 0
+ $ meta_rows_aligned      : logi TRUE
+ $ spatial_sections       : chr ""
+ $ coords_compared        : int 0
+ $ coord_max_abs_diff     : num NA
+ $ coord_ids_match        : logi NA
+ $ image_published        : logi NA
+ $ image_dims_equal       : logi NA
+ $ image_max_abs_diff_8bit: num NA
+ $ seconds_total          : num 17
+
+==== pbmc_sce ====
+Loading required namespace: SingleCellExperiment
+[02:36:54] Start collecting data...
+[02:36:54] Adding expression data (embedded)...
+[02:36:54] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: PBMC SCE
+organism: hg
+date of analysis: 
+date of export: 2026-11-29
+number of cells: 80
+number of genes: 230
+grouping variables (1): cluster
+cell cycle variables (0): 
+projections (1): UMAP
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:
+
+[02:36:54] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/B/pbmc_sce/.cbr-4b64792444189468/stages/s-b26406f2856b3/01-pbmc-sce-pbmc-sce.crb
+[02:36:54] Done!
+List of 42
+ $ id                     : chr "pbmc_sce"
+ $ input                  : chr "pbmc_SCE.rds"
+ $ input_sha256           : chr "f426fddc95e5f5306516ad0d030b6d4581d967ca6125a619f07b8a30339a885b"
+ $ route_error            : chr ""
+ $ route_warnings         : chr ""
+ $ seconds_profile        : num 5.27
+ $ seconds_to_plan        : num 5.34
+ $ seconds_to_build       : num 9.07
+ $ seconds_to_publish     : num 13.6
+ $ published              : logi TRUE
+ $ crb                    : chr "01-pbmc-sce-pbmc-sce.crb"
+ $ crb_bytes              : num 34847
+ $ layer                  : chr "data"
+ $ http_status            : int 200
+ $ viewer_loaded          : logi TRUE
+ $ spatial_page           : logi FALSE
+ $ image_listed           : logi NA
+ $ viewer_error           : chr ""
+ $ viewer_seconds         : num 15.1
+ $ painted_points         : int 80
+ $ truth_matrix           : chr "logcounts"
+ $ n_cells                : int 80
+ $ n_genes                : int 230
+ $ cells_identical_order  : logi TRUE
+ $ genes_identical_order  : logi TRUE
+ $ expr_max_abs_diff      : num 0
+ $ expr_values_compared   : num 18400
+ $ projections            : chr "UMAP"
+ $ projections_compared   : chr "UMAP"
+ $ projection_max_abs_diff: num 0
+ $ groups                 : chr "cluster"
+ $ groups_compared        : chr "cluster"
+ $ group_label_mismatches : int 0
+ $ meta_rows_aligned      : logi TRUE
+ $ spatial_sections       : chr ""
+ $ coords_compared        : int 0
+ $ coord_max_abs_diff     : num NA
+ $ coord_ids_match        : logi NA
+ $ image_published        : logi NA
+ $ image_dims_equal       : logi NA
+ $ image_max_abs_diff_8bit: num NA
+ $ seconds_total          : num 28.9
+
+==== pbmc_sce_own_qc ====
+[02:37:18] Start collecting data...
+[02:37:18] Adding expression data (embedded)...
+[02:37:18] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: PBMC SCE own QC
+organism: hg
+date of analysis: 
+date of export: 2026-11-29
+number of cells: 80
+number of genes: 230
+grouping variables (1): cluster
+cell cycle variables (0): 
+projections (1): UMAP
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:
+
+[02:37:18] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/B/pbmc_sce_own_qc/.cbr-533c6dbaeda4df48/stages/s-b26405b66c062/01-pbmc-sce-own-qc-pbmc-sce-own-qc.crb
+[02:37:18] Done!
+List of 42
+ $ id                     : chr "pbmc_sce_own_qc"
+ $ input                  : chr "pbmc_SCE.rds"
+ $ input_sha256           : chr "f426fddc95e5f5306516ad0d030b6d4581d967ca6125a619f07b8a30339a885b"
+ $ route_error            : chr ""
+ $ route_warnings         : chr ""
+ $ seconds_profile        : num 0.405
+ $ seconds_to_plan        : num 0.478
+ $ seconds_to_build       : num 3.05
+ $ seconds_to_publish     : num 7.15
+ $ published              : logi TRUE
+ $ crb                    : chr "01-pbmc-sce-own-qc-pbmc-sce-own-qc.crb"
+ $ crb_bytes              : num 35025
+ $ layer                  : chr "data"
+ $ http_status            : int 200
+ $ viewer_loaded          : logi TRUE
+ $ spatial_page           : logi FALSE
+ $ image_listed           : logi NA
+ $ viewer_error           : chr ""
+ $ viewer_seconds         : num 13.6
+ $ painted_points         : int 80
+ $ truth_matrix           : chr "logcounts"
+ $ n_cells                : int 80
+ $ n_genes                : int 230
+ $ cells_identical_order  : logi TRUE
+ $ genes_identical_order  : logi TRUE
+ $ expr_max_abs_diff      : num 0
+ $ expr_values_compared   : num 18400
+ $ projections            : chr "UMAP"
+ $ projections_compared   : chr "UMAP"
+ $ projection_max_abs_diff: num 0
+ $ groups                 : chr "cluster"
+ $ groups_compared        : chr "cluster"
+ $ group_label_mismatches : int 0
+ $ meta_rows_aligned      : logi TRUE
+ $ spatial_sections       : chr ""
+ $ coords_compared        : int 0
+ $ coord_max_abs_diff     : num NA
+ $ coord_ids_match        : logi NA
+ $ image_published        : logi NA
+ $ image_dims_equal       : logi NA
+ $ image_max_abs_diff_8bit: num NA
+ $ seconds_total          : num 21
+
+==== pbmc3k_h5ad ====
+[02:37:41] Start collecting data...
+[02:37:41] Adding expression data (embedded)...
+[02:37:41] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: pbmc3k h5ad
+organism: hg
+date of analysis: 
+date of export: 2026-11-29
+number of cells: 2,638
+number of genes: 1,838
+grouping variables (1): louvain
+cell cycle variables (0): 
+projections (3): UMAP, TSNE, draw_graph_fr
+trees (0): 
+most expressed genes: 
+marker genes:
+  - scanpy: t-test_overestim_var (1): louvain
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:
+
+[02:37:41] Saving Cerebro object to: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/data/B/pbmc3k_h5ad/.cbr-a6cdc13e7244af15/stages/s-b26404b962d37/01-pbmc3k-h5ad-pbmc3k-h5ad.crb
+[02:37:41] Done!
+List of 42
+ $ id                     : chr "pbmc3k_h5ad"
+ $ input                  : chr "pbmc3k.h5ad"
+ $ input_sha256           : chr "0db367b991dd95809732b218539ede489bea99113807f62ebd7ccc970025fe38"
+ $ route_error            : chr ""
+ $ route_warnings         : chr ""
+ $ seconds_profile        : num 1.03
+ $ seconds_to_plan        : num 1.32
+ $ seconds_to_build       : num 4.94
+ $ seconds_to_publish     : num 8.76
+ $ published              : logi TRUE
+ $ crb                    : chr "01-pbmc3k-h5ad-pbmc3k-h5ad.crb"
+ $ crb_bytes              : num 21344404
+ $ layer                  : chr "data"
+ $ http_status            : int 200
+ $ viewer_loaded          : logi TRUE
+ $ spatial_page           : logi FALSE
+ $ image_listed           : logi NA
+ $ viewer_error           : chr ""
+ $ viewer_seconds         : num 12.8
+ $ painted_points         : int 1003
+ $ truth_matrix           : chr "X"
+ $ n_cells                : int 2638
+ $ n_genes                : int 1838
+ $ cells_identical_order  : logi TRUE
+ $ genes_identical_order  : logi TRUE
+ $ expr_max_abs_diff      : num 0
+ $ expr_values_compared   : num 4848644
+ $ projections            : chr "UMAP;TSNE;draw_graph_fr"
+ $ projections_compared   : chr "UMAP;TSNE;draw_graph_fr"
+ $ projection_max_abs_diff: num 0
+ $ groups                 : chr "louvain"
+ $ groups_compared        : chr "louvain"
+ $ group_label_mismatches : int 0
+ $ meta_rows_aligned      : logi TRUE
+ $ spatial_sections       : chr ""
+ $ coords_compared        : int 0
+ $ coord_max_abs_diff     : num NA
+ $ coord_ids_match        : logi NA
+ $ image_published        : logi NA
+ $ image_dims_equal       : logi NA
+ $ image_max_abs_diff_8bit: num NA
+ $ seconds_total          : num 22.1
+                        visium                                                            
+id                      "visium"                                                          
+input                   "visium_anterior1.rds"                                            
+input_sha256            "7a92eda1686d86cbe75534c58debf539ced0dbea3f745c03e465e4beefea8cff"
+route_error             ""                                                                
+route_warnings          ""                                                                
+seconds_profile         "7.834"                                                           
+seconds_to_plan         "11.652"                                                          
+seconds_to_build        "17.636"                                                          
+seconds_to_publish      "22.262"                                                          
+published               "TRUE"                                                            
+crb                     "01-visium-anterior1-visium.crb"                                  
+crb_bytes               "29851047"                                                        
+layer                   "data"                                                            
+http_status             "200"                                                             
+viewer_loaded           "TRUE"                                                            
+spatial_page            "TRUE"                                                            
+image_listed            "TRUE"                                                            
+viewer_error            ""                                                                
+viewer_seconds          "17.335"                                                          
+painted_points          "1025"                                                            
+truth_matrix            "Spatial/data"                                                    
+n_cells                 " 2696"                                                           
+n_genes                 "31053"                                                           
+cells_identical_order   "TRUE"                                                            
+genes_identical_order   "TRUE"                                                            
+expr_max_abs_diff       "0"                                                               
+expr_values_compared    "83718888"                                                        
+projections             "umap"                                                            
+projections_compared    "umap"                                                            
+projection_max_abs_diff "0"                                                               
+groups                  "seurat_clusters;Spatial_snn_res.0.5;cluster"                     
+groups_compared         "seurat_clusters;Spatial_snn_res.0.5;cluster"                     
+group_label_mismatches  "0"                                                               
+meta_rows_aligned       "TRUE"                                                            
+spatial_sections        "anterior1"                                                       
+coords_compared         " 2696"                                                           
+coord_max_abs_diff      " 0"                                                              
+coord_ids_match         "TRUE"                                                            
+image_published         "TRUE"                                                            
+image_file              "u332999b13348704a136276b9105153c9.png"                           
+image_dims              "599x600x3"                                                       
+image_dims_equal        "TRUE"                                                            
+image_max_abs_diff_8bit " 0"                                                              
+image_bytes_identical   "TRUE"                                                            
+seconds_total           "47.691"                                                          
+                        xenium                                                            
+id                      "xenium"                                                          
+input                   "xenium_brain.rds"                                                
+input_sha256            "71f9f7fa34ed71a3c369a9ad38d062f685e2406b9fbc6cb6e40943793f636f6b"
+route_error             ""                                                                
+route_warnings          ""                                                                
+seconds_profile         "2.815"                                                           
+seconds_to_plan         " 4.673"                                                          
+seconds_to_build        " 8.234"                                                          
+seconds_to_publish      "13.610"                                                          
+published               "TRUE"                                                            
+crb                     "01-xenium-brain-xenium.crb"                                      
+crb_bytes               " 6628006"                                                        
+layer                   "data"                                                            
+http_status             "200"                                                             
+viewer_loaded           "TRUE"                                                            
+spatial_page            "TRUE"                                                            
+image_listed            "TRUE"                                                            
+viewer_error            ""                                                                
+viewer_seconds          "16.331"                                                          
+painted_points          "7321"                                                            
+truth_matrix            "Spatial/data"                                                    
+n_cells                 "36602"                                                           
+n_genes                 "  248"                                                           
+cells_identical_order   "TRUE"                                                            
+genes_identical_order   "TRUE"                                                            
+expr_max_abs_diff       "0"                                                               
+expr_values_compared    " 9077296"                                                        
+projections             "umap"                                                            
+projections_compared    "umap"                                                            
+projection_max_abs_diff "0"                                                               
+groups                  "seurat_clusters;Spatial_snn_res.0.5;cluster"                     
+groups_compared         "seurat_clusters;Spatial_snn_res.0.5;cluster"                     
+group_label_mismatches  "0"                                                               
+meta_rows_aligned       "TRUE"                                                            
+spatial_sections        "fov"                                                             
+coords_compared         "36602"                                                           
+coord_max_abs_diff      " 0"                                                              
+coord_ids_match         "TRUE"                                                            
+image_published         "TRUE"                                                            
+image_file              "ufe73abbc141a07abbb84258c098eae2f.png"                           
+image_dims              "1040x1602"                                                       
+image_dims_equal        "TRUE"                                                            
+image_max_abs_diff_8bit " 0"                                                              
+image_bytes_identical   "TRUE"                                                            
+seconds_total           "31.484"                                                          
+                        pbmc_seurat                                                       
+id                      "pbmc_seurat"                                                     
+input                   "pbmc_seurat.rds"                                                 
+input_sha256            "2d2eb1930210acbdf9905221a03fd7ae7582c886431dbfe4fb4b23a4d69caeaa"
+route_error             ""                                                                
+route_warnings          ""                                                                
+seconds_profile         "0.028"                                                           
+seconds_to_plan         " 0.078"                                                          
+seconds_to_build        " 2.019"                                                          
+seconds_to_publish      " 5.802"                                                          
+published               "TRUE"                                                            
+crb                     "01-pbmc-seurat-pbmc-seurat.crb"                                  
+crb_bytes               "   38577"                                                        
+layer                   "data"                                                            
+http_status             "200"                                                             
+viewer_loaded           "TRUE"                                                            
+spatial_page            "FALSE"                                                           
+image_listed            NA                                                                
+viewer_error            ""                                                                
+viewer_seconds          "11.137"                                                          
+painted_points          "  80"                                                            
+truth_matrix            "RNA/data"                                                        
+n_cells                 "   80"                                                           
+n_genes                 "  230"                                                           
+cells_identical_order   "TRUE"                                                            
+genes_identical_order   "TRUE"                                                            
+expr_max_abs_diff       "0"                                                               
+expr_values_compared    "   18400"                                                        
+projections             "umap"                                                            
+projections_compared    "umap"                                                            
+projection_max_abs_diff "0"                                                               
+groups                  "seurat_clusters;sample;RNA_snn_res.0.8;RNA_snn_res.0.5"          
+groups_compared         "seurat_clusters;sample;RNA_snn_res.0.8;RNA_snn_res.0.5"          
+group_label_mismatches  "0"                                                               
+meta_rows_aligned       "TRUE"                                                            
+spatial_sections        ""                                                                
+coords_compared         "    0"                                                           
+coord_max_abs_diff      NA                                                                
+coord_ids_match         NA                                                                
+image_published         NA                                                                
+image_file              NA                                                                
+image_dims              NA                                                                
+image_dims_equal        NA                                                                
+image_max_abs_diff_8bit NA                                                                
+image_bytes_identical   NA                                                                
+seconds_total           "16.990"                                                          
+                        pbmc_sce                                                          
+id                      "pbmc_sce"                                                        
+input                   "pbmc_SCE.rds"                                                    
+input_sha256            "f426fddc95e5f5306516ad0d030b6d4581d967ca6125a619f07b8a30339a885b"
+route_error             ""                                                                
+route_warnings          ""                                                                
+seconds_profile         "5.272"                                                           
+seconds_to_plan         " 5.337"                                                          
+seconds_to_build        " 9.073"                                                          
+seconds_to_publish      "13.584"                                                          
+published               "TRUE"                                                            
+crb                     "01-pbmc-sce-pbmc-sce.crb"                                        
+crb_bytes               "   34847"                                                        
+layer                   "data"                                                            
+http_status             "200"                                                             
+viewer_loaded           "TRUE"                                                            
+spatial_page            "FALSE"                                                           
+image_listed            NA                                                                
+viewer_error            ""                                                                
+viewer_seconds          "15.114"                                                          
+painted_points          "  80"                                                            
+truth_matrix            "logcounts"                                                       
+n_cells                 "   80"                                                           
+n_genes                 "  230"                                                           
+cells_identical_order   "TRUE"                                                            
+genes_identical_order   "TRUE"                                                            
+expr_max_abs_diff       "0"                                                               
+expr_values_compared    "   18400"                                                        
+projections             "UMAP"                                                            
+projections_compared    "UMAP"                                                            
+projection_max_abs_diff "0"                                                               
+groups                  "cluster"                                                         
+groups_compared         "cluster"                                                         
+group_label_mismatches  "0"                                                               
+meta_rows_aligned       "TRUE"                                                            
+spatial_sections        ""                                                                
+coords_compared         "    0"                                                           
+coord_max_abs_diff      NA                                                                
+coord_ids_match         NA                                                                
+image_published         NA                                                                
+image_file              NA                                                                
+image_dims              NA                                                                
+image_dims_equal        NA                                                                
+image_max_abs_diff_8bit NA                                                                
+image_bytes_identical   NA                                                                
+seconds_total           "28.909"                                                          
+                        pbmc_sce_own_qc                                                   
+id                      "pbmc_sce_own_qc"                                                 
+input                   "pbmc_SCE.rds"                                                    
+input_sha256            "f426fddc95e5f5306516ad0d030b6d4581d967ca6125a619f07b8a30339a885b"
+route_error             ""                                                                
+route_warnings          ""                                                                
+seconds_profile         "0.405"                                                           
+seconds_to_plan         " 0.478"                                                          
+seconds_to_build        " 3.045"                                                          
+seconds_to_publish      " 7.147"                                                          
+published               "TRUE"                                                            
+crb                     "01-pbmc-sce-own-qc-pbmc-sce-own-qc.crb"                          
+crb_bytes               "   35025"                                                        
+layer                   "data"                                                            
+http_status             "200"                                                             
+viewer_loaded           "TRUE"                                                            
+spatial_page            "FALSE"                                                           
+image_listed            NA                                                                
+viewer_error            ""                                                                
+viewer_seconds          "13.599"                                                          
+painted_points          "  80"                                                            
+truth_matrix            "logcounts"                                                       
+n_cells                 "   80"                                                           
+n_genes                 "  230"                                                           
+cells_identical_order   "TRUE"                                                            
+genes_identical_order   "TRUE"                                                            
+expr_max_abs_diff       "0"                                                               
+expr_values_compared    "   18400"                                                        
+projections             "UMAP"                                                            
+projections_compared    "UMAP"                                                            
+projection_max_abs_diff "0"                                                               
+groups                  "cluster"                                                         
+groups_compared         "cluster"                                                         
+group_label_mismatches  "0"                                                               
+meta_rows_aligned       "TRUE"                                                            
+spatial_sections        ""                                                                
+coords_compared         "    0"                                                           
+coord_max_abs_diff      NA                                                                
+coord_ids_match         NA                                                                
+image_published         NA                                                                
+image_file              NA                                                                
+image_dims              NA                                                                
+image_dims_equal        NA                                                                
+image_max_abs_diff_8bit NA                                                                
+image_bytes_identical   NA                                                                
+seconds_total           "20.957"                                                          
+                        pbmc3k_h5ad                                                       
+id                      "pbmc3k_h5ad"                                                     
+input                   "pbmc3k.h5ad"                                                     
+input_sha256            "0db367b991dd95809732b218539ede489bea99113807f62ebd7ccc970025fe38"
+route_error             ""                                                                
+route_warnings          ""                                                                
+seconds_profile         "1.033"                                                           
+seconds_to_plan         " 1.322"                                                          
+seconds_to_build        " 4.940"                                                          
+seconds_to_publish      " 8.756"                                                          
+published               "TRUE"                                                            
+crb                     "01-pbmc3k-h5ad-pbmc3k-h5ad.crb"                                  
+crb_bytes               "21344404"                                                        
+layer                   "data"                                                            
+http_status             "200"                                                             
+viewer_loaded           "TRUE"                                                            
+spatial_page            "FALSE"                                                           
+image_listed            NA                                                                
+viewer_error            ""                                                                
+viewer_seconds          "12.753"                                                          
+painted_points          "1003"                                                            
+truth_matrix            "X"                                                               
+n_cells                 " 2638"                                                           
+n_genes                 " 1838"                                                           
+cells_identical_order   "TRUE"                                                            
+genes_identical_order   "TRUE"                                                            
+expr_max_abs_diff       "0"                                                               
+expr_values_compared    " 4848644"                                                        
+projections             "UMAP;TSNE;draw_graph_fr"                                         
+projections_compared    "UMAP;TSNE;draw_graph_fr"                                         
+projection_max_abs_diff "0"                                                               
+groups                  "louvain"                                                         
+groups_compared         "louvain"                                                         
+group_label_mismatches  "0"                                                               
+meta_rows_aligned       "TRUE"                                                            
+spatial_sections        ""                                                                
+coords_compared         "    0"                                                           
+coord_max_abs_diff      NA                                                                
+coord_ids_match         NA                                                                
+image_published         NA                                                                
+image_file              NA                                                                
+image_dims              NA                                                                
+image_dims_equal        NA                                                                
+image_max_abs_diff_8bit NA                                                                
+image_bytes_identical   NA                                                                
+seconds_total           "22.105"                                                          

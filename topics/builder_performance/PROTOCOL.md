@@ -2,7 +2,7 @@
 
 The rules that `scripts/` implements, so that two runs in `results/` can be compared and a Builder optimisation can
 be claimed, or refused. How to run it is in [README.md](README.md). It follows
-the shared rules in [`../STANDARDS.md`](../STANDARDS.md) (the earlier harness: [`../viewer_performance/archive/STANDARD-blackbox-v10.md`](../viewer_performance/archive/STANDARD-blackbox-v10.md)) (contract `blackbox-v7`) where the two
+the shared rules in [`../STANDARDS.md`](../STANDARDS.md) (the earlier harness: git tag `viewer-perf-standard-blackbox-v10`) (contract `blackbox-v7`) where the two
 measure the same kind of thing: a revision installed from `git archive`, rounds, a candidate and a baseline that
 take turns in one run, an exact rank-sum test over the rounds, a machine that must be idle. It differs where the
 object differs: this topic times the Builder's own functions in an R process, not a page in a browser.
@@ -60,7 +60,7 @@ must show.
 
 ## 3. Candidate against baseline
 
-`run.R --candidate B --baseline A` measures both in one run. For every scenario and round, the two sessions run
+`run.R --ref B --baseline A` measures both in one run. For every scenario and round, the two sessions run
 one after the other, and which goes first alternates with the round and the scenario (`build_schedule`), so
 that neither always meets the machine first, or the other's disk traffic. Each revision gets its own run folder;
 both manifests carry the same `pair_id`, and `compare.R` then also prints the range of B − A within each round.
@@ -106,7 +106,7 @@ with these numbers of rounds no outcome could give p ≤ 0.05 (3 against 3 canno
 Memory, CPU and output size are reported and not judged.
 
 The floor is a convention, not a measurement of the noise. **The noise is measured once per machine** by
-measuring a revision against itself (`--candidate A --baseline A`; the second folder ends in `_base`):
+measuring a revision against itself (`--ref A --baseline A`; the second folder ends in `_base`):
 `compare.R` then states how far the medians of the same code differ, and how many rows it would call a change
 by accident. A difference that the self-comparison could produce is not a result. Until that has been done on a
 machine, a "faster" from it is indicative.

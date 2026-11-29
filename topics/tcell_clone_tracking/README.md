@@ -1,18 +1,18 @@
 # T-cell clone tracking in the pan-cancer T-cell atlas
 
-- **Version**: pin
+- **Version**: `--ref`
 - **Platform**: Linux (WSL)
 - **Run**: `bash topics/tcell_clone_tracking/run.sh help`
-- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Results**: `results/` (one current run, `manifest.tsv`)
 - **Figures**: `figures/`
 
 A case for the manuscript: in the pan-cancer T-cell atlas of Zheng et al. (2021, Science 374:abe6474), follow the cells of one TCR clone of one patient in the tumour (T), the adjacent normal tissue (N) and the blood (P), and see where on the published CD8 differentiation/exhaustion pseudotime they sit. The other Viewer cases link the *same cell* (one barcode) across views; here the linked unit is a *clone lineage* (different cells that share one TCR). Nothing here is a new biological finding: the paper already analysed clone sharing across tissues. The case shows that CerebroNexus can reproduce and inspect that kind of statement for one clone of one patient, and reports how many of the clone's cells each view can show.
 
-The results of the recorded run on 7.0.0 (clone composition, pseudotime, Viewer verification and timings, comparison with Zheng et al.) are in [`archive/README-7.0.0-run.md`](archive/README-7.0.0-run.md); a new run writes its tables to `results/`.
+The results of the recorded run on 7.0.0 (clone composition, pseudotime, Viewer verification and timings, comparison with Zheng et al.) are in Git history (`archive/README-7.0.0-run.md`, branch `backup/pre-refactor-20261129`); the current `results/` were made on 8.5.7 (`results/manifest.tsv`).
 
 ## Run
 
-`run.sh redraw` draws and checks the figure from what is committed under `results/` (the tables, `results/captures/` and `results/inputs/tcell.rds`, the per-cell plot input): it needs neither the data set nor CerebroNexus. `run.sh figures` makes `tcell.rds` again from the CRB and refuses a file over 90 MB; `targets::tar_make()` redraws the figure from the same files.
+`run.sh redraw` draws and checks the figure from what is committed under `results/` (the tables, `results/captures/` and `results/inputs/tcell.rds`, the per-cell plot input): it needs neither the data set nor CerebroNexus. `run.sh figures` makes `tcell.rds` again from the CRB and refuses a file over 90 MB; `bash redraw_figures.sh` (repository root) runs `run.sh redraw`.
 
 ```bash
 TCELL_PREPARED=<large-demo cache with tcell/> bash topics/tcell_clone_tracking/run.sh          # install, link, select, capture, figures
@@ -32,7 +32,7 @@ Rscript -e 'testthat::test_dir("topics/tcell_clone_tracking/tests")'
 
 ## Software
 
-- CerebroNexus: the revision in `../cerebronexus.pin` (this topic keeps no copy of it). `run.sh` installs it with `R CMD INSTALL` into a separate library (`$TCELL_WORK/lib-<commit>`), which comes first in `R_LIBS` for every step, and runs the Viewer from a source snapshot of the same commit (`run-demo.R` loads its own checkout). The earlier results in `archive/` were made with 7.0.0 (commit `0a4c126`, branch `builder/04_slim-project`) and are not rerun yet; the sections below describe that run.
+- CerebroNexus: the revision `--ref` names (no default). `run.sh` installs it with `R CMD INSTALL` into a separate library (`$TCELL_WORK/lib-<commit>`), which comes first in `R_LIBS` for every step, and runs the Viewer from a source snapshot of the same commit (`run-demo.R` loads its own checkout). The earlier results (in Git history) were made with 7.0.0 (commit `0a4c126`, branch `builder/04_slim-project`); the sections below describe that run.
 - The task was first written for tag `v6.0.0` (then commit `33150d9d7`, branch `builder/03_builder`). That branch has since been rewritten and the tag now names another commit (`d5ad68c32`); the topic was moved to the 7.0.0 tip, which the authors treat as the final Viewer.
 - R 4.6.1 on WSL2 (Ubuntu); headless Chrome 153 through `chromote` (WebGL2 on SwiftShader, no WebGPU: software rendering, so the timings below are not GPU timings). Package versions are in `results/run.log`.
 

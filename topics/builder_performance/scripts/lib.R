@@ -55,21 +55,22 @@ build_schedule <- function(scenarios, rounds, revisions = "candidate") {
 }
 
 # ---- the run directory ---------------------------------------------------------------------------------------
-# runs/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_<tag>][_partial]; `tag` tells two runs of one revision
-# made together apart (the baseline of a noise check: "base").
+# results/builder/<YYYYMMDD-HHMMSS>_<version>_<sha7>[_<tag>][_dirty][_partial]
 run_dir_name <- function(
   version,
   sha,
   time = Sys.time(),
   partial = FALSE,
-  tag = ""
+  tag = "",
+  dirty = FALSE
 ) {
   sprintf(
-    "cerebronexus-%s_%s_%s%s%s",
-    version,
+    "%s_%s_%s%s%s%s",
     format(time, "%Y%m%d-%H%M%S"),
+    version,
     substr(sha, 1L, 7L),
     if (nzchar(tag)) paste0("_", tag) else "",
+    if (isTRUE(dirty)) "_dirty" else "",
     if (partial) "_partial" else ""
   )
 }

@@ -39,7 +39,11 @@ opt <- parse_cli(flags)
 if (length(pos) != 2L) {
   stop("usage: compare.R A B [--out FILE] [--runs DIR]", call. = FALSE)
 }
-runs_root <- if (is.null(opt$runs)) file.path(topic, "results") else opt$runs
+runs_root <- if (is.null(opt$runs)) {
+  file.path(topic, "results", "builder")
+} else {
+  opt$runs
+}
 resolve <- function(x) {
   if (dir.exists(x)) normalizePath(x) else file.path(runs_root, x)
 }

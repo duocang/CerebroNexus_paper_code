@@ -1,0 +1,9 @@
+CerebroNexus version: 8.4.10 
+##---------------------------------------------------------------------------##
+## Launching CerebroNexus
+##---------------------------------------------------------------------------##
+Loading required package: shiny
+
+Listening on http://127.0.0.1:8812
+[2026-11-24 20:10:07.9241] CRB cache hit: cerebro_e18_5000.crb
+[2026-11-24 20:10:07.947699] Data loaded; expression backend will attach on first use.

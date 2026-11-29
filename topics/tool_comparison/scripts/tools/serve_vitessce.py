@@ -4,7 +4,8 @@ Usage: serve_vitessce.py <artifact dir (data.zarr + config.json)> <port>"""
 import http.server, json, mimetypes, os, socketserver, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-JS_DIR = os.path.join(HERE, "data", "inputs", "vitessce-js")
+DATA_DIR = os.path.abspath(os.environ.get("CNX_TC_DATA", os.path.join(HERE, "..", "..", "..", "data", "tool-comparison")))
+JS_DIR = sys.argv[3] if len(sys.argv) > 3 else os.path.join(DATA_DIR, "inputs", "vitessce-js")
 art, port = os.path.abspath(sys.argv[1]), int(sys.argv[2])
 origin = f"http://127.0.0.1:{port}"
 config = open(os.path.join(art, "config.json"), encoding="utf-8").read().replace("__ORIGIN__", origin)

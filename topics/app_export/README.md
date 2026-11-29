@@ -1,9 +1,9 @@
 # App export
 
-- **Version**: pin
+- **Version**: `--ref`
 - **Platform**: Windows or Linux
 - **Run**: `bash topics/app_export/run.sh help`
-- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Results**: `results/<run>/` (a new run writes a new folder; earlier runs are in Git history)
 - **Figures**: none
 
 Measures how long `createShinyApp()` takes to write a self-contained App, how much memory it needs and how much it
@@ -24,18 +24,18 @@ running Viewer open is a different question and lives in [`../viewer_performance
   ```
 
   Pass `--fixtures ../data/app-export` to `run.R`; without it those two scenarios are left out.
-  `fixtures.R` writes them with the pinned CerebroNexus (or `--candidate`), installed like `run.R` installs it: a package refuses a CRB written by an older one ("retired format").
+  `fixtures.R` writes them with the CerebroNexus that `--ref` names, installed like `run.R` installs it: a package refuses a CRB written by an older one ("retired format").
 
 ## Measure one revision
 
 ```bash
-Rscript topics/app_export/scripts/run.R --large-examples ../data/large-examples
+Rscript topics/app_export/scripts/run.R --large-examples ../data/large-examples-857
 ```
 
 | Option | Meaning |
 |---|---|
 | `--fixtures DIR` | where `fixtures.R` wrote the CRBs of `embedded_100k` and `h5_100k` |
-| `--candidate REF` | the revision to measure (default: the commit in [`../cerebronexus.pin`](../cerebronexus.pin); only committed code is measured) |
+| `--ref REF` | the revision to measure (required, no default; only committed code is measured; `--candidate` is the old name) |
 | `--cerebro-repo DIR` | the CerebroNexus checkout (default `../CerebroNexus`) |
 | `--rounds N` | sessions per scenario (default 5: with fewer no outcome can reach p <= 0.05) |
 | `--scenarios a,b` | only these scenarios; the folder name ends in `_partial` |

@@ -1,6 +1,6 @@
 # Statistics and reporting helpers shared by the measurement topics (builder_performance, app_export):
 # read_tsv, med, the exact rank-sum test and its smallest p-value, number and table formatting.
-# The Viewer blackbox harness these were taken from is in viewer_performance/archive/harness-blackbox-v10.
+# The Viewer blackbox harness these were taken from is the git tag viewer-perf-standard-blackbox-v10.
 
 # The machine as a whole: a session starts only when all its CPUs together were below host_idle_pct percent
 # for quiet_need_s one-second windows in a row; after host_idle_max_s seconds of waiting it starts anyway and

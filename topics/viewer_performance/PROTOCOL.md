@@ -1,6 +1,6 @@
 # How Viewer performance is measured
 
-The rules that `standard/` implements, so that two runs in `runs/` can be compared and a slower page can be
+The rules that `standard/` implements, so that two runs in `results/pages/` can be compared and a slower page can be
 traced. How to run it is in [README.md](README.md).
 
 ## 1. What a measurement is
@@ -229,7 +229,7 @@ bundle. Each step stores a hash of its result. A slower page can be traced to th
 ## 5. The run record
 
 ```
-runs/cerebronexus-<version>_<YYYYMMDD-HHMMSS>_<sha7>[_base][_partial]/
+results/pages/<YYYYMMDD-HHMMSS>_<version>_<sha7>[_base][_dirty][_partial]/
   manifest.tsv   contract, CerebroNexus version, ref and SHA, platform, host, OS, CPU, memory, GPU, renderer,
                  R and Chrome versions, harness commit, --large-examples, each dataset's relative path, CRB
                  checksum, H5 size and version stamp, its Viewer Pack's state for this revision, plan checksum,
@@ -256,7 +256,7 @@ candidate's name.
 
 ## 6. Comparing runs
 
-**Two revisions in one run.** `run.R --candidate B --baseline A` measures both in the same run. Their
+**Two revisions in one run.** `run.R --ref B --baseline A` measures both in the same run. Their
 sessions take turns: the same page of the same round is measured for one revision and then at once for the
 other, and which one goes first changes with every page and every round. Each revision has its own library,
 its own cache directories and its own run folder, a full record as above; the two manifests carry the same
@@ -295,7 +295,7 @@ For runs made together, `compare.R` also gives the smallest and largest differen
 `--metric` compares any other column of `raw.tsv` the same way (`first_plot_ms`, `server_busy_ms`,
 `r_peak_mib`, ...), without the frame floor for metrics that are not read off frames.
 
-**Noise check.** `run.R --candidate A --baseline A` measures one revision against itself. Every difference
+**Noise check.** `run.R --ref A --baseline A` measures one revision against itself. Every difference
 `compare.R` then reports is noise of the measurement; it prints the median, the 90th percentile and the
 largest difference of the medians, and no row should be marked `slower` or `faster`. Do this once per machine
 and contract, and again when the machine or the harness changes; a change smaller than this noise needs more

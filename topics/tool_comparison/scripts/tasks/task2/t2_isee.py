@@ -8,7 +8,7 @@ from t2_common import *
 S = load_sets()
 sname, route = sys.argv[1], sys.argv[2]; reps = int(sys.argv[3]) if len(sys.argv) > 3 else 3
 st = S[sname]; PORT = 8845
-rds = {"S1": os.path.join(HERE, "data", "builds", "pilot_isee_I1", "sce.rds"), "S2": os.path.join(HERE, "data", "builds", "t1", "ui_isee_I2_sce_orig_w0", "sce.rds")}[sname]
+rds = {"S1": os.path.join(harness.DATA_DIR, "builds", "t1", "ui_isee_I1_sce_rewritten_w0", "sce.rds"), "S2": os.path.join(harness.DATA_DIR, "builds", "t1", "ui_isee_I2_sce_orig_w0", "sce.rds")}[sname]
 emb = {"S1": "X_umap", "S2": "UMAP"}[sname]
 colname, val = {"S1": ("louvain", "B cells"), "S2": ("CTaa", st["label"].split("'")[1])}[sname]
 common = ["Export > Download panel output > tick 'Column data table 1' > Download (browser download)"]
@@ -47,7 +47,7 @@ try:
                         fire('mousedown', x0, y0); for (let i = 1; i <= 15; i++) fire('mousemove', x0 + (x1 - x0) * i / 15, y0 + (y1 - y0) * i / 15, document); fire('mouseup', x1, y1, document); }""",
                         [box2["x"] + x0, box2["y"] + y0, box2["x"] + x1, box2["y"] + y1]); time.sleep(4)
                 row["ui_selected_text"] = (re.findall(r"[0-9,]+ of [0-9,]+ columns in active selection.*", pg.evaluate("() => document.body.innerText")) or [None])[0]
-                pg.screenshot(path=os.path.join(HERE, "results", "evidence", "task2", f"isee_{sname}_{route}_{rep}_selection.png"))
+                pg.screenshot(path=os.path.join(EVID_DIR, f"isee_{sname}_{route}_{rep}_selection.png"))
                 pg.evaluate("() => document.getElementById('ColumnDataTable1_ColumnSelectionSource').selectize.setValue('ReducedDimensionPlot1')"); time.sleep(3)
             else:
                 idx = pg.evaluate(f"() => {{ const t = $('#ColumnDataTable1 table').DataTable(); return t.columns().header().toArray().map(h => h.innerText.trim()).indexOf('{colname}') }}")
@@ -65,7 +65,7 @@ try:
             pg.locator(".modal-content").get_by_text("Column data table 1", exact=True).click(); time.sleep(0.5)
             with pg.expect_download(timeout=60000) as dl:
                 pg.locator(".modal-content").get_by_role("link", name="Download").click() if pg.locator(".modal-content a:has-text('Download')").count() else pg.locator(".modal-content").get_by_role("button", name="Download").click()
-            path = os.path.join(HERE, "results", "evidence", "task2", f"isee_{sname}_{route}_{rep}_{dl.value.suggested_filename}"); dl.value.save_as(path)
+            path = os.path.join(EVID_DIR, f"isee_{sname}_{route}_{rep}_{dl.value.suggested_filename}"); dl.value.save_as(path)
             row["export_file"] = os.path.relpath(path, HERE)
             if path.endswith(".zip"):
                 z = zipfile.ZipFile(path); names = z.namelist(); row["zip_members"] = names

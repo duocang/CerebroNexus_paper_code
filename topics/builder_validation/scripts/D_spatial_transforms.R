@@ -57,9 +57,8 @@ suppressPackageStartupMessages({
 
 root <- file.path(bv_data, Sys.getenv("D_DATA", paste0("D_", bv_suffix)))
 captures <- file.path(
-  bv_root,
-  "results",
-  Sys.getenv("D_CAPTURES", paste0("D_captures_", bv_suffix))
+  bv_results_dir,
+  Sys.getenv("D_CAPTURES", "D_captures")
 )
 dir.create(root, recursive = TRUE, showWarnings = FALSE)
 dir.create(captures, recursive = TRUE, showWarnings = FALSE)
@@ -444,9 +443,8 @@ screen_scale <- function(m, xy) {
 
 rows <- list()
 out_csv <- file.path(
-  bv_root,
-  "results",
-  Sys.getenv("D_OUT", paste0("D_spatial_transforms_", bv_suffix, ".csv"))
+  bv_results_dir,
+  Sys.getenv("D_OUT", "D_spatial_transforms.csv")
 )
 write_rows <- function() {
   if (!length(rows)) {

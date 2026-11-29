@@ -1,0 +1,19 @@
+tier	tool	gene_idx	gene	status	t_s	server_rss_gb	browser_peak_gb	error
+5000	cerebronexus_embedded	1	3110045C21Rik	ok	1.583	0.598	0.863	
+5000	cerebronexus_embedded	2	5730455P16Rik	ok	1.535			
+5000	cerebronexus_embedded	3	Ccdc71l	ok	1.268	0.767	0.892	
+5000	cerebronexus_h5	1	3110045C21Rik	ok	1.52	0.35	0.865	
+5000	cerebronexus_h5	2	5730455P16Rik	ok	1.391			
+5000	cerebronexus_h5	3	Ccdc71l	ok	1.165	0.433	0.9	
+5000	shinycell	1	3110045C21Rik	ok	1.551	0.459	0.693	
+5000	shinycell	2	5730455P16Rik	ok	1.493			
+5000	shinycell	3	Ccdc71l	ok	1.2	0.422	0.707	
+5000	isee	1	3110045C21Rik	ok	2.256	1.289	0.837	
+5000	isee	2	5730455P16Rik	ok	2.155			
+5000	isee	3	Ccdc71l	ok	1.676	1.313	0.9	
+5000	cellxgene	1	3110045C21Rik	ok	1.893	0.316	0.686	
+5000	cellxgene	2	5730455P16Rik	ok	2.002			
+5000	cellxgene	3	Ccdc71l	ok	1.843	0.316	0.691	
+5000	vitessce	1	3110045C21Rik	ok	2.209	0.026	0.804	
+5000	vitessce	2	5730455P16Rik	ok	1.782			
+5000	vitessce	3	Ccdc71l	ok	1.792	0.026	0.806	

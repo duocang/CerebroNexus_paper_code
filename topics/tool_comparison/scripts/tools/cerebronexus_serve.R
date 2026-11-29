@@ -1,8 +1,15 @@
 # Usage: cerebronexus_serve.R <crb> <port>
-# Serves a CRB with the CerebroNexus the library path puts first. The H5 sidecar next to the .crb is found by the Viewer.
-a <- commandArgs(TRUE)
+# Serves a CRB with the installed CerebroNexus library after asserting its exact version and commit SHA.
+here <- dirname(normalizePath(
+  sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]]),
+  winslash = "/"
+))
+source(file.path(dirname(dirname(dirname(here))), "_shared", "revision.R"))
 suppressMessages(library(CerebroNexus))
-cat("CerebroNexus version:", as.character(packageVersion("CerebroNexus")), "\n")
+v <- assert_cerebronexus()
+cat("CerebroNexus version:", v$version, "sha:", v$sha, "\n")
+
+a <- commandArgs(TRUE)
 app <- launchCerebro(mode = "closed", crb_file_to_load = a[1])
 shiny::runApp(
   app,

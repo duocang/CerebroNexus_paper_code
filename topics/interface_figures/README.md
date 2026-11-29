@@ -1,9 +1,9 @@
 # Interface figures
 
-- **Version**: pin
+- **Version**: `--ref`
 - **Platform**: Linux (WSL)
 - **Run**: `bash topics/interface_figures/run.sh help`
-- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Results**: `results/` (one current run, `manifest.tsv`)
 - **Figures**: `figures/`
 
 Figures 1–7 and Supplementary Figures S1–S2 of the manuscript: screenshots of the CerebroNexus Viewer and Builder, and panels redrawn from the same data. Every screenshot is taken by a script from a fresh page, every count the figures quote is computed from the data and checked against the captured pages, and every figure is checked against the Genome Biology figure rules. Nothing is captured or cropped by hand, and no count is typed into a script.
@@ -18,9 +18,9 @@ CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh
 CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh figures  # redraw from the stored captures
 ```
 
-`CEREBRO_LARGE_CACHE` is the folder that `run-demo.R` of the pinned revision fills with the Ren COVID-19 and 10x E18 demo data sets (see `data-raw/large-demo/README.md` in CerebroNexus; about 55 GB of prepared files plus 75 GB of sources). `run.sh`:
+`CEREBRO_LARGE_CACHE` is the folder that `run-demo.R` of the measured revision fills with the Ren COVID-19 and 10x E18 demo data sets (see `data-raw/large-demo/README.md` in CerebroNexus; about 55 GB of prepared files plus 75 GB of sources). `run.sh`:
 
-1. makes a source snapshot of the pinned commit with `git archive` into `INTERFACE_WORK` (default `~/.cache/cerebronexus-interface`), from the local clone `CEREBRONEXUS_CLONE` (default `C:/Users/wangx/Projects/CerebroNexus`, `/mnt/c/...` in WSL) if it has the commit, otherwise from the `repo` URL in `../cerebronexus.pin`, and installs it into a library there; every R step then uses `library(CerebroNexus)` of that installation (no source-tree paths);
+1. makes a source snapshot of the pinned commit with `git archive` into `INTERFACE_WORK` (default `~/.cache/cerebronexus-interface`), from the local clone (`CEREBRONEXUS_CLONE`, default `CerebroNexus` beside this repository; set it in a WSL copy, e.g. `/mnt/c/Users/<you>/Projects/CerebroNexus`), and from the `repo` of `../cerebronexus.pin` only when no local clone has the commit, and installs it into a library there; every R step then uses `library(CerebroNexus)` of that installation (no source-tree paths);
 2. runs `run-demo.R --data=1m,ren --prepare-only`, which builds what is missing or out of date (the E18 data set is rebuilt when the recipe version changes) and downloads nothing that is complete;
 3. runs `scripts/prepare_inputs.R` (selections, counts, plot inputs), starts the Viewer (`run-demo.R --data=1m,ren`, with `R_BROWSER=true` because the launcher always opens a browser) and the Builder (`launchCerebroBuilder()`), captures, draws the figures and runs the checks.
 
@@ -28,7 +28,7 @@ It needs R with `chromote`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot
 
 ## Software
 
-The revision is the one in `../cerebronexus.pin` (this topic keeps no copy of it): the Viewer and the Builder are captured from that one commit, and `run.sh` takes the commit and the repo URL from the pin. To move the figures to a newer CerebroNexus, change the pin and run `run.sh` again. The commit must be in the local clone `CEREBRONEXUS_CLONE` or fetchable from the pin's `repo`.
+The revision is the one `--ref` names (no default): the Viewer and the Builder are captured from that one commit, and `results/manifest.tsv` records it. To move the figures to a newer CerebroNexus, run `run.sh all --ref <newer>` again. The commit must be in the CerebroNexus checkout beside this repository (or `--cerebro-repo DIR`).
 
 ## Captures
 
@@ -56,7 +56,7 @@ Linked views loads per-cell codes only for the active colouring and refuses a sa
 
 ### Saved selections
 
-A saved Linked views file names its data set by cell count and cell fingerprint and lists cell identifiers, so a file made for a larger data set is refused. The example CRBs of the pinned revision are smaller than those of the revision the figures were first made from (HLA & TCR 12,000 → 2,000 cells, Xenium 5,000 → 2,000; only 2 of the 10, 55 of the 293 and 197 of the 500 selected cells still exist), so `prepare_inputs.R` makes the selections again, by rules on the data. The rules selected exactly 10, 293 and 500 cells on the earlier example CRBs:
+A saved Linked views file names its data set by cell count and cell fingerprint and lists cell identifiers, so a file made for a larger data set is refused. The example CRBs of the measured revision are smaller than those of the revision the figures were first made from (HLA & TCR 12,000 → 2,000 cells, Xenium 5,000 → 2,000; only 2 of the 10, 55 of the 293 and 197 of the 500 selected cells still exist), so `prepare_inputs.R` makes the selections again, by rules on the data. The rules selected exactly 10, 293 and 500 cells on the earlier example CRBs:
 
 - `hla-10` (Fig. 5): cells whose TRB has the genes TRBV19.None.TRBJ1-5.TRBC1 and the CDR3 CASSIYSNQPQHF (one exact TRB, found in donor 1 and donor 2);
 - `hla-293` (Fig. 7): cells whose CTgene is TRAV27.TRAJ42.TRAC_TRBV19.None.TRBJ2-7.TRBC2 (the gene-defined clone), with its box in the stack layout computed from the clone order;
@@ -65,7 +65,7 @@ A saved Linked views file names its data set by cell count and cell fingerprint 
 
 ## Figures
 
-Every count a figure quotes is computed into `results/checks.json` by `scripts/prepare_inputs.R` and compared with the captured pages; the counts and what changed between revisions of the demo data are in [`archive/README-8.3.0-run.md`](archive/README-8.3.0-run.md).
+Every count a figure quotes is computed into `results/checks.json` by `scripts/prepare_inputs.R` and compared with the captured pages; what changed between revisions of the demo data is in Git history (`archive/README-8.3.0-run.md`, branch `backup/pre-refactor-20261129`).
 
 `scripts/figures.R` draws every figure at its printed size with ggplot2 and patchwork:
 

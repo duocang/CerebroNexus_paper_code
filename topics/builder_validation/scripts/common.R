@@ -28,69 +28,44 @@ bv_root <- local({
   }
   dir
 })
-## env/ and data/ may be symlinks to an external volume; the Builder refuses
-## symbolic links in source and output paths, so use the resolved paths.
-bv_lib <- normalizePath(
-  file.path(bv_root, "env", "rlib"),
+source(file.path(bv_root, "..", "_shared", "revision.R"), local = FALSE)
+bv_cnx_lib <- Sys.getenv("CNX_LIB_R", Sys.getenv("CNX_LIB", ""))
+if (nzchar(bv_cnx_lib) && dir.exists(bv_cnx_lib)) {
+  bv_lib <- normalizePath(bv_cnx_lib, winslash = "/", mustWork = TRUE)
+  .libPaths(c(bv_lib, .libPaths()))
+} else if (dir.exists(file.path(bv_root, "env", "rlib"))) {
+  bv_lib <- normalizePath(
+    file.path(bv_root, "env", "rlib"),
+    winslash = "/",
+    mustWork = TRUE
+  )
+  .libPaths(c(bv_lib, .libPaths()))
+} else {
+  bv_lib <- .libPaths()[[1L]]
+}
+dir.create(file.path(bv_root, "data"), showWarnings = FALSE)
+bv_data <- normalizePath(
+  file.path(bv_root, "data"),
   winslash = "/",
   mustWork = TRUE
 )
-dir.create(file.path(bv_root, "data"), showWarnings = FALSE)
-bv_data <- normalizePath(file.path(bv_root, "data"), mustWork = TRUE)
-.libPaths(c(bv_lib, .libPaths()))
+bv_results_dir <- normalizePath(
+  Sys.getenv("BV_RESULTS_DIR", file.path(bv_root, "results")),
+  winslash = "/",
+  mustWork = FALSE
+)
+dir.create(bv_results_dir, recursive = TRUE, showWarnings = FALSE)
 suppressPackageStartupMessages({
   library(CerebroNexus)
   library(Matrix)
 })
-stopifnot(startsWith(find.package("CerebroNexus"), bv_lib))
-
-## The revision under test is the one in topics/cerebronexus.pin; nothing here
-## names a commit or a version. scripts/install_cerebronexus.sh records what it
-## installed in env/installed.txt. A run stops only when that is not the pin.
-source(file.path(bv_root, "..", "_shared", "pin.R"), local = TRUE)
-bv_pin <- read_pin(file.path(bv_root, "..", "cerebronexus.pin"))
-bv_installed <- local({
-  path <- file.path(bv_root, "env", "installed.txt")
-  if (!file.exists(path)) {
-    stop(
-      "env/installed.txt is missing: run scripts/install_cerebronexus.sh (it installs the pinned commit)",
-      call. = FALSE
-    )
-  }
-  lines <- trimws(readLines(path, warn = FALSE))
-  kv <- strsplit(lines[grepl("=", lines, fixed = TRUE)], "=", fixed = TRUE)
-  stats::setNames(
-    vapply(kv, function(x) paste(x[-1L], collapse = "="), ""),
-    vapply(kv, `[`, "", 1L)
-  )
-})
-bv_commit <- bv_installed[["commit"]]
-bv_version <- as.character(utils::packageVersion(
-  "CerebroNexus",
-  lib.loc = bv_lib
-))
-## Suffix of every result file of a run on this revision: first 9 characters of the commit.
+bv_verified <- assert_cerebronexus(
+  expected_sha = Sys.getenv("CNX_EXPECTED_SHA", ""),
+  expected_version = Sys.getenv("CNX_EXPECTED_VERSION", "")
+)
+bv_commit <- bv_verified$sha
+bv_version <- bv_verified$version
 bv_suffix <- substr(bv_commit, 1L, 9L)
-if (!identical(bv_commit, bv_pin$commit)) {
-  stop(
-    sprintf(
-      "env/rlib holds CerebroNexus %s, the pin (topics/cerebronexus.pin) is %s: run scripts/install_cerebronexus.sh",
-      bv_commit,
-      bv_pin$commit
-    ),
-    call. = FALSE
-  )
-}
-if (!identical(bv_version, bv_pin$version)) {
-  stop(
-    sprintf(
-      "installed CerebroNexus version %s, the pin says %s",
-      bv_version,
-      bv_pin$version
-    ),
-    call. = FALSE
-  )
-}
 
 bv_builder_dir <- system.file(
   "builder",

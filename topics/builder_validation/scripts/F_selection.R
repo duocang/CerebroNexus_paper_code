@@ -347,12 +347,12 @@ sel <- do.call(rbind, sel_rows)
 map <- do.call(rbind, map_rows)
 utils::write.csv(
   sel,
-  file.path(bv_root, "results", paste0("F_selection_", bv_suffix, ".csv")),
+  file.path(bv_results_dir, "F_selection.csv"),
   row.names = FALSE
 )
 utils::write.csv(
   map,
-  file.path(bv_root, "results", paste0("F_mapping_", bv_suffix, ".csv")),
+  file.path(bv_results_dir, "F_mapping.csv"),
   row.names = FALSE
 )
 print(sel[, c(

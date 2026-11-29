@@ -1,7 +1,7 @@
 {
   "cerebronexus": {
-    "version": "8.4.10",
-    "commit": ""
+    "version": "8.5.7",
+    "commit": "58427f08ee3cfd9bb03024d46aef222faa797a24"
   },
   "rules": {
     "hla_strict": "cells whose TRB has the genes TRBV19.None.TRBJ1-5.TRBC1 and the CDR3 CASSIYSNQPQHF",

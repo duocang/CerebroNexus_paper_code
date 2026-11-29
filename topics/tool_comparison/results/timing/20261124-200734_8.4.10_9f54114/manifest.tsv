@@ -1,0 +1,27 @@
+key	value
+run	20261124-200734_9f54114
+cerebronexus_commit	9f54114dfe9b8852a6248033a1670b3f2bcfa8c3
+cerebronexus_version	8.4.10
+started	2026-11-24T20:07:34+01:00
+ended	2026-11-24T20:18:18+01:00
+host	nuioi
+os	Windows-10-10.0.26300-SP0
+cpu	Intel64 Family 6 Model 151 Stepping 2, GenuineIntel
+cores	24
+ram_gb	127.7
+harness_commit	4f0781c3a53e910e5f92afcca71f3af67877bc7c-dirty
+host_idle_pct	15.0
+host_busy_starts	0
+tiers	5000
+tools	cerebronexus_embedded,cerebronexus_h5,shinycell,isee,cellxgene,vitessce
+reps	2
+genes	3
+browser	158.0.8127.38
+renderer	ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)
+ShinyCell	2.1.0
+iSEE	2.24.0
+anndataR	1.2.2
+vitessce	3.8.4
+cellxgene	1.3.0
+scanpy	1.11.5
+anndata	0.12.19

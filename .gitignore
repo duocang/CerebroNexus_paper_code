@@ -4,9 +4,7 @@
 *.Rproj
 Rplots.pdf
 result
-
-# targets store
-_targets/
+__pycache__/
 
 # Per-process logs of benchmark runs: kept locally, not tracked
 topics/expression_backends/data/*/*/logs/
@@ -18,5 +16,3 @@ topics/expression_backends/data/*/*/logs/
 
 # Smoke runs and runs cut short are not results (harness_commit would read "dirty" because of them)
 topics/*/results/*_partial/
-topics/*/archive/runs/*_partial/
-topics/viewer_performance/runs/

@@ -1,9 +1,9 @@
 # Viewer performance
 
-- **Version**: pin (several: `--versions A B`)
+- **Version**: `--ref` (several: `--baseline B` / `--versions A B`)
 - **Platform**: Windows
 - **Run**: `bash topics/viewer_performance/run.sh help`
-- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Results**: `results/pages/<run>/`, `results/spatial/<run>/` (a new run writes a new folder; earlier runs are in Git history)
 - **Figures**: `figures/` (`run.sh figures`)
 
 Two suites, which answer different questions and both stay:
@@ -42,7 +42,7 @@ two of them. How it measures is in [PROTOCOL.md](PROTOCOL.md).
 ### Measure one revision
 
 ```bash
-bash topics/viewer_performance/run.sh run --large-examples ../data/large-examples
+bash topics/viewer_performance/run.sh run --ref feat/x --large-examples ../data/large-examples-857
 ```
 
 `--large-examples` is required and has no default; give it relative to the current folder or as an absolute
@@ -50,7 +50,7 @@ path. Options:
 
 | Option | Meaning |
 |---|---|
-| `--candidate REF` | the CerebroNexus revision to measure (default: the commit in [`../cerebronexus.pin`](../cerebronexus.pin); only committed code is measured) |
+| `--ref REF` | the CerebroNexus revision to measure (required, no default; only committed code is measured; `--candidate` is the old name) |
 | `--baseline REF` | a second revision, measured in the same run with the sessions of the two taking turns (see "Measure a change" below) |
 | `--cerebro-repo DIR` | the CerebroNexus checkout (default `../CerebroNexus`) |
 | `--rounds N` | how often every page is measured (default 7; with 5 or fewer, `compare.R` cannot call anything slower or faster among the rows of a full plan) |
@@ -105,7 +105,7 @@ Commit the run folder (without `logs/`, which is ignored).
 To say that revision B is faster or slower than revision A, measure both in one run:
 
 ```bash
-bash topics/viewer_performance/run.sh run --large-examples ../data/large-examples --candidate B --baseline A
+bash topics/viewer_performance/run.sh run --large-examples ../data/large-examples-857 --ref B --baseline A
 ```
 
 The same page is measured for one revision and at once for the other, round after round, so both meet the
@@ -118,10 +118,10 @@ closing the terminal or the session that started it does not stop it half way (a
 folder with `_partial`), for example from PowerShell:
 
 ```powershell
-Start-Process Rscript -ArgumentList "topics/viewer_performance/scripts/pages/run.R --large-examples ../data/large-examples --candidate B --baseline A" -RedirectStandardOutput run.log -RedirectStandardError run.err -WindowStyle Minimized
+Start-Process Rscript -ArgumentList "topics/viewer_performance/scripts/pages/run.R --large-examples ../data/large-examples-857 --ref B --baseline A" -RedirectStandardOutput run.log -RedirectStandardError run.err -WindowStyle Minimized
 ```
 
-Once per machine, measure a revision against itself (`--candidate A --baseline A`; the second folder ends in
+Once per machine, measure a revision against itself (`--ref A --baseline A`; the second folder ends in
 `_base`): what `compare.R` reports for that pair is the noise, and nothing smaller can be claimed.
 
 ### Compare two runs
@@ -160,7 +160,7 @@ Okabe-Ito colours, legend in the figure, no title. A PNG at 300 dpi is written b
 
 ```bash
 Rscript -e 'testthat::test_dir("topics/viewer_performance/tests")'                           # unit tests
-Rscript topics/viewer_performance/standard/gpu/run.R --candidate HEAD --baseline origin/master # GPU point renderer alone
+Rscript topics/viewer_performance/standard/gpu/run.R --ref HEAD --baseline origin/master # GPU point renderer alone
 ```
 
 ### History
@@ -173,15 +173,15 @@ The BPCells / HDF5 comparison lives in `topics/expression_backends`.
 The spatial suite times the multi-section Spatial grid on large spatial datasets, for one or more git revisions side by side.
 
 ```bash
-bash topics/viewer_performance/run.sh spatial --data ../data/large-examples                       # the pin
-bash topics/viewer_performance/run.sh spatial --data ../data/large-examples --versions master HEAD  # a comparison
-bash topics/viewer_performance/run.sh spatial --data ../data/large-examples --versions X X          # the noise of the machine
+bash topics/viewer_performance/run.sh spatial --data ../data/large-examples-857 --ref feat/x          # one revision
+bash topics/viewer_performance/run.sh spatial --data ../data/large-examples-857 --versions master HEAD  # a comparison
+bash topics/viewer_performance/run.sh spatial --data ../data/large-examples-857 --versions X X          # the noise of the machine
 ```
 
 `--versions` takes git revisions of the CerebroNexus checkout (`--cerebro-repo`, default `../CerebroNexus`); with none
-named it measures the commit in `../cerebronexus.pin`. With several, every round starts a Viewer of each, taking
+named it measures the one `--ref` names. With several, every round starts a Viewer of each, taking
 turns (the order rotates), so they all meet the same state of the machine. For every dataset a fresh Chrome page is
-opened on each Viewer and the scenarios are timed. The machine has to be quiet (below 15 % CPU, whole machine) before
+opened on each Viewer and the scenarios are timed. The machine has to be quiet (below 15 % CPU, whole machine; a session waits up to 600 s, `PERF_IDLE_MAX_S`) before
 each session. The first round of each revision is a warm-up and is dropped; `--rounds` (default 5) measured rounds
 follow.
 
@@ -232,8 +232,8 @@ in mind. A measure that does not apply to a revision (no Enlarge in `master`) is
 
 ## Older results
 
-`archive/runs/` keeps the runs of the pages suite on earlier revisions (5.3.1 to 8.4.10): the figure above draws
-from them (`scripts/pages/plot.R archive/runs/<run> ...`). The raw tables of those runs are kept, the logs are not.
-The standard the pages suite follows is the git tag `viewer-perf-standard-blackbox-v10`; its helpers that
-`builder_performance` and `app_export` use are in [`../_shared/measure`](../_shared/measure), and the earlier copy of
-the code in `archive/harness-blackbox-v10/`.
+The runs of the pages suite on earlier revisions (5.3.1 to 8.4.10) and the earlier copy of the harness
+(`harness-blackbox-v10`) are in Git history (branch `backup/pre-refactor-20261129`); `scripts/pages/plot.R` draws
+any run folder given as a path. The standard the pages suite follows is the git tag
+`viewer-perf-standard-blackbox-v10`; its helpers that `builder_performance` and `app_export` use are in
+[`../_shared/measure`](../_shared/measure).

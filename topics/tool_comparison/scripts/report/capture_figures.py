@@ -12,7 +12,7 @@ Output: figures/captures/<id>.png (3x element screenshot, unchanged), <id>.json 
 """
 import argparse, csv, datetime, hashlib, json, os, subprocess, sys, time
 
-HERE_SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "run")
+HERE_SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tasks")
 sys.path.insert(0, HERE_SCRIPTS)
 import harness                                    # noqa: E402  (build_spec, serve_spec, R, P, PORTS, kill_tree, port_free, env helpers)
 import requests                                   # noqa: E402
@@ -20,15 +20,15 @@ from playwright.sync_api import sync_playwright   # noqa: E402
 
 HERE = harness.HERE
 OUT = os.path.join(HERE, "figures", "captures")
-ART = os.path.join(HERE, "data", "builds")
+ART = os.path.join(harness.DATA_DIR, "builds")
 VIEWPORT = {"width": 1024, "height": 720}
 DSF = 3
 GIVE_UP_S = 120
 POLL_S = 0.5
 MIN_INK = 0.01          # a saved frame must show a drawn plot (same ink rule as the harness, D2/D11), not a blank canvas
 
-I1 = dict(file=os.path.join(HERE, "data", "raw", "pbmc3k.h5ad"), file_r=os.path.join(HERE, "data", "inputs", "I1_rewritten.h5ad"), group="louvain", name="I1 pbmc3k, 2,638 cells")
-I3 = dict(file=os.path.join(HERE, "data", "raw", "visium_hne_adata.h5ad"), file_r=os.path.join(HERE, "data", "inputs", "I3_rewritten.h5ad"), group="cluster", name="I3 Visium H&E mouse brain, 2,688 spots")
+I1 = dict(file=os.path.join(harness.DATA_DIR, "raw", "pbmc3k.h5ad"), file_r=os.path.join(harness.DATA_DIR, "inputs", "I1_rewritten.h5ad"), group="louvain", name="I1 pbmc3k, 2,638 cells")
+I3 = dict(file=os.path.join(harness.DATA_DIR, "raw", "visium_hne_adata.h5ad"), file_r=os.path.join(harness.DATA_DIR, "inputs", "I3_rewritten.h5ad"), group="cluster", name="I3 Visium H&E mouse brain, 2,688 spots")
 
 # JS helpers, injected into every page. No regular expressions or backslashes on purpose.
 JS_HELPERS = """
@@ -171,6 +171,9 @@ def set_selectize(page, element_id, value):
 def setup_A1(page, art):   # CerebroNexus, Projection tab
     page.get_by_text("Projection", exact=True).first.click()
     page.wait_for_selector("#cv-cv-a", state="visible", timeout=60000)
+    # the canvas can be there before the server has rendered the two selectors (8.5)
+    page.wait_for_function("() => ['overview_projection_to_display', 'overview_projection_point_color'].every(i => { const e = document.getElementById(i); return e && e.selectize })",
+                           timeout=60000)
     changed = []
     before = page.evaluate("() => document.getElementById('overview_projection_to_display').value")
     if before != "UMAP":
@@ -284,9 +287,14 @@ def setup_B1(page, art):   # CerebroNexus, Spatial tab
 
 
 def read_B1(page):
-    return page.evaluate("""() => ({fov: window.__cap.labeled('FOV / section'), plot_type: window.__cap.labeled('Plot type'), colour_by: window.__cap.labeled('Colour by'),
-        split_by: window.__cap.labeled('Split by'), background: [...document.querySelectorAll('.selectize-input .item')].map(e => e.textContent.trim()).filter(t => t.startsWith('hires')).length > 0,
-        page_heading: [...document.querySelectorAll('.content-wrapper h1, .content-wrapper h2, .cerebro-page-title')].filter(e => e.offsetParent !== null).map(e => e.textContent.trim()).slice(0, 2)})""")
+    # 8.5 reads the inputs by id (Sections / Display mode replaced the 'FOV / section' and 'Plot type' labels of 6.0.0); 6.0.0 by label
+    return page.evaluate("""() => { const v = i => { const e = document.getElementById(i); return e ? e.value : null };
+        const split = v('spatial_projection_split_by');
+        return {fov: v('spatial_projection_sections') ?? window.__cap.labeled('FOV / section'),
+        plot_type: v('spatial_projection_plot_type') ?? window.__cap.labeled('Plot type'),
+        colour_by: v('spatial_projection_point_color') ?? window.__cap.labeled('Colour by'),
+        split_by: split === null ? window.__cap.labeled('Split by') : (split === '__none__' ? 'None' : split), background: [...document.querySelectorAll('.selectize-input .item')].map(e => e.textContent.trim()).filter(t => t.startsWith('hires')).length > 0,
+        page_heading: [...document.querySelectorAll('.content-wrapper h1, .content-wrapper h2, .cerebro-page-title')].filter(e => e.offsetParent !== null).map(e => e.textContent.trim()).slice(0, 2)} }""")
 
 
 def check_B1(r):
@@ -354,18 +362,24 @@ def check_B2(r):
 
 
 # id -> spec. `element` is a CSS selector resolved by Playwright. `keep` = selector of the plot's own layers that must stay visible while overlays are hidden.
+# the CerebroNexus revision `run.sh panels --ref REF` resolved and installed, the one harness.r_env() serves
+if not (os.environ.get("CNX_EXPECTED_SHA") and os.environ.get("CNX_EXPECTED_VERSION")):
+    sys.exit("CNX_EXPECTED_SHA / CNX_EXPECTED_VERSION not set; run 'bash topics/tool_comparison/run.sh panels --ref <ref>'.")
+CNX_VERSION = f"CerebroNexus {os.environ['CNX_EXPECTED_VERSION']} ({os.environ['CNX_EXPECTED_SHA'][:8]}), embedded backend"
+
+
 SPECS = {
-    "A1": dict(tool="cerebronexus_default", version="CerebroNexus 6.0.0 (27ac995e), embedded backend", ds=I1, view="Projection, UMAP", colour_by="louvain",
+    "A1": dict(tool="cerebronexus_default", version=CNX_VERSION, ds=I1, view="Projection, UMAP", colour_by="louvain",
                input_key="file", element="#cv-cv-a", keep="#cv-cv-a, .cv-canvas-wrap > canvas:not(.cv-mini)", setup=setup_A1, read=read_A1, check=check_A1, shiny=True),
     "A2": dict(tool="shinycell", version="ShinyCell 2.1.0 (5c61db78)", ds=I1, view="cell info vs gene expression tab, UMAP", colour_by="louvain",
                input_key="file_r", element="#sc1a1oup1", keep="#sc1a1oup1", setup=setup_A2, read=read_A2, check=check_A2, shiny=True),
-    "A3": dict(tool="isee", version="iSEE 2.22.0", ds=I1, view="Reduced dimension plot, X_umap", colour_by="louvain",
+    "A3": dict(tool="isee", version="iSEE 2.24.0", ds=I1, view="Reduced dimension plot, X_umap", colour_by="louvain",
                input_key="file_r", element="#ReducedDimensionPlot1", keep="#ReducedDimensionPlot1", setup=setup_A3, read=read_A3, check=check_A3, shiny=True),
     "A4": dict(tool="cellxgene", version="cellxgene 1.3.0", ds=I1, view="umap embedding", colour_by="louvain",
                input_key="file", element="canvas.graph-canvas", keep="canvas.graph-canvas", setup=setup_A4, read=read_A4, check=check_A4, shiny=False),
     "A5": dict(tool="vitessce", version="Vitessce 3.8.4 (Python) / vitessce@3.9.9 (JS)", ds=I1, view="Scatterplot, UMAP", colour_by="louvain (cell sets)",
                input_key="file", element="canvas#deckgl-overlay-A", keep="canvas#deckgl-overlay-A", setup=setup_A5, read=read_A5, check=check_A5, shiny=False),
-    "B1": dict(tool="cerebronexus_default", version="CerebroNexus 6.0.0 (27ac995e), embedded backend", ds=I3, view="Spatial, ImageDimPlot with the H&E image", colour_by="cluster",
+    "B1": dict(tool="cerebronexus_default", version=CNX_VERSION, ds=I3, view="Spatial, ImageDimPlot with the H&E image", colour_by="cluster",
                input_key="file", element=".cv-canvas-wrap:has(#cv-cv-a)", keep=".cv-canvas-wrap > canvas:not(.cv-mini)", setup=setup_B1, read=read_B1, check=check_B1, shiny=True),
     "B2": dict(tool="vitessce", version="Vitessce 3.8.4 (Python) / vitessce@3.9.9 (JS)", ds=I3, view="Spatial (spatialBeta) view, spots only", colour_by="cluster",
                input_key="file", element="canvas#deckgl-overlay-A", keep="canvas#deckgl-overlay-A", setup=setup_B2, read=read_B2, check=check_B2, shiny=False),

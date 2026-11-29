@@ -1,10 +1,10 @@
 """Combine results/task1/*.json (one per run) into results/task1/task1_<tool>.json|csv and results/task1_summary.csv (PROTOCOL section 5).
 Grades: auto / manual / absent / n/a (see PROTOCOL 5). The rules are written out here so every grade can be traced."""
-import csv, glob, json, os
+import csv, glob, json, os, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RAW = os.path.join(HERE, "results", "task1")
-RES = os.path.join(HERE, "results")
+RES = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.environ.get("TC_CAP_DIR", os.path.join(HERE, "results"))
+RAW = os.path.join(RES, "task1")
 BYTOOL = RAW
 
 

@@ -1,10 +1,10 @@
 """Combine results/task2/*.json (one per run) into results/task2/task2_<tool>.csv and results/task2_summary.csv (PROTOCOL 6)."""
-import csv, glob, json, os, statistics as stat
+import csv, glob, json, os, sys, statistics as stat
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RES = os.path.join(HERE, "results")
-BYTOOL = os.path.join(HERE, "results", "task2")
+RES = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.environ.get("TC_CAP_DIR", os.path.join(HERE, "results"))
+BYTOOL = os.path.join(RES, "task2")
 raw = []
-for f in sorted(glob.glob(os.path.join(HERE, "results", "task2", "*.json"))):
+for f in sorted(glob.glob(os.path.join(BYTOOL, "*.json"))):
     raw.append(json.load(open(f, encoding="utf-8")))
 # routes with nothing to run, recorded from the explorations (see the notes)
 extra = []

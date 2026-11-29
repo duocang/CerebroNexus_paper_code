@@ -1,12 +1,12 @@
 # Builder builds from a SpatialData zip and a CITE-seq MuData file
 
-- **Version**: pin
+- **Version**: `--ref`
 - **Platform**: Linux (WSL)
 - **Run**: `bash topics/builder/run.sh help`
-- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Results**: `results/` (one current run, `manifest.tsv`)
 - **Figures**: none
 
-Run on 2026-11-13 (Ubuntu 24.04 under WSL2, R 4.6.1) with CerebroNexus 8.3.0, the revision pinned in `../cerebronexus.pin`. The results of the earlier run (2026-10-21, CerebroNexus 6.0.0, macOS arm64) are in Git history of this folder; the byte and SHA-256 values below replace them. This archive backs the manuscript sentence in "Capability profiling and frozen build plans" that Builder built CRBs from the Visium SpatialData sample store packed as a `.zip` (6,484 spots in two sections) and from a CITE-seq MuData file (411 cells, 29 antibody features). Both counts were reproduced and are read back from the written `.crb` files, not from the source objects.
+Run on 2026-11-13 (Ubuntu 24.04 under WSL2, R 4.6.1) with CerebroNexus 8.3.0. The current `results/` were made again on 8.5.7 (`58427f0`, `results/manifest.tsv`). The results of the earlier run (2026-10-21, CerebroNexus 6.0.0, macOS arm64) are in Git history of this folder; the byte and SHA-256 values below replace them. This archive backs the manuscript sentence in "Capability profiling and frozen build plans" that Builder built CRBs from the Visium SpatialData sample store packed as a `.zip` (6,484 spots in two sections) and from a CITE-seq MuData file (411 cells, 29 antibody features). Both counts were reproduced and are read back from the written `.crb` files, not from the source objects.
 
 ## Files here
 
@@ -14,8 +14,8 @@ Run on 2026-11-13 (Ubuntu 24.04 under WSL2, R 4.6.1) with CerebroNexus 8.3.0, th
 |---|---|
 | `scripts/install_pin.R` | Installs the revision of `../cerebronexus.pin` from `git archive` into a library and stamps its commit on the installation |
 | `scripts/build_crbs.R` | The build script: Builder import, inspect, freeze BuildPlan, execute BuildPlan, then read the CRB back |
-| `archive/data/build.log` | Full console output of the recorded run, including `sessionInfo()` and the exit status |
-| `archive/data/build-summary.csv` | Input and output checksums and the counts read from each CRB |
+| `results/build.log` | Full console output of the recorded run, including `sessionInfo()` and the exit status |
+| `results/build-summary.csv` | Input and output checksums and the counts read from each CRB |
 
 ## Software
 
@@ -47,7 +47,7 @@ Choices that differ from untouched defaults, each one a choice an author makes o
 - Visium: output "CRB files + Viewer App", because the Builder stores source tissue pictures next to the CRB and only allows that with a generated App. The CRB recorded here is the one in that release.
 - Both: expression backend `embedded`; no optional analyses.
 
-To rerun, from this folder (the CerebroNexus checkout holding the pinned commit and the two downloaded inputs are needed):
+To rerun, from this folder (the CerebroNexus checkout holding the commit `--ref` names and the two downloaded inputs are needed):
 
 ```sh
 bash topics/builder/run.sh install <CerebroNexus checkout> <library>

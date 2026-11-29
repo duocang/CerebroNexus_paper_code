@@ -1,0 +1,12 @@
+  read_crb                    600 ms
+  cell_names                    0 ms
+  metadata                     20 ms
+  projection                    0 ms
+  gene_row_first                0 ms
+  gene_row_repeat              10 ms
+  gene_block_12                 0 ms
+  mean_expression_12            0 ms
+  cells_10pct_genes_12          0 ms
+  linked_bundle_build           0 ms
+  linked_bundle_json           40 ms
+run demo_trekker r6: 11 server steps

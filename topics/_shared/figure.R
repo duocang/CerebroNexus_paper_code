@@ -1,10 +1,87 @@
-# What every figure script of the paper shares: the Genome Biology rules as constants, the ggplot theme, the raster
-# helper and the writer of a figure. Source it from a figure script; check_figures.R checks the files it writes.
+# What every figure script of the paper shares: the Genome Biology rules as constants, the ggplot theme,
+# automatic Windows-to-WSL Arial bridge, Rplots.pdf leak guard, the raster helper and the writer of a figure.
+# Source it from a figure script; check_figures.R checks the files it writes.
 #
 #   170 mm (double column) or 85 mm (single column) wide, at most 225 mm high, drawn at final size;
 #   vector PDF via cairo_pdf with Arial embedded and text kept as text; panel labels 8 pt bold upright; all other
 #   text 7 pt, nothing under 6 pt; lines at least 0.25 pt; colour-blind-safe colours; legends inside the figure,
 #   no title or caption in the file; a raster only inside a panel (point clouds), at 300 dpi.
+
+# Prevent stray `Rplots.pdf` files when grid / patchwork / cowplot measure grobs in non-interactive Rscript sessions.
+if (!interactive() && grDevices::dev.cur() == 1L) {
+  grDevices::pdfFonts(Arial = grDevices::pdfFonts()$Helvetica)
+  grDevices::pdf(NULL)
+}
+
+# Bridge Windows Arial into WSL / Linux fontconfig + systemfonts automatically when system Arial is absent.
+ensure_arial_font <- function() {
+  if (.Platform$OS.type != "windows") {
+    fc_has <- tryCatch(
+      any(grepl(
+        "arial",
+        system2("fc-list", stdout = TRUE, stderr = FALSE),
+        ignore.case = TRUE
+      )),
+      error = function(e) TRUE
+    )
+    if (!isTRUE(fc_has)) {
+      cand_dirs <- c(
+        Sys.getenv("ARIAL_DIR", ""),
+        "/mnt/c/Windows/Fonts",
+        "/usr/share/fonts/truetype/msttcorefonts",
+        "/usr/share/fonts/msttcore-fonts",
+        "/Library/Fonts"
+      )
+      cand_dirs <- cand_dirs[nzchar(cand_dirs) & dir.exists(cand_dirs)]
+      for (d in cand_dirs) {
+        ttfs <- list.files(
+          d,
+          pattern = "^arial.*\\.ttf$",
+          ignore.case = TRUE,
+          full.names = TRUE
+        )
+        if (length(ttfs)) {
+          cache_dir <- file.path(
+            Sys.getenv(
+              "XDG_CACHE_HOME",
+              file.path(Sys.getenv("HOME"), ".cache")
+            ),
+            "cerebronexus-fonts"
+          )
+          dir.create(
+            file.path(cache_dir, "cache"),
+            recursive = TRUE,
+            showWarnings = FALSE
+          )
+          file.copy(ttfs, cache_dir, overwrite = FALSE)
+          conf <- file.path(cache_dir, "fonts.conf")
+          writeLines(
+            sprintf(
+              '<?xml version="1.0"?><fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include><dir>%s</dir><cachedir>%s</cachedir></fontconfig>',
+              cache_dir,
+              file.path(cache_dir, "cache")
+            ),
+            conf
+          )
+          Sys.setenv(FONTCONFIG_FILE = conf)
+          break
+        }
+      }
+    }
+  }
+  if (requireNamespace("systemfonts", quietly = TRUE)) {
+    fams <- unique(systemfonts::system_fonts()$family)
+    if (!("Arial" %in% fams)) {
+      stop(
+        "Arial font is not available to R/systemfonts; install Arial or set ARIAL_DIR.",
+        call. = FALSE
+      )
+    }
+  }
+  invisible("Arial")
+}
+ensure_arial_font()
+
 suppressPackageStartupMessages({
   library(ggplot2)
   library(patchwork) # the `&` that puts the panel-label theme on every panel
@@ -20,15 +97,26 @@ MIN_PT <- 6
 LINE <- 0.5 / .pt # 0.5 pt in ggplot linewidth units (mm)
 TXT <- TEXT_PT / .pt # geom_text size for 7 pt
 
+OKABE_ITO <- c(
+  orange = "#E69F00",
+  sky = "#56B4E9",
+  green = "#009E73",
+  yellow = "#F0E442",
+  blue = "#0072B2",
+  vermilion = "#D55E00",
+  purple = "#CC79A7",
+  grey = "#7F7F7F"
+)
+
 theme_gb <- function() {
   theme_classic(base_size = TEXT_PT, base_family = FONT) +
     theme(
-      text = element_text(size = TEXT_PT, colour = "black"),
-      axis.text = element_text(size = TEXT_PT, colour = "black"),
-      axis.title = element_text(size = TEXT_PT),
-      legend.text = element_text(size = TEXT_PT),
-      legend.title = element_text(size = TEXT_PT),
-      strip.text = element_text(size = TEXT_PT),
+      text = element_text(size = TEXT_PT, colour = "black", family = FONT),
+      axis.text = element_text(size = TEXT_PT, colour = "black", family = FONT),
+      axis.title = element_text(size = TEXT_PT, family = FONT),
+      legend.text = element_text(size = TEXT_PT, family = FONT),
+      legend.title = element_text(size = TEXT_PT, family = FONT),
+      strip.text = element_text(size = TEXT_PT, family = FONT),
       strip.background = element_blank(),
       axis.line = element_line(linewidth = LINE),
       axis.ticks = element_line(linewidth = LINE),
@@ -41,10 +129,12 @@ theme_gb <- function() {
       plot.tag.location = "plot"
     )
 }
+
 # Embeddings: axis lines kept, coordinates themselves carry no meaning.
 theme_embedding <- function() {
   theme_gb() + theme(axis.text = element_blank(), axis.ticks = element_blank())
 }
+
 # Point clouds are the only raster parts of a PDF, at 300 dpi.
 raster_points <- function(...) ggrastr::rasterise(geom_point(...), dpi = 300)
 

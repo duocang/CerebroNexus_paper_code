@@ -1,25 +1,25 @@
 # Tool comparison
 
-- **Version**: pin
+- **Version**: `--ref`
 - **Platform**: Windows (Git Bash)
 - **Run**: `bash topics/tool_comparison/run.sh help`
-- **Results**: `results/` (a new run writes here; earlier ones, which the text below may describe, are in `archive/`)
+- **Results**: `results/timing/<run>/`, `results/capability/<run>/`, `results/deploy/<run>/` (a new run writes a new folder; earlier runs are in Git history)
 - **Figures**: `figures/`
 
 How long do five single-cell viewers take on the same data and machine: CerebroNexus (embedded and HDF5 expression layer), ShinyCell,
 iSEE, cellxgene, Vitessce, on the first 5,000 to 100,000 cells of the 10x E18 mouse brain and on all 1,306,127 of them.
 The comparison has four suites that answer different questions; none of them replaces another:
 
-| Suite | Question | Step | Code | Round-2 tables and figures |
+| Suite | Question | Step | Code | Figure |
 |---|---|---|---|---|
 | Timing | how long do build, start, start again and colouring by genes take, and how much memory | `run` | `scripts/bench.py` | `figures/fig-tool-timing` |
-| Capability and selection (Task 1, 2) | what does each tool import and show (embeddings, clusters, TCR, spatial, image, duplicated names), and how well do its attribute, lasso and box selections hit a truth set | `capability` | `scripts/tasks/task1`, `task2`, `scripts/report/aggregate_task*.py` | `figures/fig-tool-capability`, `archive/round2/figures/fig-tool-comparison` |
-| Deploy and recovery (Task 4) | build and deploy time, login, data served without it, state after a restart, an update killed halfway | `deploy` | `scripts/tasks/task4` | `archive/round2/figures/fig-tool-comparison-task4` (Supplementary Figure S13) |
+| Capability and selection (Task 1, 2) | what does each tool import and show (embeddings, clusters, TCR, spatial, image, duplicated names), and how well do its attribute, lasso and box selections hit a truth set | `capability` | `scripts/tasks/task1`, `task2`, `scripts/report/aggregate_task*.py` | `figures/fig-tool-capability` |
+| Deploy and recovery (Task 4) | build and deploy time, login, data served without it, state after a restart, an update killed halfway | `deploy` | `scripts/tasks/task4` | `figures/fig-tool-deploy` (Supplementary Figure S13) |
 | Screenshot panels | the same view in five tools, and the Visium spatial view | `panels` | `scripts/report/capture_figures.py` | method in `docs/FIGURES.md` |
 
-The table below lists what the timing suite measures, and the Run section describes it. The capability, selection and deploy suites were measured in round 2 on CerebroNexus 6.0.0
-(`archive/round2/`: the result tables, the figures, `SUMMARY.md`, `environment.json`, the input hashes); they have
-to be run again on the pinned revision before their numbers are quoted for it. `docs/PROTOCOL.md` (round 2: inputs
+The table below lists what the timing suite measures, and the Run section describes it. All suites write a new folder
+under `results/<suite>/` named after the revision (round 2 on CerebroNexus 6.0.0 is in Git history); the 8.5.7 runs of
+2026-11-29 are the current ones. `docs/PROTOCOL.md` (round 2: inputs
 I1 to I4, grades, truth sets, the ink rule), `docs/PROTOCOL_task4.md` and `docs/PROTOCOL_round3.md` (the gene sweep,
 the start classes, the fairness rules) carry the methods.
 
@@ -36,13 +36,13 @@ recorded as `skipped`.
 
 ## Run
 
-Native Windows (Chrome uses the GPU), Git Bash, R 4.6.1, from the repository root (`run.sh` uses `env/py` when it exists). CerebroNexus is the commit of `../cerebronexus.pin`, taken from `../../../CerebroNexus` (or `--candidate REF`),
+Native Windows (Chrome uses the GPU), Git Bash, R 4.6.1, from the repository root (`run.sh` uses `env/py` when it exists). CerebroNexus is the commit `--ref REF` names (no default), taken from `../../../CerebroNexus` (or `--cerebro-repo DIR`),
 installed from `git archive`; its commit and version are written into the run and nowhere else.
 
 ```bash
-bash topics/tool_comparison/run.sh run                                        # every tool, 7 tiers: hours
-bash topics/tool_comparison/run.sh run --tiers 5000 --reps 1 --genes 3        # a quick look
-bash topics/tool_comparison/run.sh run --candidate integration/8.4.1 --resume results/X   # continue a run
+bash topics/tool_comparison/run.sh run --ref feat/x                            # every tool, 7 tiers: hours
+bash topics/tool_comparison/run.sh run --ref feat/x --tiers 5000 --reps 1 --genes 3   # a quick look
+bash topics/tool_comparison/run.sh run --ref integration/8.4.1 --resume results/timing/X   # continue a run
 bash topics/tool_comparison/run.sh figures                                    # figures/ from the newest run, then the rule check
 ```
 
@@ -59,9 +59,9 @@ scripts/lib.py     processes, the CerebroNexus install, Chrome, the first-plot r
 scripts/drive.py   how each viewer is told to colour by a gene
 scripts/tools/     build and serve scripts, one per viewer
 scripts/setup/     inputs (prep_inputs*.py, subset_tiers.py) and the R library (r_env.R)
-scripts/plot.R     figures/fig-tool-timing, figures/fig-tool-capability
-features/          capability.csv, selection.csv: measured once, earlier, not by bench.py (see its README)
-data/ env/         inputs and environments, not committed
+scripts/plot.R     figures/fig-tool-timing, fig-tool-capability, fig-tool-deploy
+scripts/tasks/     Task 1, 2 and 4 drivers (capability, selection, deploy)
+env/               the Python and R environments, not committed; inputs are in ../../../data/tool-comparison (CNX_TC_DATA)
 ```
 
 ## How it is measured
@@ -79,10 +79,11 @@ data/ env/         inputs and environments, not committed
 
 ## Figures
 
-`run.sh figures` (`scripts/plot.R`) draws two files into `figures/` (170 mm wide, Arial 7 pt, vector PDF with embedded fonts and a 300 dpi PNG):
-`fig-tool-timing` (scorecard at 100,000 and 1.3 M cells, and how start, colouring by a gene, memory and build time grow with the number of cells)
-and `fig-tool-capability` (what each viewer does with the default import call, and how well a selection can be taken out of it;
-from `features/`, not from `bench.py`). The text size is 7 pt at least.
+`run.sh figures` (`scripts/plot.R`) draws three files into `figures/` (170 mm wide, Arial 7 pt, vector PDF with embedded fonts and a 300 dpi PNG), each
+from the newest folder of its suite: `fig-tool-timing` (`results/timing/`: scorecard at 100,000 and 1.3 M cells, and how
+start, colouring by a gene, memory and build time grow with the number of cells), `fig-tool-capability`
+(`results/capability/`: what each viewer does with the default import call, and how well a selection can be taken out
+of it) and `fig-tool-deploy` (`results/deploy/`: Supplementary Figure S13). The text size is 7 pt at least.
 
 ## Limits
 

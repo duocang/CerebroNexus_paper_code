@@ -1,0 +1,52 @@
+[05:50:06] Start collecting data...
+[05:50:45] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Perf
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (3): sample, cluster, cell_type
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:
+
+[05:50:45] Saving Cerebro object to: C:/Users/wangx/Projects/CerebroNexus_paper_code/topics/builder_performance/results/cerebronexus-8.5.7_20261129-053054_58427f0/work/024-build_h5-r5/stage-1/01-perf-ds.crb
+[05:50:45] Done!
+[05:50:51] Start collecting data...
+[05:50:58] Overview of Cerebro object:
+
+class: Cerebro
+exporter package version: 8.5.7
+experiment name: Perf
+organism: mm
+date of analysis: 
+date of export: 2026-11-29
+number of cells: NULL
+number of genes: NULL
+grouping variables (2): sample, cluster
+cell cycle variables (0): 
+projections (1): umap
+trees (0): 
+most expressed genes: 
+marker genes:
+enriched pathways:
+trajectories:
+extra material:
+Immune repertoire:
+HLA typing: none
+Spatial data:
+
+[05:50:58] Saving Cerebro object to: C:/Users/wangx/Projects/CerebroNexus_paper_code/topics/builder_performance/results/cerebronexus-8.5.7_20261129-053054_58427f0/work/024-build_h5-r5/stage-2/01-perf-ds.crb
+[05:50:58] Done!

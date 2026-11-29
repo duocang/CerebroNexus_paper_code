@@ -1,13 +1,31 @@
 # Install the R packages this repository needs into your own library, without
 # Nix. Only missing packages are installed.
-#   Rscript install.R figures     redraw the figures
-#   Rscript install.R benchmark   also run the expression-backend benchmark
-# The benchmark set reads CerebroNexus' Imports from the commit in
-# topics/expression_backends/cerebronexus.lock, or from $CEREBRONEXUS_SRC.
-what <- commandArgs(TRUE)
-what <- if (length(what)) what[1] else "figures"
-if (!what %in% c("figures", "benchmark")) {
-  stop("Usage: Rscript install.R [figures|benchmark]", call. = FALSE)
+#   Rscript install.R figures                         redraw the figures
+#   Rscript install.R benchmark [--ref <ref>]         also install packages for the benchmarks
+# When running `benchmark`, CerebroNexus' Imports are read from `--cerebro-repo` + `--ref`
+# (or from $CEREBRONEXUS_SRC/DESCRIPTION when pointed at a local source tree).
+args <- commandArgs(TRUE)
+what <- "figures"
+ref <- NULL
+repo <- NULL
+i <- 1L
+while (i <= length(args)) {
+  a <- args[[i]]
+  if (a %in% c("figures", "benchmark")) {
+    what <- a
+    i <- i + 1L
+  } else if (a == "--ref" && i < length(args)) {
+    ref <- args[[i + 1L]]
+    i <- i + 2L
+  } else if (a == "--cerebro-repo" && i < length(args)) {
+    repo <- args[[i + 1L]]
+    i <- i + 2L
+  } else {
+    stop(
+      "Usage: Rscript install.R [figures|benchmark] [--ref <ref>] [--cerebro-repo <dir>]",
+      call. = FALSE
+    )
+  }
 }
 
 cran <- getOption("repos")[["CRAN"]]
@@ -31,11 +49,15 @@ install <- function(pkgs, installer) {
 figures <- c(
   "ggplot2",
   "patchwork",
+  "ggrastr",
+  "ggrepel",
+  "ggbeeswarm",
+  "cowplot",
   "ragg",
   "scales",
   "svglite",
   "systemfonts",
-  "targets"
+  "png"
 )
 install(figures, function(p) install.packages(p))
 
@@ -43,35 +65,22 @@ if (what == "benchmark") {
   src <- Sys.getenv("CEREBRONEXUS_SRC")
   if (nzchar(src)) {
     desc <- file.path(src, "DESCRIPTION")
-  } else {
-    lock <- readLines("topics/expression_backends/cerebronexus.lock")
-    lock_value <- function(key) {
-      sub(
-        paste0("^", key, "="),
-        "",
-        grep(paste0("^", key, "="), lock, value = TRUE)
-      )
+    if (!file.exists(desc)) {
+      stop("CerebroNexus DESCRIPTION not found at ", desc, call. = FALSE)
     }
-    repo <- sub(
-      "\\.git$",
-      "",
-      sub("^https://github.com/", "", lock_value("repo"))
-    )
-    desc <- tempfile(fileext = ".dcf")
-    utils::download.file(
-      sprintf(
-        "https://raw.githubusercontent.com/%s/%s/DESCRIPTION",
-        repo,
-        lock_value("commit")
-      ),
-      desc,
-      quiet = TRUE
-    )
+    desc_text <- readLines(desc, warn = FALSE)
+  } else {
+    source("topics/_shared/revision.R")
+    info <- resolve_cerebronexus(ref = ref, repo = repo, allow_dirty = TRUE)
+    desc_text <- cnx_git(
+      info$repo,
+      c("show", paste0(info$sha, ":DESCRIPTION"))
+    )$out
   }
-  if (!file.exists(desc)) {
-    stop("CerebroNexus DESCRIPTION not found at ", desc, call. = FALSE)
-  }
-  imports <- read.dcf(desc, fields = "Imports")[1, 1]
+  tmp_dcf <- tempfile(fileext = ".dcf")
+  on.exit(unlink(tmp_dcf), add = TRUE)
+  writeLines(desc_text, tmp_dcf)
+  imports <- read.dcf(tmp_dcf, fields = "Imports")[1, 1]
   imports <- trimws(sub("\\(.*", "", strsplit(imports, ",")[[1]]))
   base <- rownames(installed.packages(priority = "base"))
   imports <- setdiff(imports[nzchar(imports)], base)
@@ -82,6 +91,9 @@ if (what == "benchmark") {
     "Seurat",
     "SeuratObject",
     "callr",
+    "chromote",
+    "processx",
+    "ps",
     "testthat",
     "withr"
   )
@@ -89,15 +101,11 @@ if (what == "benchmark") {
   install(c(imports, harness), function(p) {
     BiocManager::install(p, update = FALSE, ask = FALSE)
   })
-  # BPCells is not on CRAN or Bioconductor.
-  install("BPCells", function(p) {
-    install.packages(p, repos = c("https://bnprks.r-universe.dev", cran))
-  })
 }
 
 still <- missing_pkgs(c(
   figures,
-  if (what == "benchmark") c(imports, harness, "BPCells")
+  if (what == "benchmark") c(imports, harness)
 ))
 if (length(still)) {
   stop("Still missing: ", paste(still, collapse = ", "), call. = FALSE)

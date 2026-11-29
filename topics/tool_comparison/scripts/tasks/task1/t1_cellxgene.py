@@ -1,16 +1,19 @@
 """Task 1 for cellxgene 1.3.0: launch on each dataset .h5ad, read /api/v0.2/schema. Usage: cellxgene.py <out dir>"""
 import json, os, subprocess, sys, time, requests
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-sys.path.insert(0, os.path.join(HERE, "scripts", "run"))
+sys.path.insert(0, os.path.join(HERE, "scripts", "tasks"))
 import harness
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
-FILES = {"I1": "data/raw/pbmc3k.h5ad", "I2": "data/inputs/I2.h5ad", "I3": "data/raw/visium_hne_adata.h5ad", "I4": "data/inputs/I4.h5ad"}
+CAP = os.environ.get("TC_CAP_DIR", os.path.dirname(OUT))
+EVID = os.path.join(CAP, "evidence", "task1"); os.makedirs(EVID, exist_ok=True)
+FILES = {"I1": os.path.join(harness.DATA_DIR, "raw", "pbmc3k.h5ad"), "I2": os.path.join(harness.DATA_DIR, "inputs", "I2.h5ad"),
+         "I3": os.path.join(harness.DATA_DIR, "raw", "visium_hne_adata.h5ad"), "I4": os.path.join(harness.DATA_DIR, "inputs", "I4.h5ad")}
 PORT = 8830
 for ds, f in FILES.items():
     row = dict(tool="cellxgene", dataset=ds, route="cellxgene launch <h5ad>", required_args="<path to .h5ad>")
-    log = os.path.join(HERE, "results", "evidence", "task1", f"cellxgene_{ds}.log")
-    shot = os.path.join(HERE, "results", "evidence", "task1", f"cellxgene_{ds}.png")
-    spec = harness.serve_spec("cellxgene", None, os.path.join(HERE, f), PORT)
+    log = os.path.join(EVID, f"cellxgene_{ds}.log")
+    shot = os.path.join(EVID, f"cellxgene_{ds}.png")
+    spec = harness.serve_spec("cellxgene", None, f, PORT)
     with open(log, "w", encoding="utf-8", errors="replace") as lf:
         p = subprocess.Popen(spec["cmd"], cwd=HERE, env=spec["env"], stdout=lf, stderr=subprocess.STDOUT)
         t0 = time.time(); schema = None
@@ -36,7 +39,7 @@ for ds, f in FILES.items():
             # unique cell names as served: names come from /annotations/obs? only counted here via a column fetch
             try:
                 import anndata, numpy as np
-                a = anndata.read_h5ad(os.path.join(HERE, f), backed="r")
+                a = anndata.read_h5ad(f, backed="r")
                 row["unique_cell_names_in_file"] = bool(a.obs_names.is_unique)
             except Exception as e:
                 row["unique_cell_names_in_file"] = None

@@ -63,72 +63,27 @@ cache_root <- if (nzchar(Sys.getenv("PERF_CACHE"))) {
   )
 }
 
-# ---- the revisions: installed from `git archive`, so that only committed code is measured -----------------
-prepare_revision <- function(ref) {
-  sha <- tryCatch(
-    git("rev-parse", "--verify", "--quiet", paste0(ref, "^{commit}"))[[1L]],
-    error = function(e) NA_character_
-  )
-  if (is.na(sha)) {
-    die("cannot resolve revision: ", ref)
-  }
-  s12 <- substr(sha, 1L, 12L)
-  src <- file.path(cache_root, "src", s12)
-  lib <- file.path(cache_root, "lib", s12)
-  if (!dir.exists(file.path(src, "inst"))) {
-    dir.create(src, recursive = TRUE, showWarnings = FALSE)
-    tarball <- tempfile(fileext = ".tar")
-    if (
-      system2(
-        "git",
-        c("-C", repo, "archive", "--format=tar", "-o", tarball, sha)
-      ) !=
-        0L
-    ) {
-      die("git archive failed for ", ref)
-    }
-    utils::untar(tarball, exdir = src, tar = "internal")
-    unlink(tarball)
-  }
-  if (!dir.exists(file.path(lib, "CerebroNexus"))) {
-    dir.create(lib, recursive = TRUE, showWarnings = FALSE)
-    log <- file.path(cache_root, paste0("install-", s12, ".log"))
-    rc <- system2(
-      r_bin("R"),
-      c(
-        "CMD",
-        "INSTALL",
-        "--no-docs",
-        "--no-multiarch",
-        paste0("--library=", lib),
-        src
-      ),
-      stdout = log,
-      stderr = log
-    )
-    if (rc != 0L) {
-      unlink(file.path(lib, "CerebroNexus"), recursive = TRUE)
-      die("R CMD INSTALL failed for ", ref, "; see ", log)
-    }
-  }
-  list(
-    ref = ref,
-    sha = sha,
-    s12 = s12,
-    src = src,
-    lib = lib,
-    version = description_version(file.path(src, "DESCRIPTION"))
-  )
-}
-source(file.path(dirname(topic), "_shared", "pin.R"))
-pin <- read_pin() # the revision of every topic (topics/cerebronexus.pin) unless --candidate says otherwise
+# ---- the revisions: installed from `git archive` via topics/_shared/revision.R -----------------------------
+source(file.path(dirname(topic), "_shared", "revision.R"))
+cand_ref <- if (!is.null(opt$ref)) opt$ref else opt$candidate
+allow_dirty <- isTRUE(opt$allow_dirty)
 revs <- list(
-  candidate = prepare_revision(
-    if (is.null(opt$candidate)) pin$commit else opt$candidate
+  candidate = install_cerebronexus(
+    ref = cand_ref,
+    repo = repo,
+    cache = cache_root,
+    allow_dirty = allow_dirty,
+    die = die
   )
 )
 if (!is.null(opt$baseline)) {
-  revs$baseline <- prepare_revision(opt$baseline)
+  revs$baseline <- install_cerebronexus(
+    ref = opt$baseline,
+    repo = repo,
+    cache = cache_root,
+    allow_dirty = allow_dirty,
+    die = die
+  )
 }
 paired <- length(revs) == 2L
 pair_id <- if (paired) {
@@ -191,8 +146,15 @@ for (rv in names(revs)) {
   } else {
     ""
   }
-  r$run_id <- run_dir_name(r$version, r$sha, t_start, partial, tag)
-  r$run_dir <- file.path(topic, "results", r$run_id)
+  r$run_id <- run_dir_name(
+    r$version,
+    r$sha,
+    t_start,
+    partial,
+    tag,
+    dirty = isTRUE(r$dirty)
+  )
+  r$run_dir <- file.path(topic, "results", "builder", r$run_id)
   dir.create(file.path(r$run_dir, "logs"), recursive = TRUE)
   r$work <- file.path(r$run_dir, "work")
   r$raw <- list()
@@ -238,7 +200,9 @@ session <- function(row) {
       row$scenario,
       s$path,
       work,
-      res
+      res,
+      r$sha,
+      r$version
     ),
     stdout = log,
     stderr = log

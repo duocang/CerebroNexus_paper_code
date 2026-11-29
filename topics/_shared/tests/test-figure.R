@@ -111,4 +111,31 @@ test_that("check_figures.R passes a figure with no screenshots and one with a sc
     row.names = FALSE
   )
   expect_false(passes(out))
+
+  # a PDF embedding a non-Arial font (e.g. Courier / Times) is rejected by the Arial family rule
+  out_bad <- tempfile("fig-non-arial-")
+  dir.create(file.path(out_bad, "qa"), recursive = TRUE)
+  p_bad <- ggplot(data.frame(x = 1:2, y = 1:2), aes(x, y)) +
+    geom_point() +
+    labs(x = "hello") +
+    theme_classic(base_size = 7, base_family = "Times New Roman")
+  ggsave(
+    file.path(out_bad, "fig-bad-font.pdf"),
+    p_bad,
+    width = SINGLE,
+    height = 50,
+    units = "mm",
+    device = cairo_pdf,
+    bg = "white"
+  )
+  ggsave(
+    file.path(out_bad, "qa", "fig-bad-font.svg"),
+    p_bad,
+    width = SINGLE,
+    height = 50,
+    units = "mm",
+    device = svglite::svglite,
+    bg = "white"
+  )
+  expect_false(passes(out_bad))
 })

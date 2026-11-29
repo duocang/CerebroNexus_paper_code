@@ -1,7 +1,4 @@
-## Record the software environment to results/environment_<9 chars of the commit>.txt
-## (BV_ENV_OUT overrides the file name). The revision is the one in
-## topics/cerebronexus.pin, as installed by scripts/install_cerebronexus.sh;
-## common.R stops when the installed commit is not the pinned one.
+## Record the software environment to <BV_RESULTS_DIR>/environment.txt
 source(file.path(
   dirname(sub(
     "^--file=",
@@ -11,31 +8,14 @@ source(file.path(
   "common.R"
 ))
 out <- file.path(
-  bv_root,
-  "results",
-  Sys.getenv("BV_ENV_OUT", paste0("environment_", bv_suffix, ".txt"))
+  bv_results_dir,
+  Sys.getenv("BV_ENV_OUT", "environment.txt")
 )
 rt <- bv_load_runtime()
 sink(out)
 cat("Date:", format(Sys.time(), tz = "UTC", usetz = TRUE), "\n")
-cat(
-  "CerebroNexus pin (topics/cerebronexus.pin): ref",
-  bv_pin$ref,
-  "commit",
-  bv_pin$commit,
-  "version",
-  bv_pin$version,
-  "\n"
-)
+cat("CerebroNexus ref:", Sys.getenv("CNX_REF", bv_commit), "\n")
 cat("CerebroNexus installed: commit", bv_commit, "version", bv_version, "\n")
-cat(
-  "Installed from: git archive of that commit (",
-  bv_installed[["source"]],
-  "), R CMD INSTALL --library=env/rlib, at",
-  bv_installed[["installed"]],
-  "\n",
-  sep = " "
-)
 cat("CerebroNexus library:", find.package("CerebroNexus"), "\n")
 cat(
   "Builder runtime files sourced (from inst/builder/app.R):",

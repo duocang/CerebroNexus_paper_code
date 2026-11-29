@@ -12,9 +12,15 @@ import requests
 from PIL import Image
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RSCRIPT = "C:/R/R-4.6.1/bin/Rscript.exe"
+SHARED = os.path.abspath(os.path.join(HERE, "..", "_shared"))
+if SHARED not in sys.path:
+    sys.path.insert(0, SHARED)
+import revision
+DATA_DIR = os.path.abspath(os.environ.get("CNX_TC_DATA", os.path.join(HERE, "..", "..", "..", "data", "tool-comparison")))
+RSCRIPT = os.environ.get("TC_RSCRIPT", "C:/R/R-4.6.1/bin/Rscript.exe")
+RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe")
 PY = sys.executable
-CONFIG = json.load(open(os.path.join(HERE, "scripts", "run", "harness_config.json"))) if os.path.exists(os.path.join(HERE, "scripts", "run", "harness_config.json")) else {}
+CONFIG = json.load(open(os.path.join(HERE, "scripts", "tasks", "harness_config.json"))) if os.path.exists(os.path.join(HERE, "scripts", "tasks", "harness_config.json")) else {}
 
 BUILD_TIMEOUT = 3600          # s, protocol 7.6
 READY_TIMEOUT = 900
@@ -27,11 +33,26 @@ INK_THRESHOLD = 0.01        # PROTOCOL says 2%; lowered to 1% for all tools, see
 VIEWPORT = {"width": 1600, "height": 1000}
 
 
-def r_env():
+def cnx_lib(ref=None):
+    """Install (if needed) and return dict(lib, sha, version) for the requested CerebroNexus revision."""
+    return revision.install_cerebronexus(
+        ref=ref,
+        rbin=RBIN,
+        extra_libs=[os.path.join(HERE, "env", "rlib")],
+    )
+
+
+def r_env(ref=None):
+    """R with env/rlib, and the isolated <sha12> CerebroNexus first, with CNX_EXPECTED_SHA + CNX_EXPECTED_VERSION."""
     e = dict(os.environ)
     lib = os.path.join(HERE, "env", "rlib")
-    e.update(LANGUAGE="en", LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8", R_LIBS=lib, R_LIBS_USER=lib, R_LIBS_SITE="",
-             R_PROFILE_USER="", R_ENVIRON_USER="")
+    cnx = cnx_lib(ref=ref)
+    libs = cnx["lib"] + os.pathsep + lib
+    e.update(LANGUAGE="en", LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8",
+             R_LIBS=libs, R_LIBS_USER=libs, R_LIBS_SITE="",
+             R_PROFILE_USER="", R_ENVIRON_USER="",
+             CNX_EXPECTED_SHA=cnx["sha"], CNX_EXPECTED_VERSION=cnx["version"],
+             CNX_PIN_VERSION=cnx["version"], CNX_TC_DATA=DATA_DIR)
     return e
 
 
@@ -48,7 +69,7 @@ def cellxgene_env():
 
 
 def R(script, *args):
-    return dict(cmd=[RSCRIPT, "--vanilla", os.path.join(HERE, "scripts", "run", "tools", script), *map(str, args)], env=r_env())
+    return dict(cmd=[RSCRIPT, "--vanilla", os.path.join(HERE, "scripts", "tasks", "tools", script), *map(str, args)], env=r_env())
 
 
 def P(script, *args):
@@ -329,7 +350,7 @@ def build_spec(tool, ds, inp, outdir):
     if tool == "isee":
         return R("isee_build.R", inp, outdir, "sce")
     if tool == "vitessce":
-        return P(os.path.join(HERE, "scripts", "run", "tools", "vitessce_build.py"), inp, outdir, ds["group"], "X_umap")
+        return P(os.path.join(HERE, "scripts", "tasks", "tools", "vitessce_build.py"), inp, outdir, ds["group"], "X_umap")
     if tool == "cellxgene":
         return None
     raise KeyError(tool)
@@ -351,7 +372,7 @@ def serve_spec(tool, art, inp, port):
         return dict(cmd=[os.path.join(HERE, "env", "py", "Scripts", "cellxgene.exe"), "launch", inp, "--host", "127.0.0.1",
                          "--port", str(port), "--disable-gene-sets-save"], env=cellxgene_env())
     if tool == "vitessce":
-        return dict(cmd=[PY, os.path.join(HERE, "scripts", "run", "serve_vitessce.py"), art, str(port)], env=py_env())
+        return dict(cmd=[PY, os.path.join(HERE, "scripts", "tasks", "serve_vitessce.py"), art, str(port)], env=py_env())
     raise KeyError(tool)
 
 
@@ -363,11 +384,11 @@ def input_for(tool, ds):
 
 
 DATASETS = {
-    "I1": dict(input=os.path.join(HERE, "data", "raw", "pbmc3k.h5ad"), input_r=os.path.join(HERE, "data", "inputs", "I1_rewritten.h5ad"),
+    "I1": dict(input=os.path.join(DATA_DIR, "raw", "pbmc3k.h5ad"), input_r=os.path.join(DATA_DIR, "inputs", "I1_rewritten.h5ad"),
                group="louvain", workaround="1"),
-    "e18_10000": dict(input=os.path.join(HERE, "data", "inputs", "e18_10000.h5ad"), group="cluster", nUMI="nUMI", nGene="nGene", workaround="1"),
-    "e18_100000": dict(input=os.path.join(HERE, "data", "inputs", "e18_100000.h5ad"), group="cluster", nUMI="nUMI", nGene="nGene", workaround="1"),
-    "e18_500000": dict(input=os.path.join(HERE, "data", "inputs", "e18_500000.h5ad"), group="cluster", nUMI="nUMI", nGene="nGene", workaround="1"),
+    "e18_10000": dict(input=os.path.join(DATA_DIR, "inputs", "e18_10000.h5ad"), group="cluster", nUMI="nUMI", nGene="nGene", workaround="1"),
+    "e18_100000": dict(input=os.path.join(DATA_DIR, "inputs", "e18_100000.h5ad"), group="cluster", nUMI="nUMI", nGene="nGene", workaround="1"),
+    "e18_500000": dict(input=os.path.join(DATA_DIR, "inputs", "e18_500000.h5ad"), group="cluster", nUMI="nUMI", nGene="nGene", workaround="1"),
 }
 
 
@@ -376,7 +397,7 @@ def pilot(dsname, tools):
     out = os.path.join(HERE, "results", "evidence", "pilot"); os.makedirs(out, exist_ok=True)
     rows = []
     for tool in tools:
-        art = os.path.join(HERE, "data", "builds", f"pilot_{tool}_{dsname}")
+        art = os.path.join(DATA_DIR, "builds", f"pilot_{tool}_{dsname}")
         if os.path.isdir(art):
             subprocess.run(["cmd", "/c", "rmdir", "/s", "/q", art], capture_output=True)
         inp = input_for(tool, ds)

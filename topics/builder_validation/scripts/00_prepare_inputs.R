@@ -205,6 +205,6 @@ info <- data.frame(
 print(info)
 utils::write.csv(
   info,
-  file.path(bv_root, "results", paste0("inputs_", bv_suffix, ".csv")),
+  file.path(bv_results_dir, "inputs.csv"),
   row.names = FALSE
 )

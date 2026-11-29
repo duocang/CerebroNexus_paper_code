@@ -5,68 +5,70 @@
 ## then a CRB-only plan executed into a stage directory.
 ##
 ## Usage (from any directory):
-##   Rscript --vanilla build_crbs.R <r_library> <inputs_dir> <out_dir>
-## <r_library> holds the CerebroNexus revision of topics/cerebronexus.pin, installed with
-## install_pin.R (which stamps the commit on the installation). The script reads the pin and the installed
-## package, records both versions and fails only when the installed commit is not the pinned one.
-## Everything else (Builder runtime, HLA core) is taken from the installed package.
-
-args <- commandArgs(trailingOnly = TRUE)
-stopifnot(length(args) == 3L)
-lib <- normalizePath(args[[1L]], mustWork = TRUE)
-inputs_dir <- normalizePath(args[[2L]], mustWork = TRUE)
-out_dir <- args[[3L]]
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-out_dir <- normalizePath(out_dir, mustWork = TRUE)
-
-## topics/cerebronexus.pin, found upwards from this script.
+##   Rscript --vanilla build_crbs.R --ref <branch|tag|sha> [--cerebro-repo DIR] [--allow-dirty] <inputs_dir> <out_dir>
 script_dir <- local({
   file <- sub(
     "^--file=",
     "",
     grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]]
   )
-  dirname(normalizePath(file, mustWork = TRUE))
+  dirname(normalizePath(file, winslash = "/", mustWork = TRUE))
 })
-source(file.path(dirname(dirname(script_dir)), "_shared", "pin.R"))
-pin <- read_pin() # topics/cerebronexus.pin
+source(file.path(dirname(dirname(script_dir)), "_shared", "revision.R"))
 
-.libPaths(c(lib, .libPaths()))
-suppressPackageStartupMessages(library(CerebroNexus))
-pkg_dir <- find.package("CerebroNexus")
-installed_version <- as.character(packageVersion("CerebroNexus"))
-## The commit of the installation: the stamp install_pin.R leaves, or, for a library from the viewer_performance
-## cache (<cache>/lib/<first 12 characters of the commit>), the library's folder name.
-installed_commit <- if (file.exists(file.path(pkg_dir, "PIN_COMMIT"))) {
-  trimws(readLines(file.path(pkg_dir, "PIN_COMMIT"), warn = FALSE)[[1L]])
-} else {
-  basename(lib)
+raw_args <- commandArgs(trailingOnly = TRUE)
+ref <- NULL
+repo <- NULL
+allow_dirty <- FALSE
+pos <- character()
+i <- 1L
+while (i <= length(raw_args)) {
+  a <- raw_args[[i]]
+  if (a == "--ref" && i < length(raw_args)) {
+    ref <- raw_args[[i + 1L]]
+    i <- i + 2L
+  } else if (a == "--cerebro-repo" && i < length(raw_args)) {
+    repo <- raw_args[[i + 1L]]
+    i <- i + 2L
+  } else if (a == "--allow-dirty") {
+    allow_dirty <- TRUE
+    i <- i + 1L
+  } else {
+    pos <- c(pos, a)
+    i <- i + 1L
+  }
 }
-cat("date:", format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"), "\n")
-cat("CerebroNexus", installed_version, "from", pkg_dir, "\n")
-cat("installed commit:", installed_commit, " version:", installed_version, "\n")
-cat(
-  "pinned commit:   ",
-  pin[["commit"]],
-  " version:",
-  pin[["version"]],
-  " ref:",
-  pin[["ref"]],
-  "\n"
-)
-if (
-  nchar(installed_commit) < 12L ||
-    !startsWith(pin[["commit"]], installed_commit)
-) {
+if (length(pos) != 2L) {
   stop(
-    "The installed CerebroNexus (",
-    installed_commit,
-    ") is not the pinned revision (",
-    pin[["commit"]],
-    "); install it with install_pin.R",
+    "Usage: build_crbs.R --ref <ref> [--cerebro-repo DIR] <inputs_dir> <out_dir>",
     call. = FALSE
   )
 }
+inputs_dir <- normalizePath(pos[[1L]], winslash = "/", mustWork = TRUE)
+out_dir <- pos[[2L]]
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+out_dir <- normalizePath(out_dir, winslash = "/", mustWork = TRUE)
+
+rev_info <- install_cerebronexus(
+  ref = ref,
+  repo = repo,
+  allow_dirty = allow_dirty
+)
+.libPaths(c(rev_info$lib, .libPaths()))
+suppressPackageStartupMessages(library(CerebroNexus, lib.loc = rev_info$lib))
+verified <- assert_cerebronexus(rev_info$sha, rev_info$version)
+installed_commit <- verified$sha
+installed_version <- verified$version
+cat("date:", format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"), "\n")
+cat(
+  "CerebroNexus",
+  installed_version,
+  "(",
+  installed_commit,
+  ") from",
+  verified$path,
+  "\n"
+)
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
@@ -315,8 +317,7 @@ for (job in jobs) {
     list(
       cerebronexus_commit = installed_commit,
       cerebronexus_version = installed_version,
-      pin_commit = pin[["commit"]],
-      pin_version = pin[["version"]]
+      ref = rev_info$ref
     )
   )
   str(d)
@@ -326,6 +327,23 @@ summary <- do.call(rbind, rows)
 utils::write.csv(
   summary,
   file.path(out_dir, "build-summary.csv"),
+  row.names = FALSE
+)
+utils::write.table(
+  data.frame(
+    key = c("ref", "sha", "version", "dirty", "recorded"),
+    value = c(
+      rev_info$ref,
+      installed_commit,
+      installed_version,
+      rev_info$dirty,
+      format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z")
+    ),
+    stringsAsFactors = FALSE
+  ),
+  file.path(out_dir, "manifest.tsv"),
+  sep = "\t",
+  quote = FALSE,
   row.names = FALSE
 )
 print(summary)

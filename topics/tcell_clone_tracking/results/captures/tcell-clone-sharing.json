@@ -1,7 +1,7 @@
 {
   "name": "tcell-clone-sharing",
   "file": "tcell-clone-sharing.png",
-  "sha256": "5974945d11499e76ca372cb9b21bd13f5706ebbbf889737d5e3176586d6fc612",
+  "sha256": "98d131b30825f8ff5b245427533994bc5fd8e66c41545e73bafdaad57911166e",
   "viewport": {
     "width": 1440,
     "height": 900,
@@ -22,7 +22,7 @@
       "w": 24.5312,
       "h": 10,
       "px": 9,
-      "text": "v7.0.0"
+      "text": "v8.5.7"
     },
     {
       "x": 14,
@@ -137,48 +137,80 @@
       "text": "About"
     },
     {
-      "x": 14,
-      "y": 795,
+      "x": 12,
+      "y": 762,
       "w": 68.7188,
       "h": 14,
       "px": 12,
       "text": "Preferences"
     },
     {
-      "x": 14,
-      "y": 827.25,
-      "w": 101.8906,
-      "h": 15,
-      "px": 13,
+      "x": 12,
+      "y": 786.625,
+      "w": 97.9688,
+      "h": 14,
+      "px": 12.5,
       "text": "GPU acceleration"
     },
     {
-      "x": 13,
-      "y": 853,
-      "w": 1001.7188,
-      "h": 16,
-      "px": 14,
-      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+      "x": 117.7812,
+      "y": 782.375,
+      "w": 2.375,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
     },
     {
-      "x": 14,
-      "y": 861.25,
-      "w": 67.2031,
-      "h": 15,
-      "px": 13,
+      "x": 12,
+      "y": 814.625,
+      "w": 87.5625,
+      "h": 14,
+      "px": 12.5,
+      "text": "Show all panels"
+    },
+    {
+      "x": 107.375,
+      "y": 810.375,
+      "w": 2.375,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
+    },
+    {
+      "x": 12,
+      "y": 842.625,
+      "w": 64.625,
+      "h": 14,
+      "px": 12.5,
       "text": "Cell tooltips"
     },
     {
-      "x": 13,
-      "y": 887,
-      "w": 1232.0781,
-      "h": 16,
-      "px": 14,
-      "text": "Show brief information on hover in all cell views and the HL"
+      "x": 84.4375,
+      "y": 838.375,
+      "w": 2.375,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
+    },
+    {
+      "x": 12,
+      "y": 870.625,
+      "w": 144.5312,
+      "h": 14,
+      "px": 12.5,
+      "text": "Highest expression on top"
+    },
+    {
+      "x": 164.3438,
+      "y": 866.375,
+      "w": 2.375,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
     },
     {
       "x": 256,
-      "y": 40.75,
+      "y": 15.75,
       "w": 154.6875,
       "h": 20,
       "px": 18,
@@ -186,7 +218,7 @@
     },
     {
       "x": 419.6875,
-      "y": 43.625,
+      "y": 18.625,
       "w": 384.0156,
       "h": 14,
       "px": 12.5,
@@ -194,7 +226,7 @@
     },
     {
       "x": 1361.3438,
-      "y": 43,
+      "y": 18,
       "w": 25.6562,
       "h": 16,
       "px": 14,
@@ -202,23 +234,23 @@
     },
     {
       "x": 269,
-      "y": 88,
-      "w": 43.5625,
+      "y": 61,
+      "w": 38.8906,
       "h": 16,
       "px": 14,
-      "text": "Chain:"
+      "text": "Chain"
     },
     {
-      "x": 552.1719,
-      "y": 88,
-      "w": 116.6875,
+      "x": 449,
+      "y": 61,
+      "w": 112.0312,
       "h": 16,
       "px": 14,
-      "text": "Group results by:"
+      "text": "Group results by"
     },
     {
-      "x": 833.3438,
-      "y": 88,
+      "x": 1097.7031,
+      "y": 61,
       "w": 86.3281,
       "h": 16,
       "px": 14,
@@ -226,7 +258,7 @@
     },
     {
       "x": 1315.7031,
-      "y": 121.25,
+      "y": 94.25,
       "w": 51.2969,
       "h": 15,
       "px": 13,
@@ -234,7 +266,7 @@
     },
     {
       "x": 281.0469,
-      "y": 172.125,
+      "y": 145.125,
       "w": 140.625,
       "h": 12,
       "px": 10.5,
@@ -242,7 +274,7 @@
     },
     {
       "x": 429.6719,
-      "y": 172.375,
+      "y": 145.375,
       "w": 211.5938,
       "h": 12,
       "px": 11.5,
@@ -250,7 +282,7 @@
     },
     {
       "x": 267,
-      "y": 218,
+      "y": 191,
       "w": 484.5469,
       "h": 12,
       "px": 11.5,
@@ -258,7 +290,7 @@
     },
     {
       "x": 1330.2969,
-      "y": 225,
+      "y": 198,
       "w": 52.7031,
       "h": 14,
       "px": 12,
@@ -266,7 +298,7 @@
     },
     {
       "x": 271,
-      "y": 267,
+      "y": 240,
       "w": 104.2969,
       "h": 16,
       "px": 14,
@@ -274,7 +306,7 @@
     },
     {
       "x": 407.2969,
-      "y": 267,
+      "y": 240,
       "w": 70.8438,
       "h": 16,
       "px": 14,
@@ -282,7 +314,7 @@
     },
     {
       "x": 510.1406,
-      "y": 267,
+      "y": 240,
       "w": 53.6719,
       "h": 16,
       "px": 14,
@@ -290,7 +322,7 @@
     },
     {
       "x": 595.8125,
-      "y": 267,
+      "y": 240,
       "w": 80.9219,
       "h": 16,
       "px": 14,
@@ -298,7 +330,7 @@
     },
     {
       "x": 708.7344,
-      "y": 267,
+      "y": 240,
       "w": 45.1406,
       "h": 16,
       "px": 14,
@@ -306,7 +338,7 @@
     },
     {
       "x": 785.875,
-      "y": 267,
+      "y": 240,
       "w": 88.7188,
       "h": 16,
       "px": 14,
@@ -314,7 +346,7 @@
     },
     {
       "x": 906.5938,
-      "y": 267,
+      "y": 240,
       "w": 94.9062,
       "h": 16,
       "px": 14,
@@ -322,7 +354,7 @@
     },
     {
       "x": 1033.5,
-      "y": 267,
+      "y": 240,
       "w": 57.5938,
       "h": 16,
       "px": 14,
@@ -330,46 +362,46 @@
     },
     {
       "x": 1123.0938,
-      "y": 267,
+      "y": 240,
       "w": 51.3594,
       "h": 16,
       "px": 14,
       "text": "SizeDist"
     },
     {
-      "x": 479.8828,
-      "y": 418.5236,
+      "x": 485.5728,
+      "y": 396.0236,
       "w": 79.2344,
       "h": 14,
       "px": 12.0945,
-      "text": "13577 (95.3%)"
+      "text": "82528 (94.5%)"
     },
     {
-      "x": 827.4531,
-      "y": 791.6237,
+      "x": 827.5938,
+      "y": 787.1936,
+      "w": 65.8125,
+      "h": 14,
+      "px": 12.0945,
+      "text": "4450 (5.1%)"
+    },
+    {
+      "x": 1166.2632,
+      "y": 807.7136,
       "w": 59.0938,
       "h": 14,
       "px": 12.0945,
-      "text": "649 (4.6%)"
+      "text": "353 (0.4%)"
     },
     {
-      "x": 1168.3125,
-      "y": 809.7437,
-      "w": 52.375,
-      "h": 14,
-      "px": 12.0945,
-      "text": "21 (0.1%)"
-    },
-    {
-      "x": 472.1484,
+      "x": 470.6978,
       "y": 842.6804,
-      "w": 94.7031,
+      "w": 108.9844,
       "h": 13,
       "px": 11.6895,
-      "text": "Private (1 sample)"
+      "text": "Private (1 tissue site)"
     },
     {
-      "x": 805.0859,
+      "x": 808.5859,
       "y": 842.6804,
       "w": 103.8281,
       "h": 13,
@@ -377,7 +409,7 @@
       "text": "Shared within group"
     },
     {
-      "x": 1137.3984,
+      "x": 1138.7085,
       "y": 842.6804,
       "w": 114.2031,
       "h": 13,
@@ -385,7 +417,7 @@
       "text": "Shared across groups"
     },
     {
-      "x": 303.5091,
+      "x": 310.5091,
       "y": 828.0913,
       "w": 6.5,
       "h": 13,
@@ -393,48 +425,48 @@
       "text": "0"
     },
     {
-      "x": 284.0404,
-      "y": 712.6514,
-      "w": 25.9688,
-      "h": 13,
-      "px": 11.6895,
-      "text": "4000"
-    },
-    {
-      "x": 284.0404,
-      "y": 597.2113,
-      "w": 25.9688,
-      "h": 13,
-      "px": 11.6895,
-      "text": "8000"
-    },
-    {
-      "x": 277.5404,
-      "y": 481.7713,
+      "x": 284.5404,
+      "y": 702.8413,
       "w": 32.4688,
       "h": 13,
       "px": 11.6895,
-      "text": "12000"
+      "text": "25000"
     },
     {
-      "x": 277.5404,
-      "y": 366.3413,
+      "x": 284.5404,
+      "y": 577.5913,
       "w": 32.4688,
       "h": 13,
       "px": 11.6895,
-      "text": "16000"
+      "text": "50000"
     },
     {
-      "x": 317,
-      "y": 308.5,
+      "x": 284.5404,
+      "y": 452.3413,
+      "w": 32.4688,
+      "h": 13,
+      "px": 11.6895,
+      "text": "75000"
+    },
+    {
+      "x": 278.056,
+      "y": 327.0913,
+      "w": 38.9531,
+      "h": 13,
+      "px": 11.6895,
+      "text": "100000"
+    },
+    {
+      "x": 324,
+      "y": 281.5,
       "w": 141.1875,
       "h": 20,
       "px": 17.53,
       "text": "Clonotype sharing"
     },
     {
-      "x": 265.7762,
-      "y": 518.4453,
+      "x": 266.5399,
+      "y": 504.9453,
       "w": 16,
       "h": 142.1094,
       "px": 14.61,
@@ -447,9 +479,9 @@
       "id": "",
       "cls": "main-svg",
       "x": 256,
-      "y": 304,
+      "y": 277,
       "w": 1148,
-      "h": 574,
+      "h": 601,
       "pixel_width": {}
     },
     {
@@ -457,9 +489,9 @@
       "id": "",
       "cls": "main-svg",
       "x": 256,
-      "y": 304,
+      "y": 277,
       "w": 1148,
-      "h": 574,
+      "h": 601,
       "pixel_width": {}
     },
     {
@@ -467,11 +499,12 @@
       "id": "",
       "cls": "main-svg",
       "x": 256,
-      "y": 304,
+      "y": 277,
       "w": 1148,
-      "h": 574,
+      "h": 601,
       "pixel_width": {}
     }
   ],
-  "page_text": "Skip to main content\nToggle navigation\nv7.0.0\nDataset\nZheng et al. pan-cancer T cells (398K + TCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n Trajectory\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: SVG.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nImmune repertoire\nExplore clonotype abundance, diversity, overlap, and clonal structure.\nInfo\nChain:\nAll chains\nTRA\nTRB\nGroup results by:\nNone\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ntissue_site\npatient\ndataset\ntechnology\ndata_source\ntcr_status\ncell_cycle_phase\ngender\nclinical_stage\nSharing unit:\nsample\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ncancer_name\ntissue_site\npatient\ngender\nage\nclinical_stage\ndataset\ntechnology\ntcr_status\ncell_cycle_phase\nSettings\nSELECTION WORKSPACE\nSelection is available in Clonal projection.\n\nClassifies each clonotype as private to one unit, public within a group, or shared across groups.\n\n Example\nClonal projection\nAbundance\nDiversity\nHomeostasis\nIsotype\nPaired Scatter\nClone Sharing\nCompare\nSizeDist\n13577 (95.3%)\n649 (4.6%)\n21 (0.1%)\nPrivate (1 sample)\nShared within group\nShared across groups\n0\n4000\n8000\n12000\n16000\nClonotype sharing\nNumber of clonotypes\nSelect…"
+  "overlays": [],
+  "page_text": "Skip to main content\nToggle navigation\nv8.5.7\nDataset\nZheng et al. pan-cancer T cells (398K + TCR)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Immune repertoire\n Trajectory\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\ni\nShow all panels\ni\nCell tooltips\ni\nHighest expression on top\ni\nImmune repertoire\nExplore clonotype abundance, diversity, overlap, and clonal structure.\nInfo\nChain\nAll chains\nTRA\nTRB\nGroup results by\nNone\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ntissue_site\npatient\ndataset\ntechnology\ndata_source\ntcr_status\ncell_cycle_phase\ngender\nclinical_stage\nSharing unit:\nsample\nmeta_cluster\nmeta_cluster_coarse\nlineage\ncancer_type\ncancer_name\ntissue_site\npatient\ngender\nage\nclinical_stage\ndataset\ntechnology\ntcr_status\ncell_cycle_phase\nSettings\nSELECTION WORKSPACE\nSelection is available in Clonal projection.\n\nClassifies each clonotype as private to one unit, public within a group, or shared across groups.\n\n Example\nClonal projection\nAbundance\nDiversity\nHomeostasis\nIsotype\nPaired Scatter\nClone Sharing\nCompare\nSizeDist\n82528 (94.5%)\n4450 (5.1%)\n353 (0.4%)\nPrivate (1 tissue site)\nShared within group\nShared across groups\n0\n25000\n50000\n75000\n100000\nClonotype sharing\nNumber of clonotypes\nSelect…"
 }

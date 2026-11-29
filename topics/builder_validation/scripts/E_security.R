@@ -27,8 +27,7 @@ source(file.path(bv_root, "scripts", "apps.R"))
 source(file.path(bv_root, "scripts", "browser.R"))
 
 root <- file.path(bv_data, "E")
-evidence_name <- paste0("E_evidence_", bv_suffix)
-evidence <- file.path(bv_root, "results", evidence_name)
+evidence <- file.path(bv_results_dir, "E_evidence")
 dir.create(root, recursive = TRUE, showWarnings = FALSE)
 dir.create(evidence, recursive = TRUE, showWarnings = FALSE)
 logs <- file.path(root, "logs")
@@ -1064,9 +1063,8 @@ out <- do.call(rbind, rows)
 utils::write.csv(
   out,
   file.path(
-    bv_root,
-    "results",
-    Sys.getenv("E_OUT", paste0("E_security_", bv_suffix, ".csv"))
+    bv_results_dir,
+    Sys.getenv("E_OUT", "E_security.csv")
   ),
   row.names = FALSE
 )

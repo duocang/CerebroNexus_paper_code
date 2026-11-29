@@ -11,12 +11,28 @@ scenario <- a[[3L]]
 fixture <- a[[4L]]
 work <- a[[5L]]
 res <- a[[6L]]
+expected_sha <- if (length(a) >= 7L) {
+  a[[7L]]
+} else {
+  Sys.getenv("CNX_EXPECTED_SHA", "")
+}
+expected_ver <- if (length(a) >= 8L) {
+  a[[8L]]
+} else {
+  Sys.getenv("CNX_EXPECTED_VERSION", "")
+}
 .libPaths(c(lib, .libPaths()))
+here_w <- dirname(normalizePath(
+  sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]]),
+  winslash = "/"
+))
+source(file.path(dirname(dirname(here_w)), "_shared", "revision.R"))
 suppressPackageStartupMessages({
   library(CerebroNexus, lib.loc = lib)
   library(testthat)
   library(Seurat)
 })
+assert_cerebronexus(expected_sha, expected_ver)
 setwd(src)
 `%||%` <- function(a, b) if (is.null(a)) b else a
 dir.create(work, recursive = TRUE, showWarnings = FALSE)

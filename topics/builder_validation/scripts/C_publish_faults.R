@@ -668,19 +668,14 @@ out <- do.call(rbind, rows)
 utils::write.csv(
   out,
   file.path(
-    bv_root,
-    "results",
+    bv_results_dir,
     Sys.getenv(
       "C_OUT",
-      paste0(
-        if (identical(Sys.getenv("C_BACKEND"), "h5")) {
-          "F_publish_faults_h5_"
-        } else {
-          "C_publish_faults_"
-        },
-        bv_suffix,
-        ".csv"
-      )
+      if (identical(Sys.getenv("C_BACKEND"), "h5")) {
+        "F_publish_faults_h5.csv"
+      } else {
+        "C_publish_faults.csv"
+      }
     )
   ),
   row.names = FALSE

@@ -34,19 +34,19 @@ test_that("one revision is scheduled alone", {
   expect_equal(nrow(s), 6L)
 })
 
-test_that("run folders are named by version, time and revision, with a tag for the baseline of a noise check", {
+test_that("run folders are named chronologically by time, version and sha7", {
   t <- as.POSIXct("2026-11-13 09:20:27")
   expect_equal(
     run_dir_name("8.0.1", "6a67f6fcda05", t),
-    "cerebronexus-8.0.1_20261113-092027_6a67f6f"
+    "20261113-092027_8.0.1_6a67f6f"
   )
   expect_equal(
     run_dir_name("8.0.1", "6a67f6fcda05", t, tag = "base"),
-    "cerebronexus-8.0.1_20261113-092027_6a67f6f_base"
+    "20261113-092027_8.0.1_6a67f6f_base"
   )
   expect_equal(
     run_dir_name("8.0.1", "6a67f6fcda05", t, partial = TRUE),
-    "cerebronexus-8.0.1_20261113-092027_6a67f6f_partial"
+    "20261113-092027_8.0.1_6a67f6f_partial"
   )
 })
 

@@ -1,49 +1,73 @@
 # Standards for the topics
 
 The rules every topic follows, so that a revision, an entry point or a result is always found in the same place.
-[`README.md`](README.md) lists the topics; `tests/test-layout.R` and `tests/test-pin.R` check these rules.
+[`README.md`](README.md) lists the topics.
 
 ## 1. Layout
 
 ```
 topics/
-  README.md  STANDARDS.md  cerebronexus.pin     the index, these rules, the one revision
-  _shared/     code more than one topic uses: pin.R / pin.sh / pin.py (read the pin), measure/ (statistics, idle gate,
-               canary, machine facts), runrecord.py (manifest and idle gate in Python), figure.R (the figure rules as
-               constants, theme, writer), check_figures.R (checks the figures against the rules), tests/
-  tests/       the layout and the pin
+  README.md  STANDARDS.md   the index, these rules
+  _shared/     code more than one topic uses: revision.R / revision.sh / revision.py (resolve --ref, check the
+               worktree, install, assert the loaded version), measure/ (statistics, idle gate, canary, machine facts),
+               runrecord.py (manifest and idle gate in Python), figure.R (the figure rules as constants, theme,
+               writer), check_figures.R (checks the figures against the rules), tests/
   <topic>/
     README.md      title, then the five lines below, then whatever the topic needs to say
     run.sh         the one entry point: `bash topics/<topic>/run.sh help` lists its steps
     scripts/       the code
     results/       result tables and run records that are committed; a new run writes here
-    figures/       the figures drawn from results/
-    archive/       earlier results and anything superseded; never read by a script
+    figures/       the figures drawn from results/ (figures/qa/: the SVG twins and tables the check reads)
+    tests/         unit tests of the harness, where it has them
 ```
 
 Every README opens with these five lines under the title:
 
 ```
-- **Version**: pin | pin (several: `--versions A B`) | frozen <commit>
+- **Version**: --ref | --ref (several: `--baseline B` / `--versions A B`) | frozen <commit>
 - **Platform**: where it runs
 - **Run**: `bash topics/<topic>/run.sh help`
-- **Results**: `results/`
+- **Results**: `results/...`
 - **Figures**: `figures/` | none
 ```
 
-Large or machine-specific things (raw logs, work folders, downloaded data, environments) are not committed. A run
-that was cut short is marked `_partial` in its name and is not a result.
+Large or machine-specific things (raw logs, work folders, downloaded data, environments) are not committed; large
+inputs live in `../data/` next to this repository (`large-examples-857`, `tool-comparison`). Earlier results are not
+kept beside the current ones: they are in Git history.
+
+### Result folders
+
+A topic that measures again and again (`viewer_performance`, `builder_performance`, `app_export`, `tool_comparison`,
+`builder_validation`) writes every run to a new folder and never overwrites one:
+
+```
+results/[<suite>/]<YYYYMMDD-HHMMSS>_<version>_<sha7>[_base|_dirty|_partial]
+```
+
+`_base` is a noise run (the same revision against itself), `_dirty` a run allowed with `--allow-dirty`, `_partial` a
+run that was cut short and is not a result. A run of two revisions side by side is named
+`<YYYYMMDD-HHMMSS>_<verA>-<sha7A>_vs_<verB>-<sha7B>`. The figure scripts read the newest complete folder.
+
+A topic of screenshots and one-off figures (`interface_figures`, `tcell_clone_tracking`, `builder`) keeps one
+current `results/` with a `manifest.tsv` naming the version and the full commit it was made with.
 
 ## 2. Version
 
-- **pin** (the default): the topic measures, installs or captures the one revision in
-  [`cerebronexus.pin`](cerebronexus.pin) (`commit` is what is used; `ref` and `version` are for people). To move the
-  paper to another CerebroNexus, change the pin and run the topics again; nothing else names a version.
-- **pin, several**: a comparison (`viewer_performance`) names each revision on the command line, for example
-  `--versions master HEAD`; with none named it measures the pin.
+- **`--ref`** (every topic but one): there is no default revision. A measuring step is given
+  `--ref <branch|tag|sha>`; it is resolved once to a 40-character commit, which is installed from `git archive` into
+  its own library (`<cache>/lib/<sha12>`, with a `CNX_STAMP` naming the commit and the version). Only committed code is
+  measured.
+- **One commit per batch**: `run_all.sh --ref REF topic ...` resolves `REF` once and passes the commit to every topic
+  (`CNX_RESOLVED_SHA`), so a branch that moves during the run does not split it.
+- **Uncommitted changes**: when `REF` is a local branch checked out in a worktree (`git worktree list --porcelain`),
+  uncommitted changes in that worktree stop the run; `--allow-dirty` lets it go on and marks the run `_dirty`.
+- **The loaded version is checked**: every R process that loads CerebroNexus calls `assert_cerebronexus()` first; it
+  stops when the loaded package is not the resolved commit and version.
+- **Several revisions**: a comparison names each one (`--ref A --baseline B`, `--versions A B`). When an older
+  revision cannot read the data of a newer one, each is given data prepared with itself, not merged tables.
 - **frozen**: the topic can only run on one older commit (`expression_backends`: BPCells was removed afterwards). It
-  keeps its own `cerebronexus.lock`, says `frozen <commit>` on its Version line, and is not rerun on the pin. It is the
-  only kind of topic that has a lock file.
+  keeps its own `cerebronexus.lock`, says `frozen <commit>` on its Version line, and is not rerun. It is the only
+  topic with a lock file.
 - Every run records the commit it used.
 
 ## 3. Entry point
@@ -55,8 +79,7 @@ step, or with `help`, it prints its steps. Arguments after the step go to the sc
 
 These apply to the topics that time something (`viewer_performance`, `builder_performance`, `app_export`,
 `tool_comparison`). The code every one of them uses is in `_shared/measure` (R) and `_shared/runrecord.py` (Python);
-the details of each harness are in the topic's `PROTOCOL.md` or README, and the earlier Viewer harness is described in
-[`viewer_performance/archive/STANDARD-blackbox-v10.md`](viewer_performance/archive/STANDARD-blackbox-v10.md).
+the details of each harness are in the topic's `PROTOCOL.md` or README.
 
 | Rule | How it is kept |
 |---|---|
@@ -66,7 +89,7 @@ the details of each harness are in the topic's `PROTOCOL.md` or README, and the 
 | At least 5 rounds (the default of every harness) | with 3 against 3 no outcome can reach p ≤ 0.05; fewer says `too few rounds` |
 | The decision rule: `decide()` in `_shared/measure/lib.R` | exact two-sided rank-sum test over the rounds, p ≤ 0.05, **and** a difference of medians above a floor (3 % of the baseline's median, and the clock's resolution: 15 ms, one frame for the Viewer) |
 | The machine is idle | each session waits for the whole machine below 15 % CPU; sessions that started anyway are counted in the manifest |
-| Noise is measured once per machine | the same revision against itself (`--candidate X --baseline X`, `--versions X X`); nothing smaller is a result |
+| Noise is measured once per machine | the same revision against itself (`--ref X --baseline X`, `--versions X X`); nothing smaller is a result |
 | Faster paths are checked for equivalence | a path that reuses or rewrites a file gets a check that it gives the same data (`builder_performance`) |
 | The run record | `manifest.tsv` (revision, machine, fixtures with checksums, harness commit, canary, busy sessions), `raw.tsv` (every observation), `summary.md` (the verdicts and the problems) |
 | Smoke runs are marked | fixtures made with `--scale`, partial runs (`_partial`) say so; never a result |
@@ -77,5 +100,7 @@ test between tools; its idle gate and manifest are the same.
 ## 5. Figures
 
 Figures follow the Genome Biology rules (85 or 170 mm wide, at most 225 mm tall, Arial, 7 pt text, vector PDF with
-embedded fonts, a 300 dpi raster only inside a panel) and are checked by `_shared/check_figures.R`.
-`targets::tar_make()` redraws the figures whose inputs are committed; the others are drawn by their `run.sh`.
+embedded fonts, a 300 dpi raster only inside a panel). They are drawn with `_shared/figure.R` and checked by
+`_shared/check_figures.R`, which fails on a wrong size, a font that is not Arial or not embedded, a Type 3 font, text
+under 6 pt, a line under 0.25 pt, or a screenshot under 300 ppi. `bash redraw_figures.sh` (repository root) redraws
+every figure from the committed results and checks it; each topic's `run.sh figures` (or `redraw`) does the same for one.

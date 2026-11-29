@@ -1,0 +1,19 @@
+警告信息:
+1: 程序包'chromote'是用R版本4.6.2 来建造的 
+2: 程序包'processx'是用R版本4.6.2 来建造的 
+3: 程序包'jsonlite'是用R版本4.6.2 来建造的 
+Error in `startup()`:
+! Chrome debugging port not open after 60 seconds.
+Backtrace:
+     ▆
+  1. └─Chrome$new(args = chrome_args)
+  2.   └─chromote (local) initialize(...)
+  3.     └─chromote:::launch_chrome(path, args)
+  4.       └─chromote:::with_random_port(...)
+  5.         ├─base::tryCatch(...)
+  6.         │ └─base (local) tryCatchList(expr, classes, parentenv, handlers)
+  7.         │   └─base (local) tryCatchOne(expr, names, parentenv, handlers[[1L]])
+  8.         │     └─base (local) doTryCatch(return(expr), name, parentenv, handler)
+  9.         └─chromote (local) startup(port = port, ...)
+ 10.           └─rlang::abort(...)
+停止执行

@@ -1,0 +1,12 @@
+  read_crb                    740 ms
+  cell_names                 2720 ms
+  metadata                      0 ms
+  projection                    0 ms
+  gene_row_first               30 ms
+  gene_row_repeat              30 ms
+  gene_block_12                40 ms
+  mean_expression_12          310 ms
+  cells_10pct_genes_12        180 ms
+  linked_bundle_build        1180 ms
+  linked_bundle_json         4750 ms
+run cosmx r2: 11 server steps

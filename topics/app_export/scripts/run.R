@@ -42,10 +42,15 @@ cache <- file.path(
   "cerebronexus-app-export"
 )
 
-# ---- the revision: installed from git archive (the pin unless --candidate says otherwise) -----------
-source(file.path(dirname(topic), "_shared", "pin.R"))
-ref <- if (is.null(opt$candidate)) read_pin()$commit else opt$candidate # topics/cerebronexus.pin
-rev <- install_revision(repo, ref, cache, die = die)
+# ---- the revision: installed from git archive via topics/_shared/revision.R -----------------------
+cand_ref <- if (!is.null(opt$ref)) opt$ref else opt$candidate
+rev <- install_cerebronexus(
+  ref = cand_ref,
+  repo = repo,
+  cache = cache,
+  allow_dirty = isTRUE(opt$allow_dirty),
+  die = die
+)
 sha <- rev$sha
 s12 <- rev$s12
 src <- rev$src
@@ -89,12 +94,11 @@ if (length(absent)) {
 }
 partial <- !is.null(opt$scenarios)
 
-run_id <- sprintf(
-  "cerebronexus-%s_%s_%s%s",
-  version,
-  format(Sys.time(), "%Y%m%d-%H%M%S"),
-  substr(sha, 1L, 7L),
-  if (partial) "_partial" else ""
+run_id <- format_run_id(
+  version = version,
+  sha = sha,
+  dirty = isTRUE(rev$dirty),
+  partial = partial
 )
 run_dir <- file.path(topic, "results", run_id)
 dir.create(run_dir, recursive = TRUE)
@@ -114,7 +118,9 @@ session <- function(s, round) {
       s$path,
       out,
       res,
-      s$scenario
+      s$scenario,
+      sha,
+      version
     ),
     stdout = file.path(work, "worker.log"),
     stderr = "2>&1"

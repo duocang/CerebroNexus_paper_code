@@ -1,10 +1,10 @@
-"figure","width_mm","height_mm","file_mb","fonts","all_fonts_embedded","text_sizes_pt","min_text_pt","min_stroke_pt"
-"fig01-cerebronexus-overview",169.7,178.2,2.18,"EUAHLU+Arial-BoldMT EBJOWX+ArialMT EMTTAW+ArialMT",TRUE,"7 8",7,0.38
-"fig02-builder-workflow",169.7,180.3,0.18,"NKYJHN+Arial-BoldMT",TRUE,"8",8,1.07
-"fig03-linked-views",169.7,136.5,0.31,"QQKHFO+ArialMT NCLJQG+Arial-BoldMT",TRUE,"7 8",7,0.38
-"fig04-spatial-images",169.7,125.6,6.01,"PODXUJ+Arial-BoldMT SYOXEO+ArialMT",TRUE,"7 8",7,0.27
-"fig05-hla-tcr-strict",169.7,119.9,0.09,"FMNCHG+ArialMT PKYVCJ+Arial-BoldMT",TRUE,"7 8",7,0.38
-"fig06-hla-tcr-context",169.7,111.8,0.14,"RSTNUU+Arial-BoldMT UXSTNU+ArialMT",TRUE,"7 8",7,0.38
-"fig07-hla-tcr-expanded",169.7,124.9,0.09,"ORIUAX+ArialMT PKYVCJ+Arial-BoldMT",TRUE,"7 8",7,0.38
-"figS01-immune-repertoire",169.7,112.9,0.04,"CNVZYP+ArialMT NKYJHN+Arial-BoldMT",TRUE,"7 8",7,0.38
-"figS02-million-cell-view",169.7,159.5,0.74,"",TRUE,"",NA,NA
+"figure","width_mm","height_mm","file_mb","fonts","all_fonts_embedded","arial_only","text_sizes_pt","min_text_pt","min_stroke_pt"
+"fig01-cerebronexus-overview",169.7,183.4,2.43,"Arial-BoldMT ArialMT",TRUE,TRUE,"7 8",7,0.38
+"fig02-builder-workflow",169.7,177.8,0.22,"Arial-BoldMT",TRUE,TRUE,"8",8,1.07
+"fig03-linked-views",169.7,135.5,0.3,"ArialMT Arial-BoldMT",TRUE,TRUE,"7 8",7,0.38
+"fig04-spatial-images",169.7,124.5,6.01,"Arial-BoldMT ArialMT",TRUE,TRUE,"7 8",7,0.27
+"fig05-hla-tcr-strict",169.7,119.9,0.1,"ArialMT Arial-BoldMT",TRUE,TRUE,"7 8",7,0.38
+"fig06-hla-tcr-context",169.7,117.8,0.15,"Arial-BoldMT ArialMT",TRUE,TRUE,"7 8",7,0.38
+"fig07-hla-tcr-expanded",169.7,124.9,0.1,"ArialMT Arial-BoldMT",TRUE,TRUE,"7 8",7,0.38
+"figS01-immune-repertoire",169.7,112.9,0.04,"ArialMT Arial-BoldMT",TRUE,TRUE,"7 8",7,0.38
+"figS02-million-cell-view",169.7,159.8,1.03,"",TRUE,TRUE,"",NA,NA

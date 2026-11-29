@@ -1,0 +1,65 @@
+{
+  "id": "B1",
+  "tool": "cerebronexus_default",
+  "tool_version": "CerebroNexus 8.5.7 (58427f08), embedded backend",
+  "dataset": "I3 Visium H&E mouse brain, 2,688 spots",
+  "input_file": "data/raw/visium_hne_adata.h5ad",
+  "input_sha256": "3571e6b84dd32c73ece8ae0bebbd4758e77c6fdd321b2bbe0d4ffa8ed56e1cbe",
+  "view": "Spatial, ImageDimPlot with the H&E image",
+  "colour_by": "cluster",
+  "status": "ok",
+  "started_at": "2026-11-29T12:40:23+01:00",
+  "build": {
+    "reused": true
+  },
+  "server_cmd": [
+    "C:/R/R-4.6.1/bin/Rscript.exe",
+    "--vanilla",
+    "scripts\\tasks\\tools\\cerebronexus_serve.R",
+    "data\\builds\\fig_B1\\cerebro_visium_hne_adata.crb",
+    "8811"
+  ],
+  "chrome_version": "158.0.8127.38",
+  "changed_from_default": [],
+  "read_back": {
+    "fov": "spatial",
+    "plot_type": "ImageDimPlot",
+    "colour_by": "cluster",
+    "split_by": "None",
+    "background": true,
+    "page_heading": [
+      "Spatial"
+    ]
+  },
+  "element": {
+    "selector": ".cv-canvas-wrap:has(#cv-cv-a)",
+    "bbox_css_px": {
+      "x": 265,
+      "y": 395.25,
+      "width": 714,
+      "height": 293
+    }
+  },
+  "hidden_overlay_selectors": [
+    "div#spatial_projection_cell_view_host.coordviews-page.cerebro-cell-view-host > div.cerebro-cell-view-surface > div.cv-panes > div#cv-card-pos.cv-card-pos"
+  ],
+  "text_boxes_in_element": [],
+  "viewport": {
+    "width": 1024,
+    "height": 720
+  },
+  "device_scale_factor": 3,
+  "browser_settings": {
+    "channel": "chrome",
+    "headless": true,
+    "color_scheme": "light",
+    "reduced_motion": "reduce",
+    "locale": "en-US"
+  },
+  "png": "figures/captures/B1.png",
+  "png_width_px": 2142,
+  "png_height_px": 882,
+  "png_bytes": 1414699,
+  "png_sha256": "4e26a9d368932b8b0b0d145f7e72b256bd9a73ad8345c8b6797448312d4fb269",
+  "finished_at": "2026-11-29T12:40:37+01:00"
+}

@@ -1,7 +1,7 @@
 """Viewer speed: how long the main things take in one or more revisions of CerebroNexus.
 
     python topics/viewer_performance/scripts/spatial/perf.py --data ../data/large-examples                      # the pin
-    python topics/viewer_performance/perf.py --data ../data/large-examples --versions master HEAD   # a comparison
+    python topics/viewer_performance/scripts/spatial/perf.py --data ../data/large-examples --versions v8.4.10 HEAD   # a comparison
 
 Every round starts a Viewer of each version (taking turns, so each meets the same state of the machine), opens a
 fresh Chrome page on it and times the scenarios below. The first round of each version is a warm-up and is not
@@ -14,26 +14,32 @@ Needs: Python with `playwright`, Chrome, R with `pkgload` and the packages of Ce
 checkout (--cerebro-repo, default ../CerebroNexus) and the prepared datasets (see README.md). Close other work
 first: a busy machine moves every number.
 """
-import argparse, json, os, re, shutil, socket, statistics, subprocess, sys, tarfile, tempfile, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "_shared"))
-import pin   # the one revision of every topic
+import argparse, json, os, re, shutil, socket, statistics, subprocess, sys, tempfile, time
+SHARED = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "_shared"))
+sys.path.insert(0, SHARED)
+import revision    # unified revision resolution + isolated <sha12> R library installation
 import runrecord   # machine facts, idle gate and manifest.tsv shared by the measurement topics
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 # dataset -> (file below --data, scenarios it takes part in)
 DATASETS = {
     "1m":    ("1m/prepared/cerebro_mouse_brain_1m.crb",          ["load", "overview", "linked"]),
-    "cosmx": ("cosmx/prepared/cerebro_cosmx_nsclc.crb",          ["load", "overview", "linked", "grid", "enlarge"]),
-    "allen": ("allen/prepared/cerebro_allen_merfish.crb",        ["load", "overview", "linked", "grid", "enlarge"]),
-    "eae":   ("eae/prepared/cerebro_kukanja_eae.crb",            ["load", "overview", "linked", "grid", "enlarge"]),
+    "cosmx": ("cosmx/prepared/cerebro_cosmx_nsclc.crb",          ["load", "overview", "linked", "grid", "scaling", "zoom", "enlarge"]),
+    "allen": ("allen/prepared/cerebro_allen_merfish.crb",        ["load", "overview", "linked", "grid", "scaling", "zoom", "enlarge"]),
+    "eae":   ("eae/prepared/cerebro_kukanja_eae.crb",            ["load", "overview", "linked", "grid", "scaling", "zoom", "enlarge"]),
 }
 SCENARIOS = {
     "load":    "page loaded: the Viewer opened on the dataset until its pages are listed (ms)",
     "overview": "Projection tab: click until the first points are drawn (ms)",
     "linked":  "Linked views: click until it is ready (ms)",
     "grid":    "Spatial: click until the first panel / the panels on screen are drawn (ms)",
+    "scaling": "Spatial grid, on the page that drew all sections: switch to 1, 4, 16 sections and back to all (cached) until the panels on screen are drawn (ms), grid_n<N> and grid_all",
+    "zoom":    "Spatial grid: longest frame gap while one panel is zoomed with the wheel (the others follow when Sync zoom is on) (ms)",
     "enlarge": "Spatial grid: longest frame gap while one panel is enlarged / restored (ms)",
 }
+# metrics whose values are not times: name prefix -> unit
+UNITS = {"mem_": "MiB", "sections": "n"}
+SCALING_STEPS = (1, 4, 16)   # the numbers of sections shown, then all of them
 
 # ---- Chrome-side scripts ---------------------------------------------------------------------------------------
 POINTS = """(tab) => { const root = document.querySelector('#shiny-tab-' + tab); if (!root) return [0, 0, 0];
@@ -41,6 +47,11 @@ POINTS = """(tab) => { const root = document.querySelector('#shiny-tab-' + tab);
   const drawn = p => { const c = p.querySelector('canvas[data-point-count]'); return !!c && c.style.display !== 'none' && Number(c.dataset.pointCount) > 0 && !p.classList.contains('cv-pane-pending'); };
   const onScreen = panes.filter(p => { const r = p.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; });
   return [panes.filter(drawn).length, onScreen.length, onScreen.filter(drawn).length]; }"""
+PANES = """() => document.querySelectorAll('#shiny-tab-spatial .cv-pane:not(.cv-hidden)').length"""
+SECTIONS = """() => { const el = document.getElementById('spatial_projection_sections'); const s = el && el.selectize;
+  return s ? Object.keys(s.options) : []; }"""
+SET_SECTIONS = """(n) => { const s = document.getElementById('spatial_projection_sections').selectize;
+  const all = Object.keys(s.options); s.setValue(all.slice(0, n)); return all.length; }"""
 FRAMES = """async ([action, ms]) => {
   const frames = []; let stop = false;
   const tick = t => { frames.push(t); if (!stop) requestAnimationFrame(tick); };
@@ -53,37 +64,96 @@ FRAMES = """async ([action, ms]) => {
   return Math.round(worst); }"""
 
 
+def frames_during(page, act, ms):
+    """The longest gap between two animation frames (ms) while `act()` (a Playwright call) runs and for `ms` after it."""
+    page.evaluate("""() => { window.__f = []; window.__stop = false;
+        const tick = t => { window.__f.push(t); if (!window.__stop) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }""")
+    page.wait_for_timeout(100)
+    act()
+    page.wait_for_timeout(ms)
+    return page.evaluate("""() => { window.__stop = true; let w = 0; const f = window.__f;
+        for (let i = 1; i < f.length; i++) w = Math.max(w, f[i] - f[i - 1]); return Math.round(w); }""")
+
+
+class Memory:
+    """Peak resident memory (MiB) of the R server tree and of the Chrome processes of one session, sampled in a thread."""
+    def __init__(self, server_pid):
+        import threading
+        import psutil
+        self.ps, self.pid, self.peak = psutil, server_pid, {"server": 0.0, "chrome": 0.0}
+        self.before = self.chrome_pids()
+        self.stop_flag = threading.Event()
+        self.thread = threading.Thread(target=self.run, daemon=True)
+        self.thread.start()
+
+    def chrome_pids(self):
+        out = set()
+        for q in self.ps.process_iter(["pid", "name", "cmdline"]):
+            try:
+                if (q.info["name"] or "").lower().startswith("chrome") and "playwright_chromiumdev_profile" in " ".join(q.info["cmdline"] or []):
+                    out.add(q.info["pid"])
+            except Exception:
+                pass
+        return out
+
+    def rss(self, pids):
+        total = 0
+        for pid in pids:
+            try:
+                total += self.ps.Process(pid).memory_info().rss
+            except Exception:
+                pass
+        return total / 2**20
+
+    def run(self):
+        while not self.stop_flag.is_set():
+            try:
+                server = {self.pid}
+                server.update(c.pid for c in self.ps.Process(self.pid).children(recursive=True))
+            except Exception:
+                server = set()
+            chrome = self.chrome_pids() - self.before
+            self.peak["server"] = max(self.peak["server"], self.rss(server))
+            self.peak["chrome"] = max(self.peak["chrome"], self.rss(chrome))
+            self.stop_flag.wait(0.5)
+
+    def stop(self):
+        self.stop_flag.set()
+        self.thread.join(2)
+        return {"mem_server": self.peak["server"], "mem_chrome": self.peak["chrome"]}
+
+
+def version_of(src):
+    for line in open(os.path.join(src, "DESCRIPTION"), encoding="utf-8"):
+        if line.startswith("Version:"):
+            return line.split(":", 1)[1].strip()
+    return "?"
+
+
 def free_port():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close(); return port
 
 
-def source_of(repo, ref, work):
-    """The files of one revision, from git, below the work folder (kept for the next run)."""
-    sha = subprocess.check_output(["git", "-C", repo, "rev-parse", "--verify", ref + "^{commit}"], text=True).strip()
-    dest = os.path.join(work, "src", sha[:9])
-    if not os.path.exists(os.path.join(dest, "DESCRIPTION")):
-        os.makedirs(dest, exist_ok=True)
-        tar = os.path.join(work, "src", sha[:9] + ".tar")
-        subprocess.check_call(["git", "-C", repo, "archive", "-o", tar, sha])
-        with tarfile.open(tar) as t:
-            t.extractall(dest)
-        os.remove(tar)
-    return sha, dest
-
-
 class Viewer:
-    """One Viewer process, from a source tree, on one CRB."""
-    def __init__(self, src, crb, work, rscript):
+    """One Viewer process, from an isolated installed <sha12> R library, with runtime version/SHA assertion."""
+    def __init__(self, cnx_info, crb, work, rscript):
         self.port = free_port()
         cache = os.path.join(work, "rcache")
         os.makedirs(cache, exist_ok=True)
-        code = ("pkgload::load_all('%s', export_all = TRUE, quiet = TRUE, helpers = FALSE); "
-                "app <- launchCerebro(mode = 'closed', crb_file_to_load = c('Dataset' = '%s')); "
-                "shiny::runApp(app, host = '127.0.0.1', port = %d, launch.browser = FALSE)"
-                % (src.replace("\\", "/"), crb.replace("\\", "/"), self.port))
-        self.log = open(os.path.join(work, "viewer.log"), "w")
-        self.proc = subprocess.Popen([rscript, "--vanilla", "-e", code], stdout=self.log, stderr=subprocess.STDOUT,
-                                     env=dict(os.environ, R_USER_CACHE_DIR=cache))
+        rev_r = os.path.join(SHARED, "revision.R").replace("\\", "/")
+        lib_p = cnx_info["lib"].replace("\\", "/")
+        code = (
+            ".libPaths(c('%s', .libPaths())); "
+            "source('%s'); "
+            "assert_cerebronexus('%s', '%s'); "
+            "app <- CerebroNexus::launchCerebro(mode = 'closed', crb_file_to_load = c('Dataset' = '%s')); "
+            "shiny::runApp(app, host = '127.0.0.1', port = %d, launch.browser = FALSE)"
+            % (lib_p, rev_r, cnx_info["sha"], cnx_info["version"], crb.replace("\\", "/"), self.port)
+        )
+        self.log = open(os.path.join(work, "viewer.log"), "w", encoding="utf-8", errors="replace")
+        env = dict(os.environ, R_USER_CACHE_DIR=cache, R_LIBS=cnx_info["lib"],
+                   CNX_EXPECTED_SHA=cnx_info["sha"], CNX_EXPECTED_VERSION=cnx_info["version"])
+        self.proc = subprocess.Popen([rscript, "--vanilla", "-e", code], stdout=self.log, stderr=subprocess.STDOUT, env=env)
         for _ in range(900):
             try:
                 socket.create_connection(("127.0.0.1", self.port), 0.2).close(); return
@@ -119,11 +189,13 @@ def wait(page, viewer, expr, arg=None, timeout=600000):
                 raise
 
 
-def measure(browser, viewer, scenarios, failures):
+def measure(browser, viewer, scenarios, failures, renderer="default"):
     """The scenarios on a fresh page; a dict name -> ms (missing when it does not apply or failed; a failure adds its
     name to `failures`)."""
     out = {}
     page = browser.new_page(viewport={"width": 1600, "height": 1000})
+    if renderer == "webgl2":   # the Viewer draws through WebGPU when the page has it: take it away
+        page.add_init_script("Object.defineProperty(navigator, 'gpu', {get: () => undefined});")
     t0 = time.time()
     page.goto("http://127.0.0.1:%d/" % viewer.port, timeout=600000)
     wait(page, viewer, "window.Shiny && Shiny.shinyapp && Shiny.shinyapp.isConnected()")
@@ -166,6 +238,33 @@ def measure(browser, viewer, scenarios, failures):
         except Exception as error:
             failures.append("grid")
             print("   grid failed: %s" % str(error).splitlines()[0][:100], flush=True)
+    if "scaling" in scenarios and "grid_screen" in out:
+        try:
+            total = len(page.evaluate(SECTIONS))
+            out["sections_total"] = total   # how many sections "all" is on this dataset
+            for n in [k for k in SCALING_STEPS if k < total] + [total]:
+                t = time.time()
+                page.evaluate(SET_SECTIONS, n)
+                end = time.time() + 120
+                while time.time() < end:
+                    panes = page.evaluate(PANES)
+                    drawn, shown, shown_drawn = page.evaluate(POINTS, "spatial")
+                    if panes == n and shown and shown_drawn >= shown:
+                        out["grid_all" if n == total else "grid_n%d" % n] = (time.time() - t) * 1000
+                        break
+                    page.wait_for_timeout(50)
+                page.wait_for_timeout(1500)
+        except Exception as error:
+            failures.append("scaling")
+            print("   scaling failed: %s" % str(error).splitlines()[0][:100], flush=True)
+    if "zoom" in scenarios and "grid_screen" in out:
+        try:
+            box = page.locator('#shiny-tab-spatial .cv-pane:not(.cv-hidden) canvas[data-point-count]').first.bounding_box()
+            page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+            out["zoom"] = frames_during(page, lambda: page.mouse.wheel(0, -600), 1500)
+        except Exception as error:
+            failures.append("zoom")
+            print("   zoom failed: %s" % str(error).splitlines()[0][:100], flush=True)
     if ("enlarge" in scenarios and "grid_screen" in out
             and page.evaluate("document.querySelectorAll('#shiny-tab-spatial .cv-pane:not(.cv-hidden) .cv-focus-btn').length") > 1):
         try:
@@ -184,34 +283,51 @@ def measure(browser, viewer, scenarios, failures):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", default=os.environ.get("PERF_DATA"), help="folder with 1m/, cosmx/, allen/, eae/ (PERF_DATA)")
-    ap.add_argument("--versions", nargs="+", default=None, help="git revisions to measure (default: the commit in ../cerebronexus.pin); to compare, name each, e.g. master HEAD")
+    ap.add_argument("--data", default=os.environ.get("PERF_DATA") or os.environ.get("CNX_LARGE_EXAMPLES"), help="folder with 1m/, cosmx/, allen/, eae/ (PERF_DATA)")
+    ap.add_argument("--baseline-data", default=None, help="optional separate data folder for the first (baseline) version when CRB format differs")
+    ap.add_argument("--ref", default=None, help="single git revision to measure (when --versions is not passed)")
+    ap.add_argument("--versions", nargs="+", default=None, help="git revisions to measure side by side, e.g. 8.4.10 8.5.7")
+    ap.add_argument("--allow-dirty", action="store_true", help="allow measuring committed HEAD when branch worktree has uncommitted edits")
     ap.add_argument("--cerebro-repo", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "CerebroNexus"))
     ap.add_argument("--datasets", default="allen,cosmx,1m", help="comma list of: " + ", ".join(DATASETS))
     ap.add_argument("--rounds", type=int, default=5, help="measured rounds after one warm-up round (5: with fewer no outcome can reach p <= 0.05)")
-    ap.add_argument("--out", help="run folder (default: results/<date>_<time>_<versions>/ here): raw.tsv, manifest.tsv, summary.md")
+    ap.add_argument("--out", help="run folder (default: results/spatial/<YYYYMMDD-HHMMSS>_<versions>/): raw.tsv, manifest.tsv, summary.md")
     ap.add_argument("--work", default=os.environ.get("PERF_WORK", os.path.join(tempfile.gettempdir(), "viewer-perf")))
     ap.add_argument("--rscript", default=shutil.which("Rscript") or "Rscript")
     ap.add_argument("--chrome-args", default="", help='e.g. "--use-adapter-luid=0,84313" for the second GPU')
+    ap.add_argument("--renderer", choices=["default", "webgl2", "both"], default="default",
+                    help="default: the page uses WebGPU when Chrome has an adapter; webgl2: WebGPU is taken away from the page; both: every revision is measured with each")
     ap.add_argument("--show-rounds", action="store_true")
     args = ap.parse_args()
     if not args.data:
-        sys.exit("--data (or PERF_DATA) is required")
+        sys.exit("--data (or PERF_DATA / CNX_LARGE_EXAMPLES) is required")
     os.makedirs(args.work, exist_ok=True)
-    stamp = time.strftime("%Y%m%d_%H%M")
+    stamp = time.strftime("%Y%m%d-%H%M%S")
     started = time.strftime("%Y-%m-%d %H:%M:%S")
     repo = os.path.abspath(args.cerebro_repo)
-    versions = []   # (label, sha, source folder); a version named twice gets a number
-    args.versions = args.versions or [pin.commit()]
-    for ref in args.versions:
-        sha, src = source_of(repo, ref, args.work)
-        short = ref[:9] if re.fullmatch("[0-9a-f]{40}", ref) else ref
-        label = short if args.versions.count(ref) == 1 else "%s@%d" % (short, sum(1 for v in versions if v[0].split("@")[0] == short) + 1)
-        versions.append((label, sha, src))
-        print("%s = %s" % (label, sha[:9]), flush=True)
+    rbin = os.path.join(os.path.dirname(args.rscript), "R.exe" if os.name == "nt" else "R") if os.path.dirname(args.rscript) else None
+    refs = args.versions or ([args.ref] if args.ref else [None])
+    found = [revision.install_cerebronexus(ref=r, repo=repo, rbin=rbin, allow_dirty=args.allow_dirty) for r in refs]
+    renderers = {"default": [""], "webgl2": ["webgl2"], "both": ["", "webgl2"]}[args.renderer]
+    versions = []   # (label, cnx_info, renderer, is_first)
+    for k, info in enumerate(found):
+        ver, sha = info["version"], info["sha"]
+        same_ver = [f for f in found if f["version"] == ver]
+        distinct = {f["sha"] for f in same_ver}
+        label = ver if len(same_ver) == 1 else ("%s (%s)" % (ver, sha[:7]) if len(distinct) > 1 else "%s@%d" % (ver, sum(1 for f in found[:k + 1] if f["sha"] == sha)))
+        for rend in renderers:
+            suffix = (" [%s]" % (rend or "default")) if len(renderers) > 1 else (" [webgl2]" if rend else "")
+            versions.append((label + suffix, info, rend or "default", k == 0))
+            print("%s = %s" % (label + suffix, sha[:9]), flush=True)
     here = os.path.dirname(os.path.abspath(__file__))
     topic = os.path.dirname(os.path.dirname(here))
-    out = args.out or os.path.join(topic, "results", "%s_%s" % (stamp, "_".join(v[0].replace("@", "-").replace("/", "-") for v in versions)))
+    any_dirty = any(f["dirty"] for f in found)
+    if len(versions) == 1:
+        run_slug = "%s_%s_%s%s" % (stamp, found[0]["version"], found[0]["s7"], "_dirty" if any_dirty else "")
+    else:
+        parts = ["%s-%s" % (re.sub("[^A-Za-z0-9._]+", "-", v[0]).strip("-"), v[1]["s7"]) for v in versions]
+        run_slug = "%s_%s%s" % (stamp, "_vs_".join(parts), "_dirty" if any_dirty else "")
+    out = args.out or os.path.join(topic, "results", "spatial", run_slug)
     os.makedirs(out, exist_ok=True)
 
     rows = []      # (dataset, version, round, measure, ms, host_cpu_pct)
@@ -224,28 +340,33 @@ def main():
         print("warning: psutil is missing, so the machine is not checked for being idle (pip install psutil)", flush=True)
     with sync_playwright() as pw:
         for name in [d for d in args.datasets.split(",") if d]:
-            crb = os.path.join(args.data, DATASETS[name][0])
-            if not os.path.exists(crb):
-                print("skip %s: %s is missing" % (name, crb)); continue
+            crb_main = os.path.join(args.data, DATASETS[name][0])
+            if not os.path.exists(crb_main):
+                print("skip %s: %s is missing" % (name, crb_main)); continue
             scenarios = DATASETS[name][1]
             for rnd in range(args.rounds + 1):
                 turn = rnd % len(versions)                       # the order rotates, so none is always first
-                for label, sha, src in versions[turn:] + versions[:turn]:
-                    idle, cpu = runrecord.wait_idle()    # the whole machine quiet before each session
+                for label, info, renderer, is_first in versions[turn:] + versions[:turn]:
+                    data_root = args.baseline_data if (is_first and args.baseline_data) else args.data
+                    crb = os.path.join(data_root, DATASETS[name][0])
+                    idle, cpu = runrecord.wait_idle(limit=float(os.environ.get("PERF_IDLE_MAX_S", "600")))    # the whole machine quiet before each session
                     busy += (idle is False) and rnd > 0   # the warm-up round is dropped, so it is not counted
-                    viewer = browser = None
+                    viewer = browser = mem = None
                     got, fails = {}, []
                     try:
-                        viewer = Viewer(src, crb, args.work, args.rscript)
+                        viewer = Viewer(info, crb, args.work, args.rscript)
+                        mem = Memory(viewer.proc.pid) if idle_gate == "psutil" else None
                         browser = pw.chromium.launch(channel="chrome", headless=False, args=args.chrome_args.split())
                         chrome = browser.version
-                        got = measure(browser, viewer, scenarios, fails)
+                        got = measure(browser, viewer, scenarios, fails, renderer)
                     except Exception as error:
                         print("   %s %s round %d failed: %s" % (name, label, rnd, str(error).splitlines()[0][:120]), flush=True)
                         fails.append("session")
                     finally:
                         if browser:
                             browser.close()
+                        if mem:
+                            got.update(mem.stop())
                         if viewer:
                             viewer.stop()
                     failed += len(fails) if rnd > 0 else 0
@@ -256,13 +377,14 @@ def main():
 
     order = {v[0]: i for i, v in enumerate(versions)}   # rows in the order the revisions were named
     with open(os.path.join(out, "raw.tsv"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("round\tscenario\trevision\tmetric\tvalue_ms\tstatus\thost_cpu_pct\n")
-        for d, v, rnd, k, ms, cpu in sorted(rows, key=lambda r: (r[2], r[0], order[r[1]], r[3])):
-            f.write("%d\t%s\t%s\t%s\t%.1f\tok\t%s\n" % (rnd, d, v, k, ms, "" if cpu is None else "%.1f" % cpu))
+        f.write("round\tscenario\trevision\tmetric\tvalue\tunit\tstatus\thost_cpu_pct\n")
+        for d, v, rnd, k, val, cpu in sorted(rows, key=lambda r: (r[2], r[0], order[r[1]], r[3])):
+            unit = next((u for pre, u in UNITS.items() if k.startswith(pre)), "ms")
+            f.write("%d\t%s\t%s\t%s\t%.1f\t%s\tok\t%s\n" % (rnd, d, v, k, val, unit, "" if cpu is None else "%.1f" % cpu))
     data_files = ["%s=%d" % (n, os.path.getsize(os.path.join(args.data, DATASETS[n][0]))) for n in args.datasets.split(",") if n and os.path.exists(os.path.join(args.data, DATASETS[n][0]))]
     runrecord.write_manifest(os.path.join(out, "manifest.tsv"), dict(
         run_id=os.path.basename(out), contract="viewer-perf-v1", platform=sys.platform, started=started,
-        revisions=["%s=%s" % (v[0], v[1]) for v in versions], rounds=args.rounds, warmup_rounds=1,
+        revisions=["%s=%s" % (v[0], v[1]["sha"]) for v in versions], renderer=args.renderer, rounds=args.rounds, warmup_rounds=1,
         datasets=args.datasets, dataset_bytes=data_files, chrome=chrome, chrome_args=args.chrome_args,
         failed_sessions=failed, host_busy_sessions=busy, host_idle_pct=15, idle_gate=idle_gate,
         harness_commit=runrecord.harness_commit(topic), **runrecord.machine()))

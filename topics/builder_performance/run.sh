@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Builder performance: edit, import, Build and export of the Builder. See README.md.
+# Builder performance: edit, import, Build and export of the Builder (results/builder/),
+# plus streaming H5 writer for large matrices (results/h5_writer/).
 #
 # Usage: bash topics/builder_performance/run.sh <step> [arguments of the step]
 #
-#   fixtures   make the fixtures
-#   run        measure (default revision: the pin)
-#   compare    compare two runs in results/
+#   fixtures   make the fixtures (--out DIR)
+#   run        measure Builder performance (--ref REF --fixtures DIR [--baseline REF])
+#   compare    compare two runs in results/builder/
+#   h5-writer  measure streaming H5 writer (--ref REF --baseline REF --source FILE)
 #   test       unit tests of the harness
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -13,7 +15,8 @@ step="${1:-help}"
 [ "$#" -gt 0 ] && shift
 case "$step" in
   fixtures | run | compare) Rscript "$here/scripts/$step.R" "$@" ;;
-  test) # Windows R needs C:/ paths: cygpath under Git Bash, the path as it is elsewhere
+  h5-writer) Rscript "$here/scripts/h5_writer/run.R" "$@" ;;
+  test)
     tests="$(cygpath -m "$here/tests" 2>/dev/null || echo "$here/tests")"
     Rscript -e "testthat::test_dir(\"$tests\")"
     ;;

@@ -1,7 +1,7 @@
 {
   "name": "hla-10",
   "file": "hla-10.png",
-  "sha256": "582eb9ae188d1f59c3a0bce23e2728bf34f643c5be2e81ab3f66d766ba1f586c",
+  "sha256": "85d762295907e77b85203963d943bc5bf500349723cabc0ce3ea0152ef271ca2",
   "viewport": {
     "width": 1024,
     "height": 720,
@@ -11,545 +11,705 @@
     {
       "x": 239.5,
       "y": 362.5,
-      "w": 172.9688,
+      "w": 173.25,
       "h": 14,
       "px": 14,
       "text": "Toggle navigation"
     },
     {
-      "x": 180.375,
-      "y": 45.8594,
-      "w": 27.625,
-      "h": 12,
+      "x": 183.4688,
+      "y": 46.8594,
+      "w": 24.5312,
+      "h": 10,
       "px": 9,
-      "text": "v8.4.10"
+      "text": "v8.5.7"
     },
     {
       "x": 14,
-      "y": 64.8594,
-      "w": 48.25,
-      "h": 19,
+      "y": 65.8594,
+      "w": 50.5938,
+      "h": 16,
       "px": 14,
       "text": "Dataset"
     },
     {
       "x": 27,
-      "y": 100.8594,
-      "w": 68.5781,
-      "h": 19,
+      "y": 102.8594,
+      "w": 72.1094,
+      "h": 16,
       "px": 14,
       "text": "HLA & TCR"
     },
     {
-      "x": 60.8438,
-      "y": 167.8594,
-      "w": 56.5469,
-      "h": 19,
+      "x": 60.8906,
+      "y": 168.8594,
+      "w": 56.0469,
+      "h": 16,
       "px": 14,
       "text": "Data info"
     },
     {
-      "x": 60.8438,
-      "y": 208.8594,
-      "w": 62.3594,
-      "h": 19,
+      "x": 60.8906,
+      "y": 209.8594,
+      "w": 62.2656,
+      "h": 16,
       "px": 14,
       "text": "Projection"
     },
     {
-      "x": 60.8594,
-      "y": 249.8594,
-      "w": 80.3281,
-      "h": 19,
+      "x": 60.8906,
+      "y": 250.8594,
+      "w": 87.1562,
+      "h": 16,
       "px": 14,
       "text": "Linked views"
     },
     {
-      "x": 60.8438,
-      "y": 290.8594,
-      "w": 44.7812,
-      "h": 19,
+      "x": 60.8906,
+      "y": 291.8594,
+      "w": 45.9219,
+      "h": 16,
       "px": 14,
       "text": "Groups"
     },
     {
-      "x": 60.8438,
-      "y": 331.8594,
-      "w": 115.9844,
-      "h": 19,
+      "x": 60.8906,
+      "y": 332.8594,
+      "w": 114.3906,
+      "h": 16,
       "px": 14,
       "text": "Immune repertoire"
     },
     {
-      "x": 60.8438,
-      "y": 372.8594,
-      "w": 111.6406,
-      "h": 19,
+      "x": 60.8906,
+      "y": 373.8594,
+      "w": 113.3281,
+      "h": 16,
       "px": 14,
       "text": "HLA & TCR Motifs"
     },
     {
-      "x": 60.8438,
-      "y": 413.8594,
-      "w": 101.5781,
-      "h": 19,
+      "x": 60.8906,
+      "y": 414.8594,
+      "w": 105.8438,
+      "h": 16,
       "px": 14,
       "text": "Gene expression"
     },
     {
-      "x": 60.8438,
-      "y": 454.8594,
-      "w": 120.3281,
-      "h": 19,
+      "x": 60.8906,
+      "y": 455.8594,
+      "w": 123.7344,
+      "h": 16,
       "px": 14,
       "text": "Gene ID conversion"
     },
     {
-      "x": 60.8438,
-      "y": 495.8594,
-      "w": 126.9375,
-      "h": 19,
+      "x": 60.8906,
+      "y": 496.8594,
+      "w": 126.8594,
+      "h": 16,
       "px": 14,
       "text": "Colour management"
     },
     {
-      "x": 60.8438,
-      "y": 536.8594,
-      "w": 38.1406,
-      "h": 19,
+      "x": 60.125,
+      "y": 537.8594,
+      "w": 36.5938,
+      "h": 16,
       "px": 14,
       "text": "About"
     },
     {
-      "x": 14,
-      "y": 614,
-      "w": 63.1406,
-      "h": 16,
+      "x": 12,
+      "y": 582,
+      "w": 68.7188,
+      "h": 14,
       "px": 12,
       "text": "Preferences"
     },
     {
-      "x": 14,
-      "y": 646.25,
-      "w": 97.7344,
-      "h": 17,
-      "px": 13,
+      "x": 12,
+      "y": 606.625,
+      "w": 97.9688,
+      "h": 14,
+      "px": 12.5,
       "text": "GPU acceleration"
     },
     {
-      "x": 13,
-      "y": 672,
-      "w": 999.2344,
-      "h": 19,
-      "px": 14,
-      "text": "Automatically uses WebGPU or WebGL for supported plots. Turn"
+      "x": 117.7812,
+      "y": 602.375,
+      "w": 2.375,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
     },
     {
-      "x": 14,
-      "y": 680.25,
-      "w": 68.2188,
-      "h": 17,
-      "px": 13,
+      "x": 12,
+      "y": 634.625,
+      "w": 87.5625,
+      "h": 14,
+      "px": 12.5,
+      "text": "Show all panels"
+    },
+    {
+      "x": 107.375,
+      "y": 630.375,
+      "w": 2.375,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
+    },
+    {
+      "x": 12,
+      "y": 662.625,
+      "w": 64.625,
+      "h": 14,
+      "px": 12.5,
       "text": "Cell tooltips"
     },
     {
-      "x": 13,
-      "y": 706,
-      "w": 1234.0156,
-      "h": 19,
-      "px": 14,
-      "text": "Show brief information on hover in all cell views and the HL"
+      "x": 84.4375,
+      "y": 658.375,
+      "w": 2.375,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
+    },
+    {
+      "x": 12,
+      "y": 690.625,
+      "w": 144.5312,
+      "h": 14,
+      "px": 12.5,
+      "text": "Highest expression on top"
+    },
+    {
+      "x": 164.3438,
+      "y": 686.375,
+      "w": 2.375,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
     },
     {
       "x": 256,
-      "y": 37.75,
-      "w": 105.375,
-      "h": 24,
+      "y": 14.75,
+      "w": 109.6719,
+      "h": 20,
       "px": 18,
       "text": "Linked views"
     },
     {
-      "x": 370.375,
-      "y": 41.625,
-      "w": 650.2812,
-      "h": 16,
+      "x": 374.6719,
+      "y": 17.625,
+      "w": 673.9375,
+      "h": 14,
       "px": 12.5,
       "text": "2,000 cells · 2 linked spaces (umap (expression) · Clonal ex"
     },
     {
-      "x": 945.5625,
-      "y": 40,
-      "w": 25.4375,
-      "h": 19,
+      "x": 945.3438,
+      "y": 17,
+      "w": 25.6562,
+      "h": 16,
       "px": 14,
       "text": "Info"
     },
     {
       "x": 256,
-      "y": 81,
-      "w": 71.8125,
-      "h": 16,
+      "y": 57,
+      "w": 66.7344,
+      "h": 14,
       "px": 12,
-      "text": "UMAP layout"
+      "text": "Panel shape"
     },
     {
-      "x": 369.8125,
-      "y": 80.7969,
-      "w": 28.3438,
-      "h": 16,
+      "x": 364.7344,
+      "y": 56.7969,
+      "w": 27.3438,
+      "h": 14,
       "px": 12,
       "text": "Wide"
     },
     {
-      "x": 439.1562,
-      "y": 80.7969,
-      "w": 37.75,
-      "h": 16,
+      "x": 433.0781,
+      "y": 56.7969,
+      "w": 38.7031,
+      "h": 14,
       "px": 12,
       "text": "Square"
     },
     {
+      "x": 256,
+      "y": 98,
+      "w": 277.4688,
+      "h": 14,
+      "px": 12,
+      "text": "No GPU in this browser: showing 2 panels at a time."
+    },
+    {
+      "x": 542.4688,
+      "y": 98,
+      "w": 86.6719,
+      "h": 14,
+      "px": 12,
+      "text": "Show all (slow)"
+    },
+    {
       "x": 269,
-      "y": 125,
-      "w": 61.8281,
-      "h": 19,
-      "px": 14,
-      "text": "Colour by"
-    },
-    {
-      "x": 282,
-      "y": 157,
-      "w": 44.0781,
-      "h": 19,
-      "px": 14,
-      "text": "sample"
-    },
-    {
-      "x": 507.6562,
-      "y": 125,
-      "w": 64.5312,
-      "h": 19,
+      "y": 139,
+      "w": 68.4688,
+      "h": 16,
       "px": 14,
       "text": "Projection"
     },
     {
-      "x": 529.6562,
-      "y": 158,
-      "w": 32.8125,
-      "h": 17,
+      "x": 291,
+      "y": 172,
+      "w": 32.5312,
+      "h": 15,
       "px": 13,
       "text": "umap"
     },
     {
-      "x": 576.4688,
-      "y": 158,
-      "w": 9.2031,
-      "h": 17,
+      "x": 337.5312,
+      "y": 172,
+      "w": 7.5938,
+      "h": 15,
       "px": 13,
       "text": "×"
     },
     {
-      "x": 746.3281,
-      "y": 125,
-      "w": 83.2656,
-      "h": 19,
+      "x": 499,
+      "y": 139,
+      "w": 59.8906,
+      "h": 16,
+      "px": 14,
+      "text": "Columns"
+    },
+    {
+      "x": 512,
+      "y": 172,
+      "w": 7.7969,
+      "h": 16,
+      "px": 14,
+      "text": "2"
+    },
+    {
+      "x": 677,
+      "y": 139,
+      "w": 65.3438,
+      "h": 16,
+      "px": 14,
+      "text": "Colour by"
+    },
+    {
+      "x": 690,
+      "y": 172,
+      "w": 45.1406,
+      "h": 16,
+      "px": 14,
+      "text": "sample"
+    },
+    {
+      "x": 269,
+      "y": 207,
+      "w": 87.9062,
+      "h": 16,
       "px": 14,
       "text": "Clonal layout"
     },
     {
-      "x": 787.9688,
-      "y": 149.3125,
-      "w": 31.5469,
-      "h": 19,
+      "x": 294.125,
+      "y": 232.3125,
+      "w": 34.2344,
+      "h": 16,
       "px": 14,
       "text": "Rank"
     },
     {
-      "x": 787.5625,
-      "y": 164,
-      "w": 32.3438,
-      "h": 19,
+      "x": 293.3438,
+      "y": 247,
+      "w": 35.8125,
+      "h": 16,
       "px": 14,
       "text": "stack"
     },
     {
-      "x": 886.4531,
-      "y": 149.3125,
-      "w": 62.25,
-      "h": 19,
+      "x": 362.0469,
+      "y": 232.3125,
+      "w": 65.3906,
+      "h": 16,
       "px": 14,
       "text": "Expansion"
     },
     {
-      "x": 898.8438,
-      "y": 164,
-      "w": 37.4688,
-      "h": 19,
+      "x": 375.6719,
+      "y": 247,
+      "w": 38.1562,
+      "h": 16,
       "px": 14,
       "text": "bands"
     },
     {
-      "x": 269,
-      "y": 197,
-      "w": 125.7656,
-      "h": 19,
+      "x": 447,
+      "y": 237,
+      "w": 125.2812,
+      "h": 16,
       "px": 14,
       "text": "Cross-view highlight"
     },
     {
-      "x": 476.6094,
-      "y": 197,
-      "w": 121.9062,
-      "h": 19,
-      "px": 14,
-      "text": "Background images"
-    },
-    {
-      "x": 815.0312,
-      "y": 200.25,
-      "w": 32.2031,
-      "h": 17,
+      "x": 811,
+      "y": 240.25,
+      "w": 34.7031,
+      "h": 15,
       "px": 13,
       "text": "Share"
     },
     {
-      "x": 901.2344,
-      "y": 200.25,
-      "w": 49.7656,
-      "h": 17,
+      "x": 899.7031,
+      "y": 240.25,
+      "w": 51.2969,
+      "h": 15,
       "px": 13,
       "text": "Settings"
     },
     {
       "x": 277,
-      "y": 251.375,
-      "w": 6.625,
-      "h": 15,
+      "y": 292.375,
+      "w": 6.4062,
+      "h": 12,
       "px": 11.5,
       "text": "2"
     },
     {
-      "x": 291.625,
-      "y": 251.375,
-      "w": 79.7656,
-      "h": 15,
+      "x": 291.4062,
+      "y": 292.375,
+      "w": 81.2031,
+      "h": 12,
       "px": 11.5,
       "text": "/ 2,000 selected"
     },
     {
-      "x": 388.3906,
-      "y": 251.375,
-      "w": 71.4688,
-      "h": 15,
+      "x": 389.6094,
+      "y": 292.375,
+      "w": 72.8594,
+      "h": 12,
       "px": 11.5,
       "text": "CD8 T · 100%"
     },
     {
-      "x": 476.8594,
-      "y": 251.375,
-      "w": 145.25,
-      "h": 15,
+      "x": 479.4688,
+      "y": 292.375,
+      "w": 152.75,
+      "h": 12,
       "px": 11.5,
       "text": "From Clonal expansion (TCR)"
     },
     {
-      "x": 639.1094,
-      "y": 250.75,
-      "w": 40.8594,
-      "h": 15,
+      "x": 649.2188,
+      "y": 292.75,
+      "w": 41.375,
+      "h": 12,
       "px": 11,
       "text": "UMAP 2"
     },
     {
-      "x": 697.9688,
-      "y": 250.75,
-      "w": 28.4375,
-      "h": 15,
+      "x": 708.5938,
+      "y": 292.75,
+      "w": 31.7812,
+      "h": 12,
       "px": 11,
       "text": "TCR 2"
     },
     {
-      "x": 852.2344,
-      "y": 250,
-      "w": 34.5312,
-      "h": 17,
+      "x": 846.9219,
+      "y": 291.5,
+      "w": 38.2969,
+      "h": 15,
       "px": 13,
       "text": "Focus"
     },
     {
-      "x": 932.9844,
-      "y": 250,
-      "w": 31.0156,
-      "h": 17,
+      "x": 931.4688,
+      "y": 291.5,
+      "w": 32.5312,
+      "h": 15,
       "px": 13,
       "text": "Clear"
     },
     {
       "x": 276,
-      "y": 291.375,
-      "w": 36.9688,
-      "h": 15,
+      "y": 333.375,
+      "w": 35.8125,
+      "h": 12,
       "px": 11.5,
       "text": "donor1"
     },
     {
-      "x": 317.9688,
-      "y": 291.375,
-      "w": 25.5469,
-      "h": 15,
+      "x": 316.8125,
+      "y": 333.375,
+      "w": 26.8594,
+      "h": 12,
       "px": 11.5,
       "text": "(492)"
     },
     {
-      "x": 379.5156,
-      "y": 291.375,
-      "w": 36.9688,
-      "h": 15,
+      "x": 379.6719,
+      "y": 333.375,
+      "w": 35.8125,
+      "h": 12,
       "px": 11.5,
       "text": "donor2"
     },
     {
-      "x": 421.4844,
-      "y": 291.375,
-      "w": 25.5469,
-      "h": 15,
+      "x": 420.4844,
+      "y": 333.375,
+      "w": 26.8594,
+      "h": 12,
       "px": 11.5,
       "text": "(510)"
     },
     {
-      "x": 483.0312,
-      "y": 291.375,
-      "w": 36.9688,
-      "h": 15,
+      "x": 483.3438,
+      "y": 333.375,
+      "w": 35.8125,
+      "h": 12,
       "px": 11.5,
       "text": "donor3"
     },
     {
-      "x": 525,
-      "y": 291.375,
-      "w": 25.5469,
-      "h": 15,
+      "x": 524.1562,
+      "y": 333.375,
+      "w": 26.8594,
+      "h": 12,
       "px": 11.5,
       "text": "(473)"
     },
     {
-      "x": 586.5469,
-      "y": 291.375,
-      "w": 36.9688,
-      "h": 15,
+      "x": 587.0156,
+      "y": 333.375,
+      "w": 35.8125,
+      "h": 12,
       "px": 11.5,
       "text": "donor4"
     },
     {
-      "x": 628.5156,
-      "y": 291.375,
-      "w": 25.5469,
-      "h": 15,
+      "x": 627.8281,
+      "y": 333.375,
+      "w": 26.8594,
+      "h": 12,
       "px": 11.5,
       "text": "(525)"
     },
     {
       "x": 265,
-      "y": 327.25,
-      "w": 141.0781,
-      "h": 17,
+      "y": 467.25,
+      "w": 115.5938,
+      "h": 15,
+      "px": 13,
+      "text": "umap (expression)"
+    },
+    {
+      "x": 264,
+      "y": 598,
+      "w": 328.4062,
+      "h": 16,
+      "px": 14,
+      "text": "umap (expression) view with 2000 points; 2 selected."
+    },
+    {
+      "x": 387,
+      "y": 376.25,
+      "w": 146.625,
+      "h": 15,
       "px": 13,
       "text": "Clonal expansion (TCR)"
     },
     {
-      "x": 833.7969,
-      "y": 329.25,
-      "w": 53.4219,
+      "x": 926.1719,
+      "y": 377.375,
+      "w": 42.8281,
       "h": 12,
-      "px": 9.5,
-      "text": "ENLARGED"
-    },
-    {
-      "x": 928.2812,
-      "y": 328.375,
-      "w": 40.7188,
-      "h": 15,
       "px": 11.5,
       "text": "Restore"
+    },
+    {
+      "x": 386,
+      "y": 690,
+      "w": 361.8594,
+      "h": 16,
+      "px": 14,
+      "text": "Clonal expansion (TCR) view with 2000 points; 2 selected."
+    },
+    {
+      "x": 283.8594,
+      "y": 624.75,
+      "w": 10.2656,
+      "h": 16,
+      "px": 14,
+      "text": "⠇"
+    },
+    {
+      "x": 304,
+      "y": 624,
+      "w": 79.4375,
+      "h": 15,
+      "px": 13,
+      "text": "Composition"
+    },
+    {
+      "x": 489.125,
+      "y": 624.875,
+      "w": 40.875,
+      "h": 12,
+      "px": 10.5,
+      "text": "2 / 2,000"
+    },
+    {
+      "x": 304,
+      "y": 644.5,
+      "w": 129.5781,
+      "h": 12,
+      "px": 10.5,
+      "text": "Selected cells · by cell_type"
+    },
+    {
+      "x": 294,
+      "y": 668.25,
+      "w": 30.3438,
+      "h": 12,
+      "px": 10.5,
+      "text": "CD8 T"
+    },
+    {
+      "x": 512.9688,
+      "y": 668.25,
+      "w": 15.1719,
+      "h": 12,
+      "px": 10.5,
+      "text": "2 ·"
+    },
+    {
+      "x": 528.1406,
+      "y": 668.25,
+      "w": 26.8594,
+      "h": 12,
+      "px": 10.5,
+      "text": "100%"
+    },
+    {
+      "x": 256,
+      "y": 710,
+      "w": 163.3125,
+      "h": 14,
+      "px": 12.5,
+      "text": "Top clonotypes in selection"
+    },
+    {
+      "x": 256,
+      "y": 712,
+      "w": 225.5938,
+      "h": 27.75,
+      "px": 11,
+      "text": "2 of 2 carry a receptor"
     }
   ],
   "surfaces": [
     {
       "tag": "canvas",
-      "id": "cv-cv-b",
+      "id": "cv-cv-a",
       "cls": "",
       "x": 265,
-      "y": 355,
-      "w": 714,
-      "h": 482,
-      "pixel_width": 2142
+      "y": 501,
+      "w": 96,
+      "h": 96,
+      "pixel_width": 288
     },
     {
       "tag": "canvas",
-      "id": "",
-      "cls": "cv-interaction-layer",
-      "x": 265,
-      "y": 355,
-      "w": 714,
-      "h": 482,
-      "pixel_width": 2142
+      "id": "cv-cv-b",
+      "cls": "",
+      "x": 387,
+      "y": 410,
+      "w": 592,
+      "h": 279,
+      "pixel_width": 1776
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-mini-b",
+      "cls": "cv-mini",
+      "x": 885,
+      "y": 595,
+      "w": 84,
+      "h": 84,
+      "pixel_width": 300
     }
   ],
   "overlays": [
     {
-      "x": 947,
-      "y": 361,
-      "w": 26,
-      "h": 22
+      "x": 937,
+      "y": 416,
+      "w": 36,
+      "h": 36
     },
     {
-      "x": 947,
-      "y": 387,
-      "w": 26,
-      "h": 22
+      "x": 937,
+      "y": 456,
+      "w": 36,
+      "h": 36
     },
     {
-      "x": 947,
-      "y": 413,
-      "w": 26,
-      "h": 22
+      "x": 937,
+      "y": 496,
+      "w": 36,
+      "h": 36
     },
     {
-      "x": 947,
-      "y": 439,
-      "w": 26,
-      "h": 22
+      "x": 937,
+      "y": 536,
+      "w": 36,
+      "h": 36
     },
     {
-      "x": 947,
-      "y": 465,
-      "w": 26,
-      "h": 22
+      "x": 897,
+      "y": 416,
+      "w": 36,
+      "h": 36
     },
     {
-      "x": 947,
-      "y": 491,
-      "w": 26,
-      "h": 22
+      "x": 897,
+      "y": 456,
+      "w": 36,
+      "h": 36
     },
     {
-      "x": 947,
-      "y": 517,
-      "w": 26,
-      "h": 22
+      "x": 897,
+      "y": 496,
+      "w": 36,
+      "h": 36
     },
     {
-      "x": 947,
-      "y": 543,
-      "w": 26,
-      "h": 22
+      "x": 897,
+      "y": 536,
+      "w": 36,
+      "h": 36
     },
     {
-      "x": 947,
-      "y": 569,
-      "w": 26,
-      "h": 22
+      "x": 857,
+      "y": 416,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "x": 537,
+      "y": 622.75,
+      "w": 18,
+      "h": 18
     }
   ],
-  "page_text": "Skip to main content\nToggle navigation\nv8.4.10\nDataset\nHLA & TCR\n Data info\n Projection\n Linked views\n Groups\n Immune repertoire\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\nAutomatically uses WebGPU or WebGL for supported plots. Turn off to use CPU rendering. Small or unsupported cell views may use Canvas. Current plots: Canvas.\nCell tooltips\nShow brief information on hover in all cell views and the HLA motif network. Click a cell to pin its summary and open Details, even when tooltips are off. Cross-view highlighting is controlled separately.\nLinked views\n2,000 cells · 2 linked spaces (umap (expression) · Clonal expansion (TCR)) · 2,000 receptor-bearing cells, 817 clonotypes\nInfo\nUMAP layout\nWide\nSquare\nColour by\nsample\nProjection\numap\n×\nClonal layout\nRank\nstack\nExpansion\nbands\nCross-view highlight \nBackground images \nShare\nSettings\n2\n/ 2,000 selected\nCD8 T · 100%\nFrom Clonal expansion (TCR)\nUMAP 2TCR 2\n Focus\n Clear\ndonor1\n(492)\ndonor2\n(510)\ndonor3\n(473)\ndonor4\n(525)\numap (expression)\nCONTEXT\nEnlarge\numap (expression) view with 2000 points; 2 selected.\nClonal expansion (TCR)\nENLARGED\nRestore\nClonal expansion (TCR) view with 2000 points; 2 selected.\nComposition by cell_type\nCD8 T\n2\nTop clonotypes in selection 2 of 2 carry a receptor\n#\tCLONOTYPE\tIN SEL.\tCLONE SIZE\t% OF SEL.\n1\tCAAALYNNAGNMLTF_CASSIYSNQPQHF\t1\t1\t50.0%\n2\tCAGGGQGGSQGNLIF_CASSIYSNQPQHF\t1\t1\t50.0%\nClick a clonotype row to select all its cells across every panel.\n\nPlot of selected cells\n\n info\nVariable to compare:\nsample\nSVG\nPNG\n0\n1\nNumber of cells\ndonor1\ndonor2\n\nTable of selected cells\n\n info\nAutomatically format numbers: \n \nHighlight values with colours: \nColumn visibility\nDownload\ncell_barcode\tsample\tcell_type\tdextramer_antigen\tdextramer_peptide\tdextramer_allele\trestriction_in_genotype\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t\t\ndonor2_ATTCTACCATGGTTGT-16\tdonor2\tCD8 T\tFlu-MP_Influenza\tGILGFVFTL\tHLA-A*02:01\tyes\ndonor1_TTGGAACTCGTACCGG-16\tdonor1\tCD8 T\tFlu-MP_Influenza\tGILGFVFTL\tHLA-A*02:01\tyes\nShow \n15\n30\n50\n100\n1,000\n entries\nShowing 1 to 2 of 2 entries\nPrevious\n1\nNext\nSelect…"
+  "page_text": "Skip to main content\nToggle navigation\nv8.5.7\nDataset\nHLA & TCR\n Data info\n Projection\n Linked views\n Groups\n Immune repertoire\n HLA & TCR Motifs\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\ni\nShow all panels\ni\nCell tooltips\ni\nHighest expression on top\ni\nLinked views\n2,000 cells · 2 linked spaces (umap (expression) · Clonal expansion (TCR)) · 2,000 receptor-bearing cells, 817 clonotypes\nInfo\nPanel shape\nWide\nSquare\nNo GPU in this browser: showing 2 panels at a time.\nShow all (slow)\nProjection\numap\n×\nColumns\n2\nColour by\nsample\nClonal layout\nRank\nstack\nExpansion\nbands\nCross-view highlight \nShare\nSettings\n2\n/ 2,000 selected\nCD8 T · 100%\nFrom Clonal expansion (TCR)\nUMAP 2TCR 2\n Focus\n Clear\ndonor1\n(492)\ndonor2\n(510)\ndonor3\n(473)\ndonor4\n(525)\numap (expression)\numap (expression) view with 2000 points; 2 selected.\nClonal expansion (TCR)\nRestore\nClonal expansion (TCR) view with 2000 points; 2 selected.\n⠇\nComposition\n2 / 2,000\nSelected cells · by cell_type\nCD8 T\n2 · 100%\nTop clonotypes in selection 2 of 2 carry a receptor\n#\tCLONOTYPE\tIN SEL.\tCLONE SIZE\t% OF SEL.\n1\tCAAALYNNAGNMLTF_CASSIYSNQPQHF\t1\t1\t50.0%\n2\tCAGGGQGGSQGNLIF_CASSIYSNQPQHF\t1\t1\t50.0%\nClick a clonotype row to select all its cells across every panel.\n\nPlot of selected cells\n\n info\nVariable to compare:\nsample\nSVG\nPNG\n0\n1\nNumber of cells\ndonor1\ndonor2\n\nTable of selected cells\n\n info\nAutomatically format numbers: \n \nHighlight values with colours: \nColumn visibility\nDownload\ncell_barcode\tsample\tcell_type\tdextramer_antigen\tdextramer_peptide\tdextramer_allele\trestriction_in_genotype\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t\t\ndonor2_ATTCTACCATGGTTGT-16\tdonor2\tCD8 T\tFlu-MP_Influenza\tGILGFVFTL\tHLA-A*02:01\tyes\ndonor1_TTGGAACTCGTACCGG-16\tdonor1\tCD8 T\tFlu-MP_Influenza\tGILGFVFTL\tHLA-A*02:01\tyes\nShow \n15\n30\n50\n100\n1,000\n entries\nShowing 1 to 2 of 2 entries\nPrevious\n1\nNext\nSelect…"
 }

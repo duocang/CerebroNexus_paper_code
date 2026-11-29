@@ -1,0 +1,12 @@
+  read_crb                   1830 ms
+  cell_names                 3630 ms
+  metadata                      0 ms
+  projection                    0 ms
+  gene_row_first               50 ms
+  gene_row_repeat              60 ms
+  gene_block_12                10 ms
+  mean_expression_12          630 ms
+  cells_10pct_genes_12        280 ms
+  linked_bundle_build         560 ms
+  linked_bundle_json         4860 ms
+run 1m r3: 11 server steps

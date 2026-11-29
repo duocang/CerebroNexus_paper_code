@@ -1,0 +1,22 @@
+警告信息:
+1: 程序包'chromote'是用R版本4.6.2 来建造的 
+2: 程序包'processx'是用R版本4.6.2 来建造的 
+3: 程序包'jsonlite'是用R版本4.6.2 来建造的 
+frames: screenshot
+renderer: ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11); webgpu; Chrome/158.0.8127.38
+  coordinated_views            tour     ok         visual=   639 v90=   491 first_plot=    NA loader=   19 trail=    NA ws_max=    95678 frames=13 frame_ms=91
+  groups                       tour     ok         visual=   300 v90=   199 first_plot=    NA loader=    0 trail=    NA ws_max=     3578 frames=12 frame_ms=76
+  geneExpression               tour     ok         visual=   155 v90=   155 first_plot=    NA loader=    0 trail=    NA ws_max=     6219 frames=14 frame_ms=82
+  trajectory                   tour     ok         visual=   164 v90=   164 first_plot=    NA loader=    0 trail=    NA ws_max=     4153 frames=9 frame_ms=98
+  color_management             tour     ok         visual=   128 v90=   128 first_plot=    NA loader=    0 trail=    NA ws_max=    13782 frames=11 frame_ms=71
+  geneIdConversion             tour     ok         visual=   271 v90=   271 first_plot=    NA loader=    0 trail=    NA ws_max=   310046 frames=11 frame_ms=72
+  about                        tour     ok         visual=   106 v90=    12 first_plot=    NA loader=    0 trail=    NA ws_max=     3345 frames=10 frame_ms=72
+[1] TRUE
+  coordinated_views            tour     server_busy=    NA chrome_busy=    NA
+  groups                       tour     server_busy=    NA chrome_busy=    NA
+  geneExpression               tour     server_busy=    NA chrome_busy=    NA
+  trajectory                   tour     server_busy=    NA chrome_busy=    NA
+  color_management             tour     server_busy=    NA chrome_busy=    NA
+  geneIdConversion             tour     server_busy=    NA chrome_busy=    NA
+  about                        tour     server_busy=     0 chrome_busy=     0
+1m tour r7: 7 rows, R peak 891 MiB, Chrome peak 1064 MiB
