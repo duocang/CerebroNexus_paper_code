@@ -48,7 +48,7 @@ dir.create(out, recursive = TRUE, showWarnings = FALSE)
 # plot margins and the margins of the panels stacked with them.
 SHOT_WIDTH <- 164 # mm
 
-SELECTED <- "#D55E00"
+SELECTED <- ACCENT # the selection is CerebroNexus's own: the shared accent
 OTHER <- "#C5C8CB"
 # Okabe-Ito plus four darker/lighter companions for the 12 Ren cell types.
 REN_PALETTE <- c(
@@ -261,7 +261,11 @@ bands <- function(d, colour, sel = NULL, ...) {
     scale_x_continuous(expand = c(0.01, 0)) +
     labs(x = "Cells in tier (band width = cell count)", y = NULL) +
     theme_gb() +
-    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
+    theme(
+      axis.text.x = element_blank(),
+      axis.ticks = element_blank(), # the shared style: no ticks, no axis line beside the categories
+      axis.line.y = element_blank()
+    )
 }
 
 # A small key drawn as its own plot (legend inside the figure, not the caption).

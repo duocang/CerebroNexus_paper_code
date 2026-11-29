@@ -1,7 +1,7 @@
 "figure","width_mm","height_mm","file_mb","fonts","all_fonts_embedded","arial_only","text_sizes_pt","min_text_pt","min_stroke_pt"
 "fig01-cerebronexus-overview",169.7,183.4,2.43,"Arial-BoldMT ArialMT",TRUE,TRUE,"7 8",7,0.38
 "fig02-builder-workflow",169.7,177.8,0.22,"Arial-BoldMT",TRUE,TRUE,"8",8,1.07
-"fig03-linked-views",169.7,135.5,0.3,"ArialMT Arial-BoldMT",TRUE,TRUE,"7 8",7,0.38
+"fig03-linked-views",169.7,135.5,0.31,"ArialMT Arial-BoldMT",TRUE,TRUE,"7 8",7,0.38
 "fig04-spatial-images",169.7,124.5,6.01,"Arial-BoldMT ArialMT",TRUE,TRUE,"7 8",7,0.27
 "fig05-hla-tcr-strict",169.7,119.9,0.1,"ArialMT Arial-BoldMT",TRUE,TRUE,"7 8",7,0.38
 "fig06-hla-tcr-context",169.7,117.8,0.15,"Arial-BoldMT ArialMT",TRUE,TRUE,"7 8",7,0.38
