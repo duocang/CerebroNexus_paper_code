@@ -23,14 +23,18 @@ case "$step" in
   compare-spatial) Rscript "$here/scripts/spatial/compare.R" "$@" ;;
   gpu) Rscript "$here/scripts/pages/gpu/run.R" "$@" ;;
   figures)
-    # the newest pages run (a run folder has pages.tsv) and the newest spatial run (raw.tsv)
-    pages_run="$(ls -d "$here"/results/*/ 2>/dev/null | while read -r d; do [ -f "$d/pages.tsv" ] && echo "$d"; done | tail -n 1)"
+    # the newest pages run (a run folder has pages.tsv) and the newest spatial run (raw.tsv, and no plan.tsv,
+    # which every pages run writes first, finished or not); newest by time, as the folder names do not sort
+    pages_run="$(ls -td "$here"/results/*/ 2>/dev/null | while read -r d; do [ -f "$d/pages.tsv" ] && echo "$d"; done | head -n 1)" || true
     [ -z "$pages_run" ] || Rscript "$here/scripts/pages/plot.R" "$pages_run" --out "$here/figures/fig-viewer-pages.pdf"
-    spatial_run="$(ls -d "$here"/results/*/ 2>/dev/null | while read -r d; do [ -f "$d/raw.tsv" ] && [ ! -f "$d/pages.tsv" ] && echo "$d"; done | tail -n 1)"
+    spatial_run="$(ls -td "$here"/results/*/ 2>/dev/null | while read -r d; do [ -f "$d/raw.tsv" ] && [ ! -f "$d/plan.tsv" ] && echo "$d"; done | head -n 1)" || true
     [ -z "$spatial_run" ] || Rscript "$here/scripts/spatial/plot.R" "$spatial_run"
     Rscript "$here/../_shared/check_figures.R" "$here/figures"
     ;;
-  test) Rscript -e "testthat::test_dir(\"$here/tests\")" ;;
+  test) # Windows R needs C:/ paths: cygpath under Git Bash, the path as it is elsewhere
+    tests="$(cygpath -m "$here/tests" 2>/dev/null || echo "$here/tests")"
+    Rscript -e "testthat::test_dir(\"$tests\")"
+    ;;
   *)
     sed -n "2,/^set -euo/p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//; \$d"
     [ "$step" = help ] || [ "$step" = -h ] || [ "$step" = --help ] || exit 2

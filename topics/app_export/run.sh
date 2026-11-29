@@ -13,7 +13,10 @@ step="${1:-help}"
 [ "$#" -gt 0 ] && shift
 case "$step" in
   fixtures | run | compare) Rscript "$here/scripts/$step.R" "$@" ;;
-  test) Rscript -e "testthat::test_dir(\"$here/tests\")" ;;
+  test) # Windows R needs C:/ paths: cygpath under Git Bash, the path as it is elsewhere
+    tests="$(cygpath -m "$here/tests" 2>/dev/null || echo "$here/tests")"
+    Rscript -e "testthat::test_dir(\"$tests\")"
+    ;;
   *)
     sed -n "2,/^set -euo/p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//; \$d"
     [ "$step" = help ] || [ "$step" = -h ] || [ "$step" = --help ] || exit 2

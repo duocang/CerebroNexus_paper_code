@@ -236,14 +236,31 @@
       run: function () { document.getElementById(id).click(); }
     };
   }
+  // A control whose kind changed between revisions: radio buttons, a checkbox or switch, or a select,
+  // whichever the page has under `id`.
+  function controlAction(page, id) {
+    function kind() {
+      var el = document.getElementById(id);
+      if (!el) return null;
+      if (el.querySelector('input[type="radio"]')) return radioAction(page, id);
+      if (el.type === 'checkbox') return toggleAction(page, id);
+      return el.tagName === 'SELECT' ? selectAction(page, id) : null;
+    }
+    return {
+      page: page,
+      prep: function () { var a = kind(); return a ? a.prep() : { available: false }; },
+      run: function (arg) { kind().run(arg); }
+    };
+  }
   // Dataset menu (only there when the server has more than one CRB): switch away to the second
   // dataset, then back to the one the session started with.
   var homeDataset = null;
   var geneQuery = 0, geneQueries = ['a', 'e', 'c'];
   cb.actions = {
     'groups.group': selectAction('groups', 'groups_selected_group'),
-    'groups.plot_type': radioAction('groups', 'groups_by_other_group_plot_type'),
-    'groups.percent': toggleAction('groups', 'groups_by_other_group_show_as_percent'),
+    // radio buttons and a switch before 8.5, two selects since
+    'groups.plot_type': controlAction('groups', 'groups_by_other_group_plot_type'),
+    'groups.percent': controlAction('groups', 'groups_by_other_group_show_as_percent'),
     'markerGenes.table': firstSelectAction('markerGenes', ['marker_genes_selected_table', 'marker_genes_selected_method', 'marker_genes_table_select_group_level']),
     'mostExpressedGenes.group': selectAction('mostExpressedGenes', 'most_expressed_genes_selected_group'),
     'enrichedPathways.table': firstSelectAction('enrichedPathways', ['enriched_pathways_selected_table', 'enriched_pathways_selected_method']),
