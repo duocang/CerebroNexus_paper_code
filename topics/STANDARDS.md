@@ -104,3 +104,21 @@ embedded fonts, a 300 dpi raster only inside a panel). They are drawn with `_sha
 `_shared/check_figures.R`, which fails on a wrong size, a font that is not Arial or not embedded, a Type 3 font, text
 under 6 pt, a line under 0.25 pt, or a screenshot under 300 ppi. `bash redraw_figures.sh` (repository root) redraws
 every figure from the committed results and checks it; each topic's `run.sh figures` (or `redraw`) does the same for one.
+
+Every figure has the same look; the constants and `theme_clean()` are in `_shared/figure.R`, so a colour or a rule
+is changed in one place.
+
+| | Rule |
+|---|---|
+| Accent | CerebroNexus, or its newest revision, is the one warm colour (`ACCENT`, vermilion); a second variant of it (embedded storage, with login) is a lighter tint drawn dashed or open (`ACCENT_LIGHT`) |
+| Other viewers | cool colour-blind-safe colours (`TOOL_COLS`, Paul Tol muted), each with its own shape, so a figure also reads in grey |
+| Revisions | the newest in the accent, earlier ones in greys from light (oldest) to darker (`revision_cols()`) |
+| Outcomes | one colour each in every figure (`STATUS`): pass green, explicit error or refusal sky blue, manual orange, fail wine, recorded only light grey, absent pale grey |
+| Heat maps | one hue, dark = better (`SEQ_BLUES`); a rank is scaled within its group; text white on the dark half, black on the light half |
+| Biology | colours that encode biology (cell states, sites, clusters) keep their own palette |
+| Axes | no ticks; light grid lines on the value axis only (`GRID`), no axis line there; the other axis keeps its baseline; tick labels dark grey |
+| Titles | the measure is named above the panel, left-aligned, in bold (`labs(title = ...)`), not along a turned axis title; panel letters 8 pt bold at the top left |
+| Reference lines | light grey, dashed (`LIMIT`), named at their end or in the panel title |
+| Long lists | every other group of rows on a light band (`BAND`) instead of separator lines |
+| Legends | glyphs with short labels only, inside the figure; none for a single series; what a dot, a line or a range means goes in the figure legend of the manuscript, not into the figure |
+| Broken axes | a gap with a `//` mark, and no line across it |

@@ -26,6 +26,22 @@ test_that("theme_gb draws 7 pt text and 8 pt bold panel labels", {
   expect_identical(th$plot.tag$face, "bold")
 })
 
+test_that("the shared colours: the newest revision takes the accent, earlier ones greys, oldest lightest", {
+  expect_identical(revision_cols(1), ACCENT)
+  cols <- revision_cols(3)
+  expect_length(cols, 3)
+  expect_identical(cols[[3]], ACCENT)
+  lum <- colSums(grDevices::col2rgb(cols[1:2]))
+  expect_gt(lum[[1]], lum[[2]])
+  expect_false(ACCENT %in% c(TOOL_COLS, STATUS)) # the accent means CerebroNexus and nothing else
+})
+
+test_that("theme_clean puts the grid on the value axis and drops ticks", {
+  expect_s3_class(theme_clean("y")$panel.grid.major.y, "element_line")
+  expect_s3_class(theme_clean("x")$panel.grid.major.x, "element_line")
+  expect_s3_class(theme_clean("y")$axis.ticks, "element_blank")
+})
+
 test_that("save_figure_to writes pdf, png and the qa svg, and refuses a figure that is too tall", {
   out <- tempfile("fig-")
   p <- ggplot(data.frame(x = 1:3, y = 1:3), aes(x, y)) +
