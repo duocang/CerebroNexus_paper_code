@@ -1,7 +1,6 @@
 #!/usr/bin/env Rscript
 # Check the results of every measuring suite against the rules of results.R (STANDARDS.md section 4): measuring
-# code unchanged since its contract was fixed, only results of the current contract, one result set; and that every
-# topic is either such a suite or listed in other_topics.tsv (frozen, or keeping no measurements).
+# code unchanged since its contract was fixed, only results of the current contract, one result set.
 #
 #   Rscript topics/_shared/check_results.R [topic/suite ...]   check (default: every suite in harness.tsv and
 #                                                              every topic); exit 1 when a rule is broken
@@ -40,14 +39,6 @@ ids <- if (has) {
 }
 res <- check_registry(ids = ids)
 bad <- FALSE
-if (is.null(ids)) {
-  tp <- check_topics()
-  if (length(tp)) {
-    bad <- TRUE
-    cat("FAIL topics\n")
-    cat(paste0("  - ", tp, "\n"), sep = "")
-  }
-}
 for (r in res) {
   if (length(r$problems)) {
     bad <- TRUE

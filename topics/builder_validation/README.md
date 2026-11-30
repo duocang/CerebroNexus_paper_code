@@ -72,7 +72,7 @@ No versioned archive identifier (for example a Zenodo DOI) exists yet for these 
 - D measures what the Viewer renders against what the Builder preview defines. The preview itself was not rendered: its transform was transcribed from `builder-spatial-canvas.js`. The "predicted" column transcribes the Viewer's `drawImage()`; it matched the measured residual wherever the image was in view, except the origin-centred combined case (340 predicted vs 268 measured).
 - Viewer interactions that change the alignment after publication (the Viewer's own image controls) were not exercised.
 - Xenium and Visium were run with every cell but with one tissue section each. The multi-section check used the package's synthetic `complete_viewer` fixture (real section structure, synthetic landmark pictures).
-- This topic keeps no measurements (`../_shared/other_topics.tsv`): the `seconds` columns of its tables are
+- This topic keeps no measurements: the `seconds` columns of its tables are
   diagnostics of one run on a laptop (C and B partly overlapped with D runs), not results, and no runtime from
   them is reported. Builder timings are `builder_performance`'s.
 - E tested one host over loopback HTTP. TLS, reverse proxies and their logs, HTTP headers, multi-user hosting and the OS-level actor (another local user) were not exercised beyond file modes; see `THREAT_MODEL.md` for the scope. The Apps' upload UI was off. Per-dataset authorization does not exist (login is per App) and was not tested. The timeout was tested with a 1-minute copy, not the Builder's 15 minutes.

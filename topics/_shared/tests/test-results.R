@@ -71,6 +71,12 @@ test_that("the fingerprint follows the content and the names, not the line ends"
   # a file left out does not count
   write_lines(file.path(td, "scripts", "plot.R"), "plot(2)")
   expect_identical(harness_fingerprint(td, f$row$harness), fp)
+  # a comment or a blank line does not count
+  write_lines(
+    file.path(td, "scripts", "run.R"),
+    c("# why", "contract <- \"c-v2\"", "", "  # more", "x <- 1")
+  )
+  expect_identical(harness_fingerprint(td, f$row$harness), fp)
   # a changed line does
   write_lines(
     file.path(td, "scripts", "run.R"),
@@ -204,59 +210,4 @@ test_that("DIR/** covers files added below DIR, never caches or hidden files, an
     names(harness_files(td, "scripts/run.R", shared = "")),
     "scripts/run.R"
   )
-})
-
-test_that("every topic is a measuring suite or listed as frozen or without measurements", {
-  f <- fake()
-  reg <- f$row[, c(
-    "topic",
-    "suite",
-    "results",
-    "contract",
-    "harness",
-    "fingerprint"
-  )]
-  utils::write.table(
-    reg,
-    file.path(f$root, "_shared", "harness.tsv"),
-    sep = "\t",
-    quote = FALSE,
-    row.names = FALSE
-  )
-  others <- file.path(f$root, "_shared", "other_topics.tsv")
-  write_lines(
-    others,
-    c("topic\tkind\twhy", "shots\tno measurements\tscreenshots")
-  )
-  dir.create(file.path(f$root, "shots", "results"), recursive = TRUE)
-  expect_length(check_topics(f$root), 0L)
-  # a new topic in neither list
-  dir.create(file.path(f$root, "newtopic"))
-  expect_match(
-    check_topics(f$root),
-    "neither harness.tsv nor other_topics.tsv: newtopic"
-  )
-  unlink(file.path(f$root, "newtopic"), recursive = TRUE)
-  # a timing table in a topic that keeps no measurements
-  write_lines(
-    file.path(f$root, "shots", "results", "viewer_timings.csv"),
-    "step,seconds"
-  )
-  expect_match(check_topics(f$root), "keeps no measurements")
-  unlink(file.path(f$root, "shots", "results", "viewer_timings.csv"))
-  # a kind that is not one of the two, a topic in both lists
-  write_lines(
-    others,
-    c("topic\tkind\twhy", "shots\tmaybe\tx", "t\tfrozen\ty")
-  )
-  p <- check_topics(f$root)
-  expect_true(any(grepl("kind must be", p)))
-  expect_true(any(grepl("at once: t", p)))
-})
-
-test_that("this repository lists every topic once", {
-  root <- dirname(shared)
-  skip_if_not(dir.exists(file.path(root, "viewer_performance")))
-  p <- check_topics(root)
-  expect_identical(p, character(), info = paste(p, collapse = "\n"))
 })

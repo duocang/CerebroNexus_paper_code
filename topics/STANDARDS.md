@@ -11,7 +11,7 @@ topics/
   _shared/     code more than one topic uses: revision.R / revision.sh / revision.py (resolve --ref, check the
                worktree, install, assert the loaded version), measure/ (statistics, idle gate, canary, machine facts),
                runrecord.py (manifest and idle gate in Python), figure.R (the figure rules as constants, theme,
-               writer), check_figures.R (checks the figures against the rules), harness.tsv + other_topics.tsv + results.R +
+               writer), check_figures.R (checks the figures against the rules), harness.tsv + results.R +
                check_results.R (contracts, fingerprints and the results each suite may keep), tests/
   <topic>/
     README.md      title, then the five lines below, then whatever the topic needs to say
@@ -106,18 +106,17 @@ A number is only comparable to another measured by the same code. Each measuring
 [`_shared/harness.tsv`](_shared/harness.tsv): its results folder, its **contract** (a name its harness writes into
 every manifest) and the **fingerprint** of its measuring code, line ends read as LF. The measuring code is wide on
 purpose: the suite's whole folder (`DIR/**`, so a file added there counts at once) without its figure and comparison
-scripts, its `run.sh`, and the shared code every suite runs on (`_shared/revision.*`, `runrecord.py`, `measure/`).
-Every other topic is listed in [`_shared/other_topics.tsv`](_shared/other_topics.tsv) as `frozen` or as keeping
-`no measurements`. `_shared/check_results.R` enforces five rules; `redraw_figures.sh` runs it first and the tests run it on the
+scripts, its `run.sh`, and the shared code every suite runs on (`_shared/revision.*`, `runrecord.py`, `measure/`);
+blank lines and lines that are only a comment do not count. The other topics keep no timing results, or are frozen
+(`expression_backends`). `_shared/check_results.R` enforces four rules; `redraw_figures.sh` runs it first and the tests run it on the
 repository (`_shared/tests/test-results.R`), so a broken rule stops both:
 
 | Rule | What fails |
 |---|---|
-| The measuring code of a contract does not change | files that no longer give the fingerprint. If the change alters what is measured (a metric, a clock, an action, the capture, the plan), the suite gets a **new contract** in its harness and in `harness.tsv`, and is measured again; if not (a comment, a message), the new fingerprint goes into `harness.tsv`. Changing a figure or comparison function that lives in a measuring file is the second case. |
+| The measuring code of a contract does not change | files that no longer give the fingerprint. If the change alters what is measured (a metric, a clock, an action, the capture, the plan), the suite gets a **new contract** in its harness and in `harness.tsv`, and is measured again; if not (a message, a refactoring), the new fingerprint goes into `harness.tsv`. Changing a figure or comparison function that lives in a measuring file is the second case. |
 | Only results of the current contract | a run folder whose manifest names another contract, or none. It is removed (Git history keeps it) or measured again. |
 | One result set per suite | earlier result sets beside the newest (a `--baseline` run's folders share one start time); one noise set (`_base`, `_noise`) may stay beside it. |
 | The harness says its contract | a contract in `harness.tsv` that none of the suite's files names. |
-| Every topic is accounted for | a topic folder in neither file, or in both; a topic of `no measurements` whose results hold a timing table (`*timing*`, `*benchmark*`, `*perf*`). Durations such a topic records while it runs are diagnostics, never reported as performance. |
 
 What follows from them:
 

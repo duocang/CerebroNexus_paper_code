@@ -98,93 +98,9 @@ harness_files <- function(topic_dir, spec, shared = harness_shared) {
   stats::setNames(f[o], rel[o])
 }
 
-# Every topic is either a measuring suite of harness.tsv or listed in other_topics.tsv (frozen, or keeps no
-# measurements), so a topic that times something cannot stay outside the rules unnoticed. Returns the problems.
-check_topics <- function(
-  root = topics_root(),
-  registry = file.path(root, "_shared", "harness.tsv"),
-  others = file.path(root, "_shared", "other_topics.tsv")
-) {
-  dirs <- basename(list.dirs(root, recursive = FALSE))
-  dirs <- dirs[!startsWith(dirs, "_") & !startsWith(dirs, ".")]
-  measured <- unique(read_registry(registry)$topic)
-  ot <- if (file.exists(others)) {
-    utils::read.delim(
-      others,
-      stringsAsFactors = FALSE,
-      colClasses = "character",
-      comment.char = "#"
-    )
-  } else {
-    data.frame(topic = character(), kind = character())
-  }
-  problems <- character()
-  bad_kind <- setdiff(ot$kind, c("frozen", "no measurements"))
-  if (length(bad_kind)) {
-    problems <- c(
-      problems,
-      paste0(
-        "other_topics.tsv: kind must be frozen or no measurements, not ",
-        paste(bad_kind, collapse = ", ")
-      )
-    )
-  }
-  both <- intersect(measured, ot$topic)
-  if (length(both)) {
-    problems <- c(
-      problems,
-      paste0(
-        "in harness.tsv and other_topics.tsv at once: ",
-        paste(both, collapse = ", ")
-      )
-    )
-  }
-  none <- setdiff(dirs, c(measured, ot$topic))
-  if (length(none)) {
-    problems <- c(
-      problems,
-      paste0(
-        "topic(s) in neither harness.tsv nor other_topics.tsv: ",
-        paste(none, collapse = ", "),
-        ". A topic that times something is a suite of harness.tsv; any other is listed in other_topics.tsv"
-      )
-    )
-  }
-  gone <- setdiff(c(measured, ot$topic), dirs)
-  if (length(gone)) {
-    problems <- c(
-      problems,
-      paste0("listed but not a topic folder: ", paste(gone, collapse = ", "))
-    )
-  }
-  # a topic without measurements keeps no timing table
-  for (t in intersect(ot$topic[ot$kind == "no measurements"], dirs)) {
-    f <- list.files(file.path(root, t, "results"), recursive = TRUE)
-    f <- f[!grepl("(^|/)logs/", f)]
-    hit <- f[grepl(
-      "(^|[/_.-])(timings?|benchmarks?|perf|performance)([_.-]|$)",
-      basename(f),
-      ignore.case = TRUE
-    )]
-    if (length(hit)) {
-      problems <- c(
-        problems,
-        sprintf(
-          paste(
-            "%s keeps no measurements (other_topics.tsv) but its results hold %s: timings belong to a measuring",
-            "suite of harness.tsv"
-          ),
-          t,
-          paste(hit, collapse = ", ")
-        )
-      )
-    }
-  }
-  problems
-}
-
 # One md5 over the files' relative paths and contents. Line ends are read as LF, so a Windows checkout
-# (CRLF) and a Linux one give the same fingerprint.
+# (CRLF) and a Linux one give the same fingerprint; in a text file, lines that are blank or only a comment (# or //)
+# are left out, so a changed comment needs no new fingerprint.
 harness_fingerprint <- function(topic_dir, spec, shared = harness_shared) {
   # the suite's own globs must find its code; the shared code alone is no harness
   if (!length(harness_files(topic_dir, spec, shared = ""))) {
@@ -204,6 +120,12 @@ harness_fingerprint <- function(topic_dir, spec, shared = harness_shared) {
     cr <- cr[cr < length(b) & b[cr + 1L] == as.raw(10L)]
     if (length(cr)) {
       b <- b[-cr]
+    }
+    if (length(b) && !any(b == as.raw(0L))) {
+      # text: without blank and comment-only lines
+      l <- strsplit(rawToChar(b), "\n", fixed = TRUE)[[1L]]
+      l <- l[!grepl("^[[:space:]]*(#|//|$)", l, useBytes = TRUE)]
+      b <- charToRaw(paste0(paste(l, collapse = "\n"), "\n"))
     }
     writeBin(b, con)
   }

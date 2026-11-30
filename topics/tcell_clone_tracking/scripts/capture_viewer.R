@@ -15,8 +15,8 @@
 #                                Download JSON) after the file was opened
 #   verification.csv             reference vs export, and site counts vs the Viewer
 #   viewer_steps.csv             the steps taken, with the errors seen (their seconds are printed as
-#                                progress only: this topic keeps no measurements, see
-#                                topics/_shared/other_topics.tsv; Viewer timings are viewer_performance's)
+#                                progress only: this topic keeps no measurements; Viewer
+#                                timings are viewer_performance's)
 #   viewer_pages.json            page text recorded for the checks
 
 args <- commandArgs(trailingOnly = TRUE)
