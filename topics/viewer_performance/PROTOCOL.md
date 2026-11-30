@@ -306,13 +306,27 @@ one whose CPU canary moved, or whose sessions started on a busy machine, measure
 different value (another gene, another column), and the manifest facts in which the runs differ (contract,
 platform, host, CPU, memory measure, frame capture, plan, large datasets). Compare runs from the same machine and plan.
 
+**Like for like across revisions.** Runs of different contracts are refused, not labelled: their harnesses differ.
+A row is only compared when its clock starts at the same event in both revisions:
+
+- `first_start` and `first_plot` are compared (and drawn) from the launch of R, `start_plot_ms`. From Chrome's
+  navigation a revision whose server accepts the connection only once its data is read (8.0.0, about 6 s) keeps
+  that time off the clock, while one that answers at once (8.5) puts it on: +1 s from the navigation was -4 s from
+  the launch of R in the paired run of 2026-11-30.
+- `initial` is marked `not comparable` and left out of the figure: revisions before 8.2.1 open on Data info, later
+  ones are taken there while they still load.
+- `--metric` asks for one column on every row; then the start rows are not switched.
+
 ## 7. Changing the standard
 
-- A new or changed metric: new contract name in `standard/lib.R` and `hook.js`, new tests.
+- A new or changed metric, clock, action or capture: a new contract name in `scripts/pages/lib.R`, `hook.js` and
+  `../_shared/harness.tsv`, new tests, and new results: `../_shared/check_results.R` fails while results of the old
+  contract stay, and while the measuring files no longer give the fingerprint of `harness.tsv`
+  (`../STANDARDS.md` section 4, **Contracts**).
 - A new page or action: a row in `coverage.tsv` or `actions.tsv`, and for an action its code in `hook.js`;
   the tests check that every listed action exists in `hook.js` and every page is listed once.
 - A changed plan changes `plan_md5`, so `compare.R` flags runs before and after it.
-- `tests/test-standard.R` must pass.
+- `tests/test-pages.R` and `../_shared/tests/test-results.R` must pass.
 
 ## 8. Limits
 

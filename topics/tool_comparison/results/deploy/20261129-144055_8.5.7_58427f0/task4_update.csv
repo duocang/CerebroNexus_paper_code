@@ -1,6 +1,0 @@
-"tool","v1_cells","update_exit","after_update","update_deploy_drawn","kill_after_s","killed_while_running","after_kill","recovery","after_recovery","killed_deploy_http","killed_deploy_drawn"
-"cerebronexus",2638,0,"v2",TRUE,18,TRUE,"v1","state=recovery_required -> restored","v1",200,TRUE
-"shinycell",2638,0,"v2",TRUE,5.74,TRUE,"v1","","v1",200,TRUE
-"isee",2638,0,"v2",TRUE,6.08,TRUE,"v1","","v1",200,TRUE
-"cellxgene",2638,0,"v2",TRUE,0.09,TRUE,"v1","","v1",200,TRUE
-"vitessce",2638,0,"v2",TRUE,1.23,TRUE,"v1","","v1",200,TRUE

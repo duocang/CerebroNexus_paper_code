@@ -11,7 +11,8 @@ topics/
   _shared/     code more than one topic uses: revision.R / revision.sh / revision.py (resolve --ref, check the
                worktree, install, assert the loaded version), measure/ (statistics, idle gate, canary, machine facts),
                runrecord.py (manifest and idle gate in Python), figure.R (the figure rules as constants, theme,
-               writer), check_figures.R (checks the figures against the rules), tests/
+               writer), check_figures.R (checks the figures against the rules), harness.tsv + other_topics.tsv + results.R +
+               check_results.R (contracts, fingerprints and the results each suite may keep), tests/
   <topic>/
     README.md      title, then the five lines below, then whatever the topic needs to say
     run.sh         the one entry point: `bash topics/<topic>/run.sh help` lists its steps
@@ -45,8 +46,9 @@ results/[<suite>/]<YYYYMMDD-HHMMSS>_<version>_<sha7>[_base|_dirty|_partial]
 ```
 
 `_base` is a noise run (the same revision against itself), `_dirty` a run allowed with `--allow-dirty`, `_partial` a
-run that was cut short and is not a result. A run of two revisions side by side is named
-`<YYYYMMDD-HHMMSS>_<verA>-<sha7A>_vs_<verB>-<sha7B>`. The figure scripts read the newest complete folder.
+run that was cut short and is not a result (ignored by Git). A run of two revisions side by side writes one folder per
+revision with the same start time (the pages suite) or one folder for all of them (the spatial suite). The figure
+scripts read only the current result set of a suite (section 4, **Contracts**).
 
 A topic of screenshots and one-off figures (`interface_figures`, `tcell_clone_tracking`, `builder`) keeps one
 current `results/` with a `manifest.tsv` naming the version and the full commit it was made with.
@@ -91,11 +93,47 @@ the details of each harness are in the topic's `PROTOCOL.md` or README.
 | The machine is idle | each session waits for the whole machine below 15 % CPU; sessions that started anyway are counted in the manifest |
 | Noise is measured once per machine | the same revision against itself (`--ref X --baseline X`, `--versions X X`); nothing smaller is a result |
 | Faster paths are checked for equivalence | a path that reuses or rewrites a file gets a check that it gives the same data (`builder_performance`) |
-| The run record | `manifest.tsv` (revision, machine, fixtures with checksums, harness commit, canary, busy sessions), `raw.tsv` (every observation), `summary.md` (the verdicts and the problems) |
+| The run record | `manifest.tsv` (contract, revision, machine, fixtures with checksums, harness commit, canary, busy sessions), `raw.tsv` (every observation), `summary.md` (the verdicts and the problems) |
+| One harness per set of results | the contract and fingerprint of `_shared/harness.tsv`, checked by `_shared/check_results.R` (below) |
 | Smoke runs are marked | fixtures made with `--scale`, partial runs (`_partial`) say so; never a result |
 
 `tool_comparison` compares different programs, so it keeps the medians and ranges of its five repeats and draws no
 test between tools; its idle gate and manifest are the same.
+
+### Contracts: one harness, one set of results
+
+A number is only comparable to another measured by the same code. Each measuring suite is a row of
+[`_shared/harness.tsv`](_shared/harness.tsv): its results folder, its **contract** (a name its harness writes into
+every manifest) and the **fingerprint** of its measuring code, line ends read as LF. The measuring code is wide on
+purpose: the suite's whole folder (`DIR/**`, so a file added there counts at once) without its figure and comparison
+scripts, its `run.sh`, and the shared code every suite runs on (`_shared/revision.*`, `runrecord.py`, `measure/`).
+Every other topic is listed in [`_shared/other_topics.tsv`](_shared/other_topics.tsv) as `frozen` or as keeping
+`no measurements`. `_shared/check_results.R` enforces five rules; `redraw_figures.sh` runs it first and the tests run it on the
+repository (`_shared/tests/test-results.R`), so a broken rule stops both:
+
+| Rule | What fails |
+|---|---|
+| The measuring code of a contract does not change | files that no longer give the fingerprint. If the change alters what is measured (a metric, a clock, an action, the capture, the plan), the suite gets a **new contract** in its harness and in `harness.tsv`, and is measured again; if not (a comment, a message), the new fingerprint goes into `harness.tsv`. Changing a figure or comparison function that lives in a measuring file is the second case. |
+| Only results of the current contract | a run folder whose manifest names another contract, or none. It is removed (Git history keeps it) or measured again. |
+| One result set per suite | earlier result sets beside the newest (a `--baseline` run's folders share one start time); one noise set (`_base`, `_noise`) may stay beside it. |
+| The harness says its contract | a contract in `harness.tsv` that none of the suite's files names. |
+| Every topic is accounted for | a topic folder in neither file, or in both; a topic of `no measurements` whose results hold a timing table (`*timing*`, `*benchmark*`, `*perf*`). Durations such a topic records while it runs are diagnostics, never reported as performance. |
+
+What follows from them:
+
+- **Revisions are compared within one run**, never across runs: `--ref B --baseline A` (pages), `--versions A B`
+  (spatial). A figure that shows several revisions draws one such run, and `compare.R` refuses runs of different
+  contracts. A newer CerebroNexus is compared with an older one by measuring both again, together, with the
+  current harness; each reads data prepared by itself when the formats differ (section 2).
+- **A measure must start at the same event in every revision.** Where a revision moves work across the start of the
+  clock (8.0.0 answers its first request only after reading the data, 8.5 at once), the figure and the comparison
+  use the measure that does not move (the Viewer start rows: from the launch of R), and a visit whose start differs
+  between revisions (the Viewer's `initial` visit) is recorded but neither drawn nor compared.
+- **Below the clock's resolution nothing is claimed**: a difference under one frame is never `slower` or `faster`,
+  and a median below one frame is drawn open.
+- A suite without results of its contract has no figure: `redraw_figures.sh` draws the others and ends with status 3
+  naming what is missing. `frozen` topics (`expression_backends`) are not measured again and say so on their
+  Version line.
 
 ## 5. Figures
 

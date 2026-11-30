@@ -1,5 +1,2 @@
 "figure","width_mm","height_mm","file_mb","fonts","all_fonts_embedded","arial_only","text_sizes_pt","min_text_pt","min_stroke_pt"
-"fig-viewer-pages",170,195.8,0.05,"ArialMT Arial-BoldMT",TRUE,TRUE,"7",7,0.38
-"fig-viewer-spatial-memory",169.7,37.7,0.04,"Arial-BoldMT ArialMT",TRUE,TRUE,"7",7,0.38
-"fig-viewer-spatial-scaling",169.7,67.7,0.04,"ArialMT Arial-BoldMT",TRUE,TRUE,"7",7,0.38
-"fig-viewer-spatial",169.7,101.6,0.04,"Arial-BoldMT ArialMT",TRUE,TRUE,"7",7,0.38
+"fig-viewer-pages",170,163.3,0.05,"ArialMT Arial-BoldMT",TRUE,TRUE,"7",7,0.38

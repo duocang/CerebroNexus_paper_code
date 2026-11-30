@@ -6,23 +6,47 @@
 #   fig-viewer-spatial-memory   peak memory of the R server and of Chrome per data set
 # Usage (from the root of this repository):
 #   Rscript topics/viewer_performance/scripts/spatial/plot.R [RUN_DIR ...] [--out DIR]
-# Without RUN_DIR the newest run in results/ is drawn; several runs are drawn together (their small differences are
-# the machine's drift, not the code's). Writes the figures {pdf,png} and qa/ to DIR (default figures/).
+# Without RUN_DIR the current result set of results/spatial/ is drawn (topics/_shared/results.R: the newest run of
+# the current contract, with measuring code unchanged). A RUN_DIR must be of the current contract too, and only one
+# run is drawn: revisions are compared in one run (--versions A B), never across runs, whose differences would be the
+# machine's drift and the harness's changes. Writes the figures {pdf,png} and qa/ to DIR (default figures/).
 f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
 here <- dirname(normalizePath(sub("^--file=", "", f[[1L]]), winslash = "/"))
 topic <- dirname(dirname(here))
 source(file.path(dirname(topic), "_shared", "figure.R"))
+source(file.path(dirname(topic), "_shared", "results.R"))
 args <- commandArgs(trailingOnly = TRUE)
 out_i <- match("--out", args)
 out <- if (is.na(out_i)) file.path(topic, "figures") else args[[out_i + 1L]]
 runs <- setdiff(args, c("--out", if (!is.na(out_i)) args[[out_i + 1L]]))
+suite <- "viewer_performance/spatial"
 if (!length(runs)) {
-  all <- sort(Sys.glob(file.path(topic, "results", "spatial", "*", "raw.tsv")))
-  all <- all[!grepl("(_partial|/_)", all)]
-  if (!length(all)) {
-    stop("no complete spatial run in results/spatial/", call. = FALSE)
+  runs <- current_runs(suite)
+  if (!length(runs)) {
+    stop(
+      "no result of the current contract in results/spatial/: measure first",
+      call. = FALSE
+    )
   }
-  runs <- dirname(all[[length(all)]])
+}
+if (length(runs) > 1L) {
+  stop(
+    "one run per figure: compare revisions within one run (--versions A B)",
+    call. = FALSE
+  )
+}
+reg <- read_registry(file.path(dirname(topic), "_shared", "harness.tsv"))
+want <- reg$contract[reg$id == suite]
+got <- manifest_value(runs[[1L]], "contract")
+if (!identical(got, want)) {
+  stop(
+    basename(runs[[1L]]),
+    " was measured under contract ",
+    got,
+    ", not the current ",
+    want,
+    call. = FALSE
+  )
 }
 message("runs: ", paste(basename(runs), collapse = ", "))
 rows <- do.call(

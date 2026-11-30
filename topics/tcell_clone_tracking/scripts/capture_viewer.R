@@ -14,7 +14,9 @@
 #   exported_barcodes_<role>.txt the cells of Linked views' own export (Share >
 #                                Download JSON) after the file was opened
 #   verification.csv             reference vs export, and site counts vs the Viewer
-#   viewer_timings.csv           seconds per step at 397,810 cells, with errors seen
+#   viewer_steps.csv             the steps taken, with the errors seen (their seconds are printed as
+#                                progress only: this topic keeps no measurements, see
+#                                topics/_shared/other_topics.tsv; Viewer timings are viewer_performance's)
 #   viewer_pages.json            page text recorded for the checks
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -616,18 +618,17 @@ errors <- c(
   paste("trajectory:", unlist(errors_traj))
 )
 errors <- errors[!grepl(":\\s*$", errors)]
-timings <- do.call(rbind, TIMINGS)
-timings <- rbind(
-  timings,
+steps <- do.call(rbind, TIMINGS)[, c("step", "note")]
+steps <- rbind(
+  steps,
   data.frame(
     step = "page errors seen",
-    seconds = NA,
     note = if (length(errors)) paste(errors, collapse = " | ") else "none"
   )
 )
 utils::write.csv(
-  timings,
-  file.path(data_dir, "viewer_timings.csv"),
+  steps,
+  file.path(data_dir, "viewer_steps.csv"),
   row.names = FALSE
 )
 verification <- do.call(rbind, VERIFY)

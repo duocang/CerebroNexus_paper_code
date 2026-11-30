@@ -16,7 +16,10 @@ version rule: see [STANDARDS.md](STANDARDS.md). There is no pinned revision: a m
 | [`expression_backends`](expression_backends) | H5, BPCells and embedded storage benchmark | frozen `17a6a35` | Linux (WSL) | `run.sh help` | `data/` | `figures/` |
 
 Code several topics use (resolving and installing a revision, the statistics and run record of the measurements, the
-figure helpers and the figure check) is in [`_shared/`](_shared). Earlier results and superseded harnesses are in Git
+figure helpers and the figure check, the contracts of the measuring suites and the check of their results) is in
+[`_shared/`](_shared). Each measuring suite keeps only results of its current contract, measured by unchanged code, and
+only its newest result set ([STANDARDS.md](STANDARDS.md) section 4, **Contracts**; `Rscript
+topics/_shared/check_results.R`). Earlier results and superseded harnesses are in Git
 history (the branch `backup/pre-refactor-20261129` is the last commit that has them all).
 
 ## Redraw and test

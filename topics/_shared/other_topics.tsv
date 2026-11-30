@@ -1,0 +1,11 @@
+# The topics that are not measuring suites of harness.tsv (results.R, check_topics()). Every topic folder is in
+# exactly one of the two files. `frozen`: measured once on one older commit and never again (its Version line says
+# so). `no measurements`: keeps no timing or memory results; durations it records while it runs are diagnostics of
+# that run, not results, and are never reported as performance (Viewer and Builder timings belong to
+# viewer_performance, builder_performance and app_export). Its results may hold no timing table.
+topic	kind	why
+expression_backends	frozen	BPCells was removed from CerebroNexus after 17a6a35; the benchmark can only run on that commit
+builder	no measurements	builds two CRBs and records their sizes and checksums
+builder_validation	no measurements	pass/fail validation of the Builder on real data; its seconds columns are run diagnostics
+interface_figures	no measurements	screenshots and redrawn panels of the Viewer and the Builder
+tcell_clone_tracking	no measurements	one clone followed through the Viewer; checks of what the Viewer shows

@@ -25,7 +25,7 @@ Rscript -e 'testthat::test_dir("topics/tcell_clone_tracking/tests")'
 | Step | Script | Writes |
 |---|---|---|
 | select | `scripts/select_clones.R` | `results/selected_clones.csv`, `reference_barcodes_<clone>.txt`, `composition_<clone>.csv`, `pseudotime_<clone>.csv`, `sharing_summary.csv`, `patient_clones.csv`, `source-files.tsv` |
-| capture | `scripts/capture_viewer.R` | `results/captures/*.png|json`, `results/linked-view-<clone>.json`, `exported_barcodes_<clone>.txt`, `verification.csv`, `viewer_timings.csv`, `viewer_pages.json` |
+| capture | `scripts/capture_viewer.R` | `results/captures/*.png|json`, `results/linked-view-<clone>.json`, `exported_barcodes_<clone>.txt`, `verification.csv`, `viewer_steps.csv`, `viewer_pages.json` |
 | figures | `scripts/prepare_inputs.R`, `scripts/figures.R` | `results/crb_checks.csv`, `figures/fig-tcell-clone-tracking.{pdf,png}`, `figures/qa/` |
 
 `<clone>` is `primary` or `control`. `results/run.log` is the console output of the recorded run with `sessionInfo()` and the exit status.

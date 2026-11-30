@@ -1,11 +1,14 @@
 #!/usr/bin/env Rscript
-# Draw several recorded runs in one figure: every page and action, one colour per run.
+# Draw the runs of one comparison in one figure: every page and action, one colour per revision.
 #
-#   Rscript topics/viewer_performance/scripts/pages/plot.R RUN [RUN ...] [--out FILE.pdf] [--metric NAME] [--threshold MS[,MS]] [--allow-font-substitute]
+#   Rscript topics/viewer_performance/scripts/pages/plot.R [RUN ...] [--out FILE.pdf] [--metric NAME] [--threshold MS[,MS]] [--allow-font-substitute]
 #
-# RUN is a folder name under topics/viewer_performance/results/pages/ (e.g. 20261129-055652_8.5.7_58427f0)
-# or a path to a run folder. Without RUN, every complete run in results/pages/ is drawn (the newest and the earlier
-# runs kept beside it for comparison).
+# Without RUN the current result set of results/pages/ is drawn (topics/_shared/results.R: the runs of the newest
+# --baseline run of the current contract, with measuring code unchanged). RUN is a folder name under
+# topics/viewer_performance/results/pages/ or a path to a run folder; it must be of the current contract, and
+# several RUNs must have been measured together (one --baseline run): a figure never puts runs of different
+# harnesses, machines or days side by side. On the KPI the start rows are timed from the launch of R, the initial
+# visit is left out (lib.R, unlike_visits), and a median below one frame is drawn open.
 # The legend names each run by its CerebroNexus version, adding the date when two runs share a version
 # (and the start time when they share the date too). Runs are drawn by version, then date. --metric is a column of
 # pages.tsv (default visual_complete_ms; e.g. server_busy_ms, r_peak_mib). Writes a PDF and a PNG
@@ -51,18 +54,21 @@ if (anyNA(threshold)) {
 }
 runs_root <- file.path(dirname(dirname(here)), "results", "pages")
 if (!length(args)) {
-  cand <- list.dirs(runs_root, recursive = FALSE, full.names = TRUE)
-  cand <- cand[
-    file.exists(file.path(cand, "pages.tsv")) &
-      !grepl("(_partial|_base|^_)", basename(cand))
-  ]
-  if (!length(cand)) {
-    message("no complete run in ", runs_root)
-    quit(save = "no", status = 2L)
+  source(file.path(dirname(dirname(dirname(here))), "_shared", "results.R"))
+  args <- current_runs("viewer_performance/pages")
+  if (!length(args)) {
+    message(
+      "no result of contract ",
+      standard_contract,
+      " in ",
+      runs_root,
+      ": measure first"
+    )
+    quit(save = "no", status = 3L)
   }
-  args <- cand # results/pages/ holds the runs the figure shows: the newest and the earlier ones kept beside it
 }
 runs <- lapply(args, read_run, runs_root = runs_root)
+check_figure_runs(runs)
 dir.create(dirname(out), recursive = TRUE, showWarnings = FALSE)
 res <- plot_runs(
   runs,

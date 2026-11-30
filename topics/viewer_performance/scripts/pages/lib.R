@@ -871,6 +871,22 @@ frame_metrics <- c(
   "start_plot_ms"
 )
 
+# What a revision is compared and drawn on must start at the same event in every revision; otherwise a revision
+# that does its work before the clock starts looks faster than one that does it after.
+# - The start visits (first_start, first_plot) count from Chrome's navigation; a revision whose server accepts the
+#   connection only once its data is read (8.0.0: about 6 s) keeps that time off the clock, one that answers at once
+#   puts it on. From the launch of R (start_plot_ms) the event is the same: the KPI of these rows.
+# - The initial visit waits for Data info, where older revisions open by themselves; 8.2.1 and later open on the
+#   Projection and are taken to Data info while they still load. Not the same event: recorded, never compared or drawn.
+unlike_visits <- "initial"
+compare_metric <- function(visit, metric = "visual_complete_ms") {
+  if (identical(metric, "visual_complete_ms") && visit %in% start_visits) {
+    "start_plot_ms"
+  } else {
+    metric
+  }
+}
+
 # The Hodges-Lehmann shift of y against x (the median of all differences y_j - x_i) and its 95 % confidence
 # interval from the rank-sum test (exact without ties). NA when a sample has fewer than two values.
 shift_ci <- function(x, y, level = 0.95) {
@@ -917,6 +933,30 @@ compare_runs <- function(
   metric = "visual_complete_ms",
   alpha = compare_alpha
 ) {
+  contract_of <- function(r) {
+    if ("contract" %in% names(r$manifest)) {
+      r$manifest[["contract"]]
+    } else {
+      NA_character_
+    }
+  }
+  if (!identical(contract_of(a), contract_of(b))) {
+    stop(
+      sprintf(
+        paste(
+          "%s (contract %s) and %s (contract %s) were measured by different harnesses and are not comparable:",
+          "measure both revisions in one run (--ref B --baseline A)"
+        ),
+        a$id,
+        contract_of(a),
+        b$id,
+        contract_of(b)
+      ),
+      call. = FALSE
+    )
+  }
+  # The KPI of a row as compare_metric() gives it: from the launch of R on the start visits.
+  metric_of <- function(k) compare_metric(sub(".*\r", "", k), metric)
   key <- function(p) paste(p$page, p$visit, sep = "\r")
   ka <- key(a$pages)
   kb <- key(b$pages)
@@ -937,12 +977,13 @@ compare_runs <- function(
   # the observations of one row: value and round of the rounds that finished, and the time between frames
   obs <- function(run, k) {
     r <- run$raw
-    if (is.null(r) || is.null(r[[metric]])) {
+    mk <- metric_of(k)
+    if (is.null(r) || is.null(r[[mk]])) {
       return(list(x = numeric(), round = integer(), frame = NA_real_))
     }
-    d <- r[key(r) == k & r$status == "ok" & !is.na(r[[metric]]), , drop = FALSE]
+    d <- r[key(r) == k & r$status == "ok" & !is.na(r[[mk]]), , drop = FALSE]
     list(
-      x = d[[metric]],
+      x = d[[mk]],
       round = d$round,
       frame = if (is.null(d$frame_ms)) NA_real_ else med(d$frame_ms)
     )
@@ -960,7 +1001,7 @@ compare_runs <- function(
     ob <- obs(b, k)
     ma <- med(oa$x)
     mb <- med(ob$x)
-    res <- if (metric %in% frame_metrics) {
+    res <- if (metric_of(k) %in% frame_metrics) {
       f <- suppressWarnings(max(oa$frame, ob$frame, na.rm = TRUE))
       if (is.finite(f)) f else 100
     } else {
@@ -996,7 +1037,10 @@ compare_runs <- function(
     )
   })
   st <- do.call(rbind, rows)
-  # Every row with observations in both runs is tested; their p-values are adjusted together (Holm).
+  # Every row with observations in both runs is tested; their p-values are adjusted together (Holm). A visit whose
+  # start is not the same event in every revision (unlike_visits) is not tested.
+  unlike <- sub(".*\r", "", all_keys) %in% unlike_visits
+  st$p[unlike] <- NA_real_
   tested <- !is.na(st$p)
   st$p_holm <- NA_real_
   st$p_holm[tested] <- stats::p.adjust(st$p[tested], method = "holm")
@@ -1017,8 +1061,10 @@ compare_runs <- function(
   )
   change[!is.na(oka) & !is.na(okb) & oka == 1 & okb < 1] <- "stopped finishing"
   change[!is.na(oka) & !is.na(okb) & oka < 1 & okb == 1] <- "finishes now"
+  change[unlike] <- "not comparable"
   change[is.na(oka)] <- "only in B"
   change[is.na(okb)] <- "only in A"
+  row_metric <- vapply(all_keys, metric_of, "", USE.NAMES = FALSE)
   ds <- pick(a$pages, "dataset")
   ds[is.na(ds)] <- pick(b$pages, "dataset")[is.na(ds)]
   out <- data.frame(
@@ -1048,11 +1094,23 @@ compare_runs <- function(
     a_r_peak_mib = pick(a$pages, "r_peak_mib"),
     b_r_peak_mib = pick(b$pages, "r_peak_mib"),
     change = change,
-    note = ifelse(
-      !is.na(oka) & !is.na(okb) & arga != argb,
-      sprintf("different value: %s vs %s", arga, argb),
-      ""
-    ),
+    note = trimws(paste(
+      ifelse(
+        !is.na(oka) & !is.na(okb) & arga != argb,
+        sprintf("different value: %s vs %s", arga, argb),
+        ""
+      ),
+      ifelse(
+        row_metric != metric,
+        sprintf("%s (from the launch of R)", row_metric),
+        ""
+      ),
+      ifelse(
+        unlike,
+        "starts at a different event in each revision",
+        ""
+      )
+    )),
     stringsAsFactors = FALSE
   )
   fact <- function(m) {
@@ -1280,6 +1338,37 @@ run_labels <- function(version, started) {
   lab
 }
 
+# The runs one figure may show: all measured under `contract` (the current one), and, when there are several, measured
+# together (one --baseline run: the same pair_id), so that what differs between them is the revision, not the
+# harness, the machine or the day. Stops otherwise.
+check_figure_runs <- function(runs, contract = standard_contract) {
+  fact <- function(r, k) {
+    if (k %in% names(r$manifest)) r$manifest[[k]] else NA_character_
+  }
+  ct <- vapply(runs, fact, "", k = "contract")
+  if (any(is.na(ct) | ct != contract)) {
+    bad <- vapply(runs, function(r) r$id, "")[is.na(ct) | ct != contract]
+    stop(
+      sprintf(
+        "not measured under the current contract %s: %s",
+        contract,
+        paste(bad, collapse = ", ")
+      ),
+      call. = FALSE
+    )
+  }
+  if (length(runs) > 1L) {
+    pid <- vapply(runs, fact, "", k = "pair_id")
+    if (any(is.na(pid) | !nzchar(pid)) || length(unique(pid)) > 1L) {
+      stop(
+        "runs drawn together must have been measured together (one run with --baseline)",
+        call. = FALSE
+      )
+    }
+  }
+  invisible(runs)
+}
+
 # Runs by version, then by when they were made, whatever order the folders were given in.
 order_runs <- function(runs) {
   v <- vapply(runs, function(r) r$manifest[["version"]] %||% "0", "")
@@ -1364,13 +1453,20 @@ DATASET_NAMES <- c(
   demo_trekker = "Trekker demo"
 )
 display_name <- function(id, table) ifelse(id %in% names(table), table[id], id)
-row_names <- function(page, is_page, visit = rep("cold", length(page))) {
+# `from_start`: the start rows are timed from the launch of R (compare_metric()), else from the page load.
+row_names <- function(
+  page,
+  is_page,
+  visit = rep("cold", length(page)),
+  from_start = FALSE
+) {
+  from <- if (from_start) "From R start" else "From page load"
   ifelse(
     visit == "first_start",
-    "From page load, nothing kept",
+    paste0(from, ", nothing kept"),
     ifelse(
       visit == "first_plot",
-      "From page load",
+      from,
       ifelse(
         visit == "tour",
         "On the way, one session",
@@ -1420,6 +1516,29 @@ plot_runs <- function(
   )
   key <- function(p) paste(p$page, p$visit, sep = "\r")
   keys <- order_rows(unique(unlist(lapply(runs, function(r) key(r$pages)))))
+  # a statistic of `col` over the rounds that finished, per row, from the run's observations
+  raw_of <- function(col, fun) {
+    matrix(
+      sapply(runs, function(r) {
+        x <- r$raw
+        if (is.null(x) || is.null(x[[col]])) {
+          return(rep(NA_real_, length(keys)))
+        }
+        x <- x[x$status == "ok" & !is.na(x[[col]]), , drop = FALSE]
+        k <- key(x)
+        vapply(
+          keys,
+          function(kk) {
+            v <- x[[col]][k == kk]
+            if (length(v)) fun(v) else NA_real_
+          },
+          0,
+          USE.NAMES = FALSE
+        )
+      }),
+      nrow = length(keys)
+    )
+  }
   col_of <- function(col) {
     matrix(
       sapply(runs, function(r) {
@@ -1440,16 +1559,37 @@ plot_runs <- function(
   hi <- if (ranged) col_of("visual_max_ms") else val
   page_of <- sub("\r.*", "", keys)
   visit_of <- sub(".*\r", "", keys)
+  # a visit that is not the same event in every revision keeps its row (it heads its page) but has no value
+  unlike <- visit_of %in% unlike_visits
+  val[unlike, ] <- NA_real_
+  lo[unlike, ] <- NA_real_
+  hi[unlike, ] <- NA_real_
+  # the start rows on the KPI: from the launch of R (compare_metric()), the same event in every revision
+  from_start <- ranged & visit_of %in% start_visits
+  if (any(from_start)) {
+    sm <- "start_plot_ms"
+    val[from_start, ] <- raw_of(sm, stats::median)[from_start, , drop = FALSE]
+    lo[from_start, ] <- raw_of(sm, min)[from_start, , drop = FALSE]
+    hi[from_start, ] <- raw_of(sm, max)[from_start, , drop = FALSE]
+  }
+  # a median below the run's time between two frames is below what the capture resolves: drawn open
+  below <- if (metric %in% frame_metrics) {
+    fr <- raw_of("frame_ms", stats::median)
+    !is.na(val) & !is.na(fr) & val < fr
+  } else {
+    matrix(FALSE, nrow(val), ncol(val))
+  }
   is_page <- !visit_of %in% c("action", "tour", start_visits)
   keep <- is_page | rowSums(!is.na(val)) > 0 # an action no run could do (e.g. one table only) has no row
   val <- val[keep, , drop = FALSE]
   lo <- lo[keep, , drop = FALSE]
   hi <- hi[keep, , drop = FALSE]
+  below <- below[keep, , drop = FALSE]
   keys <- keys[keep]
   page_of <- page_of[keep]
   is_page <- is_page[keep]
   visit_of <- visit_of[keep]
-  row_lab <- row_names(page_of, is_page, visit_of)
+  row_lab <- row_names(page_of, is_page, visit_of, from_start = ranged)
   dataset_of <- function(r) r$pages$dataset[match(keys, key(r$pages))]
   ds <- Reduce(function(a, b) ifelse(is.na(a), b, a), lapply(runs, dataset_of))
   ds_lab <- ifelse(is_page & !is.na(ds), display_name(ds, DATASET_NAMES), "")
@@ -1580,7 +1720,11 @@ plot_runs <- function(
         mgp = c(0, -0.15, 0)
       )
       graphics::mtext(
-        if (ranged) "Click or page load to final frame" else metric,
+        if (ranged) {
+          "Click to final frame; from R start: to the first plot"
+        } else {
+          metric
+        },
         side = 1,
         line = 0.55, # a line is 0.2 in here (the device's default 12 pt), not 7 pt
         cex = 1
@@ -1637,9 +1781,11 @@ plot_runs <- function(
         graphics::points(
           val[rows, j],
           y + off[[j]],
-          pch = 19,
+          pch = ifelse(below[rows, j], 21, 19), # open: below one frame
           cex = 0.7,
-          col = pal[[j]]
+          lwd = 0.8,
+          col = pal[[j]],
+          bg = "white"
         )
       }
     }

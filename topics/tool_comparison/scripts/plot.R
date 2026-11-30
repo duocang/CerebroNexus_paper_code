@@ -24,7 +24,35 @@ here <- dirname(dirname(normalizePath(
   winslash = "/"
 ))) # the topic folder
 source(file.path(dirname(here), "_shared", "figure.R")) # constants, save_figure_to
-source(file.path(dirname(here), "_shared", "revision.R")) # latest_complete_run
+source(file.path(dirname(here), "_shared", "results.R")) # current_runs
+# The run a figure is drawn from when none is named: the current result set of the suite (topics/_shared/results.R:
+# the newest run of the current contract, with measuring code unchanged); a named run must be of that contract too.
+suite_run <- function(suite, named = "") {
+  id <- paste0("tool_comparison/", suite)
+  run <- if (nzchar(named)) named else current_runs(id)
+  if (!length(run)) {
+    stop(
+      "no result of the current contract in results/",
+      suite,
+      "/: measure first",
+      call. = FALSE
+    )
+  }
+  reg <- read_registry(file.path(dirname(here), "_shared", "harness.tsv"))
+  want <- reg$contract[reg$id == id]
+  got <- manifest_value(run[[1L]], "contract")
+  if (!identical(got, want)) {
+    stop(
+      basename(run[[1L]]),
+      " was measured under contract ",
+      got,
+      ", not the current ",
+      want,
+      call. = FALSE
+    )
+  }
+  run[[1L]]
+}
 
 arg_val <- function(flag, default = "") {
   i <- match(flag, args)
@@ -231,14 +259,7 @@ derive_selection <- function(task2_csv, ord) {
 }
 
 if (only %in% c("", "capability")) {
-  cdir <- if (nzchar(cap_dir)) {
-    cap_dir
-  } else {
-    latest_complete_run(
-      file.path(here, "results", "capability"),
-      "task1_summary.csv"
-    )
-  }
+  cdir <- suite_run("capability", cap_dir)
   message("capability run: ", cdir)
   ord <- c("CerebroNexus", "ShinyCell", "iSEE", "cellxgene", "Vitessce")
   cap <- derive_capability(file.path(cdir, "task1_summary.csv"), ord)
@@ -560,11 +581,7 @@ if (only %in% c("", "capability")) {
 }
 # =============================================================================================== timing figure
 if (only %in% c("", "timing")) {
-  run <- if (length(pos)) {
-    pos[[1L]]
-  } else {
-    latest_complete_run(file.path(here, "results", "timing"), "starts.tsv")
-  }
+  run <- suite_run("timing", if (length(pos)) pos[[1L]] else "")
   message("timing run: ", run)
   rd <- function(f) {
     utils::read.delim(file.path(run, f), stringsAsFactors = FALSE)
@@ -1064,14 +1081,7 @@ if (only %in% c("", "timing")) {
 
 # =============================================================================================== deploy figure (S13)
 if (only %in% c("", "deploy")) {
-  ddir <- if (nzchar(deploy_dir)) {
-    deploy_dir
-  } else {
-    latest_complete_run(
-      file.path(here, "results", "deploy"),
-      "task4_update.csv"
-    )
-  }
+  ddir <- suite_run("deploy", deploy_dir)
   message("deploy run: ", ddir)
   rd_csv <- function(f) {
     utils::read.csv(

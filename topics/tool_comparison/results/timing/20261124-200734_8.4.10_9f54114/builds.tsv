@@ -1,7 +1,0 @@
-tier	tool	status	build_s	build_peak_rss_gb	artifact_gb	note
-5000	cerebronexus_embedded	ok	8.7	1.108	0.023	
-5000	cerebronexus_h5	ok	10.5	1.218	0.047	
-5000	shinycell	ok	16.7	1.207	0.046	
-5000	isee	ok	8.0	1.064	0.117	
-5000	cellxgene	n/a			0.079	
-5000	vitessce	ok	4.8	0.289	0.041	

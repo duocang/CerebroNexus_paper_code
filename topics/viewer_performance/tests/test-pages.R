@@ -1114,3 +1114,114 @@ test_that("the table actions fall back when the data set has one table", {
   expect_match(hook, "'marker_genes_table_select_group_level'", fixed = TRUE)
   expect_match(hook, "'extra_material_table_number_formatting')", fixed = TRUE)
 })
+
+test_that("runs of different contracts are refused, not compared", {
+  m <- c(contract = "blackbox-v10", version = "8.5.7")
+  old <- c(contract = "blackbox-v7", version = "8.0.0")
+  expect_error(
+    compare_runs(run_of(obs("overview"), old), run_of(obs("overview"), m)),
+    "not comparable"
+  )
+  expect_error(
+    compare_runs(
+      run_of(obs("overview"), c(version = "8.0.0")),
+      run_of(obs("overview"), m)
+    ),
+    "not comparable"
+  )
+})
+
+test_that("start rows are compared from the launch of R, and the initial visit is not compared", {
+  starts <- function(visual, start) {
+    do.call(
+      rbind,
+      lapply(seq_along(visual), function(r) {
+        obs(
+          "overview",
+          "first_start",
+          visual[[r]],
+          round = r,
+          start_plot_ms = start[[r]]
+        )
+      })
+    )
+  }
+  a <- run_of(rbind(
+    starts(c(2000, 2010, 2020, 2030, 2040), c(7700, 7710, 7720, 7730, 7740)),
+    rounds_of("loadData", c(700, 710, 720, 730, 740), "initial")
+  ))
+  # from the page load B looks slower; from the launch of R it is faster
+  b <- run_of(
+    rbind(
+      starts(c(3100, 3110, 3120, 3130, 3140), c(3700, 3710, 3720, 3730, 3740)),
+      rounds_of("loadData", c(1600, 1610, 1620, 1630, 1640), "initial")
+    ),
+    id = "B"
+  )
+  cmp <- compare_runs(a, b)
+  t <- cmp$table
+  expect_equal(t$change[t$visit == "first_start"], "faster")
+  expect_equal(t$a[t$visit == "first_start"], 7720)
+  expect_match(t$note[t$visit == "first_start"], "start_plot_ms")
+  expect_equal(t$change[t$visit == "initial"], "not comparable")
+  expect_equal(cmp$tested, 1L)
+  # another metric is taken as asked, on every row
+  expect_equal(compare_metric("first_start", "first_plot_ms"), "first_plot_ms")
+  expect_equal(compare_metric("cold"), "visual_complete_ms")
+})
+
+test_that("a figure shows runs of the current contract, and several only when measured together", {
+  m <- function(v, pair = "p1", contract = standard_contract) {
+    c(
+      version = v,
+      started = "2026-11-30T01:06:03+0100",
+      contract = contract,
+      pair_id = pair
+    )
+  }
+  one <- run_of(obs("overview"), m("8.5.7"))
+  expect_silent(check_figure_runs(list(one)))
+  expect_silent(check_figure_runs(list(
+    one,
+    run_of(obs("overview"), m("8.0.0"))
+  )))
+  expect_error(
+    check_figure_runs(list(run_of(
+      obs("overview"),
+      m("8.0.0", contract = "blackbox-v7")
+    ))),
+    "current contract"
+  )
+  expect_error(
+    check_figure_runs(list(
+      one,
+      run_of(obs("overview"), m("8.0.0", pair = "p2"))
+    )),
+    "measured together"
+  )
+  expect_error(
+    check_figure_runs(list(
+      one,
+      run_of(obs("overview"), m("8.0.0", pair = ""))
+    )),
+    "measured together"
+  )
+})
+
+test_that("a figure leaves out the initial visit, times start rows from R and draws values below one frame open", {
+  r <- run_of(
+    rbind(
+      obs("loadData", "initial", 1600, frame_ms = 90),
+      obs("overview", visual = 600, frame_ms = 90),
+      obs("overview", "first_start", 3100, start_plot_ms = 3700, frame_ms = 90),
+      obs("overview.zoom", "action", visual = 7, frame_ms = 90)
+    ),
+    c(version = "8.5.7", started = "2026-11-30T01:06:03+0100")
+  )
+  f <- tempfile(fileext = ".pdf")
+  expect_true(file.exists(plot_runs(list(r), f, family = "sans")[["pdf"]]))
+  expect_equal(
+    row_names("overview", FALSE, "first_start", from_start = TRUE),
+    "From R start, nothing kept"
+  )
+})
