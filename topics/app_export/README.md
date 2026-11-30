@@ -19,16 +19,16 @@ running Viewer open is a different question and lives in [`../viewer_performance
   5 GB for the embedded one; needs `cells100k.rds`, see [`../builder_performance`](../builder_performance)):
 
   ```bash
-  Rscript topics/app_export/scripts/fixtures.R --from ../data/builder-perf --out ../data/app-export
+  Rscript topics/app_export/scripts/fixtures.R --from data/builder-perf --out data/app-export
   ```
 
-  Pass `--fixtures ../data/app-export` to `run.R`; without it those two scenarios are left out.
+  Pass `--fixtures data/app-export` to `run.R`; without it those two scenarios are left out.
   `fixtures.R` writes them with the CerebroNexus that `--ref` names, installed like `run.R` installs it: a package refuses a CRB written by an older one ("retired format").
 
 ## Measure one revision
 
 ```bash
-Rscript topics/app_export/scripts/run.R --large-examples ../data/large-examples-857
+Rscript topics/app_export/scripts/run.R --large-examples data
 ```
 
 | Option | Meaning |

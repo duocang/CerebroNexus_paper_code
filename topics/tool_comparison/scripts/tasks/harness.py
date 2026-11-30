@@ -5,7 +5,7 @@ Run with the comparison Python 3.11 environment (env/py).
 
     python scripts/tasks/harness.py pilot <I1|e18_10000> [tool ...]
 """
-import csv, io, json, os, subprocess, sys, threading, time, traceback
+import csv, io, json, os, shutil, subprocess, sys, threading, time, traceback
 import numpy as np
 import psutil
 import requests
@@ -19,8 +19,10 @@ import revision
 if not os.environ.get("CNX_TC_DATA"):  # the inputs are given for the run (run.sh checks it); no default
     raise SystemExit("Set CNX_TC_DATA to the tool-comparison data folder (raw/, inputs/, builds/)")
 DATA_DIR = os.path.abspath(os.environ["CNX_TC_DATA"])
-RSCRIPT = os.environ.get("TC_RSCRIPT", "C:/R/R-4.6.1/bin/Rscript.exe")
-RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe")
+RSCRIPT = os.environ.get("TC_RSCRIPT") or shutil.which("Rscript")  # R 4.6.1 on PATH, or TC_RSCRIPT
+if not RSCRIPT:
+    raise SystemExit("Rscript is not on PATH; put R 4.6.1 on PATH or set TC_RSCRIPT")
+RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe" if os.name == "nt" else "R")
 PY = sys.executable
 CONFIG = json.load(open(os.path.join(HERE, "scripts", "tasks", "harness_config.json"))) if os.path.exists(os.path.join(HERE, "scripts", "tasks", "harness_config.json")) else {}
 

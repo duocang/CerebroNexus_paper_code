@@ -10,6 +10,8 @@
 # Needs: R 4.6.1 (with Rtools on Windows), Git, curl, unzip; on Windows also uv, Node.js with npm and Google Chrome.
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+# shellcheck source=topics/_shared/data.sh
+. "$root/topics/_shared/data.sh" # cnx_chrome
 missing=()
 for c in Rscript git curl unzip; do command -v "$c" >/dev/null || missing+=("$c"); done
 
@@ -18,7 +20,7 @@ Rscript "$root/install.R" benchmark "$@"
 case "$(uname -s)" in
   MINGW* | MSYS* | CYGWIN*)
     for c in uv npm; do command -v "$c" >/dev/null || missing+=("$c"); done
-    [ -f "/c/Program Files/Google/Chrome/Application/chrome.exe" ] || missing+=("Google Chrome")
+    cnx_chrome >/dev/null || missing+=("Google Chrome")
     if [ "${#missing[@]}" -gt 0 ]; then
       echo "Install first: ${missing[*]}" >&2
       exit 1

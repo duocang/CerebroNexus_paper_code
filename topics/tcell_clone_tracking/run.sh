@@ -54,7 +54,7 @@ is() { [ "$step" = "$1" ] || { [ "$step" = all ] && [ "$1" != build ]; }; }
 
 if is link; then
   export TCELL_PREPARED="${TCELL_PREPARED:-${CNX_LARGE_EXAMPLES:-}}"
-  : "${TCELL_PREPARED:?Set TCELL_PREPARED (or CNX_LARGE_EXAMPLES) to large-examples-857}"
+  : "${TCELL_PREPARED:?Set TCELL_PREPARED (or CNX_LARGE_EXAMPLES) to the data folder (data/ of this repository)}"
   mkdir -p "$tcell/source" "$prepared"
   for f in data.expression.tar.gz data.metaInfo.tar.gz data.tcr.tar.gz; do
     ln -f "$TCELL_PREPARED/tcell/source/$f" "$tcell/source/$f"

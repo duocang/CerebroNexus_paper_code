@@ -33,7 +33,7 @@ Every README opens with these five lines under the title:
 ```
 
 Large or machine-specific things (raw logs, work folders, downloaded data, environments) are not committed; large
-inputs live in `../data/` next to this repository (`large-examples-857`, `tool-comparison`). Earlier results are not
+inputs live in `data/` of this repository, which run_all.sh and fetch_data.sh fill. Earlier results are not
 kept beside the current ones: they are in Git history.
 
 ### Result folders

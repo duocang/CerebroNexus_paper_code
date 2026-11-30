@@ -2,7 +2,7 @@
 # machine. The data are random on purpose: what is measured is a count of cells, columns and non-zero values,
 # not a biology, and a fixture needs no download. A fixed seed makes it the same file every time; the MD5 of
 # every file is written to MD5SUMS beside it and recorded in the manifest of a run.
-#   Rscript topics/builder_performance/scripts/fixtures.R --out ../data/builder-perf [--scale 0.01] [--only meta60,...]
+#   Rscript topics/builder_performance/scripts/fixtures.R --out data/builder-perf [--scale 0.01] [--only meta60,...]
 # `--scale` shrinks every fixture (cells and, for cells100k, genes) for a smoke test: use it only to see the
 # harness run, never for a measurement. Needs Seurat and Matrix; cells100k is about 5 GB on disk and 6 GB in memory.
 here <- normalizePath(

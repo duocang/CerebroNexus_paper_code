@@ -187,7 +187,9 @@ def install_cerebronexus(ref=None, repo=None, cache=None, rbin=None, extra_libs=
         shutil.rmtree(pkg_dir, ignore_errors=True)
         os.makedirs(lib, exist_ok=True)
         if not rbin:
-            rscript = os.environ.get("TC_RSCRIPT") or shutil.which("Rscript") or ("C:/R/R-4.6.1/bin/Rscript.exe" if os.name == "nt" else "Rscript")
+            rscript = os.environ.get("TC_RSCRIPT") or shutil.which("Rscript")
+            if not rscript:
+                raise SystemExit("Rscript is not on PATH; put R 4.6.1 on PATH or set TC_RSCRIPT")
             rbin = os.path.join(os.path.dirname(rscript), "R.exe" if os.name == "nt" else "R") if os.path.dirname(rscript) else ("R.exe" if os.name == "nt" else "R")
         env = dict(os.environ)
         if extra_libs:

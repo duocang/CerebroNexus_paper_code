@@ -3,7 +3,7 @@
 One Python process spawns every tool process, so all durations share one clock (time.perf_counter()).
 Run with the comparison Python 3.11 environment (env/py) on native Windows.
 """
-import io, os, re, socket, subprocess, sys, tempfile, threading, time
+import io, os, re, shutil, socket, subprocess, sys, tempfile, threading, time
 import numpy as np
 import psutil
 import requests
@@ -19,8 +19,10 @@ import revision
 if not os.environ.get("CNX_TC_DATA"):  # the inputs are given for the run (run.sh checks it); no default
     raise SystemExit("Set CNX_TC_DATA to the tool-comparison data folder (raw/, inputs/, builds/)")
 DATA_DIR = os.path.abspath(os.environ["CNX_TC_DATA"])
-RSCRIPT = os.environ.get("TC_RSCRIPT", "C:/R/R-4.6.1/bin/Rscript.exe")
-RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe")
+RSCRIPT = os.environ.get("TC_RSCRIPT") or shutil.which("Rscript")  # R 4.6.1 on PATH, or TC_RSCRIPT
+if not RSCRIPT:
+    raise SystemExit("Rscript is not on PATH; put R 4.6.1 on PATH or set TC_RSCRIPT")
+RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe" if os.name == "nt" else "R")
 PY = sys.executable
 
 BUILD_TIMEOUT = 3600          # s

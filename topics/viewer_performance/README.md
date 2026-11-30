@@ -42,7 +42,7 @@ two of them. How it measures is in [PROTOCOL.md](PROTOCOL.md).
 ### Measure one revision
 
 ```bash
-bash topics/viewer_performance/run.sh run --ref feat/x --large-examples ../data/large-examples-857
+bash topics/viewer_performance/run.sh run --ref feat/x --large-examples data
 ```
 
 `--large-examples` is required and has no default; give it relative to the current folder or as an absolute
@@ -105,7 +105,7 @@ Commit the run folder (without `logs/`, which is ignored).
 To say that revision B is faster or slower than revision A, measure both in one run:
 
 ```bash
-bash topics/viewer_performance/run.sh run --large-examples ../data/large-examples-857 --ref B --baseline A
+bash topics/viewer_performance/run.sh run --large-examples data --ref B --baseline A
 ```
 
 The same page is measured for one revision and at once for the other, round after round, so both meet the
@@ -118,7 +118,7 @@ closing the terminal or the session that started it does not stop it half way (a
 folder with `_partial`), for example from PowerShell:
 
 ```powershell
-Start-Process Rscript -ArgumentList "topics/viewer_performance/scripts/pages/run.R --large-examples ../data/large-examples-857 --ref B --baseline A" -RedirectStandardOutput run.log -RedirectStandardError run.err -WindowStyle Minimized
+Start-Process Rscript -ArgumentList "topics/viewer_performance/scripts/pages/run.R --large-examples data --ref B --baseline A" -RedirectStandardOutput run.log -RedirectStandardError run.err -WindowStyle Minimized
 ```
 
 Once per machine, measure a revision against itself (`--ref A --baseline A`; the second folder ends in
@@ -182,9 +182,9 @@ The BPCells / HDF5 comparison lives in `topics/expression_backends`.
 The spatial suite times the multi-section Spatial grid on large spatial datasets, for one or more git revisions side by side.
 
 ```bash
-bash topics/viewer_performance/run.sh spatial --data ../data/large-examples-857 --ref feat/x          # one revision
-bash topics/viewer_performance/run.sh spatial --data ../data/large-examples-857 --versions master HEAD  # a comparison
-bash topics/viewer_performance/run.sh spatial --data ../data/large-examples-857 --versions X X          # the noise of the machine
+bash topics/viewer_performance/run.sh spatial --data data --ref feat/x          # one revision
+bash topics/viewer_performance/run.sh spatial --data data --versions master HEAD  # a comparison
+bash topics/viewer_performance/run.sh spatial --data data --versions X X          # the noise of the machine
 ```
 
 `--versions` takes git revisions of the CerebroNexus checkout (`--cerebro-repo` or `CEREBRONEXUS_REPO`, required); with none

@@ -1,7 +1,7 @@
 # Measures how long createShinyApp() takes, what it writes and how much memory it needs, for one CerebroNexus
 # revision. Usage (from the root of this repository):
-#   Rscript topics/app_export/scripts/run.R --large-examples ../data/large-examples [--candidate REF]
-#     [--fixtures DIR] [--cerebro-repo DIR] [--rounds N] [--scenarios a,b]
+#   Rscript topics/app_export/scripts/run.R --large-examples data --ref REF --cerebro-repo DIR
+#     [--fixtures DIR] [--rounds N] [--scenarios a,b]
 # --fixtures is where scripts/fixtures.R wrote the CRBs of the `fixture` scenarios; without it they are left out.
 here <- normalizePath(
   dirname(sub(

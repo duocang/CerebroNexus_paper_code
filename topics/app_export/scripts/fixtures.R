@@ -3,11 +3,12 @@
 #   embedded_100k   the expression matrix inside the CRB: the case where createShinyApp()'s preflight used to read the
 #                   CRB a second time to check the Viewer Pack
 #   h5_100k         a thin CRB with an H5 sidecar, at a size between `example` and `1m`
-# Usage: Rscript topics/app_export/scripts/fixtures.R --from ../data/builder-perf --out ../data/app-export
-#   [--candidate REF] [--cerebro-repo DIR]
-# The revision that writes them is the pin (or --candidate), installed the way run.R installs it: a CRB written by an
+# Usage: Rscript topics/app_export/scripts/fixtures.R --from data/builder-perf --out data/app-export
+#   --ref REF --cerebro-repo DIR
+# The revision that writes them is --ref, installed the way run.R installs it: a CRB written by an
 # older package is refused by a newer one ("retired format"), so the fixtures must come from the revision measured.
-# Its version is recorded in VERSION; the MD5 of each CRB is in the run's manifest.
+# Its commit is recorded in COMMIT (data.sh writes them again for another commit); the MD5 of each CRB is in the
+# run's manifest.
 here <- normalizePath(
   dirname(sub(
     "^--file=",
@@ -83,7 +84,7 @@ for (mode in c("embedded", "h5")) {
   stopifnot(file.exists(file), dir.exists(sub("[.]crb$", ".viewer", file)))
 }
 writeLines(
-  rev$version,
-  file.path(opt$out, "VERSION")
+  rev$sha,
+  file.path(opt$out, "COMMIT")
 )
 message("done: ", opt$out)

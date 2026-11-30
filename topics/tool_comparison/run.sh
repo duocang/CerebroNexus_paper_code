@@ -71,8 +71,8 @@ case "$step" in
       printf 'started\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     } > "$TC_DEPLOY_DIR/manifest.tsv"
     cd "$here"
-    "${TC_RSCRIPT:-/c/R/R-4.6.1/bin/Rscript.exe}" --vanilla scripts/tasks/task4/t1_t2.R "${CNX_REST_ARGS[@]}"
-    "${TC_RSCRIPT:-/c/R/R-4.6.1/bin/Rscript.exe}" --vanilla scripts/tasks/task4/t3.R "${CNX_REST_ARGS[@]}"
+    "${TC_RSCRIPT:-Rscript}" --vanilla scripts/tasks/task4/t1_t2.R "${CNX_REST_ARGS[@]}"
+    "${TC_RSCRIPT:-Rscript}" --vanilla scripts/tasks/task4/t3.R "${CNX_REST_ARGS[@]}"
     ;;
   panels)
     . "$here/../_shared/revision.sh"

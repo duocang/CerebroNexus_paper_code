@@ -21,7 +21,7 @@ the scripted H5 export. It exists for the Builder optimisations (`perf/builder-e
 - The fixtures, made once per machine (about 5 GB, a few minutes), from the root of this repository:
 
   ```bash
-  Rscript topics/builder_performance/scripts/fixtures.R --out ../data/builder-perf
+  Rscript topics/builder_performance/scripts/fixtures.R --out data/builder-perf
   ```
 
   | Fixture | Used by | Size |
@@ -35,7 +35,7 @@ the scripted H5 export. It exists for the Builder optimisations (`perf/builder-e
 ## Measure one revision
 
 ```bash
-Rscript topics/builder_performance/scripts/run.R --fixtures ../data/builder-perf
+Rscript topics/builder_performance/scripts/run.R --fixtures data/builder-perf
 ```
 
 | Option | Meaning |
@@ -54,7 +54,7 @@ A session that fails is retried by hand, not by the harness: it is a problem in 
 ## Measure a change
 
 ```bash
-Rscript topics/builder_performance/scripts/run.R --fixtures ../data/builder-perf --ref perf/builder-load-export --baseline master
+Rscript topics/builder_performance/scripts/run.R --fixtures data/builder-perf --ref perf/builder-load-export --baseline master
 Rscript topics/builder_performance/scripts/compare.R <baseline run> <candidate run>
 ```
 
@@ -88,7 +88,7 @@ the Viewer reads. Two revisions are measured in turns on the same source. It is 
 the retired benchmark's runner or settings.
 
 ```bash
-bash topics/builder_performance/run.sh h5-writer --cerebro-repo ../CerebroNexus --ref integration/8.4.1 --baseline 1c77c35be   --source ../data/large-examples-857/1m/source/1M_neurons_filtered_gene_bc_matrices_h5.h5   --rounds 5 --workers 4
+bash topics/builder_performance/run.sh h5-writer --cerebro-repo ../CerebroNexus --ref integration/8.4.1 --baseline 1c77c35be   --source data/1m/source/1M_neurons_filtered_gene_bc_matrices_h5.h5   --rounds 5 --workers 4
 ```
 
 | Option | Meaning |

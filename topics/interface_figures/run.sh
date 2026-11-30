@@ -26,7 +26,7 @@ if [ "$step" = redraw ]; then
 fi
 
 export CEREBRO_LARGE_CACHE="${CEREBRO_LARGE_CACHE:-${CNX_LARGE_EXAMPLES:-}}"
-: "${CEREBRO_LARGE_CACHE:?Set CEREBRO_LARGE_CACHE (or CNX_LARGE_EXAMPLES) to the large-examples-857 folder}"
+: "${CEREBRO_LARGE_CACHE:?Set CEREBRO_LARGE_CACHE (or CNX_LARGE_EXAMPLES) to the data folder (data/ of this repository)}"
 export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 LANGUAGE=en
 export R_BROWSER=true BROWSER=true
 

@@ -16,7 +16,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-help}"
 [ "$#" -gt 0 ] && shift
-rscript="${CNX_RSCRIPT:-$(command -v Rscript 2>/dev/null || echo /c/R/R-4.6.1/bin/Rscript.exe)}"
+rscript="${CNX_RSCRIPT:-$(command -v Rscript)}" || { echo "Rscript is not on PATH; set CNX_RSCRIPT" >&2; exit 2; }
 case "$step" in
   run) "$rscript" "$here/scripts/pages/run.R" "$@" ;;
   spatial)

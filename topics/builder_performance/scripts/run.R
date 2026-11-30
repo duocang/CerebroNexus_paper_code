@@ -1,7 +1,7 @@
 # Measures what the Builder's own functions cost, for one CerebroNexus revision, or for a candidate and a
 # baseline in turns. Usage (from the root of this repository):
-#   Rscript topics/builder_performance/scripts/run.R --fixtures ../data/builder-perf [--candidate REF]
-#     [--baseline REF] [--cerebro-repo DIR] [--rounds N] [--scenarios a,b] [--no-checks]
+#   Rscript topics/builder_performance/scripts/run.R --fixtures data/builder-perf --ref REF --cerebro-repo DIR
+#     [--baseline REF] [--rounds N] [--scenarios a,b] [--no-checks]
 # The rules are in ../PROTOCOL.md.
 t_start <- Sys.time()
 here <- normalizePath(

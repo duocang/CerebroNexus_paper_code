@@ -19,8 +19,7 @@ cnx_check() {
     echo "  ok   R 4.6.1" || fail "R is not 4.6.1"
   if [ "$CNX_SYSTEM" = Windows ]; then
     for c in uv npm; do command -v "$c" >/dev/null && echo "  ok   $c" || fail "$c is not installed"; done
-    [ -f "/c/Program Files/Google/Chrome/Application/chrome.exe" ] && echo "  ok   Google Chrome" ||
-      fail "Google Chrome is not installed"
+    c="$(cnx_chrome)" && echo "  ok   Google Chrome ($c)" || fail "Google Chrome is not installed"
   fi
 
   step "CerebroNexus $CNX_VERSION ($CNX_SHA)"

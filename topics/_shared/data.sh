@@ -4,7 +4,8 @@
 #   cnx_pick_topics topic ...   sets CNX_TOPICS: the topics named, or every topic of this system; stops on a topic
 #                               of the other system or an unknown one
 #   cnx_fetch_data topic ...    downloads what is missing, prepares the demo data sets with the measured revision's
-#                               run-demo.R (again when another revision wrote them) and makes fixtures and inputs
+#                               run-demo.R (again when another revision wrote them) and makes fixtures and inputs (the app_export
+#                               fixtures again for another commit)
 #   cnx_check_downloads topic ... every download address answers (nothing is downloaded)
 
 cnx_data_repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
@@ -55,6 +56,17 @@ cnx_demos() {
   echo "$d" | tr ',' '\n' | sed '/^$/d' | sort -u | paste -sd, -
 }
 
+# Google Chrome on Windows, where Playwright (channel="chrome") and chromote look for it; prints the path
+cnx_chrome() {
+  local c
+  for c in "${CHROMOTE_CHROME:-}" "/c/Program Files/Google/Chrome/Application/chrome.exe" \
+    "/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" \
+    "${LOCALAPPDATA:+$(cygpath -u "$LOCALAPPDATA" 2>/dev/null)/Google/Chrome/Application/chrome.exe}"; do
+    [ -n "$c" ] && [ -f "$c" ] && echo "$c" && return 0
+  done
+  return 1
+}
+
 cnx_uses() { # topics-of-a-download-line topic ...
   local users=",$1," t
   shift
@@ -102,7 +114,7 @@ cnx_fetch_data() {
   if { has builder_performance || has app_export; } && [ ! -f "$CNX_DATA/builder-perf/MD5SUMS" ]; then
     Rscript "$cnx_data_repo/topics/builder_performance/scripts/fixtures.R" --out "$CNX_DATA/builder-perf" || return 1
   fi
-  if has app_export && [ "$(cat "$CNX_DATA/app-export/VERSION" 2>/dev/null)" != "$CNX_VERSION" ]; then
+  if has app_export && [ "$(cat "$CNX_DATA/app-export/COMMIT" 2>/dev/null)" != "$CNX_SHA" ]; then
     Rscript "$cnx_data_repo/topics/app_export/scripts/fixtures.R" --from "$CNX_DATA/builder-perf" \
       --out "$CNX_DATA/app-export" --ref "$CNX_SHA" --cerebro-repo "$CNX_REPO" || return 1
   fi

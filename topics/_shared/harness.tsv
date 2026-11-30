@@ -6,11 +6,11 @@
 # harness (and new results); any other change gets the new fingerprint
 # (Rscript topics/_shared/check_results.R --fingerprint topic/suite).
 topic	suite	results	contract	harness	fingerprint
-viewer_performance	pages	results/pages	blackbox-v10	run.sh scripts/pages/** !scripts/pages/plot.R !scripts/pages/compare.R	5ef29a673e4ad28a94a4f5f33b16ca3a
-viewer_performance	spatial	results/spatial	viewer-perf-v1	run.sh scripts/spatial/** !scripts/spatial/plot.R !scripts/spatial/compare.R	c0e2a44eef43cfa54e82235c3dae3cea
-builder_performance	builder	results/builder	builder-perf-v2	run.sh scripts/** !scripts/h5_writer/** !scripts/compare.R	ae5bba8dcb707f9f8c3b73cbd21c63fc
-builder_performance	h5_writer	results/h5_writer	h5_writer-v1	run.sh scripts/h5_writer/**	a04b0a17dbf1e5035005981e72bd6421
-app_export	export	results	app-export-v2	run.sh scripts/** !scripts/compare.R	16a389802433adb62a62fdd63de8d183
-tool_comparison	timing	results/timing	tool-timing-v1	run.sh scripts/* scripts/tools/** scripts/setup/** !scripts/plot.R	a0bdfcccdecaf175cdc737e17be4d9a8
-tool_comparison	capability	results/capability	tool-capability-v1	run.sh scripts/tasks/** !scripts/tasks/task4/** scripts/report/aggregate_task1.py scripts/report/aggregate_task2.py scripts/tools/** scripts/setup/**	f107b3965d54789ab2a584b317b9e2e6
-tool_comparison	deploy	results/deploy	tool-deploy-v1	run.sh scripts/tasks/task4/** scripts/tools/** scripts/tasks/harness.py scripts/setup/**	ec066242af0369a4207bb84d4d4baf28
+viewer_performance	pages	results/pages	blackbox-v10	run.sh scripts/pages/** !scripts/pages/plot.R !scripts/pages/compare.R	945343b8a2f6519b1c967d92fa0039a5
+viewer_performance	spatial	results/spatial	viewer-perf-v1	run.sh scripts/spatial/** !scripts/spatial/plot.R !scripts/spatial/compare.R	ae849250d4231cff065a16400324f8de
+builder_performance	builder	results/builder	builder-perf-v2	run.sh scripts/** !scripts/h5_writer/** !scripts/compare.R	c4b8736265b9991f43ccc9aa43bba2e3
+builder_performance	h5_writer	results/h5_writer	h5_writer-v1	run.sh scripts/h5_writer/**	ae685f4c86040a5000ae8c0edd3a798d
+app_export	export	results	app-export-v2	run.sh scripts/** !scripts/compare.R	79efcb258557c55210d4eae4e8e9e620
+tool_comparison	timing	results/timing	tool-timing-v1	run.sh scripts/* scripts/tools/** scripts/setup/** !scripts/plot.R	63c4fa3978e877f028c01da45b5a0960
+tool_comparison	capability	results/capability	tool-capability-v1	run.sh scripts/tasks/** !scripts/tasks/task4/** scripts/report/aggregate_task1.py scripts/report/aggregate_task2.py scripts/tools/** scripts/setup/**	394badd47efbac7eeb085695af025c52
+tool_comparison	deploy	results/deploy	tool-deploy-v1	run.sh scripts/tasks/task4/** scripts/tools/** scripts/tasks/harness.py scripts/setup/**	60e8a56e88d0427dea25d2595519dc77

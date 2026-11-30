@@ -61,7 +61,7 @@ if (is.null(opt$large_examples)) {
   opt$large_examples <- Sys.getenv("CNX_LARGE_EXAMPLES", "")
 }
 if (!nzchar(opt$large_examples) || isTRUE(opt$large_examples)) {
-  die("--large-examples DIR is required (e.g. ../data/large-examples-857)")
+  die("--large-examples DIR is required (data/ of this repository)")
 }
 rounds <- if (is.null(opt$rounds)) default_rounds else as.integer(opt$rounds)
 if (is.na(rounds) || rounds < 1L) {
