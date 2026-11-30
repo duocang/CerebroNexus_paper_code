@@ -16,7 +16,9 @@ SHARED = os.path.abspath(os.path.join(HERE, "..", "_shared"))
 if SHARED not in sys.path:
     sys.path.insert(0, SHARED)
 import revision
-DATA_DIR = os.path.abspath(os.environ.get("CNX_TC_DATA", os.path.join(HERE, "..", "..", "..", "data", "tool-comparison")))
+if not os.environ.get("CNX_TC_DATA"):  # the inputs are given for the run (run.sh checks it); no default
+    raise SystemExit("Set CNX_TC_DATA to the tool-comparison data folder (raw/, inputs/, builds/)")
+DATA_DIR = os.path.abspath(os.environ["CNX_TC_DATA"])
 RSCRIPT = os.environ.get("TC_RSCRIPT", "C:/R/R-4.6.1/bin/Rscript.exe")
 RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe")
 PY = sys.executable

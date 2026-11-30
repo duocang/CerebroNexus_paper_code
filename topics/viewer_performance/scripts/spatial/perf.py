@@ -1,7 +1,7 @@
 """Viewer speed: how long the main things take in one or more revisions of CerebroNexus.
 
-    python topics/viewer_performance/scripts/spatial/perf.py --data ../data/large-examples                      # the pin
-    python topics/viewer_performance/scripts/spatial/perf.py --data ../data/large-examples --versions v8.4.10 HEAD   # a comparison
+    python topics/viewer_performance/scripts/spatial/perf.py --cerebro-repo DIR --data DIR --ref REF              # one revision
+    python topics/viewer_performance/scripts/spatial/perf.py --cerebro-repo DIR --data DIR --versions A B         # a comparison
 
 Every round starts a Viewer of each version (taking turns, so each meets the same state of the machine), opens a
 fresh Chrome page on it and times the scenarios below. The first round of each version is a warm-up and is not
@@ -11,7 +11,8 @@ at the rounds (--show-rounds) before believing a small change, and do not compar
 than the machine's own drift (it moved 7 s to 15 s once when another job was running).
 
 Needs: Python with `playwright`, Chrome, R with `pkgload` and the packages of CerebroNexus, a CerebroNexus git
-checkout (--cerebro-repo, default ../CerebroNexus) and the prepared datasets (see README.md). Close other work
+checkout (--cerebro-repo or CEREBRONEXUS_REPO, required) and the prepared datasets (--data or CNX_LARGE_EXAMPLES,
+required; see README.md). Close other work
 first: a busy machine moves every number.
 """
 import argparse, json, os, re, shutil, socket, statistics, subprocess, sys, tempfile, time
@@ -283,12 +284,12 @@ def measure(browser, viewer, scenarios, failures, renderer="default"):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", default=os.environ.get("PERF_DATA") or os.environ.get("CNX_LARGE_EXAMPLES"), help="folder with 1m/, cosmx/, allen/, eae/ (PERF_DATA)")
-    ap.add_argument("--baseline-data", default=None, help="optional separate data folder for the first (baseline) version when CRB format differs")
+    ap.add_argument("--data", default=os.environ.get("CNX_LARGE_EXAMPLES"), help="folder with 1m/, cosmx/, allen/, eae/ (or CNX_LARGE_EXAMPLES); required")
+    ap.add_argument("--baseline-data", default=None, help="data folder prepared with the first (baseline) revision; required with two or more --versions")
     ap.add_argument("--ref", default=None, help="single git revision to measure (when --versions is not passed)")
     ap.add_argument("--versions", nargs="+", default=None, help="git revisions to measure side by side, e.g. 8.4.10 8.5.7")
     ap.add_argument("--allow-dirty", action="store_true", help="allow measuring committed HEAD when branch worktree has uncommitted edits")
-    ap.add_argument("--cerebro-repo", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "CerebroNexus"))
+    ap.add_argument("--cerebro-repo", default=os.environ.get("CEREBRONEXUS_REPO"), help="CerebroNexus checkout (or CEREBRONEXUS_REPO); required")
     ap.add_argument("--datasets", default="allen,cosmx,1m", help="comma list of: " + ", ".join(DATASETS))
     ap.add_argument("--rounds", type=int, default=5, help="measured rounds after one warm-up round (5: with fewer no outcome can reach p <= 0.05)")
     ap.add_argument("--out", help="run folder (default: results/spatial/<YYYYMMDD-HHMMSS>_<versions>/): raw.tsv, manifest.tsv, summary.md")
@@ -300,7 +301,13 @@ def main():
     ap.add_argument("--show-rounds", action="store_true")
     args = ap.parse_args()
     if not args.data:
-        sys.exit("--data (or PERF_DATA / CNX_LARGE_EXAMPLES) is required")
+        sys.exit("--data (or CNX_LARGE_EXAMPLES) is required")
+    if not args.cerebro_repo:
+        sys.exit("--cerebro-repo (or CEREBRONEXUS_REPO) is required")
+    if args.versions and len(args.versions) > 1 and not args.baseline_data:
+        # the first (baseline) revision reads the data prepared with it; nothing is assumed
+        sys.exit("--versions with two or more revisions needs --baseline-data DIR: the data prepared with the first "
+                 "revision (the same folder as --data for a noise run)")
     os.makedirs(args.work, exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     started = time.strftime("%Y-%m-%d %H:%M:%S")

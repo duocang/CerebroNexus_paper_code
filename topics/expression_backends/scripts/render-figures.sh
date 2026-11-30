@@ -15,7 +15,7 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 repo="$(cd "$here/../../.." && pwd -P)"
 
 font_src=""
-for dir in "${ARIAL_DIR:-}" /mnt/c/Windows/Fonts /usr/share/fonts/truetype/msttcorefonts \
+for dir in "${ARIAL_DIR:-}" /mnt/c/Windows/Fonts /c/Windows/Fonts /usr/share/fonts/truetype/msttcorefonts \
   /usr/share/fonts/msttcore-fonts /Library/Fonts /System/Library/Fonts/Supplemental; do
   if [ -n "$dir" ] && find "$dir" -maxdepth 1 -iname 'arial.ttf' 2>/dev/null | grep -q .; then
     font_src="$dir"

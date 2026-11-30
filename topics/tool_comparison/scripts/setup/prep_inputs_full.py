@@ -1,17 +1,18 @@
-"""The 1.3 M tier: all cells of the E18 download, log-normalised, written as data/inputs/e18_1300000.h5ad. Not timed.
+"""The 1.3 M tier: all cells of the E18 download, log-normalised, written as $CNX_TC_DATA/inputs/e18_1300000.h5ad. Not timed.
 Run with env/py from topics/tool_comparison:  env/py/Scripts/python.exe scripts/setup/prep_inputs_full.py
 
 Same recipe as prep_inputs.py (the 10k / 100k / 500k tiers), with two differences that the size forces:
   * the 2,000 highly variable genes are the ones of the first 500,000 cells (seurat flavour), so the 1.3 M tier
     uses the same genes as the other tiers, and scanpy never sees a matrix with more than 2^31 non-zeros;
   * PCA, neighbours and UMAP are computed on all cells (the other tiers are the first N points of the 500k embedding).
-Steps are kept in data/inputs/_work_1300000/ (hvg, PCA, UMAP) and skipped when present, so a stopped run resumes."""
+Steps are kept in $CNX_TC_DATA/inputs/_work_1300000/ (hvg, PCA, UMAP) and skipped when present, so a stopped run resumes."""
 import os, sys, time, json, h5py, numpy as np, pandas as pd, scipy.sparse as sp, anndata as ad, scanpy as sc
+D = os.environ["CNX_TC_DATA"]  # the tool-comparison data folder (raw/, inputs/), set by make_inputs.sh
 from sklearn.cluster import MiniBatchKMeans
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(HERE)
-RAW = "data/raw/1M_neurons_filtered_gene_bc_matrices_h5.h5"
-WORK = "data/inputs/_work_1300000"; OUT = "data/inputs/e18_1300000.h5ad"
+RAW = os.path.join(D, "raw/1M_neurons_filtered_gene_bc_matrices_h5.h5")
+WORK = os.path.join(D, "inputs/_work_1300000"); OUT = os.path.join(D, "inputs/e18_1300000.h5ad")
 N_HVG_CELLS = 500_000
 os.makedirs(WORK, exist_ok=True)
 T0 = time.time()
@@ -77,5 +78,5 @@ tmp = OUT + ".part"
 t.write_h5ad(tmp); os.replace(tmp, OUT)
 json.dump({"n_cells": N, "nnz": nnz, "n_genes": G, "hvg_cells": N_HVG_CELLS, "n_hvg": int(len(hvg)),
            "cluster_sizes": obs["cluster"].value_counts().sort_index().to_dict(), "bytes": os.path.getsize(OUT)},
-          open("data/inputs/e18_1300000.json", "w"), indent=1)
+          open(os.path.join(D, "inputs/e18_1300000.json"), "w"), indent=1)
 log("wrote", OUT, os.path.getsize(OUT))

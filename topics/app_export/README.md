@@ -13,8 +13,7 @@ running Viewer open is a different question and lives in [`../viewer_performance
 
 ## Before you start
 
-- R with `processx`, `ps`, `jsonlite`, and Git; a CerebroNexus checkout beside this repository (`..\CerebroNexus`),
-  or `--cerebro-repo DIR`.
+- R with `processx`, `ps`, `jsonlite`, and Git; the CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default).
 - The large example datasets, as for `viewer_performance` (`1m` and `cosmx` below `--large-examples`).
 - For the `embedded_100k` and `h5_100k` scenarios, two CRBs made once from the `builder_performance` fixture (about
   5 GB for the embedded one; needs `cells100k.rds`, see [`../builder_performance`](../builder_performance)):
@@ -36,7 +35,7 @@ Rscript topics/app_export/scripts/run.R --large-examples ../data/large-examples-
 |---|---|
 | `--fixtures DIR` | where `fixtures.R` wrote the CRBs of `embedded_100k` and `h5_100k` |
 | `--ref REF` | the revision to measure (required, no default; only committed code is measured; `--candidate` is the old name) |
-| `--cerebro-repo DIR` | the CerebroNexus checkout (default `../CerebroNexus`) |
+| `--cerebro-repo DIR` | the CerebroNexus checkout (or `CEREBRONEXUS_REPO`; required) |
 | `--rounds N` | sessions per scenario (default 5: with fewer no outcome can reach p <= 0.05) |
 | `--scenarios a,b` | only these scenarios; the folder name ends in `_partial` |
 

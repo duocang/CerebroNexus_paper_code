@@ -1,64 +1,63 @@
 # CerebroNexus paper code
 
-Code, result tables and figures for the CerebroNexus manuscript. The package itself lives in [CerebroNexus](https://github.com/mihem/CerebroNexus).
+Code, results and figures of the CerebroNexus manuscript. The package itself is
+[mihem/CerebroNexus](https://github.com/mihem/CerebroNexus).
 
 ## Redraw the figures
 
-From the results committed under `topics/*/results/`; needs neither the large data sets nor CerebroNexus.
-
-With Nix (the environment in `default.nix`):
-
-```bash
-nix-shell --run "bash redraw_figures.sh"
-```
-
-With your own R (Rscript, pdfinfo, pdffonts and pdfimages on PATH):
+From the results in this repository; no large data and no CerebroNexus needed. Needs R 4.6.1, the Arial font and
+poppler (`pdfinfo`, `pdffonts`, `pdfimages`).
 
 ```bash
 Rscript install.R
-bash redraw_figures.sh                 # every topic, or name some: bash redraw_figures.sh tool_comparison
+bash redraw_figures.sh
 ```
 
-Figures are written to `topics/<topic>/figures/` and checked against the Genome Biology rules
-(`topics/_shared/check_figures.R`). GitHub Actions redraws them on every push and uploads them as the `figures` artifact.
+The figures are written to `topics/<topic>/figures/` and checked against the journal's rules. A figure whose results
+are not measured yet is skipped, and the script ends with status 3.
 
-## Measure a CerebroNexus revision
+## Run the measurements
 
-There is no default revision: every measuring step needs `--ref <branch|tag|sha>`. The topics install that commit from
-`git archive` into a library of its own and stop when the loaded CerebroNexus is not that commit and version.
+Needs R 4.6.1, Git, curl and unzip; on Windows also Rtools, [uv](https://docs.astral.sh/uv/), Node.js and Google
+Chrome. Plan for about 200 GB of disk.
 
 ```bash
-bash run_all.sh --ref feat/builder-large-h5ad viewer_performance builder_performance app_export   # several topics, one commit
-bash topics/<topic>/run.sh help                                                                  # one topic
+git clone https://github.com/duocang/CerebroNexus_paper_code.git
+git clone https://github.com/mihem/CerebroNexus.git
+cd CerebroNexus_paper_code
+
+bash setup_env.sh --ref v8.5.7 --cerebro-repo ../CerebroNexus   # once: R and Python packages
+bash run_all.sh   --ref v8.5.7 --cerebro-repo ../CerebroNexus   # every topic of this system
+bash redraw_figures.sh
 ```
 
-`run_all.sh` resolves `--ref` to one commit at the start and passes it to every topic, so a branch that moves during the
-run does not split it. Large inputs are read from `../data/large-examples-857` (`--large-examples DIR` or
-`CNX_LARGE_EXAMPLES`).
+- `--ref` is the CerebroNexus revision to measure (a tag, branch or commit); there is no default.
+- Windows (Git Bash) runs `viewer_performance`, `builder_performance`, `app_export` and `tool_comparison`.
+  Linux or WSL runs `builder`, `builder_validation`, `interface_figures` and `tcell_clone_tracking`.
+  Run `run_all.sh` once on each.
+- To run one topic, name it: `bash run_all.sh --ref v8.5.7 --cerebro-repo ../CerebroNexus app_export`.
+- The data go to `data/` in this repository (not committed). What a topic needs is downloaded or prepared before it
+  runs; the first run takes long.
+- The results go to `topics/<topic>/results/`. Commit them with the redrawn figures.
 
-## Layout
-
-```
-run_all.sh          several topics on one resolved commit
-redraw_figures.sh   every figure from the committed results, then the figure check
-default.nix         the one Nix environment (regenerate with generate_env.R)
-install.R           installs the R packages without Nix
-topics/<topic>/     README.md, run.sh, scripts/, results/, figures/ (tests/ where the harness has unit tests)
-topics/_shared/     revision resolution and install, measurement statistics, figure rules and check
-```
-
-[`topics/README.md`](topics/README.md) lists the topics; [`topics/STANDARDS.md`](topics/STANDARDS.md) is the one set
-of rules they follow.
-
-Run all tests from the repository root:
+## Tests
 
 ```bash
 Rscript -e 'for (d in Sys.glob("topics/*/tests")) testthat::test_dir(d)'
 ```
 
-## Notes
+The `expression_backends` tests need Linux.
 
-- Figures need Arial; set `ARIAL_DIR` if it is not found. The figure check fails on any other font.
-- Redrawn PDFs differ from the committed ones only by their creation date; commit them when a figure really changed.
-- macOS: use your own R for the PDFs; in Nix the font audit fails because Nix's cairo writes spaces as Type 3 fonts.
-- To update `default.nix`: `nix-shell -p rPackages.rix R --run "Rscript generate_env.R"` (on macOS run `export R_LIBS_USER=/nonexistent` first).
+## Layout
+
+```
+setup_env.sh        install the packages, once
+run_all.sh          run topics on one CerebroNexus revision
+redraw_figures.sh   redraw and check every figure
+topics/<topic>/     README.md, run.sh, scripts/, results/, figures/
+topics/_shared/     code the topics share
+data/               downloaded and prepared data (not committed)
+```
+
+[`topics/README.md`](topics/README.md) describes each topic; [`topics/STANDARDS.md`](topics/STANDARDS.md) has the
+rules for results and figures.

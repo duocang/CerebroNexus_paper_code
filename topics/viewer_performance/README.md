@@ -26,7 +26,7 @@ two of them. How it measures is in [PROTOCOL.md](PROTOCOL.md).
 ### Before you start
 
 - Windows (the reference platform; Linux works too, see STANDARD section 5), with R (packages `chromote`, `processx`, `ps`, `jsonlite`, `png`, `base64enc`, `testthat`), Chrome and Git.
-- A CerebroNexus checkout beside this repository (`..\CerebroNexus`), or `--cerebro-repo DIR`. `PERF_CACHE=DIR` moves the cache of sources and libraries; `PERF_RCACHE=DIR` the servers' cache directories (keep it short: default `C:/cnxp` on Windows, STANDARD.md section 1).
+- The CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default). A baseline revision needs the data prepared with it: `--baseline-large-examples DIR` (pages) or `--baseline-data DIR` (spatial), the same folder for a noise run. `PERF_CACHE=DIR` moves the cache of sources and libraries; `PERF_RCACHE=DIR` the servers' cache directories (keep it short: default `C:/cnxp` on Windows, STANDARD.md section 1).
 - The large example datasets, prepared once with CerebroNexus (`Rscript run-demo.R --prepare-only --cosmx` in
   its checkout). The folder must contain:
 
@@ -52,7 +52,7 @@ path. Options:
 |---|---|
 | `--ref REF` | the CerebroNexus revision to measure (required, no default; only committed code is measured; `--candidate` is the old name) |
 | `--baseline REF` | a second revision, measured in the same run with the sessions of the two taking turns (see "Measure a change" below) |
-| `--cerebro-repo DIR` | the CerebroNexus checkout (default `../CerebroNexus`) |
+| `--cerebro-repo DIR` | the CerebroNexus checkout (or `CEREBRONEXUS_REPO`; required) |
 | `--rounds N` | how often every page is measured (default 7; with 5 or fewer, `compare.R` cannot call anything slower or faster among the rows of a full plan) |
 | `--pages a,b` | only these pages and their actions, while working on them; the folder name ends in `_partial` |
 
@@ -134,27 +134,36 @@ Prints, per page and action, the median in A and in B, the difference, the round
 an exact rank-sum test over those rounds, server busy time and R memory. A row is `slower` or `faster` when
 p <= 0.05 and the medians differ by more than one frame; `not resolved` when the run cannot show a
 difference; `too few rounds` when it could not have shown one (three rounds against three). It says whether
-the two runs were made together, and when they were not made on the same machine, plan or datasets. The rule
-is in [PROTOCOL.md](PROTOCOL.md), section 6.
+the two runs were made together, and when they were not made on the same machine, plan or datasets. Runs of
+different contracts are refused: their harnesses differ, so their numbers do not compare. The start rows are
+compared from the launch of R (`start_plot_ms`), and the `initial` visit is `not comparable` (its start is not the
+same event in every revision; `../STANDARDS.md` section 4, **Contracts**). The rule is in
+[PROTOCOL.md](PROTOCOL.md), section 6.
 
-### Draw several runs together
-
-Runs are named by their folder in `results/`; a full path works too.
+### The figure
 
 ```bash
-Rscript topics/viewer_performance/scripts/pages/plot.R cerebronexus-5.4.0_... cerebronexus-5.5.0_... [more runs] [--out figure.pdf] [--metric server_busy_ms]
+Rscript topics/viewer_performance/scripts/pages/plot.R [RUN ...] [--out figure.pdf] [--metric server_busy_ms]
 ```
 
-One row per page and action, one colour per run: the median over rounds, with a line from the fastest to
-the slowest round, on a log time axis. The legend names each run by its CerebroNexus version; runs that share
-a version also get the date (and the start time when the date is the same too). Runs are drawn by version,
-then date.
+Without RUN, `figures/fig-viewer-pages` is drawn from the current result set of `results/pages/`: the folders of the
+newest `--baseline` run of the current contract, with measuring code unchanged (`../_shared/check_results.R`). A RUN
+must be of the current contract, and several RUNs must come from one `--baseline` run: runs measured on different
+days, or by an earlier harness, are never drawn side by side.
+
+One row per page and action, one colour per revision: the median over rounds, with a line from the fastest to the
+slowest round, on a log time axis. On the KPI:
+
+- the start rows (`first_start`, `first_plot`) are timed from the launch of R to the first plot (`start_plot_ms`),
+  the same event in every revision; from Chrome's navigation a revision that answers only once its data is read
+  (8.0.0) would keep that time off the clock;
+- the `initial` visit is left out: older revisions open on Data info, 8.2.1 and later are taken there while loading;
+- a median below the run's time between two frames is drawn open: the capture does not resolve it.
 
 The figure follows the Genome Biology rules used for `topics/expression_backends`: a vector PDF 170 mm wide
-and at most 225 mm tall (two columns when there are many runs), Arial 7 pt, lines of at least 0.25 pt,
-Okabe-Ito colours, legend in the figure, no title. A PNG at 300 dpi is written beside it. Default output:
-`figures/fig-viewer-pages.pdf` / `.png`; `--metric` takes any column of `pages.tsv`;
-`--allow-font-substitute` draws a draft when Arial and Helvetica are not installed.
+and at most 225 mm tall, Arial 7 pt, lines of at least 0.25 pt, legend in the figure, no title. A PNG at 300 dpi is
+written beside it. `--metric` takes any column of `pages.tsv`; `--allow-font-substitute` draws a draft when Arial
+and Helvetica are not installed.
 
 ### Other commands
 
@@ -178,7 +187,7 @@ bash topics/viewer_performance/run.sh spatial --data ../data/large-examples-857 
 bash topics/viewer_performance/run.sh spatial --data ../data/large-examples-857 --versions X X          # the noise of the machine
 ```
 
-`--versions` takes git revisions of the CerebroNexus checkout (`--cerebro-repo`, default `../CerebroNexus`); with none
+`--versions` takes git revisions of the CerebroNexus checkout (`--cerebro-repo` or `CEREBRONEXUS_REPO`, required); with none
 named it measures the one `--ref` names. With several, every round starts a Viewer of each, taking
 turns (the order rotates), so they all meet the same state of the machine. For every dataset a fresh Chrome page is
 opened on each Viewer and the scenarios are timed. The machine has to be quiet (below 15 % CPU, whole machine; a session waits up to 600 s, `PERF_IDLE_MAX_S`) before
@@ -197,8 +206,9 @@ The verdict is the rule of [`../STANDARDS.md`](../STANDARDS.md) section 4, writt
 re-does it): the exact rank-sum test over the rounds gives p <= 0.05 **and** the medians differ by more than 3 % and
 more than one frame (16.7 ms), else `not resolved`; with fewer than 5 rounds `too few rounds`. `--versions X X`
 gives the noise: nothing smaller than what two copies of one revision show is a result. Numbers of different runs are
-only comparable to within the machine's drift: put the revisions you want to compare into one `--versions` list.
-`run.sh figures` draws `figures/fig-viewer-spatial` from the newest spatial run and checks it.
+not compared: put the revisions you want to compare into one `--versions` list. `run.sh figures` draws
+`figures/fig-viewer-spatial*` from the current result set (one run of the current contract) and checks it; until
+there is one, the step reports the figures as missing.
 
 | Measure | What is timed |
 |---|---|
@@ -216,7 +226,7 @@ in mind. A measure that does not apply to a revision (no Enlarge in `master`) is
 - Windows, Chrome, Python with `playwright` (`topics/tool_comparison/env/py` has one), R with `pkgload` and the
   packages CerebroNexus needs. Chrome runs with the machine's GPU; `--chrome-args "--use-adapter-luid=0,84313"`
   picks the Intel GPU instead.
-- The prepared datasets below `--data` (or `PERF_DATA`):
+- The prepared datasets below `--data` (or `CNX_LARGE_EXAMPLES`; required):
 
   | Dataset | File |
   |---|---|
@@ -230,14 +240,11 @@ in mind. A measure that does not apply to a revision (no Enlarge in `master`) is
 - A quiet machine. Close other work, and other sessions that use the CPU, first: a busy machine moves every number.
 - `--work` (or `PERF_WORK`) is where the sources of the revisions and the Viewer cache go (default: a temporary folder).
 
-## Older results
+## Results kept
 
-`results/pages/` keeps two earlier runs beside the newest one, and `fig-viewer-pages` draws every complete run there:
-5.3.1 (2026-10-29, the slowest of the earlier runs, 5.4 times the 8.5.7 times as a geometric mean over the 12 rows
-every run has) and 8.0.0 (2026-11-14). They were measured on their own dates, not in turns with 8.5.7, so the figure
-shows how the revisions developed; only a paired run (`--ref A --baseline B`) supports "faster" or "slower". A page
-or action a run did not measure has no dot for it. The other runs of the pages suite on earlier revisions (5.3.1 to
-8.4.10) and the earlier copy of the harness (`harness-blackbox-v10`) are in Git history (branch
-`backup/pre-refactor-20261129`); `scripts/pages/plot.R` draws any run folder given as a path. The standard the pages suite follows is the git tag
-`viewer-perf-standard-blackbox-v10`; its helpers that `builder_performance` and `app_export` use are in
-[`../_shared/measure`](../_shared/measure).
+Only results of the current contracts (`../_shared/harness.tsv`: `blackbox-v10` for pages, `viewer-perf-v1` for
+spatial) and only the newest result set of each suite are kept; `../_shared/check_results.R` fails otherwise
+(`../STANDARDS.md` section 4, **Contracts**). `results/pages/` holds the paired run of 2026-11-30, 8.5.7 against
+8.0.0, each reading data prepared by itself (8.0.0 cannot read the CRBs of 8.5.7: `--baseline-large-examples`).
+`results/spatial/` has no run of the current harness yet. Every earlier run (5.3.1 to 8.5.7, measured on their own
+dates and by earlier harnesses) is in Git history.

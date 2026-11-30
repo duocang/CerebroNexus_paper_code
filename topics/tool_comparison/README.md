@@ -36,7 +36,7 @@ recorded as `skipped`.
 
 ## Run
 
-Native Windows (Chrome uses the GPU), Git Bash, R 4.6.1, from the repository root (`run.sh` uses `env/py` when it exists). CerebroNexus is the commit `--ref REF` names (no default), taken from `../../../CerebroNexus` (or `--cerebro-repo DIR`),
+Native Windows (Chrome uses the GPU), Git Bash, R 4.6.1, from the repository root (`run.sh` uses `env/py` when it exists). CerebroNexus is the commit `--ref REF` names (no default), taken from the CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default),
 installed from `git archive`; its commit and version are written into the run and nowhere else.
 
 ```bash
@@ -61,7 +61,7 @@ scripts/tools/     build and serve scripts, one per viewer
 scripts/setup/     inputs (prep_inputs*.py, subset_tiers.py) and the R library (r_env.R)
 scripts/plot.R     figures/fig-tool-timing, fig-tool-capability, fig-tool-deploy
 scripts/tasks/     Task 1, 2 and 4 drivers (capability, selection, deploy)
-env/               the Python and R environments, not committed; inputs are in ../../../data/tool-comparison (CNX_TC_DATA)
+env/               the Python and R environments, not committed; the inputs are wherever CNX_TC_DATA points (required)
 ```
 
 ## How it is measured

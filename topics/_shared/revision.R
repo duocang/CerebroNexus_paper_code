@@ -10,34 +10,17 @@
 #   4. Runtime assertion: `assert_cerebronexus()` verifies both `packageVersion("CerebroNexus")`
 #      and `CNX_STAMP` against the expected SHA and version, preventing silent fallback to system libraries.
 
-cnx_default_repo <- function(start_dir = getwd()) {
-  for (env_name in c("CEREBRONEXUS_REPO", "CEREBRONEXUS_CLONE")) {
-    val <- Sys.getenv(env_name, "")
-    if (nzchar(val)) {
-      return(normalizePath(val, winslash = "/", mustWork = FALSE))
-    }
+# The CerebroNexus checkout to measure, when no --cerebro-repo was passed: CEREBRONEXUS_REPO, set for the run.
+# There is no default: a checkout found beside this repository could be any clone at any revision.
+cnx_repo_from_env <- function() {
+  val <- Sys.getenv("CEREBRONEXUS_REPO", "")
+  if (!nzchar(val)) {
+    stop(
+      "No CerebroNexus checkout given: pass --cerebro-repo DIR or set CEREBRONEXUS_REPO for the run.",
+      call. = FALSE
+    )
   }
-  d <- normalizePath(start_dir, winslash = "/", mustWork = FALSE)
-  repeat {
-    cand <- file.path(dirname(d), "CerebroNexus")
-    if (
-      file.exists(file.path(d, "topics")) &&
-        (dir.exists(file.path(cand, ".git")) ||
-          file.exists(file.path(cand, ".git")))
-    ) {
-      return(normalizePath(cand, winslash = "/", mustWork = FALSE))
-    }
-    parent <- dirname(d)
-    if (identical(parent, d)) {
-      break
-    }
-    d <- parent
-  }
-  normalizePath(
-    file.path(start_dir, "..", "CerebroNexus"),
-    winslash = "/",
-    mustWork = FALSE
-  )
+  normalizePath(val, winslash = "/", mustWork = FALSE)
 }
 
 cnx_default_cache <- function() {
@@ -133,7 +116,7 @@ resolve_cerebronexus <- function(
   allow_dirty <- isTRUE(allow_dirty) ||
     identical(Sys.getenv("CNX_ALLOW_DIRTY", ""), "1")
   repo <- if (is.null(repo) || !nzchar(repo)) {
-    cnx_default_repo()
+    cnx_repo_from_env()
   } else {
     normalizePath(repo, winslash = "/", mustWork = FALSE)
   }

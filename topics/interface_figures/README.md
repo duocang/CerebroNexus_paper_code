@@ -20,7 +20,7 @@ CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh
 
 `CEREBRO_LARGE_CACHE` is the folder that `run-demo.R` of the measured revision fills with the Ren COVID-19 and 10x E18 demo data sets (see `data-raw/large-demo/README.md` in CerebroNexus; about 55 GB of prepared files plus 75 GB of sources). `run.sh`:
 
-1. makes a source snapshot of the pinned commit with `git archive` into `INTERFACE_WORK` (default `~/.cache/cerebronexus-interface`), from the local clone (`CEREBRONEXUS_CLONE`, default `CerebroNexus` beside this repository; set it in a WSL copy, e.g. `/mnt/c/Users/<you>/Projects/CerebroNexus`), and from the `repo` of `../cerebronexus.pin` only when no local clone has the commit, and installs it into a library there; every R step then uses `library(CerebroNexus)` of that installation (no source-tree paths);
+1. makes a source snapshot of the pinned commit with `git archive` into `INTERFACE_WORK` (default `~/.cache/cerebronexus-interface`), from the CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default), and installs it into a library there; every R step then uses `library(CerebroNexus)` of that installation (no source-tree paths);
 2. runs `run-demo.R --data=1m,ren --prepare-only`, which builds what is missing or out of date (the E18 data set is rebuilt when the recipe version changes) and downloads nothing that is complete;
 3. runs `scripts/prepare_inputs.R` (selections, counts, plot inputs), starts the Viewer (`run-demo.R --data=1m,ren`, with `R_BROWSER=true` because the launcher always opens a browser) and the Builder (`launchCerebroBuilder()`), captures, draws the figures and runs the checks.
 
@@ -28,7 +28,7 @@ It needs R with `chromote`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot
 
 ## Software
 
-The revision is the one `--ref` names (no default): the Viewer and the Builder are captured from that one commit, and `results/manifest.tsv` records it. To move the figures to a newer CerebroNexus, run `run.sh all --ref <newer>` again. The commit must be in the CerebroNexus checkout beside this repository (or `--cerebro-repo DIR`).
+The revision is the one `--ref` names (no default): the Viewer and the Builder are captured from that one commit, and `results/manifest.tsv` records it. To move the figures to a newer CerebroNexus, run `run.sh all --ref <newer>` again. The commit must be in the CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default).
 
 ## Captures
 

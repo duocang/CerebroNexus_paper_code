@@ -194,11 +194,15 @@ def summary(run):
     open(os.path.join(run, "summary.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
+# The contract of this harness (topics/_shared/harness.tsv): a change to what is measured gives it a new name.
+CONTRACT = "tool-timing-v1"
+
+
 def manifest(run, cnx, started, args):
     import psutil
     p = os.path.join(run, "manifest.tsv")
     old = dict(l.split(chr(9), 1) for l in open(p, encoding="utf-8").read().splitlines()[1:] if chr(9) in l) if os.path.exists(p) else {}
-    m = dict(run=os.path.basename(run), cerebronexus_commit=cnx["sha"], cerebronexus_version=cnx["version"], started=old.get("started", started),
+    m = dict(run=os.path.basename(run), contract=CONTRACT, cerebronexus_commit=cnx["sha"], cerebronexus_version=cnx["version"], started=old.get("started", started),
              ended=datetime.datetime.now().astimezone().isoformat(timespec="seconds"), host=platform.node(), os=platform.platform(), cpu=platform.processor(),
              cores=psutil.cpu_count(), ram_gb=round(psutil.virtual_memory().total / 2**30, 1), harness_commit=runrecord.harness_commit(HERE), host_idle_pct=lib.IDLE_PCT, host_busy_starts=lib.BUSY, tiers=args.tiers, tools=args.tools, reps=args.reps, genes=args.genes, **facts, **lib.versions())
     if old:   # a resumed run: keep the tools of the earlier pass, and say which commit made their rows
@@ -218,7 +222,7 @@ def main():
     ap.add_argument("--ref", default=None, help="CerebroNexus revision (required unless --candidate or CNX_RESOLVED_SHA is set)")
     ap.add_argument("--candidate", default=None, help="alias for --ref")
     ap.add_argument("--allow-dirty", action="store_true", help="allow measuring committed HEAD when branch worktree has uncommitted edits")
-    ap.add_argument("--cerebro-repo", default=os.path.normpath(os.path.join(HERE, "..", "..", "..", "CerebroNexus")))
+    ap.add_argument("--cerebro-repo", default=os.environ.get("CEREBRONEXUS_REPO"), help="CerebroNexus checkout (or CEREBRONEXUS_REPO); required")
     ap.add_argument("--resume", default=None, help="continue this run folder: finished tiers and tools are skipped")
     a = ap.parse_args()
     cnx = lib.install_cerebronexus(a.cerebro_repo, a.ref or a.candidate, allow_dirty=a.allow_dirty)

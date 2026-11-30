@@ -43,22 +43,28 @@ cran_bioc <- c(
   "qs2",
   "digest"
 )
-BiocManager::install(
-  cran_bioc,
-  lib = lib,
-  ask = FALSE,
-  update = FALSE,
-  type = "binary"
-)
-cat("---- ShinyCell\n")
-remotes::install_local(
-  "env/src/ShinyCell-5c61db78.tar.gz",
-  lib = lib,
-  dependencies = TRUE,
-  upgrade = "never",
-  type = "binary",
-  INSTALL_opts = "--no-multiarch"
-)
+missing <- cran_bioc[
+  !vapply(cran_bioc, requireNamespace, TRUE, lib.loc = lib, quietly = TRUE)
+]
+if (length(missing)) {
+  BiocManager::install(
+    missing,
+    lib = lib,
+    ask = FALSE,
+    update = FALSE,
+    type = "binary"
+  )
+}
+if (!requireNamespace("ShinyCell", lib.loc = lib, quietly = TRUE)) {
+  cat("---- ShinyCell\n")
+  remotes::install_github(
+    "SGDDNB/ShinyCell@5c61db78cdd624636e161406d5d42aeb2c0f1205", # the commit of the comparison (ShinyCell 2.1.0)
+    lib = lib,
+    dependencies = TRUE,
+    upgrade = "never",
+    INSTALL_opts = "--no-multiarch"
+  )
+}
 # CerebroNexus itself is NEVER installed into env/rlib: each run installs the requested --ref into
 # the isolated <sha12> library and asserts its version + commit SHA at runtime.
 cat("---- done\n")

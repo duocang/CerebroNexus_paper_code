@@ -27,7 +27,10 @@ if (is.null(opt$large_examples)) {
 rounds <- if (is.null(opt$rounds)) 5L else as.integer(opt$rounds) # 5: with fewer no outcome can reach p <= 0.05
 repo <- normalizePath(
   if (is.null(opt$cerebro_repo)) {
-    file.path(dirname(dirname(dirname(topic))), "CerebroNexus")
+    if (!nzchar(Sys.getenv("CEREBRONEXUS_REPO"))) {
+      die("--cerebro-repo DIR (or CEREBRONEXUS_REPO) is required")
+    }
+    Sys.getenv("CEREBRONEXUS_REPO")
   } else {
     opt$cerebro_repo
   },

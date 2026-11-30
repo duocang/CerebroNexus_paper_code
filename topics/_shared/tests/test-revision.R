@@ -24,7 +24,8 @@ test_that("missing --ref fails when CNX_RESOLVED_SHA is unset", {
 })
 
 test_that("CNX_RESOLVED_SHA is honored once resolved for a batch run", {
-  repo <- cnx_default_repo()
+  skip_if(!nzchar(Sys.getenv("CEREBRONEXUS_REPO")), "CEREBRONEXUS_REPO not set")
+  repo <- cnx_repo_from_env()
   skip_if(
     !dir.exists(file.path(repo, ".git")) &&
       !file.exists(file.path(repo, ".git")),

@@ -9,12 +9,20 @@
 #   panels       screenshot panels of the figure (scripts/report/capture_figures.py)
 #   figures      draw figures/ (fig-tool-timing, fig-tool-capability, fig-tool-deploy) from results/*, then check
 set -euo pipefail
+# Contracts of the capability and deploy harnesses (topics/_shared/harness.tsv): a change to what they measure gives
+# a new name. The timing harness names its own in scripts/bench.py.
+cap_contract=tool-capability-v1
+deploy_contract=tool-deploy-v1
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-help}"
 [ "$#" -gt 0 ] && shift
 py="$here/env/py/Scripts/python.exe"
 [ -x "$py" ] || py=python
-export CNX_TC_DATA="${CNX_TC_DATA:-$(cd "$here/../../.." && pwd -P)/data/tool-comparison}"
+# the inputs (raw, inputs/, builds/): CNX_TC_DATA must be set for the run; no default
+case "$step" in run | capability | deploy | panels)
+  : "${CNX_TC_DATA:?Set CNX_TC_DATA to the tool-comparison data folder (raw/, inputs/, builds/)}" ;;
+esac
+export CNX_TC_DATA="${CNX_TC_DATA:-}"
 
 case "$step" in
   run) "$py" "$here/scripts/bench.py" "$@" ;;
@@ -30,6 +38,7 @@ case "$step" in
     {
       printf 'key\tvalue\n'
       printf 'run_id\t%s\n' "$run_id"
+      printf 'contract\t%s\n' "$cap_contract"
       printf 'ref\t%s\n' "$CNX_REF"
       printf 'sha\t%s\n' "$CNX_SHA"
       printf 'version\t%s\n' "$CNX_VERSION"
@@ -54,6 +63,7 @@ case "$step" in
     {
       printf 'key\tvalue\n'
       printf 'run_id\t%s\n' "$run_id"
+      printf 'contract\t%s\n' "$deploy_contract"
       printf 'ref\t%s\n' "$CNX_REF"
       printf 'sha\t%s\n' "$CNX_SHA"
       printf 'version\t%s\n' "$CNX_VERSION"
@@ -70,14 +80,38 @@ case "$step" in
     cd "$here" && "$py" scripts/report/capture_figures.py "${CNX_REST_ARGS[@]}"
     ;;
   figures)
-    "${TC_RSCRIPT:-Rscript}" "$here/scripts/plot.R" "$@"
+    rs="${TC_RSCRIPT:-Rscript}"
     out="$here/figures"
     prev=""
     for a in "$@"; do
       [ "$prev" = "--out" ] && out="$a"
       prev="$a"
     done
-    "${TC_RSCRIPT:-Rscript}" "$here/../_shared/check_figures.R" "$out"
+    if [ "$#" -gt 0 ]; then
+      "$rs" "$here/scripts/plot.R" "$@"
+      "$rs" "$here/../_shared/check_figures.R" "$out"
+      exit 0
+    fi
+    # Each figure only from results the rules allow (topics/_shared/check_results.R); a suite without any is
+    # reported, and the step ends with status 3 once the others are drawn.
+    missing=()
+    drawn=0
+    for s in capability timing deploy; do
+      set +e
+      "$rs" "$here/../_shared/check_results.R" --has "tool_comparison/$s"
+      st=$?
+      set -e
+      case "$st" in
+        0) "$rs" "$here/scripts/plot.R" --only "$s" && drawn=1 ;;
+        3) missing+=("fig-tool-$s") ;;
+        *) exit 1 ;;
+      esac
+    done
+    [ "$drawn" = 0 ] || "$rs" "$here/../_shared/check_figures.R" "$out"
+    if [ "${#missing[@]}" -gt 0 ]; then
+      echo "MISSING (no results of the current contract, measure first): ${missing[*]}" >&2
+      exit 3
+    fi
     ;;
   *)
     sed -n "2,/^set -euo/p" "${BASH_SOURCE[0]}" | sed "s/^# \{0,1\}//; \$d"

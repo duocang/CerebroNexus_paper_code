@@ -1,4 +1,6 @@
-# I2: scRepertoire example Seurat object + TCR (CTaa etc.) -> data/inputs/I2_seurat.rds and a plain-text export for the h5ad writer.
+# I2: scRepertoire example Seurat object + TCR (CTaa etc.) -> $CNX_TC_DATA/inputs/I2_seurat.rds and a plain-text export for the h5ad writer.
+D <- Sys.getenv("CNX_TC_DATA") # the tool-comparison data folder, set by make_inputs.sh
+stopifnot(nzchar(D))
 suppressMessages({
   library(Seurat)
   library(scRepertoire)
@@ -29,16 +31,24 @@ seu <- combineExpression(
   )
 )
 seu$sample <- seu$orig.ident
-saveRDS(seu, "data/inputs/I2_seurat.rds")
-dir.create("data/inputs/I2_export", showWarnings = FALSE)
+saveRDS(seu, file.path(D, "inputs/I2_seurat.rds"))
+dir.create(
+  file.path(D, "inputs/I2_export"),
+  recursive = TRUE,
+  showWarnings = FALSE
+)
 m <- GetAssayData(seu, assay = "RNA", layer = "counts")
-Matrix::writeMM(m, "data/inputs/I2_export/counts.mtx")
-writeLines(rownames(m), "data/inputs/I2_export/genes.txt")
-writeLines(colnames(m), "data/inputs/I2_export/cells.txt")
-write.csv(seu@meta.data, "data/inputs/I2_export/meta.csv", row.names = TRUE)
+Matrix::writeMM(m, file.path(D, "inputs/I2_export/counts.mtx"))
+writeLines(rownames(m), file.path(D, "inputs/I2_export/genes.txt"))
+writeLines(colnames(m), file.path(D, "inputs/I2_export/cells.txt"))
+write.csv(
+  seu@meta.data,
+  file.path(D, "inputs/I2_export/meta.csv"),
+  row.names = TRUE
+)
 write.csv(
   Embeddings(seu, "umap"),
-  "data/inputs/I2_export/umap.csv",
+  file.path(D, "inputs/I2_export/umap.csv"),
   row.names = TRUE
 )
 cat(

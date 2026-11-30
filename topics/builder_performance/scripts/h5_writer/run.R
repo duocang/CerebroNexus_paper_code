@@ -32,7 +32,7 @@ if (rounds < 5L) {
 }
 
 repo <- if (is.null(opt$cerebro_repo)) {
-  cnx_default_repo()
+  cnx_repo_from_env()
 } else {
   normalizePath(opt$cerebro_repo, winslash = "/")
 }

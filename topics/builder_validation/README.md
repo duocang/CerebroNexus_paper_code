@@ -47,7 +47,7 @@ All builds use the embedded expression backend and output "CRB files + Viewer Ap
 
 1. **Work folders**: `env/` (CerebroNexus source and library) and `data/` (inputs, builds, releases) are git-ignored; create them as plain directories or as symlinks to a larger disk. The Builder refuses symbolic links in source and output paths.
 2. **Inputs**: download `pbmc3k.h5ad` to `data/raw/` and unzip the Xenium outs bundle to `data/raw/xenium/brain/` (only `cell_feature_matrix.h5`, `cells.csv.gz`, `experiment.xenium` and `morphology_mip.ome.tif` are used, 222 MB; they can be read out of the remote zip with range requests). `stxBrain.SeuratData` and EBImage are needed too. Then `run.sh prepare`.
-3. **Run**: `run.sh run --ref REF [A B C D E F]` resolves `REF` in the CerebroNexus checkout beside this repository (or `--cerebro-repo DIR`), installs that commit into its own library (`_shared/revision.sh`), then runs the experiments in order into a new `results/<run>/`. R packages and Chrome for chromote are recorded in `results/environment_*.txt`.
+3. **Run**: `run.sh run --ref REF [A B C D E F]` resolves `REF` in the CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default), installs that commit into its own library (`_shared/revision.sh`), then runs the experiments in order into a new `results/<run>/`. R packages and Chrome for chromote are recorded in `results/environment_*.txt`.
 4. **Figures**: `run.sh figures` draws S11 and S12 from the newest `results/<run>/` into `figures/` and checks them (`scripts/figures.R`, `_shared/check_figures.R`).
 
 Logs are in `results/logs/`. Use your own R on macOS (Nix's cairo writes spaces as Type 3 fonts).
@@ -72,7 +72,9 @@ No versioned archive identifier (for example a Zenodo DOI) exists yet for these 
 - D measures what the Viewer renders against what the Builder preview defines. The preview itself was not rendered: its transform was transcribed from `builder-spatial-canvas.js`. The "predicted" column transcribes the Viewer's `drawImage()`; it matched the measured residual wherever the image was in view, except the origin-centred combined case (340 predicted vs 268 measured).
 - Viewer interactions that change the alignment after publication (the Viewer's own image controls) were not exercised.
 - Xenium and Visium were run with every cell but with one tissue section each. The multi-section check used the package's synthetic `complete_viewer` fixture (real section structure, synthetic landmark pictures).
-- Runtimes are from one run on a laptop; C and B partly overlapped with D runs.
+- This topic keeps no measurements (`../_shared/other_topics.tsv`): the `seconds` columns of its tables are
+  diagnostics of one run on a laptop (C and B partly overlapped with D runs), not results, and no runtime from
+  them is reported. Builder timings are `builder_performance`'s.
 - E tested one host over loopback HTTP. TLS, reverse proxies and their logs, HTTP headers, multi-user hosting and the OS-level actor (another local user) were not exercised beyond file modes; see `THREAT_MODEL.md` for the scope. The Apps' upload UI was off. Per-dataset authorization does not exist (login is per App) and was not tested. The timeout was tested with a 1-minute copy, not the Builder's 15 minutes.
 - E11 was stopped at recording what the second client receives at session start; no attempt was made to request further outputs through it.
 - F1/F2 ran the Viewer's server functions on the App's own code and CRB, and loaded every App in headless Chrome, but did not drive the page's "Open JSON" file input or read the coverage readout from the page; the panel order of a View JSON is not used by the mapping code and was not varied. The "duplicate display labels" case was taken as IDs that differ only by case.

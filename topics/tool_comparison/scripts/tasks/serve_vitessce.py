@@ -4,7 +4,9 @@ Usage: serve_vitessce.py <artifact dir (data.zarr + config.json)> <port>"""
 import http.server, json, mimetypes, os, socketserver, sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DATA_DIR = os.path.abspath(os.environ.get("CNX_TC_DATA", os.path.join(HERE, "..", "..", "..", "data", "tool-comparison")))
+if not os.environ.get("CNX_TC_DATA"):  # the inputs are given for the run (run.sh checks it); no default
+    raise SystemExit("Set CNX_TC_DATA to the tool-comparison data folder (raw/, inputs/, builds/)")
+DATA_DIR = os.path.abspath(os.environ["CNX_TC_DATA"])
 JS_DIR = sys.argv[3] if len(sys.argv) > 3 else os.path.join(DATA_DIR, "inputs", "vitessce-js")
 art, port = os.path.abspath(sys.argv[1]), int(sys.argv[2])
 origin = f"http://127.0.0.1:{port}"

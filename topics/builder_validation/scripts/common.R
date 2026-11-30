@@ -43,12 +43,11 @@ if (nzchar(bv_cnx_lib) && dir.exists(bv_cnx_lib)) {
 } else {
   bv_lib <- .libPaths()[[1L]]
 }
-dir.create(file.path(bv_root, "data"), showWarnings = FALSE)
-bv_data <- normalizePath(
-  file.path(bv_root, "data"),
-  winslash = "/",
-  mustWork = TRUE
-)
+# inputs (raw/, inputs/) and work folders of the experiments: BV_DATA, which run_all.sh sets to
+# <data folder>/builder-validation; by hand, the topic's own data/ (not committed)
+bv_data_dir <- Sys.getenv("BV_DATA", file.path(bv_root, "data"))
+dir.create(bv_data_dir, recursive = TRUE, showWarnings = FALSE)
+bv_data <- normalizePath(bv_data_dir, winslash = "/", mustWork = TRUE)
 bv_results_dir <- normalizePath(
   Sys.getenv("BV_RESULTS_DIR", file.path(bv_root, "results")),
   winslash = "/",

@@ -16,7 +16,7 @@ the scripted H5 export. It exists for the Builder optimisations (`perf/builder-e
 
 - R (packages `processx`, `ps`, `jsonlite`, `Matrix`, `Seurat`, `testthat`, `rhdf5`, `HDF5Array`, `qs2`, `withr`) and
   Git; Windows or Linux. Close other work: a session waits until the whole machine is below 15 % CPU.
-- A CerebroNexus checkout beside this repository (`..\CerebroNexus`), or `--cerebro-repo DIR`. Only committed
+- The CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default). Only committed
   code is measured: each revision is installed from `git archive`.
 - The fixtures, made once per machine (about 5 GB, a few minutes), from the root of this repository:
 
@@ -43,7 +43,7 @@ Rscript topics/builder_performance/scripts/run.R --fixtures ../data/builder-perf
 | `--fixtures DIR` | required; where `fixtures.R` wrote the files |
 | `--ref REF` | the revision to measure (required, no default; `--candidate` is the old name) |
 | `--baseline REF` | a second revision, measured in the same run with the sessions of the two taking turns |
-| `--cerebro-repo DIR` | the CerebroNexus checkout (default `../CerebroNexus`) |
+| `--cerebro-repo DIR` | the CerebroNexus checkout (or `CEREBRONEXUS_REPO`; required) |
 | `--rounds N` | default 5; with fewer than 4, `compare.R` cannot call anything slower or faster |
 | `--scenarios a,b` | only these scenarios; the folder name ends in `_partial` |
 | `--no-checks` | skip the equivalence checks |

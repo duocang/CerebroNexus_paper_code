@@ -11,7 +11,7 @@
 #   --baseline REF        a second revision, measured in the same run: the sessions of the two take turns, each
 #                         revision gets a run folder of its own, and compare.R knows the two belong together.
 #                         The same revision as --ref gives a noise check.
-#   --cerebro-repo DIR    the CerebroNexus checkout (default ../CerebroNexus beside this repository)
+#   --cerebro-repo DIR    the CerebroNexus checkout (or CEREBRONEXUS_REPO); required, no default
 #   --rounds N            how often every page is measured (default 7)
 #   --pages a,b           only these pages and their actions; the run folder ends in _partial
 # Environment: PERF_CACHE (where sources and libraries go), PERF_RCACHE (where the servers' cache directories go:
@@ -86,12 +86,19 @@ large_root <- normalizePath(
   winslash = "/",
   mustWork = FALSE
 )
-base_large_root <- if (
+# A baseline revision reads the data prepared with it: --baseline-large-examples is required with --baseline (the
+# same folder as --large-examples for a noise run of one revision against itself). Nothing is assumed.
+base_large_root <- if (is.null(opt$baseline)) {
+  large_root
+} else if (
   !is.null(opt$baseline_large_examples) && !isTRUE(opt$baseline_large_examples)
 ) {
   normalizePath(opt$baseline_large_examples, winslash = "/", mustWork = FALSE)
 } else {
-  large_root
+  die(
+    "--baseline needs --baseline-large-examples DIR: the data prepared with the baseline revision ",
+    "(the same folder as --large-examples for a noise run)"
+  )
 }
 # A full run needs every large dataset; with --pages only those the chosen pages are measured on.
 needed <- fixtures$name
@@ -135,8 +142,10 @@ dir.create(rcache_root, recursive = TRUE, showWarnings = FALSE)
 repo <- normalizePath(
   if (!is.null(opt$cerebro_repo)) {
     opt$cerebro_repo
+  } else if (nzchar(Sys.getenv("CEREBRONEXUS_REPO"))) {
+    Sys.getenv("CEREBRONEXUS_REPO")
   } else {
-    file.path(paper_repo, "..", "CerebroNexus")
+    die("--cerebro-repo DIR (or CEREBRONEXUS_REPO) is required")
   },
   winslash = "/",
   mustWork = FALSE
@@ -501,7 +510,7 @@ for (rv in names(revs)) {
           "--no-restore",
           file.path(here, "pack_state.R"),
           revs[[rv]]$lib,
-          large_paths[[d]]
+          crb_path(rv, d)
         )
       )
       if (length(out)) out[[length(out)]] else "unknown"
@@ -739,13 +748,17 @@ for (rv in names(revs)) {
     }
   }
   fx <- intersect(r$datasets, names(large_paths))
+  # The baseline may read its own copy of the large datasets (--baseline-large-examples).
   fixture_facts <- unlist(lapply(fx, function(d) {
-    stamp <- file.path(dirname(large_paths[[d]]), "demo-version")
+    crb <- crb_path(rv, d)
+    stamp <- file.path(dirname(crb), "demo-version")
+    # The H5 sidecar beside the CRB (a revision may name it after another stem).
+    h5 <- list.files(dirname(crb), "[.]h5$", full.names = TRUE)
     stats::setNames(
       c(
         fixtures$crb[fixtures$name == d],
-        unname(tools::md5sum(large_paths[[d]])),
-        file.size(sub("[.]crb$", ".h5", large_paths[[d]])),
+        unname(tools::md5sum(crb)),
+        if (length(h5)) sum(file.size(h5)) else NA,
         if (file.exists(stamp)) readLines(stamp, warn = FALSE)[[1L]] else NA
       ),
       paste0("fixture.", d, c(".crb", ".md5", ".h5_bytes", ".version_stamp"))
@@ -798,7 +811,11 @@ for (rv in names(revs)) {
     ),
     harness_commit = paper_sha,
     cerebro_repo = repo,
-    large_examples = large_root,
+    large_examples = if (identical(rv, "baseline")) {
+      base_large_root
+    } else {
+      large_root
+    },
     plan_md5 = unname(tools::md5sum(file.path(r$run_dir, "plan.tsv"))),
     fixtures_md5 = paste(
       vapply(

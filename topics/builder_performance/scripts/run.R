@@ -40,7 +40,10 @@ if (is.na(platform)) {
 }
 repo <- normalizePath(
   if (is.null(opt$cerebro_repo)) {
-    file.path(dirname(paper_repo), "CerebroNexus")
+    if (!nzchar(Sys.getenv("CEREBRONEXUS_REPO"))) {
+      die("--cerebro-repo DIR (or CEREBRONEXUS_REPO) is required")
+    }
+    Sys.getenv("CEREBRONEXUS_REPO")
   } else {
     opt$cerebro_repo
   },

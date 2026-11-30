@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../../.."
 PY=env/py/Scripts/python.exe
 CAP="${TC_CAP_DIR:?TC_CAP_DIR must be set (invoke via run.sh capability --ref <ref>)}"
-DATA="${CNX_TC_DATA:-$(cd ../../.. && pwd -P)/data/tool-comparison}"
+DATA="${CNX_TC_DATA:?Set CNX_TC_DATA to the tool-comparison data folder}"
 mkdir -p "$CAP/task1" "$CAP/evidence/task1" "$DATA/builds/t1"
 
 echo "== CerebroNexus"

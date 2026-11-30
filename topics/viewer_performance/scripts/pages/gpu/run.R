@@ -26,14 +26,13 @@ suppressPackageStartupMessages({
 topic <- normalizePath(file.path(here, "..", "..", ".."))
 paper_repo <- normalizePath(file.path(topic, "..", ".."))
 repo <- normalizePath(
-  Sys.getenv(
-    "CEREBRO_REPO",
-    if (!is.null(opt$cerebro_repo)) {
-      opt$cerebro_repo
-    } else {
-      file.path(paper_repo, "..", "CerebroNexus")
-    }
-  ),
+  if (!is.null(opt$cerebro_repo)) {
+    opt$cerebro_repo
+  } else if (nzchar(Sys.getenv("CEREBRONEXUS_REPO"))) {
+    Sys.getenv("CEREBRONEXUS_REPO")
+  } else {
+    stop("--cerebro-repo DIR (or CEREBRONEXUS_REPO) is required", call. = FALSE)
+  },
   mustWork = FALSE
 )
 git <- function(...) {

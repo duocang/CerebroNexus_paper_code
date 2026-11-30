@@ -16,21 +16,13 @@ import tempfile
 import time
 
 
-def default_repo(start_dir=None):
-    for k in ("CEREBRONEXUS_REPO", "CEREBRONEXUS_CLONE"):
-        v = os.environ.get(k, "").strip()
-        if v:
-            return os.path.abspath(v)
-    d = os.path.abspath(start_dir or os.path.dirname(__file__))
-    while True:
-        cand = os.path.join(os.path.dirname(d), "CerebroNexus")
-        if os.path.isdir(os.path.join(d, "topics")) and os.path.exists(os.path.join(cand, ".git")):
-            return os.path.abspath(cand)
-        parent = os.path.dirname(d)
-        if parent == d:
-            break
-        d = parent
-    return os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "CerebroNexus"))
+def repo_from_env():
+    """The CerebroNexus checkout when no --cerebro-repo was passed: CEREBRONEXUS_REPO, set for the run. No default:
+    a checkout found beside this repository could be any clone at any revision."""
+    v = os.environ.get("CEREBRONEXUS_REPO", "").strip()
+    if not v:
+        raise SystemExit("No CerebroNexus checkout given: pass --cerebro-repo DIR or set CEREBRONEXUS_REPO for the run.")
+    return os.path.abspath(v)
 
 
 def default_cache():
@@ -93,7 +85,7 @@ def resolve_cerebronexus(ref=None, repo=None, allow_dirty=False):
             raise SystemExit("ERROR: --ref <branch|tag|sha> is required (no default CerebroNexus revision).")
     ref = str(ref).strip()
     allow_dirty = bool(allow_dirty) or os.environ.get("CNX_ALLOW_DIRTY", "") == "1"
-    repo = os.path.abspath(repo) if repo else default_repo()
+    repo = os.path.abspath(repo) if repo else repo_from_env()
     if not os.path.exists(os.path.join(repo, ".git")):
         raise SystemExit(f"ERROR: CerebroNexus git repository not found at {repo} (pass --cerebro-repo or set CEREBRONEXUS_REPO)")
 

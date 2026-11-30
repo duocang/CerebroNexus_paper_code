@@ -16,3 +16,9 @@ topics/expression_backends/data/*/*/logs/
 
 # Smoke runs and runs cut short are not results (harness_commit would read "dirty" because of them)
 topics/*/results/*_partial/
+topics/*/results/*/*_partial/
+# Per-session logs of a run are local; the run's tables are the result
+topics/*/results/**/logs/
+
+# the data run_all.sh downloads, prepares or makes: never committed
+/data/
