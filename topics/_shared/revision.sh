@@ -1,4 +1,4 @@
-# Shared Bash wrapper around topics/_shared/revision.R for shell entry points (Git Bash & WSL).
+# Shared Bash wrapper around topics/_shared/revision.R for shell entry points (Git Bash on Windows, or Linux).
 # Parses `--ref <ref>`, `--cerebro-repo <dir>`, `--allow-dirty` from arguments (or uses CNX_RESOLVED_SHA),
 # installs CerebroNexus into the isolated <sha12> library, and exports:
 #   CNX_REF, CNX_SHA, CNX_S12, CNX_S7, CNX_VERSION, CNX_REPO, CNX_DIRTY, CNX_SRC, CNX_LIB,

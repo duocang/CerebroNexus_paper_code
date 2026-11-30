@@ -8,6 +8,7 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 out="${1:?usage: build.sh OUT_DIR}"
 work="$here/../../../env/js" # topics/tool_comparison/env/js: node_modules, not committed
 mkdir -p "$work" "$out"
+out="$(cd "$out" && pwd -P)" # absolute: the build runs in $work
 cp "$here/package.json" "$here/package-lock.json" "$here/entry.js" "$work/"
 cd "$work"
 npm ci --no-audit --no-fund

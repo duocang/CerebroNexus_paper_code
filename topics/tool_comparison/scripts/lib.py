@@ -1,7 +1,7 @@
 """Building blocks of the tool comparison (see README.md): processes, builds, one start from launch to first plot.
 
 One Python process spawns every tool process, so all durations share one clock (time.perf_counter()).
-Run with the comparison Python 3.11 environment (env/py) on native Windows.
+Run with the comparison Python 3.11 environment (env/py).
 """
 import io, os, re, shutil, socket, subprocess, sys, tempfile, threading, time
 import numpy as np
@@ -24,6 +24,7 @@ if not RSCRIPT:
     raise SystemExit("Rscript is not on PATH; put R 4.6.1 on PATH or set TC_RSCRIPT")
 RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe" if os.name == "nt" else "R")
 PY = sys.executable
+CELLXGENE = os.path.join(HERE, "env", "py", *(("Scripts", "cellxgene.exe") if os.name == "nt" else ("bin", "cellxgene")))
 
 BUILD_TIMEOUT = 3600          # s
 READY_TIMEOUT = 900           # s from spawn to the first HTTP 200
@@ -157,7 +158,13 @@ class BrowserSampler(threading.Thread):
 
 def kill_tree(proc):
     try:
-        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        else:
+            p = psutil.Process(proc.pid)
+            for c in p.children(recursive=True):
+                c.kill()
+            p.kill()
     except Exception:
         pass
     try:
@@ -280,13 +287,17 @@ BOX_JS = """(sels) => {
 
 
 class BrowserRun:
-    """Chrome through Playwright, headless, with the machine's GPU. Created AFTER the server answered, so that the
+    """Chrome through Playwright on the machine's GPU: headless or with a window, WebGPU on or off, as
+    gpu_check.setup() decides once per run. Created AFTER the server answered, so that the
     browser's start-up is in no time. A new context (no HTTP cache) for every start."""
 
     def __init__(self):
+        import gpu_check   # _shared, on sys.path
+        self.mode, self.webgpu = gpu_check.setup()   # before this Playwright starts: setup() may start its own
         from playwright.sync_api import sync_playwright
         self.pw = sync_playwright().start()
-        self.browser = self.pw.chromium.launch(channel="chrome", headless=True)
+        self.browser = self.pw.chromium.launch(channel="chrome", headless=self.mode == "headless",
+                                               args=gpu_check.chrome_args(self.webgpu))
         self.context = self.browser.new_context(viewport=VIEWPORT, device_scale_factor=1)
         self.page = self.context.new_page()
         self.version = self.browser.version
@@ -369,7 +380,7 @@ def run_start(serve, port, url_path, selectors, log_path, shot_path):
                     br = BrowserRun()
                     pl = first_plot(br, f"http://127.0.0.1:{port}{url_path}", selectors, shot_path)
                     res.update({k: v for k, v in pl.items() if k != "plot_status"})
-                    res["browser"] = br.version; res["renderer"] = br.gpu()
+                    res["browser"] = br.version; res["renderer"] = br.gpu(); res["chrome_mode"] = br.mode; res["chrome_webgpu"] = "on" if br.webgpu else "off"
                     if pl["plot_status"] == "ok":
                         res["t_total_s"] = ready + pl["t_first_plot_s"]
                     else:

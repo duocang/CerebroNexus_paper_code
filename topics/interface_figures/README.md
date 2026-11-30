@@ -1,7 +1,7 @@
 # Interface figures
 
 - **Version**: `--ref`
-- **Platform**: Linux (WSL)
+- **Platform**: Windows (Git Bash) or Linux
 - **Run**: `bash topics/interface_figures/run.sh help`
 - **Results**: `results/` (one current run, `manifest.tsv`)
 - **Figures**: `figures/`
@@ -24,7 +24,7 @@ CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh
 2. runs `run-demo.R --data=1m,ren --prepare-only`, which builds what is missing or out of date (the E18 data set is rebuilt when the recipe version changes) and downloads nothing that is complete;
 3. runs `scripts/prepare_inputs.R` (selections, counts, plot inputs), starts the Viewer (`run-demo.R --data=1m,ren`, with `R_BROWSER=true` because the launcher always opens a browser) and the Builder (`launchCerebroBuilder()`), captures, draws the figures and runs the checks.
 
-It needs R with `chromote`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot2`, `patchwork`, `ggrastr`, `svglite`, `ragg`, `png`, `digest` and what CerebroNexus imports, Chrome or Chromium, poppler (`pdfinfo`, `pdffonts`, `pdfimages`), git and Arial (the Windows font folder is used when the system has none). All steps run with `LC_ALL=en_US.UTF-8`; under the C locale the Viewer prints UTF-8 punctuation as escapes. Validation runs are done in WSL (`~/tmp_cerebro/<date>_interface-figures`).
+It needs R with `chromote`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot2`, `patchwork`, `ggrastr`, `svglite`, `ragg`, `png`, `digest` and what CerebroNexus imports, Chrome or Chromium, poppler (`pdfinfo`, `pdffonts`, `pdfimages`), git and Arial (the Windows font folder is used when the system has none). All steps run with `LC_ALL=en_US.UTF-8`; under the C locale the Viewer prints UTF-8 punctuation as escapes.
 
 ## Software
 

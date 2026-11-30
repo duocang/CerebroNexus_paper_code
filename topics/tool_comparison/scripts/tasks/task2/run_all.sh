@@ -2,7 +2,7 @@
 # Task 2 for all five tools (PROTOCOL 7): three runs per route, writing into $TC_CAP_DIR.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-PY=env/py/Scripts/python.exe
+case "$(uname -s)" in MINGW* | MSYS* | CYGWIN*) PY=env/py/Scripts/python.exe ;; *) PY=env/py/bin/python ;; esac
 CAP="${TC_CAP_DIR:?TC_CAP_DIR must be set (invoke via run.sh capability --ref <ref>)}"
 mkdir -p "$CAP/task2" "$CAP/evidence/task2"
 for s in S1 S2; do

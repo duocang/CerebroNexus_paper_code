@@ -1,16 +1,16 @@
 # The measuring suites, their current contract and the fingerprint of their measuring code (results.R, STANDARDS.md
 # section 4). `harness`: globs relative to the topic folder; `DIR/**` is every file below DIR (a file added there is
-# covered at once), `!` takes files out. The shared code every suite runs on (revision.*, runrecord.py, measure/) is
+# covered at once), `!` takes files out. The shared code every suite runs on (revision.*, runrecord.py, measure/, gpu*) is
 # added to every suite (results.R, harness_shared). Blank and comment-only lines do not count.
 # When a check reports another fingerprint: a change to what is measured gets a new contract here and in the
 # harness (and new results); any other code change gets the new fingerprint
 # (Rscript topics/_shared/check_results.R --fingerprint topic/suite).
 topic	suite	results	contract	harness	fingerprint
-viewer_performance	pages	results/pages	blackbox-v10	run.sh scripts/pages/** !scripts/pages/plot.R !scripts/pages/compare.R	36c2f59237732dadc396838aef00d47b
-viewer_performance	spatial	results/spatial	viewer-perf-v1	run.sh scripts/spatial/** !scripts/spatial/plot.R !scripts/spatial/compare.R	e5834f9f4e95490ec2cd760fca333666
-builder_performance	builder	results/builder	builder-perf-v2	run.sh scripts/** !scripts/h5_writer/** !scripts/compare.R	23ba0b78bbb6e62dd148acdd77422e1e
-builder_performance	h5_writer	results/h5_writer	h5_writer-v1	run.sh scripts/h5_writer/**	0519a7dc1eda39b7a7ea1e81376b7b89
-app_export	export	results	app-export-v2	run.sh scripts/** !scripts/compare.R	c061b3fb96c7e3b32611af38af862d8f
-tool_comparison	timing	results/timing	tool-timing-v1	run.sh scripts/* scripts/tools/** scripts/setup/** !scripts/plot.R	9a002747a28aaec07d82651327dfe4ad
-tool_comparison	capability	results/capability	tool-capability-v1	run.sh scripts/tasks/** !scripts/tasks/task4/** scripts/report/aggregate_task1.py scripts/report/aggregate_task2.py scripts/tools/** scripts/setup/**	a71f4da59ba7dd79a514b9fa7efae549
-tool_comparison	deploy	results/deploy	tool-deploy-v1	run.sh scripts/tasks/task4/** scripts/tools/** scripts/tasks/harness.py scripts/setup/**	77e8ef8720cd00cea55b369ab912de41
+viewer_performance	pages	results/pages	blackbox-v10	run.sh scripts/pages/** !scripts/pages/plot.R !scripts/pages/compare.R	45215581d2ad8d890254c109519d165a
+viewer_performance	spatial	results/spatial	viewer-perf-v1	run.sh scripts/spatial/** !scripts/spatial/plot.R !scripts/spatial/compare.R	ddf7278738e2066213d8cfa6143bef46
+builder_performance	builder	results/builder	builder-perf-v2	run.sh scripts/** !scripts/h5_writer/** !scripts/compare.R	d171968ddad01049b3220a58b8c8ad97
+builder_performance	h5_writer	results/h5_writer	h5_writer-v1	run.sh scripts/h5_writer/**	099446461da48f50d60c82e724c24f42
+app_export	export	results	app-export-v2	run.sh scripts/** !scripts/compare.R	7a584aba42cc67a9028d62881111d85a
+tool_comparison	timing	results/timing	tool-timing-v1	run.sh scripts/* scripts/tools/** scripts/setup/** !scripts/plot.R	a612651d0b86a2735e34ed9d768a7663
+tool_comparison	capability	results/capability	tool-capability-v1	run.sh scripts/tasks/** !scripts/tasks/task4/** scripts/report/aggregate_task1.py scripts/report/aggregate_task2.py scripts/tools/** scripts/setup/**	8c64be820de99c6606cc1a8a0099f463
+tool_comparison	deploy	results/deploy	tool-deploy-v1	run.sh scripts/tasks/task4/** scripts/tools/** scripts/tasks/harness.py scripts/setup/**	e547515dba03a74fcda59db3424f0b34

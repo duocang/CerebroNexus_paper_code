@@ -1,7 +1,7 @@
 # Builder performance
 
 - **Version**: `--ref`
-- **Platform**: Windows
+- **Platform**: Windows (Git Bash) or Linux
 - **Run**: `bash topics/builder_performance/run.sh help`
 - **Results**: `results/builder/<run>/`, `results/h5_writer/<run>/` (a new run writes a new folder; earlier runs are in Git history)
 - **Figures**: none

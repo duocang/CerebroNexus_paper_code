@@ -1,7 +1,7 @@
 # H5 / BPCells / embedded benchmark
 
 - **Version**: frozen 17a6a35
-- **Platform**: Linux (WSL)
+- **Platform**: Linux
 - **Run**: `bash topics/expression_backends/run.sh help`
 - **Results**: `data/` (frozen: not refilled)
 - **Figures**: `figures/`

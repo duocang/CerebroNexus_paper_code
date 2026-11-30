@@ -74,7 +74,7 @@ current `results/` with a `manifest.tsv` naming the version and the full commit 
 
 ## 3. Entry point
 
-`run.sh` is bash (Git Bash or WSL). It only calls the topic's own scripts; the logic stays in `scripts/`. Without a
+`run.sh` is bash (Git Bash on Windows, or Linux). It only calls the topic's own scripts; the logic stays in `scripts/`. Without a
 step, or with `help`, it prints its steps. Arguments after the step go to the script.
 
 ## 4. Rules for measurements
@@ -106,7 +106,7 @@ A number is only comparable to another measured by the same code. Each measuring
 [`_shared/harness.tsv`](_shared/harness.tsv): its results folder, its **contract** (a name its harness writes into
 every manifest) and the **fingerprint** of its measuring code, line ends read as LF. The measuring code is wide on
 purpose: the suite's whole folder (`DIR/**`, so a file added there counts at once) without its figure and comparison
-scripts, its `run.sh`, and the shared code every suite runs on (`_shared/revision.*`, `runrecord.py`, `measure/`);
+scripts, its `run.sh`, and the shared code every suite runs on (`_shared/revision.*`, `runrecord.py`, `measure/`, `gpu*`);
 blank lines and lines that are only a comment do not count. The other topics keep no timing results, or are frozen
 (`expression_backends`). `_shared/check_results.R` enforces four rules; `redraw_figures.sh` runs it first and the tests run it on the
 repository (`_shared/tests/test-results.R`), so a broken rule stops both:

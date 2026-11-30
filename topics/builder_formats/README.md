@@ -1,7 +1,7 @@
 # Builder builds from a SpatialData zip and a CITE-seq MuData file
 
 - **Version**: `--ref`
-- **Platform**: Linux (WSL)
+- **Platform**: Windows (Git Bash) or Linux
 - **Run**: `bash topics/builder_formats/run.sh help`
 - **Results**: `results/` (one current run, `manifest.tsv`)
 - **Figures**: none
@@ -47,7 +47,7 @@ Choices that differ from untouched defaults, each one a choice an author makes o
 - Visium: output "CRB files + Viewer App", because the Builder stores source tissue pictures next to the CRB and only allows that with a generated App. The CRB recorded here is the one in that release.
 - Both: expression backend `embedded`; no optional analyses.
 
-To rerun (Linux or WSL), from the repository root: `run_all.sh` downloads the two inputs into `data/topic-inputs/`
+To rerun, from the repository root: `run_all.sh` downloads the two inputs into `data/topic-inputs/`
 and writes `results/`.
 
 ```sh

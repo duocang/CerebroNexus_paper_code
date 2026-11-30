@@ -1,7 +1,7 @@
 # T-cell clone tracking in the pan-cancer T-cell atlas
 
 - **Version**: `--ref`
-- **Platform**: Linux (WSL)
+- **Platform**: Windows (Git Bash) or Linux
 - **Run**: `bash topics/tcell_clone_tracking/run.sh help`
 - **Results**: `results/` (one current run, `manifest.tsv`)
 - **Figures**: `figures/`
@@ -20,7 +20,7 @@ bash topics/tcell_clone_tracking/run.sh build                                   
 Rscript -e 'testthat::test_dir("topics/tcell_clone_tracking/tests")'
 ```
 
-`run.sh` (Linux or WSL) takes a source snapshot of the locked commit, installs it into its own library, hard-links the prepared data set into `$TCELL_WORK/cache` (default `~/.cache/cerebronexus-tcell`), chooses the clones (`select`), starts the Viewer of the locked commit with `run-demo.R --tcell-only --no-browser` and drives it in headless Chromium (`capture`), then reads the CRB, checks it against the selection and draws the figure (`figures`; needs Arial, found as in `topics/expression_backends`, and poppler for the rule check, taken from `nix-shell -p poppler-utils R` when it is not installed). 
+`run.sh` takes a source snapshot of the `--ref` commit, installs it into its own library, hard-links the prepared data set into `$TCELL_WORK/cache` (default `~/.cache/cerebronexus-tcell`), chooses the clones (`select`), starts the Viewer of the `--ref` commit with `run-demo.R --tcell-only --no-browser` and drives it in headless Chromium (`capture`), then reads the CRB, checks it against the selection and draws the figure (`figures`; needs Arial, found as in `topics/expression_backends`, and poppler for the rule check, taken from `nix-shell -p poppler-utils R` when it is not installed). 
 
 | Step | Script | Writes |
 |---|---|---|

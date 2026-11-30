@@ -1,7 +1,7 @@
 # Tool comparison
 
 - **Version**: `--ref`
-- **Platform**: Windows (Git Bash)
+- **Platform**: Windows (Git Bash) or Linux; Chrome on a hardware GPU
 - **Run**: `bash topics/tool_comparison/run.sh help`
 - **Results**: `results/timing/<run>/`, `results/capability/<run>/`, `results/deploy/<run>/` (a new run writes a new folder; earlier runs are in Git history)
 - **Figures**: `figures/`
@@ -18,8 +18,8 @@ The comparison has four suites that answer different questions; none of them rep
 | Screenshot panels | the same view in five tools, and the Visium spatial view | `panels` | `scripts/report/capture_figures.py` | method in `docs/FIGURES.md` |
 
 The table below lists what the timing suite measures, and the Run section describes it. All suites write a new folder
-under `results/<suite>/` named after the revision (round 2 on CerebroNexus 6.0.0 is in Git history); the 8.5.7 runs of
-2026-11-29 are the current ones. `docs/PROTOCOL.md` (round 2: inputs
+under `results/<suite>/` named after the revision (round 2 on CerebroNexus 6.0.0 is in Git history); no run of the
+current contracts is kept yet. `docs/PROTOCOL.md` (round 2: inputs
 I1 to I4, grades, truth sets, the ink rule), `docs/PROTOCOL_task4.md` and `docs/PROTOCOL_round3.md` (the gene sweep,
 the start classes, the fairness rules) carry the methods.
 
@@ -36,7 +36,7 @@ recorded as `skipped`.
 
 ## Run
 
-Native Windows (Chrome uses the GPU), Git Bash, R 4.6.1, from the repository root (`run.sh` uses `env/py` when it exists). CerebroNexus is the commit `--ref REF` names (no default), taken from the CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default),
+Git Bash on Windows or bash on Linux, Chrome on a hardware GPU, R 4.6.1, from the repository root (`run.sh` uses `env/py` when it exists). CerebroNexus is the commit `--ref REF` names (no default), taken from the CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default),
 installed from `git archive`; its commit and version are written into the run and nowhere else.
 
 ```bash
@@ -46,7 +46,7 @@ bash topics/tool_comparison/run.sh run --ref integration/8.4.1 --resume results/
 bash topics/tool_comparison/run.sh figures                                    # figures/ from the newest run, then the rule check
 ```
 
-The machine must be otherwise idle: no WSL, no builds, no tests while it runs.
+The machine must be otherwise idle: no virtual machines, no builds, no tests while it runs.
 
 `results/<date>_<commit>/` holds `summary.md` (read first), `builds.tsv`, `starts.tsv`, `genes.tsv` (one row per measurement) and `manifest.tsv` (commit,
 machine, browser, tool versions). Nothing is overwritten; to measure again, run again.

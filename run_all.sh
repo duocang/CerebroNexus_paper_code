@@ -5,9 +5,8 @@
 #
 # --ref is resolved once to a commit, installed into its own library and used by every topic of the run. The data are
 # in data/ of this repository (not committed): what a topic needs and is missing is downloaded or prepared first
-# (topics/_shared/data.sh; fetch_data.sh does only that). Without topics, every topic of this system runs: Windows
-# (Git Bash) runs viewer_performance builder_performance app_export tool_comparison; Linux or WSL runs builder_formats
-# builder_validation interface_figures tcell_clone_tracking (and app_export, which runs on both).
+# (topics/_shared/data.sh; fetch_data.sh does only that). Without topics, every topic runs. Git Bash on Windows or
+# bash on Linux.
 #
 # --check runs nothing and downloads nothing: it checks in a few minutes that the software, the packages, this revision,
 # the download addresses, a Viewer in Chrome, the unit tests and the results check are all fine (topics/_shared/check.sh).

@@ -24,6 +24,7 @@ if not RSCRIPT:
     raise SystemExit("Rscript is not on PATH; put R 4.6.1 on PATH or set TC_RSCRIPT")
 RBIN = os.path.join(os.path.dirname(RSCRIPT), "R.exe" if os.name == "nt" else "R")
 PY = sys.executable
+CELLXGENE = os.path.join(HERE, "env", "py", *(("Scripts", "cellxgene.exe") if os.name == "nt" else ("bin", "cellxgene")))
 CONFIG = json.load(open(os.path.join(HERE, "scripts", "tasks", "harness_config.json"))) if os.path.exists(os.path.join(HERE, "scripts", "tasks", "harness_config.json")) else {}
 
 BUILD_TIMEOUT = 3600          # s, protocol 7.6
@@ -141,7 +142,13 @@ class BrowserSampler(threading.Thread):
 
 def kill_tree(proc):
     try:
-        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        else:
+            p = psutil.Process(proc.pid)
+            for c in p.children(recursive=True):
+                c.kill()
+            p.kill()
     except Exception:
         pass
     try:
@@ -374,7 +381,7 @@ def serve_spec(tool, art, inp, port):
     if tool == "isee":
         return R("isee_serve.R", os.path.join(art, "sce.rds"), port)
     if tool == "cellxgene":
-        return dict(cmd=[os.path.join(HERE, "env", "py", "Scripts", "cellxgene.exe"), "launch", inp, "--host", "127.0.0.1",
+        return dict(cmd=[CELLXGENE, "launch", inp, "--host", "127.0.0.1",
                          "--port", str(port), "--disable-gene-sets-save"], env=cellxgene_env())
     if tool == "vitessce":
         return dict(cmd=[PY, os.path.join(HERE, "scripts", "tools", "serve_vitessce.py"), art, str(port)], env=py_env())

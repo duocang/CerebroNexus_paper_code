@@ -1,7 +1,7 @@
 # Builder validation on real data
 
 - **Version**: `--ref`
-- **Platform**: Linux (WSL)
+- **Platform**: Windows (Git Bash) or Linux
 - **Run**: `bash topics/builder_validation/run.sh help`
 - **Results**: `results/<run>/` (a new run writes a new folder; earlier runs are in Git history)
 - **Figures**: `figures/`

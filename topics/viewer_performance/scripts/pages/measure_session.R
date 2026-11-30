@@ -111,33 +111,23 @@ on.exit(
   },
   add = TRUE
 )
-chrome_args <- chromote::default_chrome_args()
-# Chrome draws with the machine's GPU (WebGL), never in software. On Linux that is OpenGL through ANGLE (the
-# Vulkan path gives WebGPU but its canvas comes out blank in screenshots); without a GPU (WSL) Chrome renders in
-# software, which the manifest's `renderer` shows (SwiftShader).
-chrome_args <- c(
-  setdiff(chrome_args, "--disable-gpu"),
-  "--enable-unsafe-webgpu",
-  "--ignore-gpu-blocklist"
-)
-if (!on_windows) {
-  chrome_args <- c(chrome_args, "--use-gl=angle", "--use-angle=gl")
-}
-extra <- Sys.getenv("PERF_CHROME_ARGS", "")
-if (nzchar(extra)) {
-  chrome_args <- c(chrome_args, strsplit(extra, " ", fixed = TRUE)[[1L]])
-}
+# Chrome draws with the machine's GPU, never in software: the arguments and the start (headless or with a window,
+# WebGPU on or off; run.R decides once, CNX_CHROME_MODE and CNX_CHROME_WEBGPU) are those of _shared/gpu.R, and the
+# manifest's `renderer`, `chrome_mode` and `chrome_webgpu` show them.
+source(file.path(here, "..", "..", "..", "_shared", "gpu.R"))
+invisible(cnx_chrome_setup())
+chrome_args <- cnx_chrome_gpu_args()
 # A loaded machine can take more than chromote's default 10 s to open the debugging port.
 options(chromote.timeout = 60)
-br <- Chrome$new(args = chrome_args)
-chrome_pid <- br$get_process()$get_pid()
-cm <- Chromote$new(browser = br)
+chrome <- cnx_chrome_start(chrome_args)
+chrome_pid <- chrome$pid
+cm <- Chromote$new(browser = chrome$browser)
 b <- ChromoteSession$new(parent = cm)
 on.exit(
   {
     try(b$close(), silent = TRUE)
     try(cm$close(), silent = TRUE)
-    try(br$close(), silent = TRUE)
+    chrome$stop()
   },
   add = TRUE
 )

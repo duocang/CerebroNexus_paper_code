@@ -8,8 +8,7 @@ dir="${1:?usage: make_inputs.sh DATA_DIR}"
 tc="${CNX_TC_DATA:?Set CNX_TC_DATA}"
 topic="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 s="$topic/scripts/setup"
-py="$topic/env/py/Scripts/python.exe"
-[ -x "$py" ] || py="$topic/env/py/bin/python"
+case "$(uname -s)" in MINGW* | MSYS* | CYGWIN*) py="$topic/env/py/Scripts/python.exe" ;; *) py="$topic/env/py/bin/python" ;; esac
 [ -x "$py" ] || { echo "ERROR: no Python environment in $topic/env/py (see the topic README)" >&2; exit 1; }
 mkdir -p "$tc/raw" "$tc/inputs"
 link() { [ -e "$2" ] || ln "$1" "$2" 2>/dev/null || cp "$1" "$2"; }

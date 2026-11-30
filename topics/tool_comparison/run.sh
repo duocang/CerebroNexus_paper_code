@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tool comparison: five viewers (CerebroNexus, ShinyCell, iSEE, cellxgene, Vitessce) on the same data (Windows, Git Bash).
+# Tool comparison: five viewers (CerebroNexus, ShinyCell, iSEE, cellxgene, Vitessce) on the same data.
 #
 # Usage: bash topics/tool_comparison/run.sh <step> --ref <branch|tag|sha> [arguments of the step]
 #
@@ -16,7 +16,7 @@ deploy_contract=tool-deploy-v1
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 step="${1:-help}"
 [ "$#" -gt 0 ] && shift
-py="$here/env/py/Scripts/python.exe"
+case "$(uname -s)" in MINGW* | MSYS* | CYGWIN*) py="$here/env/py/Scripts/python.exe" ;; *) py="$here/env/py/bin/python" ;; esac
 [ -x "$py" ] || py=python
 # the inputs (raw, inputs/, builds/): CNX_TC_DATA must be set for the run; no default
 case "$step" in run | capability | deploy | panels)
@@ -25,7 +25,12 @@ esac
 export CNX_TC_DATA="${CNX_TC_DATA:-}"
 
 case "$step" in
-  run) "$py" "$here/scripts/bench.py" "$@" ;;
+  run) # timings only with Chrome on a hardware GPU (topics/_shared/gpu_check.py), decided once for the run
+    s="$("$py" "$here/../_shared/gpu_check.py" --print-setup)"
+    read -r CNX_CHROME_MODE CNX_CHROME_WEBGPU <<<"$s"
+    export CNX_CHROME_MODE CNX_CHROME_WEBGPU
+    "$py" "$here/scripts/bench.py" "$@"
+    ;;
   capability)
     . "$here/../_shared/revision.sh"
     cnx_parse_and_install "$@"

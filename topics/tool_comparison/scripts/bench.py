@@ -51,7 +51,7 @@ def serve_cmd(tool, art, inp, port, env):
     if tool == "isee":
         return lib.R("isee_serve.R", os.path.join(art, "sce.rds"), port, env=env)
     if tool == "cellxgene":
-        return dict(cmd=[os.path.join(HERE, "env", "py", "Scripts", "cellxgene.exe"), "launch", inp, "--host", "127.0.0.1", "--port", str(port), "--disable-gene-sets-save"],
+        return dict(cmd=[lib.CELLXGENE, "launch", inp, "--host", "127.0.0.1", "--port", str(port), "--disable-gene-sets-save"],
                     env=lib.cellxgene_env())
     return dict(cmd=[lib.PY, os.path.join(lib.SCRIPTS, "tools", "serve_vitessce.py"), art, str(port)], env=lib.py_env())
 
@@ -101,7 +101,7 @@ def starts(run, tool, tier, art, inp, env, reps):
                 t_total_s=r.get("t_total_s"), server_peak_gb=gb(r.get("peak_rss_bytes")), browser_peak_gb=gb(r.get("browser_peak_rss_bytes")),
                 idle_cpu_pct=round(idle, 1), error=r.get("error"))
             print(f"    start {kind} {rep}: {r['status']} ready {r.get('t_ready_s')} plot {r.get('t_first_plot_s')}", flush=True)
-            facts.update({k: r[k] for k in ("browser", "renderer") if r.get(k)})
+            facts.update({k: r[k] for k in ("browser", "renderer", "chrome_mode", "chrome_webgpu") if r.get(k)})
     return cache
 
 

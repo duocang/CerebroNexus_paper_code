@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # GPU tier of the Viewer performance standard (PROTOCOL.md, section 4): the point renderer
 # (inst/viewer/www/cell_points_gpu.js) of two revisions, drawing the same synthetic points in Chrome
-# with the machine's GPU. Windows, because WSL has no usable GPU for Chrome. Reported, not judged.
+# with the machine's GPU. Needs a hardware GPU (WSL and most virtual machines have none for Chrome). Reported, not judged.
 #
 #   Rscript run.R --candidate REF --baseline REF [--cerebro-repo DIR] [--rounds 5] [--points 1000000]
 #                 [--repeats 15] [--record]
@@ -101,23 +101,22 @@ srv <- httpuv::startServer(
 )
 on.exit(httpuv::stopServer(srv), add = TRUE)
 
-# A fresh Chrome per measurement, with the GPU enabled (chromote turns it off by default).
-chrome_args <- c(
-  setdiff(chromote::default_chrome_args(), "--disable-gpu"),
-  "--enable-unsafe-webgpu",
-  "--ignore-gpu-blocklist"
-)
-if (.Platform$OS.type != "windows") {
-  chrome_args <- c(chrome_args, "--use-gl=angle", "--use-angle=gl")
-}
+# A fresh Chrome per measurement, with the GPU enabled (chromote turns it off by default), headless or with a
+# window, WebGPU on or off, as _shared/gpu.R decides once; no hardware GPU, no measurement. This tier draws with
+# WebGPU only: where its adapter is a software one (WebGPU off), the run is invalid.
+source(file.path(dirname(topic), "_shared", "gpu.R"))
+chrome_mode <- tryCatch(cnx_chrome_setup()$mode, error = function(e) {
+  die(conditionMessage(e))
+})
+chrome_args <- cnx_chrome_gpu_args()
 measure <- function(k, round) {
-  br <- Chrome$new(args = chrome_args)
-  cm <- Chromote$new(browser = br)
+  chrome <- cnx_chrome_start(chrome_args, chrome_mode)
+  cm <- Chromote$new(browser = chrome$browser)
   b <- ChromoteSession$new(parent = cm, width = 1400, height = 900)
   on.exit({
     try(b$close(), silent = TRUE)
     try(cm$close(), silent = TRUE)
-    try(br$close(), silent = TRUE)
+    chrome$stop()
   })
   if (identical(chrome_version, "unknown")) {
     chrome_version <<- b$Browser$getVersion()$product
@@ -258,9 +257,9 @@ paper_sha <- suppressWarnings(system2(
 ))
 manifest <- c(
   run_id = run_id,
-  utc = utc,
+  utc = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
   tier = "gpu",
-  platform = "windows",
+  platform = Sys.info()[["sysname"]],
   candidate_ref = revs$cand$ref,
   candidate_sha = revs$cand$sha,
   baseline_ref = revs$base$ref,
@@ -270,6 +269,8 @@ manifest <- c(
   repeats = repeats,
   adapter = paste(unique(ok$adapter), collapse = ","),
   chrome = chrome_version,
+  chrome_mode = chrome_mode,
+  chrome_webgpu = Sys.getenv("CNX_CHROME_WEBGPU"),
   host = Sys.info()[["nodename"]],
   os = utils::osVersion,
   r_version = R.version.string,

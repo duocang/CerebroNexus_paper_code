@@ -5,8 +5,7 @@
 #
 #   bash fetch_data.sh --ref <branch|tag|sha> --cerebro-repo DIR [topic ...]
 #
-# --ref matters because the demo data sets are prepared by that revision's run-demo.R. Without topics, every topic of
-# this system (see run_all.sh).
+# --ref matters because the demo data sets are prepared by that revision's run-demo.R. Without topics, every topic.
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 # shellcheck source=topics/_shared/data.sh

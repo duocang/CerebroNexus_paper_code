@@ -1,7 +1,7 @@
 # Viewer performance
 
 - **Version**: `--ref` (several: `--baseline B` / `--versions A B`)
-- **Platform**: Windows
+- **Platform**: Windows (Git Bash) or Linux; Chrome on a hardware GPU
 - **Run**: `bash topics/viewer_performance/run.sh help`
 - **Results**: `results/pages/<run>/`, `results/spatial/<run>/` (a new run writes a new folder; earlier runs are in Git history)
 - **Figures**: `figures/` (`run.sh figures`)
@@ -25,7 +25,7 @@ two of them. How it measures is in [PROTOCOL.md](PROTOCOL.md).
 
 ### Before you start
 
-- Windows (the reference platform; Linux works too, see STANDARD section 5), with R (packages `chromote`, `processx`, `ps`, `jsonlite`, `png`, `base64enc`, `testthat`), Chrome and Git.
+- Windows or Linux, with R (packages `chromote`, `processx`, `ps`, `jsonlite`, `png`, `base64enc`, `testthat`), Chrome and Git.
 - The CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default). A baseline revision needs the data prepared with it: `--baseline-large-examples DIR` (pages) or `--baseline-data DIR` (spatial), the same folder for a noise run. `PERF_CACHE=DIR` moves the cache of sources and libraries; `PERF_RCACHE=DIR` the servers' cache directories (keep it short: default `C:/cnxp` on Windows, STANDARD.md section 1).
 - The large example datasets, prepared once with CerebroNexus (`Rscript run-demo.R --prepare-only --cosmx` in
   its checkout). The folder must contain:
@@ -223,7 +223,7 @@ in mind. A measure that does not apply to a revision (no Enlarge in `master`) is
 
 ## What you need
 
-- Windows, Chrome, Python with `playwright` (`topics/tool_comparison/env/py` has one), R with `pkgload` and the
+- Chrome on a hardware GPU (the run finds headless or with a window, WebGPU or WebGL2: see GPU in the top README), Python with `playwright` (`topics/tool_comparison/env/py` has one), R with `pkgload` and the
   packages CerebroNexus needs. Chrome runs with the machine's GPU; `--chrome-args "--use-adapter-luid=0,84313"`
   picks the Intel GPU instead.
 - The prepared datasets below `--data` (or `CNX_LARGE_EXAMPLES`; required):

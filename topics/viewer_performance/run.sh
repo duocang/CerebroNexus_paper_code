@@ -18,11 +18,15 @@ step="${1:-help}"
 [ "$#" -gt 0 ] && shift
 rscript="${CNX_RSCRIPT:-$(command -v Rscript)}" || { echo "Rscript is not on PATH; set CNX_RSCRIPT" >&2; exit 2; }
 case "$step" in
-  run) "$rscript" "$here/scripts/pages/run.R" "$@" ;;
+  run) "$rscript" "$here/scripts/pages/run.R" "$@" ;; # Chrome on a hardware GPU or no run (_shared/gpu.R)
   spatial)
     # the Python environment setup_env.sh makes (playwright, psutil), unless PYTHON names another
-    py="${PYTHON:-$here/../tool_comparison/env/py/Scripts/python.exe}"
+    case "$(uname -s)" in MINGW* | MSYS* | CYGWIN*) py="$here/../tool_comparison/env/py/Scripts/python.exe" ;;
+      *) py="$here/../tool_comparison/env/py/bin/python" ;;
+    esac
+    py="${PYTHON:-$py}"
     [ -x "$py" ] || py=python
+    "$py" "$here/../_shared/gpu_check.py" --headed # only on a hardware GPU
     "$py" "$here/scripts/spatial/perf.py" "$@"
     ;;
   compare) "$rscript" "$here/scripts/pages/compare.R" "$@" ;;

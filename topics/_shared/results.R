@@ -65,7 +65,7 @@ read_registry <- function(path) {
 # measurement helpers. Part of every suite's fingerprint, so a change to it is a change to every suite.
 harness_shared <- paste(
   "../_shared/revision.R ../_shared/revision.sh ../_shared/revision.py",
-  "../_shared/runrecord.py ../_shared/measure/**"
+  "../_shared/runrecord.py ../_shared/measure/** ../_shared/gpu.R ../_shared/gpu_check.R ../_shared/gpu_check.py"
 )
 
 # The files of a suite's measuring code: `spec` is a space-separated list of globs relative to the topic folder

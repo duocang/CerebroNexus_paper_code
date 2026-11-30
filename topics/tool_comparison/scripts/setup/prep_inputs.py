@@ -48,5 +48,5 @@ for n in (10_000, 100_000, 500_000):
     t = tier(n); t.write_h5ad(os.path.join(D, f"inputs/e18_{n}.h5ad")); log("wrote tier", n, os.path.getsize(os.path.join(D, f"inputs/e18_{n}.h5ad")))
 json.dump({"n_cells": N, "nnz_500k": nnz, "default_genes": top2, "cluster_sizes_500k": a.obs["cluster"].value_counts().sort_index().to_dict(),
            "umap_range": [float(a.obsm["X_umap"].min()), float(a.obsm["X_umap"].max())]},
-          open(os.path.join(os.makedirs("results", exist_ok=True) or "results", "task3_inputs_manifest.json"), "w"), indent=1)
+          open(os.path.join(D, "inputs", "task3_inputs_manifest.json"), "w"), indent=1)   # a description of the inputs, beside them
 log("all done")

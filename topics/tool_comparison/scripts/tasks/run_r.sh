@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run Rscript in the isolated comparison environment (native Windows, English locale).
+# Run Rscript in the isolated comparison environment (English locale).
 # Requires CNX_LIB_R, CNX_EXPECTED_SHA, and CNX_EXPECTED_VERSION (exported by run.sh via _shared/revision.sh).
 # Usage: scripts/tasks/run_r.sh <script.R> [args...]
 set -euo pipefail

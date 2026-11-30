@@ -200,6 +200,12 @@ if (length(stray)) {
 
 # ---- the revisions: source and installed library (topics/_shared/revision.R) ------------------------
 source(file.path(dirname(topic), "_shared", "revision.R"))
+# Chrome on the machine's GPU: headless or with a window, WebGPU on or off, decided once here and inherited by every
+# session (CNX_CHROME_MODE, CNX_CHROME_WEBGPU; _shared/gpu.R); no hardware GPU, no measurement.
+source(file.path(dirname(topic), "_shared", "gpu.R"))
+chrome_setup <- tryCatch(cnx_chrome_setup(), error = function(e) {
+  die(conditionMessage(e))
+})
 allow_dirty <- isTRUE(opt$allow_dirty)
 revs <- list(
   candidate = install_cerebronexus(
@@ -797,6 +803,8 @@ for (rv in names(revs)) {
     mem_total_mib = machine$mem_total_mib,
     gpu = machine$gpu,
     renderer = seen("gpu"),
+    chrome_mode = Sys.getenv("CNX_CHROME_MODE"),
+    chrome_webgpu = Sys.getenv("CNX_CHROME_WEBGPU"),
     capture = if (is.null(raw$capture)) capture else seen("capture"),
     memory_measure = if (on_windows) {
       "private bytes (Windows has no PSS)"

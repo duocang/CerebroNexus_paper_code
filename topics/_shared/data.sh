@@ -1,8 +1,7 @@
-# Topics of this system and the data they need, in data/ of this repository (not committed). Sourced by run_all.sh and
+# The topics and the data they need, in data/ of this repository (not committed). Sourced by run_all.sh and
 # fetch_data.sh after cnx_parse_and_install (uses CNX_SRC, CNX_LIB_R, CNX_SHA, CNX_VERSION, CNX_REPO).
 #
-#   cnx_pick_topics topic ...   sets CNX_TOPICS: the topics named, or every topic of this system; stops on a topic
-#                               of the other system or an unknown one
+#   cnx_pick_topics topic ...   sets CNX_TOPICS: the topics named, or every topic; stops on an unknown one
 #   cnx_fetch_data topic ...    downloads what is missing, prepares the demo data sets with the measured revision's
 #                               run-demo.R (again when another revision wrote them) and makes fixtures and inputs (the app_export
 #                               fixtures again for another commit)
@@ -10,28 +9,26 @@
 
 cnx_data_repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
 CNX_DATA="$cnx_data_repo/data"
-CNX_WINDOWS_TOPICS="viewer_performance builder_performance app_export tool_comparison"
-CNX_LINUX_TOPICS="builder_formats builder_validation interface_figures tcell_clone_tracking app_export"
+CNX_ALL_TOPICS="viewer_performance builder_performance app_export tool_comparison builder_formats builder_validation
+  interface_figures tcell_clone_tracking"
+case "$(uname -s)" in MINGW* | MSYS* | CYGWIN*) CNX_SYSTEM=Windows ;; *) CNX_SYSTEM="$(uname -s)" ;; esac
 
 cnx_pick_topics() {
-  local mine t
-  case "$(uname -s)" in
-    MINGW* | MSYS* | CYGWIN*) mine="$CNX_WINDOWS_TOPICS" CNX_SYSTEM=Windows ;;
-    *) mine="$CNX_LINUX_TOPICS" CNX_SYSTEM=Linux ;;
-  esac
+  local t
   CNX_TOPICS=("$@")
-  [ "${#CNX_TOPICS[@]}" -gt 0 ] || read -r -a CNX_TOPICS <<<"$mine"
+  [ "${#CNX_TOPICS[@]}" -gt 0 ] || read -r -a CNX_TOPICS <<<"$(echo $CNX_ALL_TOPICS)"
   for t in "${CNX_TOPICS[@]}"; do
-    [[ " $mine " == *" $t "* ]] && continue
-    if [[ " $CNX_WINDOWS_TOPICS " == *" $t "* ]]; then
-      echo "$t runs on Windows (Git Bash), not here" >&2
-    elif [[ " $CNX_LINUX_TOPICS " == *" $t "* ]]; then
-      echo "$t runs on Linux or WSL, not here" >&2
-    else
-      echo "Unknown topic: $t (expression_backends is frozen and runs on its own)" >&2
-    fi
+    [[ " $(echo $CNX_ALL_TOPICS) " == *" $t "* ]] && continue
+    echo "Unknown topic: $t (expression_backends is frozen and runs on its own)" >&2
     return 2
   done
+}
+
+# the Python of tool_comparison's environment (env/py): Scripts/python.exe on Windows, bin/python elsewhere (by the
+# system, not by what runs: WSL can run a Windows python.exe, which then misreads the /mnt/c paths)
+cnx_tc_python() {
+  local d="$cnx_data_repo/topics/tool_comparison/env/py"
+  if [ "$CNX_SYSTEM" = Windows ]; then echo "$d/Scripts/python.exe"; else echo "$d/bin/python"; fi
 }
 
 # the files the topics download: topics, path below data/, address
@@ -56,12 +53,14 @@ cnx_demos() {
   echo "$d" | tr ',' '\n' | sed '/^$/d' | sort -u | paste -sd, -
 }
 
-# Google Chrome on Windows, where Playwright (channel="chrome") and chromote look for it; prints the path
+# Google Chrome, where Playwright (channel="chrome") and chromote look for it; prints the path
 cnx_chrome() {
   local c
   for c in "${CHROMOTE_CHROME:-}" "/c/Program Files/Google/Chrome/Application/chrome.exe" \
     "/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" \
-    "${LOCALAPPDATA:+$(cygpath -u "$LOCALAPPDATA" 2>/dev/null)/Google/Chrome/Application/chrome.exe}"; do
+    "${LOCALAPPDATA:+$(cygpath -u "$LOCALAPPDATA" 2>/dev/null)/Google/Chrome/Application/chrome.exe}" \
+    /opt/google/chrome/chrome "$(command -v google-chrome-stable 2>/dev/null)" \
+    "$(command -v google-chrome 2>/dev/null)"; do
     [ -n "$c" ] && [ -f "$c" ] && echo "$c" && return 0
   done
   return 1
