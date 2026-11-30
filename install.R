@@ -2,17 +2,22 @@
 # Nix. Only missing packages are installed.
 #   Rscript install.R figures                         redraw the figures
 #   Rscript install.R benchmark [--ref <ref>]         also install packages for the benchmarks
+#   add --check to install nothing and only report what is missing (exit status 1)
 # When running `benchmark`, CerebroNexus' Imports are read from `--cerebro-repo` + `--ref`
 # (or from $CEREBRONEXUS_SRC/DESCRIPTION when pointed at a local source tree).
 args <- commandArgs(TRUE)
 what <- "figures"
 ref <- NULL
 repo <- NULL
+check <- FALSE
 i <- 1L
 while (i <= length(args)) {
   a <- args[[i]]
   if (a %in% c("figures", "benchmark")) {
     what <- a
+    i <- i + 1L
+  } else if (a == "--check") {
+    check <- TRUE
     i <- i + 1L
   } else if (a == "--ref" && i < length(args)) {
     ref <- args[[i + 1L]]
@@ -22,7 +27,7 @@ while (i <= length(args)) {
     i <- i + 2L
   } else {
     stop(
-      "Usage: Rscript install.R [figures|benchmark] [--ref <ref>] [--cerebro-repo <dir>]",
+      "Usage: Rscript install.R [figures|benchmark] [--ref <ref>] [--cerebro-repo <dir>] [--check]",
       call. = FALSE
     )
   }
@@ -39,7 +44,7 @@ missing_pkgs <- function(pkgs) {
 }
 install <- function(pkgs, installer) {
   todo <- missing_pkgs(unique(pkgs))
-  if (!length(todo)) {
+  if (!length(todo) || check) {
     return(invisible())
   }
   message("Installing: ", paste(todo, collapse = ", "))
@@ -108,6 +113,11 @@ still <- missing_pkgs(c(
   if (what == "benchmark") c(imports, harness)
 ))
 if (length(still)) {
-  stop("Still missing: ", paste(still, collapse = ", "), call. = FALSE)
+  stop(
+    if (check) "Missing: " else "Still missing: ",
+    paste(still, collapse = ", "),
+    if (check) " (run setup_env.sh)",
+    call. = FALSE
+  )
 }
 message("All ", what, " packages are installed.")

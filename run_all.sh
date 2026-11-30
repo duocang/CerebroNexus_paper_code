@@ -1,42 +1,44 @@
 #!/usr/bin/env bash
 # Run one, several or all topics on one CerebroNexus revision.
 #
-#   bash run_all.sh --ref <branch|tag|sha> --cerebro-repo DIR [--allow-dirty] [topic ...]
+#   bash run_all.sh --ref <branch|tag|sha> --cerebro-repo DIR [--check] [--allow-dirty] [topic ...]
 #
 # --ref is resolved once to a commit, installed into its own library and used by every topic of the run. The data are
 # in data/ of this repository (not committed): what a topic needs and is missing is downloaded or prepared first
-# (topics/_shared/data.sh). Without topics, every topic of this system runs: Windows (Git Bash) runs
-# viewer_performance builder_performance app_export tool_comparison; Linux or WSL runs builder_formats builder_validation
-# interface_figures tcell_clone_tracking (and app_export, which runs on both).
+# (topics/_shared/data.sh; fetch_data.sh does only that). Without topics, every topic of this system runs: Windows
+# (Git Bash) runs viewer_performance builder_performance app_export tool_comparison; Linux or WSL runs builder_formats
+# builder_validation interface_figures tcell_clone_tracking (and app_export, which runs on both).
+#
+# --check runs nothing and downloads nothing: it checks in a few minutes that the software, the packages, this revision,
+# the download addresses, a Viewer in Chrome, the unit tests and the results check are all fine (topics/_shared/check.sh).
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+# shellcheck source=topics/_shared/data.sh
+. "$root/topics/_shared/data.sh"
+# shellcheck source=topics/_shared/check.sh
+. "$root/topics/_shared/check.sh"
 
-case "$(uname -s)" in
-  MINGW* | MSYS* | CYGWIN*) here_ok=(viewer_performance builder_performance app_export tool_comparison) system=Windows ;;
-  *) here_ok=(builder_formats builder_validation interface_figures tcell_clone_tracking app_export) system=Linux ;;
-esac
+check=0 args=() named=() skip=0
+for a in "$@"; do
+  if [ "$a" = --check ]; then check=1; continue; fi
+  args+=("$a")
+  if [ "$skip" = 1 ]; then skip=0; continue; fi
+  case "$a" in --ref | --cerebro-repo) skip=1 ;; --*) ;; *) named+=("$a") ;; esac
+done
+cnx_pick_topics "${named[@]}" || exit 2 # before the install: a wrong topic name stops at once
+topics=("${CNX_TOPICS[@]}")
 
 # shellcheck source=topics/_shared/revision.sh
 . "$root/topics/_shared/revision.sh"
-cnx_parse_and_install "$@"
-topics=("${CNX_REST_ARGS[@]}")
-[ "${#topics[@]}" -gt 0 ] || topics=("${here_ok[@]}")
-for t in "${topics[@]}"; do
-  [[ " ${here_ok[*]} " == *" $t "* ]] && continue
-  case "$t" in
-    viewer_performance | builder_performance | tool_comparison) echo "$t runs on Windows (Git Bash), not here" >&2 ;;
-    builder_formats | builder_validation | interface_figures | tcell_clone_tracking) echo "$t runs on Linux or WSL, not here" >&2 ;;
-    *) echo "Unknown topic: $t (expression_backends is frozen and runs on its own)" >&2 ;;
-  esac
-  exit 2
-done
-
+cnx_parse_and_install "${args[@]}"
 echo "============================================================"
-echo "  $system: ${topics[*]}"
+echo "  $CNX_SYSTEM: ${topics[*]}"
 echo "  CerebroNexus $CNX_VERSION, commit $CNX_SHA (ref $CNX_REF)"
 echo "============================================================"
-# shellcheck source=topics/_shared/data.sh
-. "$root/topics/_shared/data.sh"
+if [ "$check" = 1 ]; then
+  cnx_check "${topics[@]}"
+  exit $?
+fi
 cnx_fetch_data "${topics[@]}"
 data="$CNX_DATA"
 

@@ -1,5 +1,6 @@
 # Installs the comparison R library into env/rlib (run with env set by run_r.sh / harness).
-# Usage: Rscript --vanilla scripts/setup/setup_r.R
+# Usage: Rscript --vanilla scripts/setup/setup_r.R [--check]   (--check: install nothing, report what is missing)
+check <- "--check" %in% commandArgs(TRUE)
 lib <- normalizePath("env/rlib", winslash = "/", mustWork = TRUE)
 .libPaths(lib)
 cat("libPaths:", .libPaths(), "\n")
@@ -8,13 +9,15 @@ options(
   Ncpus = 8L,
   install.packages.compile.from.source = "never"
 )
-if (!requireNamespace("BiocManager", quietly = TRUE)) {
+if (!check && !requireNamespace("BiocManager", quietly = TRUE)) {
   install.packages("BiocManager", lib = lib)
 }
-if (!requireNamespace("remotes", quietly = TRUE)) {
+if (!check && !requireNamespace("remotes", quietly = TRUE)) {
   install.packages("remotes", lib = lib)
 }
-cat("Bioc version:", as.character(BiocManager::version()), "\n")
+if (!check) {
+  cat("Bioc version:", as.character(BiocManager::version()), "\n")
+}
 cran_bioc <- c(
   "iSEE",
   "anndataR",
@@ -43,6 +46,22 @@ cran_bioc <- c(
   "qs2",
   "digest"
 )
+if (check) {
+  need <- c(cran_bioc, "ShinyCell")
+  gone <- need[
+    !vapply(need, requireNamespace, TRUE, lib.loc = lib, quietly = TRUE)
+  ]
+  if (length(gone)) {
+    stop(
+      "Missing in env/rlib: ",
+      paste(gone, collapse = ", "),
+      " (run setup_env.sh)",
+      call. = FALSE
+    )
+  }
+  cat("All comparison packages are in env/rlib\n")
+  quit(save = "no", status = 0L)
+}
 missing <- cran_bioc[
   !vapply(cran_bioc, requireNamespace, TRUE, lib.loc = lib, quietly = TRUE)
 ]
