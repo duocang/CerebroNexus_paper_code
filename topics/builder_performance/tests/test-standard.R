@@ -1,16 +1,16 @@
-# Unit tests of standard/lib.R (no Builder, no worker). Run from the root of this repository:
+# Unit tests of scripts/lib.R (no Builder, no worker). Run from the root of this repository:
 #   Rscript -e 'testthat::test_dir("topics/builder_performance/tests")'
 library(testthat)
-topic <- if (dir.exists(file.path(getwd(), "standard"))) {
+topic <- if (dir.exists(file.path(getwd(), "scripts"))) {
   getwd()
-} else if (dir.exists(file.path(getwd(), "..", "standard"))) {
+} else if (dir.exists(file.path(getwd(), "..", "scripts"))) {
   normalizePath(file.path(getwd(), ".."))
 } else {
   normalizePath(file.path(getwd(), "topics", "builder_performance"))
 }
-viewer <- file.path(dirname(topic), "viewer_performance", "standard")
+viewer <- file.path(dirname(topic), "_shared", "measure")
 source(file.path(viewer, "lib.R"))
-source(file.path(topic, "standard", "lib.R"))
+source(file.path(topic, "scripts", "lib.R"))
 
 test_that("two revisions take turns, each scenario once per revision and round", {
   s <- build_schedule(c("a", "b", "c"), 4L, c("candidate", "baseline"))
@@ -34,19 +34,19 @@ test_that("one revision is scheduled alone", {
   expect_equal(nrow(s), 6L)
 })
 
-test_that("run folders are named by version, time and revision, with a tag for the baseline of a noise check", {
+test_that("run folders are named chronologically by time, version and sha7", {
   t <- as.POSIXct("2026-11-13 09:20:27")
   expect_equal(
     run_dir_name("8.0.1", "6a67f6fcda05", t),
-    "cerebronexus-8.0.1_20261113-092027_6a67f6f"
+    "20261113-092027_8.0.1_6a67f6f"
   )
   expect_equal(
     run_dir_name("8.0.1", "6a67f6fcda05", t, tag = "base"),
-    "cerebronexus-8.0.1_20261113-092027_6a67f6f_base"
+    "20261113-092027_8.0.1_6a67f6f_base"
   )
   expect_equal(
     run_dir_name("8.0.1", "6a67f6fcda05", t, partial = TRUE),
-    "cerebronexus-8.0.1_20261113-092027_6a67f6f_partial"
+    "20261113-092027_8.0.1_6a67f6f_partial"
   )
 })
 
@@ -158,8 +158,8 @@ test_that("failed equivalence checks become problems", {
 })
 
 test_that("every scenario in scenarios.tsv has a fixture and its metrics are known", {
-  sc <- read_tsv(file.path(topic, "standard", "scenarios.tsv"))
-  fx <- read_tsv(file.path(topic, "standard", "fixtures.tsv"))
+  sc <- read_tsv(file.path(topic, "scripts", "scenarios.tsv"))
+  fx <- read_tsv(file.path(topic, "scripts", "fixtures.tsv"))
   expect_true(all(sc$fixture %in% fx$name))
   expect_true(all(unlist(strsplit(sc$metrics, ",")) %in% all_metrics))
 })

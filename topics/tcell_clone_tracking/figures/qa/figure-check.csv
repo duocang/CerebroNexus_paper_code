@@ -1,2 +1,2 @@
-"figure","width_mm","height_mm","file_mb","fonts","all_fonts_embedded","text_sizes_pt","min_text_pt","min_stroke_pt"
-"fig-tcell-clone-tracking",169.7,155.6,0.24,"IVKKSK+ArialMT YVJFXT+Arial-BoldMT",TRUE,"7 8",7,0.38
+"figure","width_mm","height_mm","file_mb","fonts","all_fonts_embedded","arial_only","text_sizes_pt","min_text_pt","min_stroke_pt"
+"fig-tcell-clone-tracking",169.7,155.6,0.25,"ArialMT Arial-BoldMT",TRUE,TRUE,"7 8",7,0.38

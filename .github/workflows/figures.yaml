@@ -34,7 +34,7 @@ jobs:
       - name: Redraw figures
         env:
           ARIAL_DIR: /usr/share/fonts/truetype/msttcorefonts
-        run: nix-shell --run "Rscript -e 'targets::tar_make()'"
+        run: nix-shell --run "bash redraw_figures.sh"
 
       - name: Upload figures
         uses: actions/upload-artifact@v4

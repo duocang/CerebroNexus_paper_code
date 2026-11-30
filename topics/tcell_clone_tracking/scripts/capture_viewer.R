@@ -3,7 +3,7 @@
 #
 #   Rscript scripts/capture_viewer.R <viewer-url> <captures-dir> <data-dir>
 #
-# The Viewer must run the locked CerebroNexus commit with the T-cell data set
+# The Viewer must run the pinned CerebroNexus commit with the T-cell data set
 # (run.sh capture). Every page starts from a fresh load in headless Chromium
 # (chromote) at a 1440 x 900 CSS viewport and devicePixelRatio 3, as in
 # topics/interface_figures. The reference barcode sets come from
@@ -14,7 +14,9 @@
 #   exported_barcodes_<role>.txt the cells of Linked views' own export (Share >
 #                                Download JSON) after the file was opened
 #   verification.csv             reference vs export, and site counts vs the Viewer
-#   viewer_timings.csv           seconds per step at 397,810 cells, with errors seen
+#   viewer_steps.csv             the steps taken, with the errors seen (their seconds are printed as
+#                                progress only: this topic keeps no measurements; Viewer
+#                                timings are viewer_performance's)
 #   viewer_pages.json            page text recorded for the checks
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -256,22 +258,25 @@ write_config <- function(config, cells, file, source = NULL) {
 linked_status <- function(b) {
   selbar <- js(b, "document.getElementById('cv-selbar').innerText")
   text <- js(b, "document.body.innerText")
+  # "Composition by tissue_site" / "T" / "24" before 8.5; since then
+  # "Selected cells · by tissue_site" / "T" / "24 · 71%".
+  head <- "(?:Composition|Selected cells \\x{00b7}) by tissue_site\\n"
   composition <- regmatches(
     text,
     regexpr(
-      "Composition by tissue_site\\n(?:[TNPL]\\n[0-9,]+\\n)+",
+      paste0(head, "(?:[TNPL]\\n[0-9,]+(?: \\x{00b7} [0-9.]+%)?\\n)+"),
       text,
       perl = TRUE
     )
   )
   sites <- if (length(composition)) {
     parts <- strsplit(
-      sub("^Composition by tissue_site\\n", "", composition),
+      sub(paste0("^", head), "", composition, perl = TRUE),
       "\n",
       fixed = TRUE
     )[[1]]
     stats::setNames(
-      as.integer(gsub(",", "", parts[c(FALSE, TRUE)])),
+      as.integer(gsub(",", "", sub(" .*$", "", parts[c(FALSE, TRUE)]))),
       parts[c(TRUE, FALSE)]
     )
   } else {
@@ -613,18 +618,17 @@ errors <- c(
   paste("trajectory:", unlist(errors_traj))
 )
 errors <- errors[!grepl(":\\s*$", errors)]
-timings <- do.call(rbind, TIMINGS)
-timings <- rbind(
-  timings,
+steps <- do.call(rbind, TIMINGS)[, c("step", "note")]
+steps <- rbind(
+  steps,
   data.frame(
     step = "page errors seen",
-    seconds = NA,
     note = if (length(errors)) paste(errors, collapse = " | ") else "none"
   )
 )
 utils::write.csv(
-  timings,
-  file.path(data_dir, "viewer_timings.csv"),
+  steps,
+  file.path(data_dir, "viewer_steps.csv"),
   row.names = FALSE
 )
 verification <- do.call(rbind, VERIFY)

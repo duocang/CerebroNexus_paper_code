@@ -1,0 +1,2 @@
+"case","page","error"
+"multisection","linked","Error found while waiting for JavaScript script to return `true`. ℹ `script`: document.getElementById('spatial_projection_to_display').value===""section_a_1_fov_1"" ℹ Error: TypeError: Cannot read properties of null (reading 'value') at eval (eval at condition (:5:12), <anonymous>:1:57) at condition (..."

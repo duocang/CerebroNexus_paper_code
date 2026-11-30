@@ -1,6 +1,6 @@
 ## Shared helpers for the builder_validation experiments.
 ##
-## Loads CerebroNexus from the topic library (env/rlib) and sources the Builder
+## Loads CerebroNexus from the library of the --ref revision and sources the Builder
 ## runtime from the installed package in the order inst/builder/app.R uses,
 ## leaving out the UI, the Shiny server programs and the worker/session files.
 ## The headless route is the one the package tests use
@@ -28,65 +28,41 @@ bv_root <- local({
   }
   dir
 })
-## env/ and data/ may be symlinks to an external volume; the Builder refuses
-## symbolic links in source and output paths, so use the resolved paths.
-bv_lib <- normalizePath(file.path(bv_root, "env", "rlib"), mustWork = TRUE)
-dir.create(file.path(bv_root, "data"), showWarnings = FALSE)
-bv_data <- normalizePath(file.path(bv_root, "data"), mustWork = TRUE)
+source(file.path(bv_root, "..", "_shared", "revision.R"), local = FALSE)
+# the library run.sh installed the --ref revision into (_shared/revision.sh); there is no other CerebroNexus to fall
+# back on
+bv_lib <- Sys.getenv("CNX_LIB_R", Sys.getenv("CNX_LIB", ""))
+if (!nzchar(bv_lib) || !dir.exists(bv_lib)) {
+  stop(
+    "No CerebroNexus library of a --ref revision: run the experiments through ",
+    "`bash topics/builder_validation/run.sh <prepare|run> --ref REF`.",
+    call. = FALSE
+  )
+}
+bv_lib <- normalizePath(bv_lib, winslash = "/", mustWork = TRUE)
 .libPaths(c(bv_lib, .libPaths()))
+# inputs (raw/, inputs/) and work folders of the experiments: BV_DATA, which run_all.sh sets to
+# <data folder>/builder-validation; by hand, the topic's own data/ (not committed)
+bv_data_dir <- Sys.getenv("BV_DATA", file.path(bv_root, "data"))
+dir.create(bv_data_dir, recursive = TRUE, showWarnings = FALSE)
+bv_data <- normalizePath(bv_data_dir, winslash = "/", mustWork = TRUE)
+bv_results_dir <- normalizePath(
+  Sys.getenv("BV_RESULTS_DIR", file.path(bv_root, "results")),
+  winslash = "/",
+  mustWork = FALSE
+)
+dir.create(bv_results_dir, recursive = TRUE, showWarnings = FALSE)
 suppressPackageStartupMessages({
   library(CerebroNexus)
   library(Matrix)
 })
-stopifnot(startsWith(find.package("CerebroNexus"), bv_lib))
-
-## The revision under test is the one in topics/cerebronexus.pin; nothing here
-## names a commit or a version. scripts/install_cerebronexus.sh records what it
-## installed in env/installed.txt. A run stops only when that is not the pin.
-source(file.path(bv_root, "..", "pin.R"), local = TRUE)
-bv_pin <- read_pin(file.path(bv_root, "..", "cerebronexus.pin"))
-bv_installed <- local({
-  path <- file.path(bv_root, "env", "installed.txt")
-  if (!file.exists(path)) {
-    stop(
-      "env/installed.txt is missing: run scripts/install_cerebronexus.sh (it installs the pinned commit)",
-      call. = FALSE
-    )
-  }
-  lines <- trimws(readLines(path, warn = FALSE))
-  kv <- strsplit(lines[grepl("=", lines, fixed = TRUE)], "=", fixed = TRUE)
-  stats::setNames(
-    vapply(kv, function(x) paste(x[-1L], collapse = "="), ""),
-    vapply(kv, `[`, "", 1L)
-  )
-})
-bv_commit <- bv_installed[["commit"]]
-bv_version <- as.character(utils::packageVersion(
-  "CerebroNexus",
-  lib.loc = bv_lib
-))
-## Suffix of every result file of a run on this revision: first 9 characters of the commit.
+bv_verified <- assert_cerebronexus(
+  expected_sha = Sys.getenv("CNX_EXPECTED_SHA", ""),
+  expected_version = Sys.getenv("CNX_EXPECTED_VERSION", "")
+)
+bv_commit <- bv_verified$sha
+bv_version <- bv_verified$version
 bv_suffix <- substr(bv_commit, 1L, 9L)
-if (!identical(bv_commit, bv_pin$commit)) {
-  stop(
-    sprintf(
-      "env/rlib holds CerebroNexus %s, the pin (topics/cerebronexus.pin) is %s: run scripts/install_cerebronexus.sh",
-      bv_commit,
-      bv_pin$commit
-    ),
-    call. = FALSE
-  )
-}
-if (!identical(bv_version, bv_pin$version)) {
-  stop(
-    sprintf(
-      "installed CerebroNexus version %s, the pin says %s",
-      bv_version,
-      bv_pin$version
-    ),
-    call. = FALSE
-  )
-}
 
 bv_builder_dir <- system.file(
   "builder",

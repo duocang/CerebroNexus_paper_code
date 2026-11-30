@@ -5,7 +5,7 @@
 # Without step names all steps run: ren, xenium, hla10, hla293, motif, e18.
 # The Viewer must already be running with the Ren and E18 demo data sets (see
 # run.sh), and scripts/prepare_inputs.R must have run before it: that script
-# writes the saved selections and data/checks.json, and the counts in
+# writes the saved selections and results/checks.json, and the counts in
 # checks.json are what each page must show (no count is typed here). Every
 # state is reached from a fresh page load by the steps below, and every
 # screenshot is taken at a 1024 x 720 CSS viewport and devicePixelRatio 3
@@ -36,8 +36,8 @@ topic <- normalizePath(file.path(
   ".."
 ))
 source(file.path(topic, "scripts", "capture_lib.R"))
-selections <- file.path(topic, "data", "selections")
-checks <- jsonlite::read_json(file.path(topic, "data", "checks.json"))
+selections <- file.path(topic, "results", "selections")
+checks <- jsonlite::read_json(file.path(topic, "results", "checks.json"))
 
 # A regular expression for a count as the Viewer prints it, with or without the
 # thousands separator.
@@ -144,7 +144,13 @@ STEPS$xenium <- function() {
   b <- open_dataset(XENIUM, HEIGHT_SPATIAL)
   show_tab(b, "spatial")
   wait_idle(b, 6)
-  set_input(b, "spatial_projection_to_display", "fov")
+  # The Moran's I readout (8.5) sits inside the crop and prints below 6 pt; it is not part of the figure.
+  js(
+    b,
+    "(function(){var s=document.createElement('style');s.textContent='.cv-moran-badge,.spatial-moran-overlay{display:none !important}';document.head.appendChild(s);return true;})()"
+  )
+  # The Sections field (one section: the single view); spatial_projection_to_display before 8.5.
+  set_input(b, "spatial_projection_sections", "fov")
   set_input(b, "spatial_projection_plot_type", "ImageDimPlot")
   wait_idle(b, 4)
   set_input(b, "spatial_projection_point_color", "cluster")
@@ -234,7 +240,7 @@ STEPS$motif <- function() {
   # The HLA Associations tab opens on one HLA allele and one motif component;
   # its per-donor table is Figure 6b. The allele, the component and the table
   # are read from the captured page by figures.R, which records them in
-  # data/checks.json.
+  # results/checks.json.
   show_tab(b, "HLA Associations")
   wait_idle(b, 8)
   page_has(b, "/\\([0-9]+ CDR3\\)/")

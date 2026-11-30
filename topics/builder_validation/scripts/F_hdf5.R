@@ -143,7 +143,7 @@ storage$expr_max_abs_diff_vs_source[
 ] <- level6_diff
 utils::write.csv(
   storage,
-  file.path(bv_root, "results", paste0("F_hdf5_storage_", bv_suffix, ".csv")),
+  file.path(bv_results_dir, "F_hdf5_storage.csv"),
   row.names = FALSE
 )
 print(storage)
@@ -379,7 +379,7 @@ for (case in names(imm_cases)) {
 out <- do.call(rbind, rows)
 utils::write.csv(
   out,
-  file.path(bv_root, "results", paste0("F_hdf5_faults_", bv_suffix, ".csv")),
+  file.path(bv_results_dir, "F_hdf5_faults.csv"),
   row.names = FALSE
 )
 print(out[, c("sidecar", "case", "read_error", "viewer_loaded", "result")])

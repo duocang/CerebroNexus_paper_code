@@ -412,15 +412,10 @@ out <- do.call(rbind, rows)
 utils::write.csv(
   out,
   file.path(
-    bv_root,
-    "results",
+    bv_results_dir,
     Sys.getenv(
       "B_OUT",
-      paste0(
-        if (nzchar(b_backend)) "F_hdf5_end_to_end_" else "B_end_to_end_",
-        bv_suffix,
-        ".csv"
-      )
+      if (nzchar(b_backend)) "F_hdf5_end_to_end.csv" else "B_end_to_end.csv"
     )
   ),
   row.names = FALSE

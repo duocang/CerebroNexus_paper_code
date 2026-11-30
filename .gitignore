@@ -4,9 +4,7 @@
 *.Rproj
 Rplots.pdf
 result
-
-# targets store
-_targets/
+__pycache__/
 
 # Per-process logs of benchmark runs: kept locally, not tracked
 topics/expression_backends/data/*/*/logs/
@@ -15,3 +13,15 @@ topics/expression_backends/data/*/*/logs/
 .claude/
 .codex/
 .loci/
+
+# Smoke runs and runs cut short are not results (harness_commit would read "dirty" because of them)
+topics/*/results/*_partial/
+topics/*/results/*/*_partial/
+# Per-session logs of a run are local; the run's tables are the result
+topics/*/results/**/logs/
+
+# the data run_all.sh downloads, prepares or makes: never committed
+/data/
+
+# SVG twins of the figures for check_figures.R: redraw_figures.sh writes them again (some embed screenshots)
+topics/*/figures/qa/*.svg

@@ -1,0 +1,90 @@
+{
+  "schema": "cerebronexus-specialist-view",
+  "version": 1,
+  "created_at": "2026-11-29T03:17:19Z",
+  "dataset": {
+    "cell_count": 397810,
+    "cell_fingerprint": "md5-cell-set-v1:3663dc3ccb17c3f62e1a115ac0af3b4d"
+  },
+  "page": {
+    "id": "trajectory_projection",
+    "label": "Trajectory",
+    "tab": "trajectory",
+    "engine": "canvas"
+  },
+  "selection": {
+    "cells": [
+      "CRC.zhangLabSS2.CRC.NTC43-20170215",
+      "CRC.zhangLabSS2.CRC.NTC61-20170215",
+      "CRC.zhangLabSS2.CRC.PTC11-20170215",
+      "CRC.zhangLabSS2.CRC.PTC28-20170215",
+      "CRC.zhangLabSS2.CRC.PTC45-20170215",
+      "CRC.zhangLabSS2.CRC.PTC46-20170215",
+      "CRC.zhangLabSS2.CRC.PTC49-20170215",
+      "CRC.zhangLabSS2.CRC.PTC58-20170215",
+      "CRC.zhangLabSS2.CRC.PTC60-20170215",
+      "CRC.zhangLabSS2.CRC.PTC9-20170215",
+      "CRC.zhangLabSS2.CRC.TTC103-20170215",
+      "CRC.zhangLabSS2.CRC.TTC104-20170215",
+      "CRC.zhangLabSS2.CRC.TTC124-20170215",
+      "CRC.zhangLabSS2.CRC.TTC131-20170215",
+      "CRC.zhangLabSS2.CRC.TTC140-20170215",
+      "CRC.zhangLabSS2.CRC.TTC149-20170215",
+      "CRC.zhangLabSS2.CRC.TTC153-20170215",
+      "CRC.zhangLabSS2.CRC.TTC161-20170215",
+      "CRC.zhangLabSS2.CRC.TTC164-20170215",
+      "CRC.zhangLabSS2.CRC.TTC166-20170215",
+      "CRC.zhangLabSS2.CRC.TTC170-20170215",
+      "CRC.zhangLabSS2.CRC.TTC173-20170215",
+      "CRC.zhangLabSS2.CRC.TTC175-20170215",
+      "CRC.zhangLabSS2.CRC.TTC178-20170215",
+      "CRC.zhangLabSS2.CRC.TTC184-20170215",
+      "CRC.zhangLabSS2.CRC.TTC42-20170215",
+      "CRC.zhangLabSS2.CRC.TTC52-20170215",
+      "CRC.zhangLabSS2.CRC.TTC61-20170215",
+      "CRC.zhangLabSS2.CRC.TTC68-20170215",
+      "CRC.zhangLabSS2.CRC.TTC74-20170215",
+      "CRC.zhangLabSS2.CRC.TTC77-20170215",
+      "CRC.zhangLabSS2.CRC.TTC83-20170215",
+      "CRC.zhangLabSS2.CRC.TTC87-20170215",
+      "CRC.zhangLabSS2.CRC.TTC94-20170215"
+    ],
+    "geometry": null
+  },
+  "view": {
+    "viewport": null,
+    "rotation": {
+      "x": 0,
+      "y": 0
+    },
+    "mode": "lasso",
+    "zoomed": false,
+    "hidden_groups": []
+  },
+  "controls": [
+    {
+      "id": "trajectory_selected_method",
+      "value_type": "string",
+      "multiple": false,
+      "values": [
+        "published_pseudotime"
+      ]
+    },
+    {
+      "id": "trajectory_selected_name",
+      "value_type": "string",
+      "multiple": false,
+      "values": [
+        "CD8_T_exhaustion_continuum"
+      ]
+    },
+    {
+      "id": "trajectory_point_color",
+      "value_type": "string",
+      "multiple": false,
+      "values": [
+        "tissue_site"
+      ]
+    }
+  ]
+}

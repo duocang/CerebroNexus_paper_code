@@ -17,10 +17,23 @@
 #   so it prints at the width given to shot() (check_figures.R compares the
 #   placed ppi in the PDF with the QA record).
 
-suppressPackageStartupMessages({
-  library(ggplot2)
-  library(patchwork)
+suppressPackageStartupMessages(library(patchwork))
+shared_figure <- local({
+  f <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+  c(
+    if (length(f)) {
+      file.path(
+        dirname(sub("^--file=", "", f[[1L]])),
+        "..",
+        "..",
+        "_shared",
+        "figure.R"
+      )
+    },
+    file.path("topics", "_shared", "figure.R")
+  )
 })
+source(shared_figure[file.exists(shared_figure)][[1L]])
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 3L) {
@@ -31,19 +44,11 @@ captures <- args[[2]]
 out <- args[[3]]
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 
-WIDTH <- 170 # mm, Genome Biology double column
-MAX_HEIGHT <- 225 # mm
-FONT <- "Arial"
-TEXT_PT <- 7
-TAG_PT <- 8
-MIN_PT <- 6
 # Full-width screenshots in a stacked layout: the page width less the outer
 # plot margins and the margins of the panels stacked with them.
 SHOT_WIDTH <- 164 # mm
-LINE <- 0.5 / .pt # 0.5 pt in ggplot linewidth units (mm)
-TXT <- TEXT_PT / .pt # geom_text size for 7 pt
 
-SELECTED <- "#D55E00"
+SELECTED <- ACCENT # the selection is CerebroNexus's own: the shared accent
 OTHER <- "#C5C8CB"
 # Okabe-Ito plus four darker/lighter companions for the 12 Ren cell types.
 REN_PALETTE <- c(
@@ -67,30 +72,6 @@ DONORS <- c(
   donor4 = "#CC79A7"
 )
 
-theme_gb <- function() {
-  theme_classic(base_size = TEXT_PT, base_family = FONT) +
-    theme(
-      text = element_text(size = TEXT_PT, colour = "black"),
-      axis.text = element_text(size = TEXT_PT, colour = "black"),
-      axis.title = element_text(size = TEXT_PT),
-      legend.text = element_text(size = TEXT_PT),
-      legend.title = element_text(size = TEXT_PT),
-      strip.text = element_text(size = TEXT_PT),
-      axis.line = element_line(linewidth = LINE),
-      axis.ticks = element_line(linewidth = LINE),
-      axis.ticks.length = unit(1, "mm"),
-      legend.key.size = unit(3, "mm"),
-      legend.background = element_blank(),
-      plot.margin = margin(1, 1, 1, 1, "mm"),
-      plot.tag = element_text(size = TAG_PT, face = "bold", family = FONT),
-      plot.tag.position = c(0, 1),
-      plot.tag.location = "plot"
-    )
-}
-# Embeddings: axis lines kept, coordinates themselves carry no meaning.
-theme_embedding <- function() {
-  theme_gb() + theme(axis.text = element_blank(), axis.ticks = element_blank())
-}
 
 # --- screenshots ------------------------------------------------------------
 
@@ -172,8 +153,6 @@ shot_height <- function(rect, width_mm) rect[4] * width_mm / rect[3]
 # (Figure 7's status row printed at 489 instead of 376 ppi).
 
 # --- drawn panels -----------------------------------------------------------
-
-raster_points <- function(...) ggrastr::rasterise(geom_point(...), dpi = 600)
 
 # One cloud of cells. `colour` is a value per cell (mapped through `palette`
 # when given); `sel` marks the cells drawn on top in `sel_colour`, which may
@@ -282,7 +261,11 @@ bands <- function(d, colour, sel = NULL, ...) {
     scale_x_continuous(expand = c(0.01, 0)) +
     labs(x = "Cells in tier (band width = cell count)", y = NULL) +
     theme_gb() +
-    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
+    theme(
+      axis.text.x = element_blank(),
+      axis.ticks = element_blank(), # the shared style: no ticks, no axis line beside the categories
+      axis.line.y = element_blank()
+    )
 }
 
 # A small key drawn as its own plot (legend inside the figure, not the caption).
@@ -353,40 +336,7 @@ text_plot <- function(label, hjust = 0) {
 }
 
 save_figure <- function(name, plot, height) {
-  stopifnot(height <= MAX_HEIGHT)
-  plot <- plot &
-    theme(plot.tag = element_text(size = TAG_PT, face = "bold", family = FONT))
-  ggsave(
-    file.path(out, paste0(name, ".pdf")),
-    plot,
-    width = WIDTH,
-    height = height,
-    units = "mm",
-    device = cairo_pdf,
-    bg = "white"
-  )
-  # SVG copy for check_figures.R: its text and stroke attributes are in pt.
-  dir.create(file.path(out, "qa"), showWarnings = FALSE)
-  ggsave(
-    file.path(out, "qa", paste0(name, ".svg")),
-    plot,
-    width = WIDTH,
-    height = height,
-    units = "mm",
-    device = svglite::svglite,
-    bg = "white"
-  )
-  ggsave(
-    file.path(out, paste0(name, ".png")),
-    plot,
-    width = WIDTH,
-    height = height,
-    units = "mm",
-    dpi = 300,
-    device = ragg::agg_png,
-    bg = "white"
-  )
-  message("Saved ", name, " (", WIDTH, " x ", round(height, 1), " mm)")
+  save_figure_to(out, name, plot, height)
 }
 
 # --- crop rectangles from the capture records -------------------------------
@@ -433,7 +383,7 @@ status_row <- function(name) {
   c(x0, anchor$y - 12, x1 - x0, anchor$h + 24)
 }
 
-checks_file <- file.path(dirname(captures), "data", "checks.json")
+checks_file <- file.path(dirname(captures), "checks.json")
 checks <- jsonlite::read_json(checks_file)
 count <- function(n) format(n, big.mark = ",", scientific = FALSE)
 
@@ -1126,7 +1076,7 @@ agree <- c(
 print(agree)
 if (!all(agree)) {
   stop(
-    "A captured page disagrees with data/checks.json: ",
+    "A captured page disagrees with results/checks.json: ",
     paste(names(agree)[!agree], collapse = ", "),
     call. = FALSE
   )

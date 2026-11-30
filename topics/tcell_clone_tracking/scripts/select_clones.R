@@ -8,7 +8,7 @@
 #   metaInfo/panC.freq.all.meta.tb.rds, metaInfo/CD8_Tex.dpt_pseudotime.txt.gz,
 #   tcr/byCell/tcr.zhangLab.comb.flt.rds.
 # Clones, samples and the pseudotime are defined exactly as
-# data-raw/large-demo/prepare_viewer_tcell_data.R of the locked CerebroNexus
+# data-raw/large-demo/prepare_viewer_tcell_data.R of the pinned CerebroNexus
 # commit defines them for the Viewer (re-implemented here so that the choice
 # does not go through the Viewer).
 

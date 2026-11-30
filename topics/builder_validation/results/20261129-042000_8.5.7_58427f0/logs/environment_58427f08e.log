@@ -1,0 +1,12 @@
+Date: 2026-11-29 01:30:28 UTC 
+CerebroNexus pin (topics/cerebronexus.pin): ref feat/builder-large-h5ad commit 58427f08ee3cfd9bb03024d46aef222faa797a24 version 8.5.7 
+CerebroNexus installed: commit 58427f08ee3cfd9bb03024d46aef222faa797a24 version 8.5.7 
+Installed from: git archive of that commit ( /mnt/c/Users/wangx/Projects/CerebroNexus ), R CMD INSTALL --library=env/rlib, at 2026-11-29T01:28:40Z 
+CerebroNexus library: /home/wang/tmp_cerebro/20261129_0225_paper-topics-857/paper/topics/builder_validation/env/rlib/CerebroNexus 
+Builder runtime files sourced (from inst/builder/app.R): 31 
+   core/bundle_path_contract.R publish.R app_bundle.R report.R coordinator.R access.R notify.R io.R project.R ../viewer/core/viewer_content_contract.R ../viewer/core/spatial_coordinate_contract.R ../viewer/core/spatial_coordinate_transform.R spatial.R manifest.R content_tables.R content_immune.R content_spatial.R content.R profile.R inspect.R recommend.R adapters.R preview.R extras.R analysis.R marker_import.R build.R state.R review.R workflow.R plan.R 
+Builder runtime files app.R names that the install lacks:  
+Rscript: /usr/local/bin/Rscript 
+Chrome (chromote): /usr/bin/google-chrome 
+
+Seurat                 6.0.0

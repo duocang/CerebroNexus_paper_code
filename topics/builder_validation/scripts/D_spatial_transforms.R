@@ -57,9 +57,8 @@ suppressPackageStartupMessages({
 
 root <- file.path(bv_data, Sys.getenv("D_DATA", paste0("D_", bv_suffix)))
 captures <- file.path(
-  bv_root,
-  "results",
-  Sys.getenv("D_CAPTURES", paste0("D_captures_", bv_suffix))
+  bv_results_dir,
+  Sys.getenv("D_CAPTURES", "D_captures")
 )
 dir.create(root, recursive = TRUE, showWarnings = FALSE)
 dir.create(captures, recursive = TRUE, showWarnings = FALSE)
@@ -250,6 +249,27 @@ legend_colours <- function(d) {
     "return {name:e.childNodes[1].textContent.trim(), col:e.querySelector('.cv-dot').style.background};}))"
   )))
 }
+# The legend of Linked views once the page has loaded its fields: waits for the "Colour by" options (a fixed pause
+# was too short for some cases), picks `group` there when the page did not open on it, and reads the legend.
+legend_for_group <- function(d, group, timeout = 90000) {
+  d$wait_for_js(
+    "(function(){var s=document.getElementById('cv-pick-color');return !!(s&&s.options.length>0);})()",
+    timeout = timeout
+  )
+  d$run_js(sprintf(
+    paste0(
+      "(function(){var s=document.getElementById('cv-pick-color');var want=%s;",
+      "var hit=Array.from(s.options).filter(function(o){return o.value===want||o.text.trim()===want;})[0];",
+      "if(hit&&s.value!==hit.value){s.value=hit.value;s.dispatchEvent(new Event('change',{bubbles:true}));}})()"
+    ),
+    jsonlite::toJSON(group, auto_unbox = TRUE)
+  ))
+  d$wait_for_js(
+    "!!document.querySelector('#cv-legend .cv-lg')",
+    timeout = timeout
+  )
+  legend_colours(d)
+}
 rgb_to_hex <- function(x) {
   if (grepl("^#", x)) {
     return(x)
@@ -423,9 +443,8 @@ screen_scale <- function(m, xy) {
 
 rows <- list()
 out_csv <- file.path(
-  bv_root,
-  "results",
-  Sys.getenv("D_OUT", paste0("D_spatial_transforms_", bv_suffix, ".csv"))
+  bv_results_dir,
+  Sys.getenv("D_OUT", "D_spatial_transforms.csv")
 )
 write_rows <- function() {
   if (!length(rows)) {
@@ -515,8 +534,7 @@ if ("synthetic" %in% parts) {
     legend <- tryCatch(
       {
         v$d$click(selector = "a[href='#shiny-tab-coordinated_views']")
-        Sys.sleep(3)
-        legend_colours(v$d)
+        legend_for_group(v$d, "landmark")
       },
       error = function(e) NULL
     )
@@ -768,8 +786,7 @@ if ("crop" %in% parts) {
     legend <- tryCatch(
       {
         v$d$click(selector = "a[href='#shiny-tab-coordinated_views']")
-        Sys.sleep(3)
-        legend_colours(v$d)
+        legend_for_group(v$d, "landmark")
       },
       error = function(e) NULL
     )
@@ -922,8 +939,7 @@ run_multisection <- function() {
   )
   v <- viewer_open(app, "multisection")
   v$d$click(selector = "a[href='#shiny-tab-coordinated_views']")
-  Sys.sleep(3)
-  legend <- legend_colours(v$d)
+  legend <- legend_for_group(v$d, "landmark")
   ## Linked views keeps every section in one multi-select; the Spatial page
   ## shows one section per sample, so each section is measured there.
   v$d$click(selector = "a[href='#shiny-tab-spatial']")
