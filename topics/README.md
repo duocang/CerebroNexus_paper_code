@@ -9,7 +9,7 @@ version rule: see [STANDARDS.md](STANDARDS.md). There is no pinned revision: a m
 | [`builder_performance`](builder_performance) | Builder edit, import, Build and export times; streaming H5 writer | `--ref` (`--baseline`) | Windows | `run.sh help` | `results/builder/`, `results/h5_writer/` | none |
 | [`app_export`](app_export) | time, memory and size of `createShinyApp()` | `--ref` | Windows or Linux | `run.sh help` | `results/` | none |
 | [`tool_comparison`](tool_comparison) | timing, capability, selection and deployment against ShinyCell, iSEE, cellxgene, Vitessce | `--ref` | Windows | `run.sh help` | `results/timing/`, `results/capability/`, `results/deploy/` | `figures/` |
-| [`builder`](builder) | Builder builds from a SpatialData zip and a CITE-seq MuData file | `--ref` | Linux (WSL) | `run.sh help` | `results/` | none |
+| [`builder_formats`](builder_formats) | Builder builds from a SpatialData zip and a CITE-seq MuData file | `--ref` | Linux (WSL) | `run.sh help` | `results/` | none |
 | [`builder_validation`](builder_validation) | Builder tested on real data, experiments A to F | `--ref` | Linux (WSL) | `run.sh help` | `results/` | `figures/` |
 | [`interface_figures`](interface_figures) | Figures 1–7 and S1–S2: Viewer and Builder screenshots and redrawn panels | `--ref` | Linux (WSL) | `run.sh help` | `results/` | `figures/` |
 | [`tcell_clone_tracking`](tcell_clone_tracking) | one TCR clone followed across tumour, normal tissue and blood | `--ref` | Linux (WSL) | `run.sh help` | `results/` | `figures/` |

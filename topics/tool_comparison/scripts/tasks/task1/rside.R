@@ -4,7 +4,7 @@ suppressMessages({
   library(SummarizedExperiment)
   library(SingleCellExperiment)
 })
-source("scripts/tasks/tools/common.R")
+source("scripts/tools/common.R")
 r_input <- function(ds, kind) {
   if (ds == "I1") {
     if (kind == "rewritten") {

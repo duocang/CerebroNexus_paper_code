@@ -33,7 +33,7 @@ bash redraw_figures.sh
 
 - `--ref` is the CerebroNexus revision to measure (a tag, branch or commit); there is no default.
 - Windows (Git Bash) runs `viewer_performance`, `builder_performance`, `app_export` and `tool_comparison`.
-  Linux or WSL runs `builder`, `builder_validation`, `interface_figures` and `tcell_clone_tracking`.
+  Linux or WSL runs `builder_formats`, `builder_validation`, `interface_figures` and `tcell_clone_tracking`.
   Run `run_all.sh` once on each.
 - To run one topic, name it: `bash run_all.sh --ref v8.5.7 --cerebro-repo ../CerebroNexus app_export`.
 - The data go to `data/` in this repository (not committed). What a topic needs is downloaded or prepared before it

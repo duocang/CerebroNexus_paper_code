@@ -37,7 +37,7 @@ Dataset I1, `data/raw/pbmc3k.h5ad` (ShinyCell and iSEE read `data/inputs/I1_rewr
 | A2 | ShinyCell | first tab (cell info vs gene expression); dimension reduction UMAP; cell info `louvain` | the cell info plot, `#sc1a1oup1` |
 | A3 | iSEE | start with an initial `ReducedDimensionPlot(Type = "X_umap", ColorBy = "Column data", ColorByColumnData = "louvain")` passed as `initial=` to `iSEE()`; the default panel opens on PCA | `#ReducedDimensionPlot1` |
 | A4 | cellxgene 1.3.0 | embedding `umap`; colour by the `louvain` category; dismiss the annotation dialog (Cancel) | `canvas.graph-canvas` |
-| A5 | Vitessce | the harness build (`scripts/tasks/tools/vitessce_build.py`) already uses `X_umap` and `louvain` cell sets | `canvas#deckgl-overlay-A` |
+| A5 | Vitessce | the harness build (`scripts/tools/vitessce_build.py`) already uses `X_umap` and `louvain` cell sets | `canvas#deckgl-overlay-A` |
 
 The selectors are the ones the harness used; the controls that switch embedding and colouring have not been scripted yet and must be found on the Windows host. Whatever had to be set beyond the tool's default (the iSEE `initial=`, any dropdown choice) is written into the capture record and goes into the caption.
 

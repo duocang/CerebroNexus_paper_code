@@ -76,7 +76,7 @@ The three tier files of round 1: first 10,000, 100,000 and 500,000 cells of E18,
 
 | Config | Build: from the tier `.h5ad` to what the server reads | Serve |
 |---|---|---|
-| `cerebronexus_default` | anndataR -> `SingleCellExperiment` -> Seurat object -> `exportFromSeurat(groups = "cluster", nUMI = "nUMI", nGene = "nGene", expression_matrix_mode = "embedded")` -> `.crb` (script `scripts/tasks/tools/cerebronexus_build.R`, new for this branch; same steps as the round-1 side check) | `launchCerebro(mode = "closed", crb_file_to_load=)` |
+| `cerebronexus_default` | anndataR -> `SingleCellExperiment` -> Seurat object -> `exportFromSeurat(groups = "cluster", nUMI = "nUMI", nGene = "nGene", expression_matrix_mode = "embedded")` -> `.crb` (script `scripts/tools/cerebronexus_build.R`, new for this branch; same steps as the round-1 side check) | `launchCerebro(mode = "closed", crb_file_to_load=)` |
 | `cerebronexus_h5` | same, `expression_matrix_mode = "h5"`, `h5_compression_level = 0L` -> `.crb` plus uncompressed H5 sidecar | same (the Viewer finds the sidecar next to the `.crb`) |
 | `shinycell` | anndataR -> `SingleCellExperiment` -> `createConfig()` -> `makeShinyApp()` with the default genes (S100a8, Ccl4) | `shiny::runApp(<app dir>)` |
 | `isee` | anndataR -> `SingleCellExperiment` -> `saveRDS(compress = FALSE)` | `readRDS()` -> `iSEE()` -> `runApp` (opens on `X_pca`, as in round 1) |

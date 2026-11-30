@@ -22,3 +22,6 @@ topics/*/results/**/logs/
 
 # the data run_all.sh downloads, prepares or makes: never committed
 /data/
+
+# SVG twins of the figures for check_figures.R: redraw_figures.sh writes them again (some embed screenshots)
+topics/*/figures/qa/*.svg

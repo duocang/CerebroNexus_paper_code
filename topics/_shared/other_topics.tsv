@@ -5,7 +5,7 @@
 # viewer_performance, builder_performance and app_export). Its results may hold no timing table.
 topic	kind	why
 expression_backends	frozen	BPCells was removed from CerebroNexus after 17a6a35; the benchmark can only run on that commit
-builder	no measurements	builds two CRBs and records their sizes and checksums
+builder_formats	no measurements	builds two CRBs and records their sizes and checksums
 builder_validation	no measurements	pass/fail validation of the Builder on real data; its seconds columns are run diagnostics
 interface_figures	no measurements	screenshots and redrawn panels of the Viewer and the Builder
 tcell_clone_tracking	no measurements	one clone followed through the Viewer; checks of what the Viewer shows

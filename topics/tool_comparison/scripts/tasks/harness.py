@@ -54,7 +54,8 @@ def r_env(ref=None):
              R_LIBS=libs, R_LIBS_USER=libs, R_LIBS_SITE="",
              R_PROFILE_USER="", R_ENVIRON_USER="",
              CNX_EXPECTED_SHA=cnx["sha"], CNX_EXPECTED_VERSION=cnx["version"],
-             CNX_PIN_VERSION=cnx["version"], CNX_TC_DATA=DATA_DIR)
+             CNX_PIN_VERSION=cnx["version"], CNX_TC_DATA=DATA_DIR,
+             TC_H5_LEVEL0="1")  # Tasks 1-4 write HDF5 uncompressed (scripts/tools/cerebronexus_build.R)
     return e
 
 
@@ -71,7 +72,7 @@ def cellxgene_env():
 
 
 def R(script, *args):
-    return dict(cmd=[RSCRIPT, "--vanilla", os.path.join(HERE, "scripts", "tasks", "tools", script), *map(str, args)], env=r_env())
+    return dict(cmd=[RSCRIPT, "--vanilla", os.path.join(HERE, "scripts", "tools", script), *map(str, args)], env=r_env())
 
 
 def P(script, *args):
@@ -352,7 +353,7 @@ def build_spec(tool, ds, inp, outdir):
     if tool == "isee":
         return R("isee_build.R", inp, outdir, "sce")
     if tool == "vitessce":
-        return P(os.path.join(HERE, "scripts", "tasks", "tools", "vitessce_build.py"), inp, outdir, ds["group"], "X_umap")
+        return P(os.path.join(HERE, "scripts", "tools", "vitessce_build.py"), inp, outdir, ds["group"], "X_umap")
     if tool == "cellxgene":
         return None
     raise KeyError(tool)
@@ -374,7 +375,7 @@ def serve_spec(tool, art, inp, port):
         return dict(cmd=[os.path.join(HERE, "env", "py", "Scripts", "cellxgene.exe"), "launch", inp, "--host", "127.0.0.1",
                          "--port", str(port), "--disable-gene-sets-save"], env=cellxgene_env())
     if tool == "vitessce":
-        return dict(cmd=[PY, os.path.join(HERE, "scripts", "tasks", "serve_vitessce.py"), art, str(port)], env=py_env())
+        return dict(cmd=[PY, os.path.join(HERE, "scripts", "tools", "serve_vitessce.py"), art, str(port)], env=py_env())
     raise KeyError(tool)
 
 

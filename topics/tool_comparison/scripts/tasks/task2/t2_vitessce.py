@@ -14,7 +14,7 @@ if route == "region":
              "Cell Sets: three-dot menu of 'My Selections' > 'Export hierarchy (to CSV file)' (browser download)"]
 else:
     steps = [f"Cell Sets: expand '{grp}'", f"three-dot menu of the set '{val}' > 'Export set (to JSON file)' (browser download)"]
-srv = start_server(dict(cmd=[harness.PY, os.path.join(HERE, "scripts", "tasks", "serve_vitessce.py"), art, str(PORT)], env=harness.py_env()), PORT)
+srv = start_server(dict(cmd=[harness.PY, os.path.join(HERE, "scripts", "tools", "serve_vitessce.py"), art, str(PORT)], env=harness.py_env()), PORT)
 try:
     for rep in range(1, reps + 1):
         row = dict(tool="Vitessce", set=sname, set_definition=st["label"], route=("region (lasso)" if route == "region" else "attribute (cell set)"),

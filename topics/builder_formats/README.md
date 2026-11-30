@@ -2,7 +2,7 @@
 
 - **Version**: `--ref`
 - **Platform**: Linux (WSL)
-- **Run**: `bash topics/builder/run.sh help`
+- **Run**: `bash topics/builder_formats/run.sh help`
 - **Results**: `results/` (one current run, `manifest.tsv`)
 - **Figures**: none
 
@@ -47,11 +47,11 @@ Choices that differ from untouched defaults, each one a choice an author makes o
 - Visium: output "CRB files + Viewer App", because the Builder stores source tissue pictures next to the CRB and only allows that with a generated App. The CRB recorded here is the one in that release.
 - Both: expression backend `embedded`; no optional analyses.
 
-To rerun, from this folder (the CerebroNexus checkout holding the commit `--ref` names and the two downloaded inputs are needed):
+To rerun (Linux or WSL), from the repository root: `run_all.sh` downloads the two inputs into `data/topic-inputs/`
+and writes `results/`.
 
 ```sh
-bash topics/builder/run.sh install <CerebroNexus checkout> <library>
-bash topics/builder/run.sh run <library> <folder with the two inputs> <output folder>
+bash run_all.sh --ref <ref> --cerebro-repo ../CerebroNexus builder_formats
 ```
 
 ## Results

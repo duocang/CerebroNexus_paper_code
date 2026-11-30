@@ -25,7 +25,7 @@ cnx_fetch_data() {
   echo "Data: $CNX_DATA"
 
   # downloads
-  if has builder; then
+  if has builder_formats; then
     cnx_get topic-inputs/visium_spatialdata_0.7.1.zip https://s3.embl.de/spatialdata/spatialdata-sandbox/visium_spatialdata_0.7.1.zip
     cnx_get topic-inputs/minipbcite.h5mu https://github.com/gtca/h5xx-datasets/raw/main/datasets/minipbcite.h5mu
   fi

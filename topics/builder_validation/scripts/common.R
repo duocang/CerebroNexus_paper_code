@@ -1,6 +1,6 @@
 ## Shared helpers for the builder_validation experiments.
 ##
-## Loads CerebroNexus from the topic library (env/rlib) and sources the Builder
+## Loads CerebroNexus from the library of the --ref revision and sources the Builder
 ## runtime from the installed package in the order inst/builder/app.R uses,
 ## leaving out the UI, the Shiny server programs and the worker/session files.
 ## The headless route is the one the package tests use
@@ -29,20 +29,18 @@ bv_root <- local({
   dir
 })
 source(file.path(bv_root, "..", "_shared", "revision.R"), local = FALSE)
-bv_cnx_lib <- Sys.getenv("CNX_LIB_R", Sys.getenv("CNX_LIB", ""))
-if (nzchar(bv_cnx_lib) && dir.exists(bv_cnx_lib)) {
-  bv_lib <- normalizePath(bv_cnx_lib, winslash = "/", mustWork = TRUE)
-  .libPaths(c(bv_lib, .libPaths()))
-} else if (dir.exists(file.path(bv_root, "env", "rlib"))) {
-  bv_lib <- normalizePath(
-    file.path(bv_root, "env", "rlib"),
-    winslash = "/",
-    mustWork = TRUE
+# the library run.sh installed the --ref revision into (_shared/revision.sh); there is no other CerebroNexus to fall
+# back on
+bv_lib <- Sys.getenv("CNX_LIB_R", Sys.getenv("CNX_LIB", ""))
+if (!nzchar(bv_lib) || !dir.exists(bv_lib)) {
+  stop(
+    "No CerebroNexus library of a --ref revision: run the experiments through ",
+    "`bash topics/builder_validation/run.sh <prepare|run> --ref REF`.",
+    call. = FALSE
   )
-  .libPaths(c(bv_lib, .libPaths()))
-} else {
-  bv_lib <- .libPaths()[[1L]]
 }
+bv_lib <- normalizePath(bv_lib, winslash = "/", mustWork = TRUE)
+.libPaths(c(bv_lib, .libPaths()))
 # inputs (raw/, inputs/) and work folders of the experiments: BV_DATA, which run_all.sh sets to
 # <data folder>/builder-validation; by hand, the topic's own data/ (not committed)
 bv_data_dir <- Sys.getenv("BV_DATA", file.path(bv_root, "data"))

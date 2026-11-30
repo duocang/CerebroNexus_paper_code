@@ -50,7 +50,7 @@ run that was cut short and is not a result (ignored by Git). A run of two revisi
 revision with the same start time (the pages suite) or one folder for all of them (the spatial suite). The figure
 scripts read only the current result set of a suite (section 4, **Contracts**).
 
-A topic of screenshots and one-off figures (`interface_figures`, `tcell_clone_tracking`, `builder`) keeps one
+A topic of screenshots and one-off figures (`interface_figures`, `tcell_clone_tracking`, `builder_formats`) keeps one
 current `results/` with a `manifest.tsv` naming the version and the full commit it was made with.
 
 ## 2. Version

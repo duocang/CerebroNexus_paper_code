@@ -16,6 +16,11 @@ if (length(a) >= 6) {
   args$nGene <- a[6]
 }
 if (mode == "h5") {
+  # the capability and deploy tasks write the HDF5 file uncompressed (TC_H5_LEVEL0=1, set by tasks/harness.py); the
+  # timing suite keeps the package default
+  if (identical(Sys.getenv("TC_H5_LEVEL0"), "1")) {
+    HDF5Array::setHDF5DumpCompressionLevel(0L)
+  }
   args$expression_matrix_mode <- "h5"
 }
 res <- do.call(convertH5adToCerebro, args)

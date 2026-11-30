@@ -63,7 +63,7 @@ for ds, f in FILES.items():
         row["spatial_in_file"] = "spatial" in a.obsm
         row["images_in_file"] = "spatial" in a.uns
         # serve and read what the page shows
-        sp = dict(cmd=[harness.PY, os.path.join(HERE, "scripts", "tasks", "serve_vitessce.py"), art, str(PORT)], env=harness.py_env())
+        sp = dict(cmd=[harness.PY, os.path.join(HERE, "scripts", "tools", "serve_vitessce.py"), art, str(PORT)], env=harness.py_env())
         p = subprocess.Popen(sp["cmd"], cwd=HERE, env=sp["env"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(2)
         br = harness.BrowserRun(); br.page.goto(f"http://127.0.0.1:{PORT}/"); time.sleep(10)
         shot = os.path.join(EVID, f"vitessce_{ds}.png"); br.page.screenshot(path=shot); row["screenshot"] = os.path.relpath(shot, HERE)

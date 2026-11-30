@@ -6,7 +6,7 @@ out <- a[3]
 source("../_shared/revision.R")
 suppressMessages(library(CerebroNexus))
 assert_cerebronexus()
-source("scripts/tasks/tools/common.R")
+source("scripts/tools/common.R")
 source("scripts/tasks/task1/common.R")
 src <- list(
   I1 = tc_data_dir("raw", "pbmc3k.h5ad"),

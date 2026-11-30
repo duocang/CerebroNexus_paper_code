@@ -58,7 +58,7 @@ scripts/bench.py   the run: build, start, start again, genes
 scripts/lib.py     processes, the CerebroNexus install, Chrome, the first-plot rule
 scripts/drive.py   how each viewer is told to colour by a gene
 scripts/tools/     build and serve scripts, one per viewer
-scripts/setup/     inputs (prep_inputs*.py, subset_tiers.py) and the R library (r_env.R)
+scripts/setup/     inputs (make_inputs.sh), the R library (setup_r.R), the Python versions (requirements.txt)
 scripts/plot.R     figures/fig-tool-timing, fig-tool-capability, fig-tool-deploy
 scripts/tasks/     Task 1, 2 and 4 drivers (capability, selection, deploy)
 env/               the Python and R environments, not committed; the inputs are wherever CNX_TC_DATA points (required)

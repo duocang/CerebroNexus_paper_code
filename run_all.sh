@@ -6,14 +6,14 @@
 # --ref is resolved once to a commit, installed into its own library and used by every topic of the run. The data are
 # in data/ of this repository (not committed): what a topic needs and is missing is downloaded or prepared first
 # (topics/_shared/data.sh). Without topics, every topic of this system runs: Windows (Git Bash) runs
-# viewer_performance builder_performance app_export tool_comparison; Linux or WSL runs builder builder_validation
+# viewer_performance builder_performance app_export tool_comparison; Linux or WSL runs builder_formats builder_validation
 # interface_figures tcell_clone_tracking (and app_export, which runs on both).
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
 case "$(uname -s)" in
   MINGW* | MSYS* | CYGWIN*) here_ok=(viewer_performance builder_performance app_export tool_comparison) system=Windows ;;
-  *) here_ok=(builder builder_validation interface_figures tcell_clone_tracking app_export) system=Linux ;;
+  *) here_ok=(builder_formats builder_validation interface_figures tcell_clone_tracking app_export) system=Linux ;;
 esac
 
 # shellcheck source=topics/_shared/revision.sh
@@ -25,7 +25,7 @@ for t in "${topics[@]}"; do
   [[ " ${here_ok[*]} " == *" $t "* ]] && continue
   case "$t" in
     viewer_performance | builder_performance | tool_comparison) echo "$t runs on Windows (Git Bash), not here" >&2 ;;
-    builder | builder_validation | interface_figures | tcell_clone_tracking) echo "$t runs on Linux or WSL, not here" >&2 ;;
+    builder_formats | builder_validation | interface_figures | tcell_clone_tracking) echo "$t runs on Linux or WSL, not here" >&2 ;;
     *) echo "Unknown topic: $t (expression_backends is frozen and runs on its own)" >&2 ;;
   esac
   exit 2
@@ -59,8 +59,8 @@ for t in "${topics[@]}"; do
       bash "$root/topics/tool_comparison/run.sh" capability --ref "$CNX_SHA"
       bash "$root/topics/tool_comparison/run.sh" deploy --ref "$CNX_SHA"
       ;;
-    builder)
-      bash "$root/topics/builder/run.sh" run --ref "$CNX_SHA" "$data/topic-inputs" "$root/topics/builder/results"
+    builder_formats)
+      bash "$root/topics/builder_formats/run.sh" run --ref "$CNX_SHA" "$data/topic-inputs" "$root/topics/builder_formats/results"
       ;;
     builder_validation)
       export BV_DATA="$data/builder-validation"
