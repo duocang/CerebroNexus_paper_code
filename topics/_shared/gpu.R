@@ -146,12 +146,15 @@ cnx_no_gpu_message <- function(tried) {
   )
 }
 
-# Start Chrome for chromote, headless or with a window: Chrome itself through processx, chromote connects to its
-# debugging port (chromote's own start is headless only). Returns the Browser for Chromote$new(), Chrome's process id
-# (for the memory sampler) and stop(). Chrome is started without R's LD_LIBRARY_PATH: R puts its own and the system's
-# library folders first, and in WSL that keeps Mesa's D3D12 driver from the GPU (Chrome then has no WebGL).
-# A start that does not open the debugging port within `wait_s` is tried again on another port, up to `tries` times;
-# what Chrome wrote to stderr on each failed start is printed (to stderr, so into the session's log).
+# Start Chrome for chromote. Headless through chromote's own start: a headless Chrome that processx starts with its
+# own profile and an about:blank tab captures screenshots about 45 ms slower per frame on Windows (measured
+# 2026-12-01, 131 vs 86 ms), so the timings would not be those of the earlier runs. With a window through processx
+# and a remote connection, because chromote always starts Chrome headless. Returns the Browser for Chromote$new(),
+# Chrome's process id (for the memory sampler) and stop(). Chrome is started without R's LD_LIBRARY_PATH: R puts
+# its own and the system's library folders first, and in WSL that keeps Mesa's D3D12 driver from the GPU (Chrome
+# then has no WebGL). A start that does not open the debugging port within `wait_s` is tried again on another
+# port, up to `tries` times; what Chrome wrote to stderr on each failed start is printed (to stderr, so into the
+# session's log).
 cnx_chrome_start <- function(
   args = cnx_chrome_gpu_args(),
   mode = cnx_chrome_mode(),
@@ -163,14 +166,17 @@ cnx_chrome_start <- function(
     Sys.unsetenv("LD_LIBRARY_PATH")
     on.exit(Sys.setenv(LD_LIBRARY_PATH = old), add = TRUE)
   }
-  if (identical(mode, "headless")) {
-    args <- c("--headless", args)
-  } else if (!any(startsWith(args, "--window-size="))) {
+  headless <- identical(mode, "headless")
+  if (!headless && !any(startsWith(args, "--window-size="))) {
     args <- c(args, "--window-size=1920,1200")
   }
   why <- character()
   for (i in seq_len(tries)) {
-    ch <- cnx_chrome_launch(args, wait_s)
+    ch <- if (headless) {
+      cnx_chrome_launch_headless(args, wait_s)
+    } else {
+      cnx_chrome_launch(args, wait_s)
+    }
     if (is.null(ch$why)) {
       return(ch)
     }
@@ -180,13 +186,76 @@ cnx_chrome_start <- function(
   stop(
     "Chrome did not open its debugging port in ",
     tries,
-    " starts:\n",
-    paste(why, collapse = "\n"),
+    " starts:
+",
+    paste(
+      why,
+      collapse = "
+"
+    ),
     call. = FALSE
   )
 }
 
-# One start of Chrome with `args`: list(browser, pid, stop) once its debugging port answers, else list(why) with
+# One headless start through chromote: list(browser, pid, stop), else list(why) with chromote's error and the end
+# of what Chrome wrote to stderr. chromote leaves the Chrome of a failed start running; it is stopped here.
+cnx_chrome_launch_headless <- function(args, wait_s) {
+  t0 <- Sys.time()
+  op <- options(chromote.timeout = wait_s)
+  on.exit(options(op), add = TRUE)
+  br <- tryCatch(chromote::Chrome$new(args = args), error = function(e) e)
+  if (!inherits(br, "error")) {
+    return(list(
+      browser = br,
+      pid = br$get_process()$get_pid(),
+      stop = function() try(br$close(), silent = TRUE)
+    ))
+  }
+  for (k in ps::ps_children(ps::ps_handle())) {
+    started <- tryCatch(ps::ps_create_time(k), error = function(e) NULL)
+    if (
+      !is.null(started) &&
+        started >= t0 - 1 &&
+        grepl("^chrome", ps::ps_name(k), ignore.case = TRUE)
+    ) {
+      try(
+        ps::ps_kill(c(list(k), ps::ps_children(k, recursive = TRUE))),
+        silent = TRUE
+      )
+    }
+  }
+  logs <- file.info(list.files(
+    tempdir(),
+    "^chrome-.*-stderr[.]log$",
+    full.names = TRUE
+  ))
+  logs <- logs[logs$mtime >= t0 - 1, , drop = FALSE]
+  err <- if (nrow(logs)) {
+    readLines(rownames(logs)[which.max(logs$mtime)], warn = FALSE)
+  } else {
+    character()
+  }
+  list(
+    why = paste0(
+      conditionMessage(br),
+      if (length(err)) {
+        paste0(
+          "; Chrome's stderr:
+  ",
+          paste(
+            utils::tail(err, 15),
+            collapse = "
+  "
+          )
+        )
+      } else {
+        "; Chrome wrote nothing to stderr"
+      }
+    )
+  )
+}
+
+# One start of Chrome with a window and `args`: list(browser, pid, stop) once its debugging port answers, else list(why) with
 # the reason and the end of what Chrome wrote to stderr (Chrome is stopped and its files removed).
 cnx_chrome_launch <- function(args, wait_s) {
   port <- httpuv::randomPort()
