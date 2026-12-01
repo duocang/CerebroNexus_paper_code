@@ -30,6 +30,7 @@ topics=("${CNX_TOPICS[@]}")
 # shellcheck source=topics/_shared/revision.sh
 . "$root/topics/_shared/revision.sh"
 cnx_parse_and_install "${args[@]}"
+export CEREBRONEXUS_REPO="$CNX_REPO" # every topic takes the checkout from here (its own --cerebro-repo is not passed)
 echo "============================================================"
 echo "  $CNX_SYSTEM: ${topics[*]}"
 echo "  CerebroNexus $CNX_VERSION, commit $CNX_SHA (ref $CNX_REF)"

@@ -25,3 +25,6 @@ topics/*/results/**/logs/
 
 # SVG twins of the figures for check_figures.R: redraw_figures.sh writes them again (some embed screenshots)
 topics/*/figures/qa/*.svg
+
+# the CRBs builder_formats writes: its results are their checksums and counts (build-summary.csv), not the files
+topics/builder_formats/results/*.crb
