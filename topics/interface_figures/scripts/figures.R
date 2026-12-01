@@ -361,7 +361,7 @@ content_area <- function(name, bottom) {
   )
   left <- 252
   right <- info[1] + info[3] + 22
-  top <- title[2] - 14
+  top <- max(0, title[2] - 14) # the title can sit near the top edge (Windows fonts)
   bottom <- min(bottom, capture_record(name)$viewport$height)
   c(left, top, right - left, bottom - top)
 }

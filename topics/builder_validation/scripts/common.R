@@ -132,8 +132,7 @@ bv_load_runtime <- function() {
 }
 
 bv_sha256 <- function(path) {
-  out <- system2("shasum", c("-a", "256", shQuote(path)), stdout = TRUE)
-  unname(strsplit(out, " ")[[1L]][[1L]])
+  unname(tools::sha256sum(path)) # base R (4.5+): no shasum on Windows
 }
 
 ## Run `expr`, keeping its value or error and every warning.
