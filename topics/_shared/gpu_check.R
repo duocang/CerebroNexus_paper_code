@@ -8,7 +8,6 @@ here <- dirname(normalizePath(
   winslash = "/"
 ))
 source(file.path(here, "gpu.R"))
-options(chromote.timeout = 60)
 p <- cnx_pick_chrome(function(mode, webgpu) {
   cnx_gpu_probe(cnx_chrome_gpu_args(webgpu), mode)
 })

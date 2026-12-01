@@ -146,13 +146,17 @@ cnx_no_gpu_message <- function(tried) {
   )
 }
 
-# Start Chrome for chromote. Headless through chromote; with a window through processx and a remote connection,
-# because chromote always starts Chrome headless. Returns the Browser for Chromote$new(), Chrome's process id (for
-# the memory sampler) and stop(). Chrome is started without R's LD_LIBRARY_PATH: R puts its own and the system's
+# Start Chrome for chromote, headless or with a window: Chrome itself through processx, chromote connects to its
+# debugging port (chromote's own start is headless only). Returns the Browser for Chromote$new(), Chrome's process id
+# (for the memory sampler) and stop(). Chrome is started without R's LD_LIBRARY_PATH: R puts its own and the system's
 # library folders first, and in WSL that keeps Mesa's D3D12 driver from the GPU (Chrome then has no WebGL).
+# A start that does not open the debugging port within `wait_s` is tried again on another port, up to `tries` times;
+# what Chrome wrote to stderr on each failed start is printed (to stderr, so into the session's log).
 cnx_chrome_start <- function(
   args = cnx_chrome_gpu_args(),
-  mode = cnx_chrome_mode()
+  mode = cnx_chrome_mode(),
+  tries = 3L,
+  wait_s = 60
 ) {
   old <- Sys.getenv("LD_LIBRARY_PATH", NA_character_)
   if (!is.na(old)) {
@@ -160,19 +164,35 @@ cnx_chrome_start <- function(
     on.exit(Sys.setenv(LD_LIBRARY_PATH = old), add = TRUE)
   }
   if (identical(mode, "headless")) {
-    br <- chromote::Chrome$new(args = args)
-    return(list(
-      browser = br,
-      pid = br$get_process()$get_pid(),
-      stop = function() try(br$close(), silent = TRUE)
-    ))
+    args <- c("--headless", args)
+  } else if (!any(startsWith(args, "--window-size="))) {
+    args <- c(args, "--window-size=1920,1200")
   }
+  why <- character()
+  for (i in seq_len(tries)) {
+    ch <- cnx_chrome_launch(args, wait_s)
+    if (is.null(ch$why)) {
+      return(ch)
+    }
+    why <- c(why, sprintf("start %d of %d: %s", i, tries, ch$why))
+    message("Chrome did not start (", mode, "), ", why[[length(why)]])
+  }
+  stop(
+    "Chrome did not open its debugging port in ",
+    tries,
+    " starts:\n",
+    paste(why, collapse = "\n"),
+    call. = FALSE
+  )
+}
+
+# One start of Chrome with `args`: list(browser, pid, stop) once its debugging port answers, else list(why) with
+# the reason and the end of what Chrome wrote to stderr (Chrome is stopped and its files removed).
+cnx_chrome_launch <- function(args, wait_s) {
   port <- httpuv::randomPort()
   profile <- tempfile("cnx-chrome-")
   dir.create(profile)
-  if (!any(startsWith(args, "--window-size="))) {
-    args <- c(args, "--window-size=1920,1200")
-  }
+  log <- paste0(profile, "-stderr.log")
   p <- processx::process$new(
     chromote::find_chrome(),
     c(
@@ -184,14 +204,14 @@ cnx_chrome_start <- function(
       "about:blank"
     ),
     stdout = NULL,
-    stderr = NULL,
+    stderr = log,
     cleanup_tree = TRUE
   )
   stop_it <- function() {
     try(p$kill_tree(), silent = TRUE)
-    unlink(profile, recursive = TRUE)
+    unlink(c(profile, log), recursive = TRUE)
   }
-  deadline <- Sys.time() + 60
+  t0 <- Sys.time()
   repeat {
     up <- tryCatch(
       length(readLines(
@@ -203,22 +223,44 @@ cnx_chrome_start <- function(
       warning = function(w) FALSE
     )
     if (up) {
-      break
+      return(list(
+        browser = chromote::ChromeRemote$new(host = "127.0.0.1", port = port),
+        pid = p$get_pid(),
+        stop = stop_it
+      ))
     }
-    if (!p$is_alive() || Sys.time() > deadline) {
-      stop_it()
-      stop(
-        "Chrome with a window did not open its debugging port",
-        call. = FALSE
-      )
+    waited <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
+    if (!p$is_alive() || waited > wait_s) {
+      what <- if (p$is_alive()) {
+        sprintf("port %d not open after %.0f s", port, waited)
+      } else {
+        sprintf(
+          "Chrome exited (status %s) after %.0f s",
+          p$get_exit_status(),
+          waited
+        )
+      }
+      try(p$kill_tree(), silent = TRUE)
+      err <- tryCatch(readLines(log, warn = FALSE), error = function(e) {
+        character()
+      })
+      unlink(c(profile, log), recursive = TRUE)
+      return(list(
+        why = paste0(
+          what,
+          if (length(err)) {
+            paste0(
+              "; Chrome's stderr:\n  ",
+              paste(utils::tail(err, 15), collapse = "\n  ")
+            )
+          } else {
+            "; Chrome wrote nothing to stderr"
+          }
+        )
+      ))
     }
     Sys.sleep(0.2)
   }
-  list(
-    browser = chromote::ChromeRemote$new(host = "127.0.0.1", port = port),
-    pid = p$get_pid(),
-    stop = stop_it
-  )
 }
 
 # The WebGL renderer and the WebGPU adapter (high-performance, as the Viewer asks for it) of a fresh Chrome started

@@ -117,8 +117,6 @@ on.exit(
 source(file.path(here, "..", "..", "..", "_shared", "gpu.R"))
 invisible(cnx_chrome_setup())
 chrome_args <- cnx_chrome_gpu_args()
-# A loaded machine can take more than chromote's default 10 s to open the debugging port.
-options(chromote.timeout = 60)
 chrome <- cnx_chrome_start(chrome_args)
 chrome_pid <- chrome$pid
 cm <- Chromote$new(browser = chrome$browser)
