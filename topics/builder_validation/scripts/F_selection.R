@@ -36,7 +36,7 @@ source(file.path(bv_root, "scripts", "viewer.R"))
 source(file.path(bv_root, "scripts", "apps.R"))
 source(file.path(bv_root, "scripts", "F_variants.R"))
 
-root <- file.path(bv_data, "F", "selection")
+root <- file.path(bv_work, "F", "selection")
 dir.create(root, recursive = TRUE, showWarnings = FALSE)
 rt <- bv_load_runtime()
 variants <- f_variants()

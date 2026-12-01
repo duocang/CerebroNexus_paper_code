@@ -26,7 +26,7 @@ source(file.path(bv_root, "scripts", "viewer.R"))
 source(file.path(bv_root, "scripts", "apps.R"))
 source(file.path(bv_root, "scripts", "browser.R"))
 
-root <- file.path(bv_data, "E")
+root <- file.path(bv_work, "E")
 evidence <- file.path(bv_results_dir, "E_evidence")
 dir.create(root, recursive = TRUE, showWarnings = FALSE)
 dir.create(evidence, recursive = TRUE, showWarnings = FALSE)
@@ -882,7 +882,7 @@ record(
     mode,
     sprintf("%o", file.info(db)$mode),
     paste(
-      sub(paste0(bv_data, "/"), "", key_hits, fixed = TRUE),
+      sub(paste0(bv_work, "/"), "", key_hits, fixed = TRUE),
       collapse = ", "
     )
   ),

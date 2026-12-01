@@ -26,7 +26,7 @@ inputs <- file.path(bv_data, "inputs")
 ## B_BACKEND=h5 builds every case with the HDF5 expression backend (F3).
 b_backend <- Sys.getenv("B_BACKEND")
 work_root <- file.path(
-  bv_data,
+  bv_work,
   if (nzchar(b_backend)) paste0("B_", b_backend) else "B"
 )
 dir.create(work_root, recursive = TRUE, showWarnings = FALSE)

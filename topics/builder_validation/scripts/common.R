@@ -46,6 +46,14 @@ bv_lib <- normalizePath(bv_lib, winslash = "/", mustWork = TRUE)
 bv_data_dir <- Sys.getenv("BV_DATA", file.path(bv_root, "data"))
 dir.create(bv_data_dir, recursive = TRUE, showWarnings = FALSE)
 bv_data <- normalizePath(bv_data_dir, winslash = "/", mustWork = TRUE)
+# work folders of the experiments: the Builder's stage paths nest deep, so on Windows (MAX_PATH 259) they go
+# below a short root, BV_SHORT_ROOT (default C:/cnxv), not below the data folder
+bv_work_dir <- Sys.getenv(
+  "BV_SHORT_ROOT",
+  if (.Platform$OS.type == "windows") "C:/cnxv" else bv_data
+)
+dir.create(bv_work_dir, recursive = TRUE, showWarnings = FALSE)
+bv_work <- normalizePath(bv_work_dir, winslash = "/", mustWork = TRUE)
 bv_results_dir <- normalizePath(
   Sys.getenv("BV_RESULTS_DIR", file.path(bv_root, "results")),
   winslash = "/",

@@ -38,13 +38,7 @@ source(file.path(
 ))
 
 inputs <- file.path(bv_data, "inputs")
-## The publish stages nest deep below the case folder: on Windows (MAX_PATH 259) they go below a short root,
-## BV_SHORT_ROOT (default C:/cnxv), not below the data folder.
-c_base <- Sys.getenv(
-  "BV_SHORT_ROOT",
-  if (.Platform$OS.type == "windows") "C:/cnxv" else bv_data
-)
-root <- file.path(c_base, Sys.getenv("C_DATA", paste0("C_", bv_suffix)))
+root <- file.path(bv_work, Sys.getenv("C_DATA", paste0("C_", bv_suffix)))
 ## C_BACKEND=h5 builds v1 and v2 with the HDF5 expression backend.
 c_configure <- if (nzchar(Sys.getenv("C_BACKEND"))) {
   list(expression_backend = Sys.getenv("C_BACKEND"))

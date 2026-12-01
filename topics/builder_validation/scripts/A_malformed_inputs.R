@@ -23,7 +23,7 @@ source(file.path(
 suppressPackageStartupMessages(library(SeuratObject))
 
 inputs <- file.path(bv_data, "inputs")
-root <- file.path(bv_data, "A")
+root <- file.path(bv_work, "A")
 dir.create(root, recursive = TRUE, showWarnings = FALSE)
 rt <- bv_load_runtime()
 

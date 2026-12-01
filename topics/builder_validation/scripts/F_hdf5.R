@@ -30,10 +30,10 @@ source(file.path(
 source(file.path(bv_root, "scripts", "viewer.R"))
 suppressPackageStartupMessages(library(SeuratObject))
 
-root <- file.path(bv_data, "F", "hdf5")
+root <- file.path(bv_work, "F", "hdf5")
 unlink(root, recursive = TRUE)
 dir.create(root, recursive = TRUE, showWarnings = FALSE)
-b_h5 <- file.path(bv_data, "B_h5")
+b_h5 <- file.path(bv_work, "B_h5")
 visium_app <- file.path(b_h5, "visium", "release", "cerebro_app")
 pbmc_app <- file.path(b_h5, "pbmc_seurat", "release", "cerebro_app")
 stopifnot(dir.exists(visium_app), dir.exists(pbmc_app))
@@ -289,7 +289,7 @@ for (case in if (nzchar(Sys.getenv("F_SKIP_H5"))) {
 ## Immune sidecar: complete_viewer CRB re-saved with immune_sidecar = "always".
 cv_crb <- list.files(
   file.path(
-    bv_data,
+    bv_work,
     "F",
     "selection",
     "base",
@@ -302,7 +302,7 @@ cv_crb <- list.files(
 )[[1L]]
 cv_part_crb <- list.files(
   file.path(
-    bv_data,
+    bv_work,
     "F",
     "selection",
     "immune_part",

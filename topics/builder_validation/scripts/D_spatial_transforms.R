@@ -55,7 +55,7 @@ suppressPackageStartupMessages({
   library(EBImage)
 })
 
-root <- file.path(bv_data, Sys.getenv("D_DATA", paste0("D_", bv_suffix)))
+root <- file.path(bv_work, Sys.getenv("D_DATA", paste0("D_", bv_suffix)))
 captures <- file.path(
   bv_results_dir,
   Sys.getenv("D_CAPTURES", "D_captures")
@@ -192,7 +192,7 @@ hide_pane_controls <- function(d) {
 
 ## ---- Viewer session ----------------------------------------------------------------------
 viewer_open <- function(app_dir, label) {
-  lib <- bv_hermetic_library(file.path(bv_data, "B"))
+  lib <- bv_hermetic_library(file.path(bv_work, "B"))
   port <- httpuv::randomPort(host = "127.0.0.1")
   proc <- callr::r_bg(
     function(a, p) {
