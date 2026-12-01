@@ -77,8 +77,10 @@ fi
 
 if [ "$step" = all ] || [ "$step" = capture ]; then
   serve "$work/viewer.log" Rscript "$src/run-demo.R" --data=1m,ren
+  # Windows R needs C:/ paths: cygpath under Git Bash, the path as it is elsewhere
+  shared_r="$(cygpath -m "$here/../_shared/revision.R" 2>/dev/null || echo "$here/../_shared/revision.R")"
   serve "$work/builder.log" Rscript -e \
-    "source('$here/../_shared/revision.R'); assert_cerebronexus(); launchCerebroBuilder(port = 18772, launch_browser = FALSE)"
+    "source('$shared_r');assert_cerebronexus(); launchCerebroBuilder(port = 18772, launch_browser = FALSE)"
   Rscript "$here/scripts/capture_viewer.R" "$(url_of "$work/viewer.log")" "$here/results/captures"
   Rscript "$here/scripts/capture_builder.R" "$(builder_url_of "$work/builder.log")" "$here/results/captures"
 fi

@@ -6,11 +6,11 @@
 # harness (and new results); any other code change gets the new fingerprint
 # (Rscript topics/_shared/check_results.R --fingerprint topic/suite).
 topic	suite	results	contract	harness	fingerprint
-viewer_performance	pages	results/pages	blackbox-v10	run.sh scripts/pages/** !scripts/pages/plot.R !scripts/pages/compare.R	3a86ad8a4f6447988c0513414a98380d
+viewer_performance	pages	results/pages	blackbox-v10	run.sh scripts/pages/** !scripts/pages/plot.R !scripts/pages/compare.R	5213e780aed16314774eefc2066c9c97
 viewer_performance	spatial	results/spatial	viewer-perf-v1	run.sh scripts/spatial/** !scripts/spatial/plot.R !scripts/spatial/compare.R	2f565923af53916c73eb70db00a1ce09
 builder_performance	builder	results/builder	builder-perf-v2	run.sh scripts/** !scripts/h5_writer/** !scripts/compare.R	ccd9199f2aad3f3ffe47582788578496
 builder_performance	h5_writer	results/h5_writer	h5_writer-v1	run.sh scripts/h5_writer/**	5c23aba03065def2d3ef958d4dbc33d5
-app_export	export	results	app-export-v2	run.sh scripts/** !scripts/compare.R	9c141e2ff46e4e6685428e6fac7d5708
+app_export	export	results	app-export-v2	run.sh scripts/** !scripts/compare.R	9e5315e6c87e8ded10ca0f03260bc502
 tool_comparison	timing	results/timing	tool-timing-v1	run.sh scripts/* scripts/tools/** scripts/setup/** !scripts/plot.R	43cc4075b4c6eadb35b29524218c55d1
-tool_comparison	capability	results/capability	tool-capability-v1	run.sh scripts/tasks/** !scripts/tasks/task4/** scripts/report/aggregate_task1.py scripts/report/aggregate_task2.py scripts/tools/** scripts/setup/**	55546d1d53b2d0b078be318fb10b277a
+tool_comparison	capability	results/capability	tool-capability-v1	run.sh scripts/tasks/** !scripts/tasks/task4/** scripts/report/aggregate_task1.py scripts/report/aggregate_task2.py scripts/tools/** scripts/setup/**	8fa704cdb77cde9dfcefd7edba87c48f
 tool_comparison	deploy	results/deploy	tool-deploy-v1	run.sh scripts/tasks/task4/** scripts/tools/** scripts/tasks/harness.py scripts/setup/**	ca0a8beeaa4af1e31386638e7b2458fe

@@ -34,7 +34,7 @@ cnx_tc_python() {
 # the files the topics download: topics, path below data/, address
 cnx_downloads() {
   cat <<'EOF'
-builder_formats	topic-inputs/visium_spatialdata_0.7.1.zip	https://s3.embl.de/spatialdata/spatialdata-sandbox/visium_spatialdata_0.7.1.zip
+builder_formats	topic-inputs/visium_spatialdata_0.7.1.zip	https://scverse-exampledata.s3.eu-west-1.amazonaws.com/spatialdata/spatialdata-sandbox/visium_spatialdata_0.7.1.zip
 builder_formats	topic-inputs/minipbcite.h5mu	https://github.com/gtca/h5xx-datasets/raw/main/datasets/minipbcite.h5mu
 builder_validation,tool_comparison	topic-inputs/pbmc3k.h5ad	https://raw.githubusercontent.com/chanzuckerberg/cellxgene/main/example-dataset/pbmc3k.h5ad
 builder_validation	topic-inputs/Xenium_V1_FF_Mouse_Brain_Coronal_Subset_CTX_HP_outs.zip	https://cf.10xgenomics.com/samples/xenium/1.0.2/Xenium_V1_FF_Mouse_Brain_Coronal_Subset_CTX_HP/Xenium_V1_FF_Mouse_Brain_Coronal_Subset_CTX_HP_outs.zip

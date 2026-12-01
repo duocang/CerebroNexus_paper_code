@@ -27,10 +27,10 @@ Run on 2026-11-13 (Ubuntu 24.04 under WSL2, R 4.6.1) with CerebroNexus 8.3.0. Th
 
 | Dataset | URL | File | Bytes | SHA-256 |
 |---|---|---|---|---|
-| Visium SpatialData sample store (two mouse brain sections) | https://s3.embl.de/spatialdata/spatialdata-sandbox/visium_spatialdata_0.7.1.zip | `visium_spatialdata_0.7.1.zip` | 68,220,724 | `aabaabe06cdaf41472d8718eeba2fb44cf516a1952b63165cb408b1f4f222a3b` |
+| Visium SpatialData sample store (two mouse brain sections) | https://scverse-exampledata.s3.eu-west-1.amazonaws.com/spatialdata/spatialdata-sandbox/visium_spatialdata_0.7.1.zip | `visium_spatialdata_0.7.1.zip` | 68,220,724 | `aabaabe06cdaf41472d8718eeba2fb44cf516a1952b63165cb408b1f4f222a3b` |
 | minipbcite CITE-seq MuData (muon example) | https://github.com/gtca/h5xx-datasets/raw/main/datasets/minipbcite.h5mu | `minipbcite.h5mu` | 17,151,496 | `44b665aeb174acfa585d0775ee926c74219a9a68f0bfb66c5a9aad9f5da12167` |
 
-The SpatialData bucket also publishes `visium_spatialdata_0.7.1.zip.checksum` with the value `2096212877`. The older address `spatialdata-sandbox/visium.zip` no longer exists (HTTP 404 `NoSuchKey`), so the 0.7.1 store is the one used here.
+The SpatialData example data moved in late 2026 from `s3.embl.de/spatialdata` (that bucket no longer exists, `NoSuchBucket`) to the scverse bucket above; the file there is the same (68,220,724 bytes, SHA-256 as in the table, which is also what `visium_spatialdata_0.7.1.zip.checksum` beside it holds). The older store `spatialdata-sandbox/visium.zip` no longer exists, so the 0.7.1 store is the one used here.
 
 ## Procedure
 

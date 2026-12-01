@@ -106,11 +106,28 @@ if (what == "benchmark") {
   install(c(imports, harness), function(p) {
     BiocManager::install(p, update = FALSE, ask = FALSE)
   })
+  # builder_validation: the Visium anterior1 section comes from SeuratData (GitHub only) and its data package
+  # stxBrain.SeuratData (SeuratData's own repository); EBImage and RBioFormats read the images.
+  validation <- c("EBImage", "RBioFormats", "qs2", "shinytest2")
+  install(validation, function(p) {
+    BiocManager::install(p, update = FALSE, ask = FALSE)
+  })
+  install("SeuratData", function(p) {
+    install("remotes", function(q) install.packages(q))
+    remotes::install_github(
+      "satijalab/seurat-data@3e51f44303069b64f5dc4d68e6a3d4a343f55c39",
+      upgrade = "never"
+    )
+  })
+  install("stxBrain.SeuratData", function(p) {
+    install.packages(p, repos = "http://seurat.nygenome.org", type = "source")
+  })
+  validation <- c(validation, "SeuratData", "stxBrain.SeuratData")
 }
 
 still <- missing_pkgs(c(
   figures,
-  if (what == "benchmark") c(imports, harness)
+  if (what == "benchmark") c(imports, harness, validation)
 ))
 if (length(still)) {
   stop(

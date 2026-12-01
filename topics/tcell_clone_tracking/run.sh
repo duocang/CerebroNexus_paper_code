@@ -104,5 +104,7 @@ if is figures; then
 fi
 
 if [ "$step" = all ]; then
-  Rscript -e "testthat::test_dir('$here/tests', stop_on_failure = TRUE)"
+  # Windows R needs C:/ paths: cygpath under Git Bash, the path as it is elsewhere
+  tests="$(cygpath -m "$here/tests" 2>/dev/null || echo "$here/tests")"
+  Rscript -e "testthat::test_dir('$tests', stop_on_failure = TRUE)"
 fi

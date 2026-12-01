@@ -9,7 +9,7 @@ EVID = os.path.join(CAP, "evidence", "task1"); os.makedirs(EVID, exist_ok=True)
 PORT = 8832
 art = os.path.join(harness.DATA_DIR, "builds", "t1", f"ui_{tool}_{ds}_{route}_{kind}_w{wk}")
 if tool == "isee":
-    subprocess.run(harness.R("../task1/isee_artifact.R", ds, route, kind, wk, art)["cmd"], cwd=HERE, env=harness.r_env(), capture_output=True)
+    subprocess.run(harness.R("../tasks/task1/isee_artifact.R", ds, route, kind, wk, art)["cmd"], cwd=HERE, env=harness.r_env(), capture_output=True)
     spec = harness.R("isee_serve.R", os.path.join(art, "sce.rds"), PORT)
 else:
     art = os.path.join(harness.DATA_DIR, "builds", "t1", f"sc_{ds}_{route}_{kind}_w{wk}")

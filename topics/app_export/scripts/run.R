@@ -243,7 +243,7 @@ write_manifest(
     contract = "app-export-v2",
     version = version,
     sha = sha,
-    ref = ref,
+    ref = cand_ref,
     platform = platform_name(),
     host = Sys.info()[["nodename"]],
     os = machine$os,

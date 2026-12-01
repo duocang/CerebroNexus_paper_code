@@ -622,7 +622,7 @@ paper_sha <- if (length(paper_sha)) {
     if (
       length(sh(
         "git",
-        c("-C", paper_repo, "status", "--porcelain", "--", topic)
+        c("-C", topic, "status", "--porcelain", "--", ".", ":(exclude)results")
       ))
     ) {
       "-dirty"
