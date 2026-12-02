@@ -27,7 +27,8 @@ source(file.path(bv_root, "scripts", "apps.R"))
 source(file.path(bv_root, "scripts", "browser.R"))
 
 root <- file.path(bv_work, "E")
-evidence <- file.path(bv_results_dir, "E_evidence")
+evidence_name <- "E_evidence" # evidence files are recorded relative to the results folder
+evidence <- file.path(bv_results_dir, evidence_name)
 dir.create(root, recursive = TRUE, showWarnings = FALSE)
 dir.create(evidence, recursive = TRUE, showWarnings = FALSE)
 logs <- file.path(root, "logs")
