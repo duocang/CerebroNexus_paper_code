@@ -162,8 +162,9 @@ s11a <- ggplot(s11, aes(setting, residual)) +
 stopifnot(max(s11$residual) < 4, min(s11$residual) > 0.07) # inside the axis
 
 # --- S11 b: the Visium H&E crop on the Spatial page under four settings ---------
-# Captures in D_captures/ are 1090 x 704 px; rows 1..28 hold the pane title bar,
-# rows 29..704 hold the plot canvas with zero interface text inside the crop.
+# Captures in D_captures/ are 1090 x 704 px (705 on Windows, one extra canvas row at
+# the bottom); rows 1..28 hold the pane title bar, rows 29..704 hold the plot canvas
+# with zero interface text inside the crop.
 CROP <- list(x = 1:1090, y = 29:704)
 capture <- function(case) {
   img <- png::readPNG(file.path(
@@ -171,7 +172,7 @@ capture <- function(case) {
     "D_captures",
     paste0("visium_crop_", case, "_spatial.png")
   ))
-  stopifnot(dim(img)[1] == 704, dim(img)[2] == 1090)
+  stopifnot(dim(img)[1] %in% 704:705, dim(img)[2] == 1090)
   img[CROP$y, CROP$x, 1:3]
 }
 vcrop <- read("D_visium_crop.csv")

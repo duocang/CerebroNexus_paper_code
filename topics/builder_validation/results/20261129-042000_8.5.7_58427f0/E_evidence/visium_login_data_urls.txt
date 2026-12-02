@@ -1,2 +1,0 @@
-http://127.0.0.1:7880/session/2599e4dc39a78051ce87675f3a050099/dataobj/cerebro-gene-choices-1?w=&nonce=cab8fbead44bced4
-http://127.0.0.1:7880/session/2599e4dc39a78051ce87675f3a050099/dataobj/cerebro-image-9d9b788c90ef9be8ce20d806c15e36dc?w=&nonce=89da2f7debef6ee1

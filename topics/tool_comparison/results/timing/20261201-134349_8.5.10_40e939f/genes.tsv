@@ -1,0 +1,661 @@
+tier	tool	gene_idx	gene	status	t_s	server_rss_gb	browser_peak_gb	error
+5000	cerebronexus_embedded	1	3110045C21Rik	ok	2.025	0.468	0.864	
+5000	cerebronexus_embedded	2	5730455P16Rik	ok	1.899			
+5000	cerebronexus_embedded	3	Ccdc71l	ok	1.593			
+5000	cerebronexus_embedded	4	Ccna2	ok	1.079			
+5000	cerebronexus_embedded	5	Dnajc6	ok	1.152			
+5000	cerebronexus_embedded	6	Efcab6	ok	1.079			
+5000	cerebronexus_embedded	7	Fam212b	ok	1.489			
+5000	cerebronexus_embedded	8	Haus8	ok	1.106			
+5000	cerebronexus_embedded	9	Herpud2	ok	1.189			
+5000	cerebronexus_embedded	10	Kcnh2	ok	1.018			
+5000	cerebronexus_embedded	11	Lrpprc	ok	1.198			
+5000	cerebronexus_embedded	12	Mta2	ok	1.035			
+5000	cerebronexus_embedded	13	Myh9	ok	1.307			
+5000	cerebronexus_embedded	14	Ncoa3	ok	1.091			
+5000	cerebronexus_embedded	15	Pcdh15	ok	1.46			
+5000	cerebronexus_embedded	16	Prdm10	ok	1.176			
+5000	cerebronexus_embedded	17	Sat1	ok	1.006			
+5000	cerebronexus_embedded	18	Thoc3	ok	1.025			
+5000	cerebronexus_embedded	19	Trpc5	ok	1.064			
+5000	cerebronexus_embedded	20	Ypel5	ok	1.023	0.68	1.026	
+5000	cerebronexus_h5	1	3110045C21Rik	ok	1.976	0.314	0.859	
+5000	cerebronexus_h5	2	5730455P16Rik	ok	1.797			
+5000	cerebronexus_h5	3	Ccdc71l	ok	1.154			
+5000	cerebronexus_h5	4	Ccna2	ok	1.07			
+5000	cerebronexus_h5	5	Dnajc6	ok	1.14			
+5000	cerebronexus_h5	6	Efcab6	ok	1.088			
+5000	cerebronexus_h5	7	Fam212b	ok	1.118			
+5000	cerebronexus_h5	8	Haus8	ok	1.39			
+5000	cerebronexus_h5	9	Herpud2	ok	1.149			
+5000	cerebronexus_h5	10	Kcnh2	ok	1.367			
+5000	cerebronexus_h5	11	Lrpprc	ok	1.052			
+5000	cerebronexus_h5	12	Mta2	ok	1.033			
+5000	cerebronexus_h5	13	Myh9	ok	0.975			
+5000	cerebronexus_h5	14	Ncoa3	ok	1.106			
+5000	cerebronexus_h5	15	Pcdh15	ok	1.181			
+5000	cerebronexus_h5	16	Prdm10	ok	1.148			
+5000	cerebronexus_h5	17	Sat1	ok	1.271			
+5000	cerebronexus_h5	18	Thoc3	ok	1.176			
+5000	cerebronexus_h5	19	Trpc5	ok	1.046			
+5000	cerebronexus_h5	20	Ypel5	ok	1.018	0.45	1.019	
+5000	shinycell	1	3110045C21Rik	ok	1.886	0.447	0.693	
+5000	shinycell	2	5730455P16Rik	ok	2.052			
+5000	shinycell	3	Ccdc71l	ok	1.756			
+5000	shinycell	4	Ccna2	ok	1.621			
+5000	shinycell	5	Dnajc6	ok	1.712			
+5000	shinycell	6	Efcab6	ok	1.686			
+5000	shinycell	7	Fam212b	ok	1.719			
+5000	shinycell	8	Haus8	ok	1.55			
+5000	shinycell	9	Herpud2	ok	1.69			
+5000	shinycell	10	Kcnh2	ok	1.61			
+5000	shinycell	11	Lrpprc	ok	1.597			
+5000	shinycell	12	Mta2	ok	1.54			
+5000	shinycell	13	Myh9	ok	1.551			
+5000	shinycell	14	Ncoa3	ok	1.589			
+5000	shinycell	15	Pcdh15	ok	1.687			
+5000	shinycell	16	Prdm10	ok	1.649			
+5000	shinycell	17	Sat1	ok	1.496			
+5000	shinycell	18	Thoc3	ok	1.594			
+5000	shinycell	19	Trpc5	ok	1.617			
+5000	shinycell	20	Ypel5	ok	1.638	0.416	0.693	
+5000	isee	1	3110045C21Rik	ok	2.726	1.282	0.832	
+5000	isee	2	5730455P16Rik	ok	2.442			
+5000	isee	3	Ccdc71l	ok	1.986			
+5000	isee	4	Ccna2	ok	2.195			
+5000	isee	5	Dnajc6	ok	1.856			
+5000	isee	6	Efcab6	ok	2.234			
+5000	isee	7	Fam212b	ok	1.679			
+5000	isee	8	Haus8	ok	2.111			
+5000	isee	9	Herpud2	ok	1.781			
+5000	isee	10	Kcnh2	ok	1.778			
+5000	isee	11	Lrpprc	ok	1.856			
+5000	isee	12	Mta2	ok	1.66			
+5000	isee	13	Myh9	ok	1.61			
+5000	isee	14	Ncoa3	ok	2.253			
+5000	isee	15	Pcdh15	ok	1.748			
+5000	isee	16	Prdm10	ok	1.848			
+5000	isee	17	Sat1	ok	2.476			
+5000	isee	18	Thoc3	ok	1.826			
+5000	isee	19	Trpc5	ok	1.749			
+5000	isee	20	Ypel5	ok	1.537	1.241	0.941	
+5000	cellxgene	1	3110045C21Rik	ok	2.027	0.316	0.689	
+5000	cellxgene	2	5730455P16Rik	ok	1.969			
+5000	cellxgene	3	Ccdc71l	ok	1.981			
+5000	cellxgene	4	Ccna2	ok	1.974			
+5000	cellxgene	5	Dnajc6	ok	2.001			
+5000	cellxgene	6	Efcab6	ok	1.965			
+5000	cellxgene	7	Fam212b	ok	2.0			
+5000	cellxgene	8	Haus8	ok	2.036			
+5000	cellxgene	9	Herpud2	ok	2.036			
+5000	cellxgene	10	Kcnh2	ok	1.924			
+5000	cellxgene	11	Lrpprc	ok	1.962			
+5000	cellxgene	12	Mta2	ok	2.043			
+5000	cellxgene	13	Myh9	ok	1.938			
+5000	cellxgene	14	Ncoa3	ok	1.952			
+5000	cellxgene	15	Pcdh15	ok	1.931			
+5000	cellxgene	16	Prdm10	ok	2.048			
+5000	cellxgene	17	Sat1	ok	1.91			
+5000	cellxgene	18	Thoc3	ok	2.006			
+5000	cellxgene	19	Trpc5	ok	2.03			
+5000	cellxgene	20	Ypel5	ok	1.974	0.316	0.694	
+5000	vitessce	1	3110045C21Rik	ok	2.421	0.026	0.802	
+5000	vitessce	2	5730455P16Rik	ok	1.882			
+5000	vitessce	3	Ccdc71l	ok	1.89			
+5000	vitessce	4	Ccna2	ok	1.89			
+5000	vitessce	5	Dnajc6	ok	1.92			
+5000	vitessce	6	Efcab6	ok	1.896			
+5000	vitessce	7	Fam212b	ok	1.921			
+5000	vitessce	8	Haus8	ok	1.855			
+5000	vitessce	9	Herpud2	ok	1.91			
+5000	vitessce	10	Kcnh2	ok	1.902			
+5000	vitessce	11	Lrpprc	ok	1.838			
+5000	vitessce	12	Mta2	ok	1.856			
+5000	vitessce	13	Myh9	ok	1.829			
+5000	vitessce	14	Ncoa3	ok	1.91			
+5000	vitessce	15	Pcdh15	ok	1.91			
+5000	vitessce	16	Prdm10	ok	1.905			
+5000	vitessce	17	Sat1	ok	1.939			
+5000	vitessce	18	Thoc3	ok	1.892			
+5000	vitessce	19	Trpc5	ok	1.931			
+5000	vitessce	20	Ypel5	ok	1.933	0.026	0.806	
+10000	cerebronexus_embedded	1	3110045C21Rik	ok	1.963	0.599	0.882	
+10000	cerebronexus_embedded	2	5730455P16Rik	ok	2.047			
+10000	cerebronexus_embedded	3	Ccdc71l	ok	1.636			
+10000	cerebronexus_embedded	4	Ccna2	ok	1.516			
+10000	cerebronexus_embedded	5	Dnajc6	ok	1.546			
+10000	cerebronexus_embedded	6	Efcab6	ok	1.231			
+10000	cerebronexus_embedded	7	Fam212b	ok	1.653			
+10000	cerebronexus_embedded	8	Haus8	ok	1.532			
+10000	cerebronexus_embedded	9	Herpud2	ok	1.559			
+10000	cerebronexus_embedded	10	Kcnh2	ok	1.463			
+10000	cerebronexus_embedded	11	Lrpprc	ok	1.193			
+10000	cerebronexus_embedded	12	Mta2	ok	1.417			
+10000	cerebronexus_embedded	13	Myh9	ok	1.438			
+10000	cerebronexus_embedded	14	Ncoa3	ok	1.109			
+10000	cerebronexus_embedded	15	Pcdh15	ok	1.481			
+10000	cerebronexus_embedded	16	Prdm10	ok	1.579			
+10000	cerebronexus_embedded	17	Sat1	ok	1.436			
+10000	cerebronexus_embedded	18	Thoc3	ok	1.49			
+10000	cerebronexus_embedded	19	Trpc5	ok	1.134			
+10000	cerebronexus_embedded	20	Ypel5	ok	1.442	0.879	1.057	
+10000	cerebronexus_h5	1	3110045C21Rik	ok	2.032	0.314	0.881	
+10000	cerebronexus_h5	2	5730455P16Rik	ok	1.849			
+10000	cerebronexus_h5	3	Ccdc71l	ok	1.131			
+10000	cerebronexus_h5	4	Ccna2	ok	1.139			
+10000	cerebronexus_h5	5	Dnajc6	ok	1.144			
+10000	cerebronexus_h5	6	Efcab6	ok	1.111			
+10000	cerebronexus_h5	7	Fam212b	ok	1.219			
+10000	cerebronexus_h5	8	Haus8	ok	1.499			
+10000	cerebronexus_h5	9	Herpud2	ok	1.118			
+10000	cerebronexus_h5	10	Kcnh2	ok	1.078			
+10000	cerebronexus_h5	11	Lrpprc	ok	1.216			
+10000	cerebronexus_h5	12	Mta2	ok	1.033			
+10000	cerebronexus_h5	13	Myh9	ok	1.02			
+10000	cerebronexus_h5	14	Ncoa3	ok	1.167			
+10000	cerebronexus_h5	15	Pcdh15	ok	1.138			
+10000	cerebronexus_h5	16	Prdm10	ok	1.128			
+10000	cerebronexus_h5	17	Sat1	ok	1.437			
+10000	cerebronexus_h5	18	Thoc3	ok	1.074			
+10000	cerebronexus_h5	19	Trpc5	ok	1.207			
+10000	cerebronexus_h5	20	Ypel5	ok	1.131	0.453	1.027	
+10000	shinycell	1	3110045C21Rik	ok	1.987	0.456	0.687	
+10000	shinycell	2	5730455P16Rik	ok	2.006			
+10000	shinycell	3	Ccdc71l	ok	1.709			
+10000	shinycell	4	Ccna2	ok	1.599			
+10000	shinycell	5	Dnajc6	ok	1.6			
+10000	shinycell	6	Efcab6	ok	1.703			
+10000	shinycell	7	Fam212b	ok	1.704			
+10000	shinycell	8	Haus8	ok	1.579			
+10000	shinycell	9	Herpud2	ok	1.756			
+10000	shinycell	10	Kcnh2	ok	1.612			
+10000	shinycell	11	Lrpprc	ok	1.61			
+10000	shinycell	12	Mta2	ok	1.62			
+10000	shinycell	13	Myh9	ok	1.515			
+10000	shinycell	14	Ncoa3	ok	1.685			
+10000	shinycell	15	Pcdh15	ok	1.598			
+10000	shinycell	16	Prdm10	ok	1.644			
+10000	shinycell	17	Sat1	ok	1.547			
+10000	shinycell	18	Thoc3	ok	1.659			
+10000	shinycell	19	Trpc5	ok	1.626			
+10000	shinycell	20	Ypel5	ok	1.626	0.425	0.747	
+10000	isee	1	3110045C21Rik	ok	2.873	1.419	0.827	
+10000	isee	2	5730455P16Rik	ok	2.724			
+10000	isee	3	Ccdc71l	ok	2.254			
+10000	isee	4	Ccna2	ok	2.209			
+10000	isee	5	Dnajc6	ok	1.835			
+10000	isee	6	Efcab6	ok	2.257			
+10000	isee	7	Fam212b	ok	2.213			
+10000	isee	8	Haus8	ok	1.989			
+10000	isee	9	Herpud2	ok	2.25			
+10000	isee	10	Kcnh2	ok	2.067			
+10000	isee	11	Lrpprc	ok	2.223			
+10000	isee	12	Mta2	ok	1.932			
+10000	isee	13	Myh9	ok	2.064			
+10000	isee	14	Ncoa3	ok	2.125			
+10000	isee	15	Pcdh15	ok	2.142			
+10000	isee	16	Prdm10	ok	2.208			
+10000	isee	17	Sat1	ok	2.111			
+10000	isee	18	Thoc3	ok	2.157			
+10000	isee	19	Trpc5	ok	2.07			
+10000	isee	20	Ypel5	ok	2.108	1.385	0.933	
+10000	cellxgene	1	3110045C21Rik	ok	2.007	0.394	0.691	
+10000	cellxgene	2	5730455P16Rik	ok	2.055			
+10000	cellxgene	3	Ccdc71l	ok	1.944			
+10000	cellxgene	4	Ccna2	ok	2.013			
+10000	cellxgene	5	Dnajc6	ok	1.933			
+10000	cellxgene	6	Efcab6	ok	2.004			
+10000	cellxgene	7	Fam212b	ok	1.998			
+10000	cellxgene	8	Haus8	ok	2.005			
+10000	cellxgene	9	Herpud2	ok	2.002			
+10000	cellxgene	10	Kcnh2	ok	2.013			
+10000	cellxgene	11	Lrpprc	ok	1.987			
+10000	cellxgene	12	Mta2	ok	2.089			
+10000	cellxgene	13	Myh9	ok	2.002			
+10000	cellxgene	14	Ncoa3	ok	2.022			
+10000	cellxgene	15	Pcdh15	ok	1.974			
+10000	cellxgene	16	Prdm10	ok	1.936			
+10000	cellxgene	17	Sat1	ok	2.044			
+10000	cellxgene	18	Thoc3	ok	2.078			
+10000	cellxgene	19	Trpc5	ok	1.974			
+10000	cellxgene	20	Ypel5	ok	2.058	0.394	0.706	
+10000	vitessce	1	3110045C21Rik	ok	2.497	0.026	0.828	
+10000	vitessce	2	5730455P16Rik	ok	1.998			
+10000	vitessce	3	Ccdc71l	ok	2.009			
+10000	vitessce	4	Ccna2	ok	2.018			
+10000	vitessce	5	Dnajc6	ok	1.999			
+10000	vitessce	6	Efcab6	ok	1.925			
+10000	vitessce	7	Fam212b	ok	2.051			
+10000	vitessce	8	Haus8	ok	1.941			
+10000	vitessce	9	Herpud2	ok	2.026			
+10000	vitessce	10	Kcnh2	ok	1.976			
+10000	vitessce	11	Lrpprc	ok	1.971			
+10000	vitessce	12	Mta2	ok	1.934			
+10000	vitessce	13	Myh9	ok	1.92			
+10000	vitessce	14	Ncoa3	ok	1.969			
+10000	vitessce	15	Pcdh15	ok	1.918			
+10000	vitessce	16	Prdm10	ok	1.942			
+10000	vitessce	17	Sat1	ok	2.046			
+10000	vitessce	18	Thoc3	ok	2.309			
+10000	vitessce	19	Trpc5	ok	2.006			
+10000	vitessce	20	Ypel5	ok	2.047	0.026	0.834	
+20000	cerebronexus_embedded	1	3110045C21Rik	ok	1.787	0.795	0.893	
+20000	cerebronexus_embedded	2	5730455P16Rik	ok	1.705			
+20000	cerebronexus_embedded	3	Ccdc71l	ok	1.721			
+20000	cerebronexus_embedded	4	Ccna2	ok	1.458			
+20000	cerebronexus_embedded	5	Dnajc6	ok	1.618			
+20000	cerebronexus_embedded	6	Efcab6	ok	1.604			
+20000	cerebronexus_embedded	7	Fam212b	ok	1.682			
+20000	cerebronexus_embedded	8	Haus8	ok	1.531			
+20000	cerebronexus_embedded	9	Herpud2	ok	1.626			
+20000	cerebronexus_embedded	10	Kcnh2	ok	1.52			
+20000	cerebronexus_embedded	11	Lrpprc	ok	1.209			
+20000	cerebronexus_embedded	12	Mta2	ok	1.496			
+20000	cerebronexus_embedded	13	Myh9	ok	1.463			
+20000	cerebronexus_embedded	14	Ncoa3	ok	1.455			
+20000	cerebronexus_embedded	15	Pcdh15	ok	1.681			
+20000	cerebronexus_embedded	16	Prdm10	ok	1.624			
+20000	cerebronexus_embedded	17	Sat1	ok	1.543			
+20000	cerebronexus_embedded	18	Thoc3	ok	1.154			
+20000	cerebronexus_embedded	19	Trpc5	ok	1.53			
+20000	cerebronexus_embedded	20	Ypel5	ok	1.203	1.029	1.077	
+20000	cerebronexus_h5	1	3110045C21Rik	ok	2.103	0.415	0.888	
+20000	cerebronexus_h5	2	5730455P16Rik	ok	2.83			
+20000	cerebronexus_h5	3	Ccdc71l	ok	1.205			
+20000	cerebronexus_h5	4	Ccna2	ok	1.171			
+20000	cerebronexus_h5	5	Dnajc6	ok	1.195			
+20000	cerebronexus_h5	6	Efcab6	ok	1.211			
+20000	cerebronexus_h5	7	Fam212b	ok	1.371			
+20000	cerebronexus_h5	8	Haus8	ok	1.148			
+20000	cerebronexus_h5	9	Herpud2	ok	0.926			
+20000	cerebronexus_h5	10	Kcnh2	ok	1.124			
+20000	cerebronexus_h5	11	Lrpprc	ok	1.254			
+20000	cerebronexus_h5	12	Mta2	ok	1.16			
+20000	cerebronexus_h5	13	Myh9	ok	1.058			
+20000	cerebronexus_h5	14	Ncoa3	ok	1.559			
+20000	cerebronexus_h5	15	Pcdh15	ok	1.272			
+20000	cerebronexus_h5	16	Prdm10	ok	1.476			
+20000	cerebronexus_h5	17	Sat1	ok	1.195			
+20000	cerebronexus_h5	18	Thoc3	ok	1.592			
+20000	cerebronexus_h5	19	Trpc5	ok	1.1			
+20000	cerebronexus_h5	20	Ypel5	ok	1.13	0.418	1.036	
+20000	shinycell	1	3110045C21Rik	ok	1.909	0.474	0.699	
+20000	shinycell	2	5730455P16Rik	ok	2.011			
+20000	shinycell	3	Ccdc71l	ok	1.682			
+20000	shinycell	4	Ccna2	ok	1.664			
+20000	shinycell	5	Dnajc6	ok	1.756			
+20000	shinycell	6	Efcab6	ok	1.646			
+20000	shinycell	7	Fam212b	ok	1.619			
+20000	shinycell	8	Haus8	ok	1.632			
+20000	shinycell	9	Herpud2	ok	1.754			
+20000	shinycell	10	Kcnh2	ok	1.563			
+20000	shinycell	11	Lrpprc	ok	1.628			
+20000	shinycell	12	Mta2	ok	1.601			
+20000	shinycell	13	Myh9	ok	1.573			
+20000	shinycell	14	Ncoa3	ok	1.587			
+20000	shinycell	15	Pcdh15	ok	1.665			
+20000	shinycell	16	Prdm10	ok	1.68			
+20000	shinycell	17	Sat1	ok	1.58			
+20000	shinycell	18	Thoc3	ok	1.638			
+20000	shinycell	19	Trpc5	ok	1.567			
+20000	shinycell	20	Ypel5	ok	1.642	0.443	0.752	
+20000	isee	1	3110045C21Rik	ok	2.882	1.642	0.846	
+20000	isee	2	5730455P16Rik	ok	2.865			
+20000	isee	3	Ccdc71l	ok	2.279			
+20000	isee	4	Ccna2	ok	2.078			
+20000	isee	5	Dnajc6	ok	2.15			
+20000	isee	6	Efcab6	ok	2.345			
+20000	isee	7	Fam212b	ok	2.133			
+20000	isee	8	Haus8	ok	2.031			
+20000	isee	9	Herpud2	ok	2.221			
+20000	isee	10	Kcnh2	ok	2.123			
+20000	isee	11	Lrpprc	ok	2.239			
+20000	isee	12	Mta2	ok	2.012			
+20000	isee	13	Myh9	ok	2.092			
+20000	isee	14	Ncoa3	ok	2.163			
+20000	isee	15	Pcdh15	ok	2.222			
+20000	isee	16	Prdm10	ok	2.266			
+20000	isee	17	Sat1	ok	1.988			
+20000	isee	18	Thoc3	ok	2.22			
+20000	isee	19	Trpc5	ok	2.035			
+20000	isee	20	Ypel5	ok	2.099	1.641	0.923	
+20000	cellxgene	1	3110045C21Rik	ok	2.013	0.544	0.696	
+20000	cellxgene	2	5730455P16Rik	ok	2.019			
+20000	cellxgene	3	Ccdc71l	ok	2.004			
+20000	cellxgene	4	Ccna2	ok	2.04			
+20000	cellxgene	5	Dnajc6	ok	2.056			
+20000	cellxgene	6	Efcab6	ok	1.988			
+20000	cellxgene	7	Fam212b	ok	1.905			
+20000	cellxgene	8	Haus8	ok	1.963			
+20000	cellxgene	9	Herpud2	ok	2.09			
+20000	cellxgene	10	Kcnh2	ok	1.989			
+20000	cellxgene	11	Lrpprc	ok	2.039			
+20000	cellxgene	12	Mta2	ok	1.999			
+20000	cellxgene	13	Myh9	ok	2.041			
+20000	cellxgene	14	Ncoa3	ok	1.923			
+20000	cellxgene	15	Pcdh15	ok	1.968			
+20000	cellxgene	16	Prdm10	ok	1.993			
+20000	cellxgene	17	Sat1	ok	2.048			
+20000	cellxgene	18	Thoc3	ok	2.075			
+20000	cellxgene	19	Trpc5	ok	2.019			
+20000	cellxgene	20	Ypel5	ok	2.113	0.543	0.711	
+20000	vitessce	1	3110045C21Rik	ok	2.45	0.026	0.874	
+20000	vitessce	2	5730455P16Rik	ok	2.104			
+20000	vitessce	3	Ccdc71l	ok	2.162			
+20000	vitessce	4	Ccna2	ok	2.059			
+20000	vitessce	5	Dnajc6	ok	2.042			
+20000	vitessce	6	Efcab6	ok	2.139			
+20000	vitessce	7	Fam212b	ok	2.114			
+20000	vitessce	8	Haus8	ok	2.095			
+20000	vitessce	9	Herpud2	ok	2.11			
+20000	vitessce	10	Kcnh2	ok	2.08			
+20000	vitessce	11	Lrpprc	ok	2.094			
+20000	vitessce	12	Mta2	ok	2.064			
+20000	vitessce	13	Myh9	ok	2.031			
+20000	vitessce	14	Ncoa3	ok	2.2			
+20000	vitessce	15	Pcdh15	ok	2.17			
+20000	vitessce	16	Prdm10	ok	2.106			
+20000	vitessce	17	Sat1	ok	2.027			
+20000	vitessce	18	Thoc3	ok	2.19			
+20000	vitessce	19	Trpc5	ok	2.092			
+20000	vitessce	20	Ypel5	ok	2.097	0.026	0.878	
+50000	cerebronexus_embedded	1	3110045C21Rik	ok	2.719	1.483	0.915	
+50000	cerebronexus_embedded	2	5730455P16Rik	ok	2.116			
+50000	cerebronexus_embedded	3	Ccdc71l	ok	1.375			
+50000	cerebronexus_embedded	4	Ccna2	ok	1.565			
+50000	cerebronexus_embedded	5	Dnajc6	ok	1.233			
+50000	cerebronexus_embedded	6	Efcab6	ok	1.672			
+50000	cerebronexus_embedded	7	Fam212b	ok	1.685			
+50000	cerebronexus_embedded	8	Haus8	ok	1.593			
+50000	cerebronexus_embedded	9	Herpud2	ok	1.297			
+50000	cerebronexus_embedded	10	Kcnh2	ok	1.55			
+50000	cerebronexus_embedded	11	Lrpprc	ok	1.41			
+50000	cerebronexus_embedded	12	Mta2	ok	1.183			
+50000	cerebronexus_embedded	13	Myh9	ok	1.57			
+50000	cerebronexus_embedded	14	Ncoa3	ok	1.154			
+50000	cerebronexus_embedded	15	Pcdh15	ok	1.565			
+50000	cerebronexus_embedded	16	Prdm10	ok	1.691			
+50000	cerebronexus_embedded	17	Sat1	ok	1.202			
+50000	cerebronexus_embedded	18	Thoc3	ok	1.231			
+50000	cerebronexus_embedded	19	Trpc5	ok	1.53			
+50000	cerebronexus_embedded	20	Ypel5	ok	1.203	1.738	1.073	
+50000	cerebronexus_h5	1	3110045C21Rik	ok	1.951	0.352	0.907	
+50000	cerebronexus_h5	2	5730455P16Rik	ok	2.964			
+50000	cerebronexus_h5	3	Ccdc71l	ok	0.998			
+50000	cerebronexus_h5	4	Ccna2	ok	1.171			
+50000	cerebronexus_h5	5	Dnajc6	ok	0.951			
+50000	cerebronexus_h5	6	Efcab6	ok	1.186			
+50000	cerebronexus_h5	7	Fam212b	ok	1.32			
+50000	cerebronexus_h5	8	Haus8	ok	0.91			
+50000	cerebronexus_h5	9	Herpud2	ok	0.902			
+50000	cerebronexus_h5	10	Kcnh2	ok	1.183			
+50000	cerebronexus_h5	11	Lrpprc	ok	0.925			
+50000	cerebronexus_h5	12	Mta2	ok	1.296			
+50000	cerebronexus_h5	13	Myh9	ok	1.138			
+50000	cerebronexus_h5	14	Ncoa3	ok	1.22			
+50000	cerebronexus_h5	15	Pcdh15	ok	1.234			
+50000	cerebronexus_h5	16	Prdm10	ok	0.925			
+50000	cerebronexus_h5	17	Sat1	ok	0.809			
+50000	cerebronexus_h5	18	Thoc3	ok	0.89			
+50000	cerebronexus_h5	19	Trpc5	ok	1.316			
+50000	cerebronexus_h5	20	Ypel5	ok	0.83	0.493	1.067	
+50000	shinycell	1	3110045C21Rik	ok	2.366	0.435	0.693	
+50000	shinycell	2	5730455P16Rik	ok	2.499			
+50000	shinycell	3	Ccdc71l	ok	2.048			
+50000	shinycell	4	Ccna2	ok	1.958			
+50000	shinycell	5	Dnajc6	ok	2.036			
+50000	shinycell	6	Efcab6	ok	1.947			
+50000	shinycell	7	Fam212b	ok	2.04			
+50000	shinycell	8	Haus8	ok	2.019			
+50000	shinycell	9	Herpud2	ok	2.164			
+50000	shinycell	10	Kcnh2	ok	1.588			
+50000	shinycell	11	Lrpprc	ok	2.037			
+50000	shinycell	12	Mta2	ok	1.876			
+50000	shinycell	13	Myh9	ok	1.91			
+50000	shinycell	14	Ncoa3	ok	1.958			
+50000	shinycell	15	Pcdh15	ok	2.023			
+50000	shinycell	16	Prdm10	ok	1.608			
+50000	shinycell	17	Sat1	ok	1.977			
+50000	shinycell	18	Thoc3	ok	1.999			
+50000	shinycell	19	Trpc5	ok	1.874			
+50000	shinycell	20	Ypel5	ok	2.11	0.437	0.699	
+50000	isee	1	3110045C21Rik	ok	3.609	2.359	0.845	
+50000	isee	2	5730455P16Rik	ok	3.16			
+50000	isee	3	Ccdc71l	ok	2.871			
+50000	isee	4	Ccna2	ok	2.578			
+50000	isee	5	Dnajc6	ok	2.576			
+50000	isee	6	Efcab6	ok	2.534			
+50000	isee	7	Fam212b	ok	2.611			
+50000	isee	8	Haus8	ok	2.482			
+50000	isee	9	Herpud2	ok	2.715			
+50000	isee	10	Kcnh2	ok	2.529			
+50000	isee	11	Lrpprc	ok	2.551			
+50000	isee	12	Mta2	ok	2.445			
+50000	isee	13	Myh9	ok	2.45			
+50000	isee	14	Ncoa3	ok	2.541			
+50000	isee	15	Pcdh15	ok	2.619			
+50000	isee	16	Prdm10	ok	2.563			
+50000	isee	17	Sat1	ok	2.382			
+50000	isee	18	Thoc3	ok	2.534			
+50000	isee	19	Trpc5	ok	2.523			
+50000	isee	20	Ypel5	ok	2.533	2.467	0.934	
+50000	cellxgene	1	3110045C21Rik	ok	2.018	1.011	0.693	
+50000	cellxgene	2	5730455P16Rik	ok	1.986			
+50000	cellxgene	3	Ccdc71l	ok	1.963			
+50000	cellxgene	4	Ccna2	ok	2.022			
+50000	cellxgene	5	Dnajc6	ok	1.951			
+50000	cellxgene	6	Efcab6	ok	1.939			
+50000	cellxgene	7	Fam212b	ok	1.951			
+50000	cellxgene	8	Haus8	ok	2.054			
+50000	cellxgene	9	Herpud2	ok	2.038			
+50000	cellxgene	10	Kcnh2	ok	2.037			
+50000	cellxgene	11	Lrpprc	ok	2.026			
+50000	cellxgene	12	Mta2	ok	2.023			
+50000	cellxgene	13	Myh9	ok	2.018			
+50000	cellxgene	14	Ncoa3	ok	1.915			
+50000	cellxgene	15	Pcdh15	ok	1.964			
+50000	cellxgene	16	Prdm10	ok	2.052			
+50000	cellxgene	17	Sat1	ok	2.026			
+50000	cellxgene	18	Thoc3	ok	2.034			
+50000	cellxgene	19	Trpc5	ok	1.92			
+50000	cellxgene	20	Ypel5	ok	2.009	1.011	0.704	
+50000	vitessce	1	3110045C21Rik	ok	2.356	0.027	0.912	
+50000	vitessce	2	5730455P16Rik	ok	2.328			
+50000	vitessce	3	Ccdc71l	ok	2.278			
+50000	vitessce	4	Ccna2	ok	2.323			
+50000	vitessce	5	Dnajc6	ok	2.248			
+50000	vitessce	6	Efcab6	ok	1.948			
+50000	vitessce	7	Fam212b	ok	2.22			
+50000	vitessce	8	Haus8	ok	2.256			
+50000	vitessce	9	Herpud2	ok	2.328			
+50000	vitessce	10	Kcnh2	ok	2.284			
+50000	vitessce	11	Lrpprc	ok	2.341			
+50000	vitessce	12	Mta2	ok	2.667			
+50000	vitessce	13	Myh9	ok	2.289			
+50000	vitessce	14	Ncoa3	ok	2.347			
+50000	vitessce	15	Pcdh15	ok	2.376			
+50000	vitessce	16	Prdm10	ok	2.228			
+50000	vitessce	17	Sat1	ok	2.714			
+50000	vitessce	18	Thoc3	ok	2.37			
+50000	vitessce	19	Trpc5	ok	2.297			
+50000	vitessce	20	Ypel5	ok	2.299	0.026	0.931	
+100000	cerebronexus_embedded	1	3110045C21Rik	ok	2.465	2.575	0.871	
+100000	cerebronexus_embedded	2	5730455P16Rik	ok	2.203			
+100000	cerebronexus_embedded	3	Ccdc71l	ok	2.071			
+100000	cerebronexus_embedded	4	Ccna2	ok	2.0			
+100000	cerebronexus_embedded	5	Dnajc6	ok	1.734			
+100000	cerebronexus_embedded	6	Efcab6	ok	1.881			
+100000	cerebronexus_embedded	7	Fam212b	ok	2.153			
+100000	cerebronexus_embedded	8	Haus8	ok	1.55			
+100000	cerebronexus_embedded	9	Herpud2	ok	1.682			
+100000	cerebronexus_embedded	10	Kcnh2	ok	1.613			
+100000	cerebronexus_embedded	11	Lrpprc	ok	1.673			
+100000	cerebronexus_embedded	12	Mta2	ok	1.598			
+100000	cerebronexus_embedded	13	Myh9	ok	1.83			
+100000	cerebronexus_embedded	14	Ncoa3	ok	1.63			
+100000	cerebronexus_embedded	15	Pcdh15	ok	1.637			
+100000	cerebronexus_embedded	16	Prdm10	ok	2.06			
+100000	cerebronexus_embedded	17	Sat1	ok	1.532			
+100000	cerebronexus_embedded	18	Thoc3	ok	1.61			
+100000	cerebronexus_embedded	19	Trpc5	ok	1.887			
+100000	cerebronexus_embedded	20	Ypel5	ok	1.672	2.853	1.103	
+100000	cerebronexus_h5	1	3110045C21Rik	ok	1.906	0.349	0.904	
+100000	cerebronexus_h5	2	5730455P16Rik	ok	1.722			
+100000	cerebronexus_h5	3	Ccdc71l	ok	2.648			
+100000	cerebronexus_h5	4	Ccna2	ok	1.237			
+100000	cerebronexus_h5	5	Dnajc6	ok	1.224			
+100000	cerebronexus_h5	6	Efcab6	ok	1.201			
+100000	cerebronexus_h5	7	Fam212b	ok	1.312			
+100000	cerebronexus_h5	8	Haus8	ok	0.857			
+100000	cerebronexus_h5	9	Herpud2	ok	1.075			
+100000	cerebronexus_h5	10	Kcnh2	ok	1.121			
+100000	cerebronexus_h5	11	Lrpprc	ok	0.978			
+100000	cerebronexus_h5	12	Mta2	ok	1.033			
+100000	cerebronexus_h5	13	Myh9	ok	0.778			
+100000	cerebronexus_h5	14	Ncoa3	ok	0.806			
+100000	cerebronexus_h5	15	Pcdh15	ok	0.852			
+100000	cerebronexus_h5	16	Prdm10	ok	1.028			
+100000	cerebronexus_h5	17	Sat1	ok	0.769			
+100000	cerebronexus_h5	18	Thoc3	ok	0.847			
+100000	cerebronexus_h5	19	Trpc5	ok	1.149			
+100000	cerebronexus_h5	20	Ypel5	ok	0.832	0.51	1.083	
+100000	shinycell	1	3110045C21Rik	ok	2.333	0.475	0.698	
+100000	shinycell	2	5730455P16Rik	ok	2.424			
+100000	shinycell	3	Ccdc71l	ok	2.101			
+100000	shinycell	4	Ccna2	ok	1.935			
+100000	shinycell	5	Dnajc6	ok	2.009			
+100000	shinycell	6	Efcab6	ok	1.944			
+100000	shinycell	7	Fam212b	ok	2.436			
+100000	shinycell	8	Haus8	ok	2.049			
+100000	shinycell	9	Herpud2	ok	2.478			
+100000	shinycell	10	Kcnh2	ok	1.847			
+100000	shinycell	11	Lrpprc	ok	2.071			
+100000	shinycell	12	Mta2	ok	2.02			
+100000	shinycell	13	Myh9	ok	1.875			
+100000	shinycell	14	Ncoa3	ok	1.97			
+100000	shinycell	15	Pcdh15	ok	2.043			
+100000	shinycell	16	Prdm10	ok	2.076			
+100000	shinycell	17	Sat1	ok	2.346			
+100000	shinycell	18	Thoc3	ok	2.093			
+100000	shinycell	19	Trpc5	ok	1.988			
+100000	shinycell	20	Ypel5	ok	1.973	0.477	0.698	
+100000	isee	1	3110045C21Rik	ok	4.447	3.631	0.865	
+100000	isee	2	5730455P16Rik	ok	4.304			
+100000	isee	3	Ccdc71l	ok	3.505			
+100000	isee	4	Ccna2	ok	3.344			
+100000	isee	5	Dnajc6	ok	3.396			
+100000	isee	6	Efcab6	ok	3.274			
+100000	isee	7	Fam212b	ok	3.398			
+100000	isee	8	Haus8	ok	3.346			
+100000	isee	9	Herpud2	ok	3.554			
+100000	isee	10	Kcnh2	ok	3.266			
+100000	isee	11	Lrpprc	ok	3.302			
+100000	isee	12	Mta2	ok	3.535			
+100000	isee	13	Myh9	ok	3.245			
+100000	isee	14	Ncoa3	ok	3.336			
+100000	isee	15	Pcdh15	ok	3.223			
+100000	isee	16	Prdm10	ok	3.647			
+100000	isee	17	Sat1	ok	3.178			
+100000	isee	18	Thoc3	ok	3.26			
+100000	isee	19	Trpc5	ok	3.245			
+100000	isee	20	Ypel5	ok	3.709	3.737	0.981	
+100000	cellxgene	1	3110045C21Rik	ok	1.98	1.753	0.709	
+100000	cellxgene	2	5730455P16Rik	ok	2.089			
+100000	cellxgene	3	Ccdc71l	ok	2.002			
+100000	cellxgene	4	Ccna2	ok	1.913			
+100000	cellxgene	5	Dnajc6	ok	1.931			
+100000	cellxgene	6	Efcab6	ok	1.909			
+100000	cellxgene	7	Fam212b	ok	2.02			
+100000	cellxgene	8	Haus8	ok	2.078			
+100000	cellxgene	9	Herpud2	ok	1.994			
+100000	cellxgene	10	Kcnh2	ok	1.99			
+100000	cellxgene	11	Lrpprc	ok	1.998			
+100000	cellxgene	12	Mta2	ok	2.087			
+100000	cellxgene	13	Myh9	ok	2.004			
+100000	cellxgene	14	Ncoa3	ok	2.002			
+100000	cellxgene	15	Pcdh15	ok	2.07			
+100000	cellxgene	16	Prdm10	ok	1.978			
+100000	cellxgene	17	Sat1	ok	2.069			
+100000	cellxgene	18	Thoc3	ok	2.131			
+100000	cellxgene	19	Trpc5	ok	1.961			
+100000	cellxgene	20	Ypel5	ok	2.032	1.753	0.725	
+100000	vitessce	1	3110045C21Rik	ok	2.746	0.026	0.978	
+100000	vitessce	2	5730455P16Rik	ok	2.551			
+100000	vitessce	3	Ccdc71l	ok	2.5			
+100000	vitessce	4	Ccna2	ok	2.458			
+100000	vitessce	5	Dnajc6	ok	2.512			
+100000	vitessce	6	Efcab6	ok	2.147			
+100000	vitessce	7	Fam212b	ok	2.498			
+100000	vitessce	8	Haus8	ok	2.097			
+100000	vitessce	9	Herpud2	ok	2.48			
+100000	vitessce	10	Kcnh2	ok	2.132			
+100000	vitessce	11	Lrpprc	ok	2.211			
+100000	vitessce	12	Mta2	ok	2.466			
+100000	vitessce	13	Myh9	ok	2.863			
+100000	vitessce	14	Ncoa3	ok	2.158			
+100000	vitessce	15	Pcdh15	ok	2.116			
+100000	vitessce	16	Prdm10	ok	2.204			
+100000	vitessce	17	Sat1	ok	2.121			
+100000	vitessce	18	Thoc3	ok	2.519			
+100000	vitessce	19	Trpc5	ok	2.446			
+100000	vitessce	20	Ypel5	ok	2.53	0.026	1.13	
+1300000	cerebronexus_h5	1	3110045C21Rik	ok	2.063	0.46	1.246	
+1300000	cerebronexus_h5	2	5730455P16Rik	ok	2.145			
+1300000	cerebronexus_h5	3	Ccdc71l	ok	2.984			
+1300000	cerebronexus_h5	4	Ccna2	ok	1.62			
+1300000	cerebronexus_h5	5	Dnajc6	ok	1.738			
+1300000	cerebronexus_h5	6	Efcab6	ok	1.603			
+1300000	cerebronexus_h5	7	Fam212b	ok	1.553			
+1300000	cerebronexus_h5	8	Haus8	ok	1.692			
+1300000	cerebronexus_h5	9	Herpud2	ok	1.675			
+1300000	cerebronexus_h5	10	Kcnh2	ok	1.535			
+1300000	cerebronexus_h5	11	Lrpprc	ok	1.752			
+1300000	cerebronexus_h5	12	Mta2	ok	1.871			
+1300000	cerebronexus_h5	13	Myh9	ok	1.421			
+1300000	cerebronexus_h5	14	Ncoa3	ok	1.534			
+1300000	cerebronexus_h5	15	Pcdh15	ok	1.186			
+1300000	cerebronexus_h5	16	Prdm10	ok	1.273			
+1300000	cerebronexus_h5	17	Sat1	ok	1.552			
+1300000	cerebronexus_h5	18	Thoc3	ok	1.879			
+1300000	cerebronexus_h5	19	Trpc5	ok	0.931			
+1300000	cerebronexus_h5	20	Ypel5	ok	1.613	0.631	1.427	
+1300000	cellxgene	1	3110045C21Rik	ok	2.169	30.351	0.896	
+1300000	cellxgene	2	5730455P16Rik	ok	15.651			
+1300000	cellxgene	3	Ccdc71l	ok	2.37			
+1300000	cellxgene	4	Ccna2	ok	20.528			
+1300000	cellxgene	5	Dnajc6	ok	1.889			
+1300000	cellxgene	6	Efcab6	ok	17.671			
+1300000	cellxgene	7	Fam212b	ok	2.248			
+1300000	cellxgene	8	Haus8	ok	16.881			
+1300000	cellxgene	9	Herpud2	ok	1.907			
+1300000	cellxgene	10	Kcnh2	ok	16.491			
+1300000	cellxgene	11	Lrpprc	ok	2.171			
+1300000	cellxgene	12	Mta2	ok	16.884			
+1300000	cellxgene	13	Myh9	ok	2.103			
+1300000	cellxgene	14	Ncoa3	ok	16.144			
+1300000	cellxgene	15	Pcdh15	ok	1.828			
+1300000	cellxgene	16	Prdm10	ok	19.014			
+1300000	cellxgene	17	Sat1	ok	16.851			
+1300000	cellxgene	18	Thoc3	ok	16.761			
+1300000	cellxgene	19	Trpc5	ok	16.51			
+1300000	cellxgene	20	Ypel5	ok	16.474	20.246	1.249	
+1300000	vitessce	1	3110045C21Rik	ok	7.163	0.026	2.54	
+1300000	vitessce	2	5730455P16Rik	ok	5.167			
+1300000	vitessce	3	Ccdc71l	ok	4.93			
+1300000	vitessce	4	Ccna2	ok	4.904			
+1300000	vitessce	5	Dnajc6	ok	4.904			
+1300000	vitessce	6	Efcab6	ok	5.133			
+1300000	vitessce	7	Fam212b	ok	5.228			
+1300000	vitessce	8	Haus8	ok	5.187			
+1300000	vitessce	9	Herpud2	ok	4.967			
+1300000	vitessce	10	Kcnh2	ok	5.13			
+1300000	vitessce	11	Lrpprc	ok	4.924			
+1300000	vitessce	12	Mta2	ok	5.387			
+1300000	vitessce	13	Myh9	ok	5.278			
+1300000	vitessce	14	Ncoa3	ok	4.863			
+1300000	vitessce	15	Pcdh15	ok	4.94			
+1300000	vitessce	16	Prdm10	ok	4.878			
+1300000	vitessce	17	Sat1	ok	5.041			
+1300000	vitessce	18	Thoc3	ok	4.759			
+1300000	vitessce	19	Trpc5	ok	4.865			
+1300000	vitessce	20	Ypel5	ok	4.93	0.026	2.562	

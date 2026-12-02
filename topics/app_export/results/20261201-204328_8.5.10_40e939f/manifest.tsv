@@ -1,0 +1,22 @@
+key	value
+run_id	20261201-204328_8.5.10_40e939f
+contract	app-export-v2
+version	8.5.10
+sha	40e939f9f4673b2e5719f650055447ee35b720e4
+ref	40e939f9f4673b2e5719f650055447ee35b720e4
+platform	windows
+host	NUIOI
+os	Microsoft Windows 11 专业版 10.0.26300
+cpu	12th Gen Intel(R) Core(TM) i9-12900K
+cores	24
+mem_total_mib	130791
+r_version	R version 4.6.1 (2026-06-24 ucrt)
+rounds	5
+partial	FALSE
+scenarios	example,spatial_visium,1m,cosmx,embedded_100k,h5_100k
+fixtures_md5	embedded_100k=739a5382cb663b9ac3f1b03725672909,h5_100k=b4c974d86e2980ee94d685fb17907ad1
+canary_ms	370,370,370,370,370,370
+canary_ratio	1
+host_idle_pct	15
+host_busy_sessions	0
+started	2026-12-01 20:47:44

@@ -1,7 +1,7 @@
 {
   "name": "xenium-feature",
   "file": "xenium-feature.png",
-  "sha256": "2322410a8fcbe6363a6e7c6e34fd3d8a38728c94bb6f475925e729ead1a91985",
+  "sha256": "421e0da3a77b4095ba1382743cad0b1ff157488f732908c30cdc394d38ad8e02",
   "viewport": {
     "width": 1024,
     "height": 960,
@@ -11,392 +11,392 @@
     {
       "x": 239.5,
       "y": 482.5,
-      "w": 173.25,
+      "w": 172.9688,
       "h": 14,
       "px": 14,
       "text": "Toggle navigation"
     },
     {
-      "x": 183.4688,
-      "y": 46.8594,
-      "w": 24.5312,
-      "h": 10,
+      "x": 180.375,
+      "y": 45.8594,
+      "w": 27.625,
+      "h": 12,
       "px": 9,
-      "text": "v8.5.7"
+      "text": "v8.5.10"
     },
     {
       "x": 14,
-      "y": 65.8594,
-      "w": 50.5938,
-      "h": 16,
+      "y": 64.8594,
+      "w": 48.25,
+      "h": 19,
       "px": 14,
       "text": "Dataset"
     },
     {
       "x": 27,
-      "y": 102.8594,
-      "w": 137.7344,
-      "h": 16,
+      "y": 100.8594,
+      "w": 136.5,
+      "h": 19,
       "px": 14,
       "text": "Mouse brain (Xenium)"
     },
     {
-      "x": 60.8906,
-      "y": 168.8594,
-      "w": 56.0469,
-      "h": 16,
+      "x": 60.8438,
+      "y": 167.8594,
+      "w": 56.5469,
+      "h": 19,
       "px": 14,
       "text": "Data info"
     },
     {
-      "x": 60.8906,
-      "y": 209.8594,
-      "w": 62.2656,
-      "h": 16,
+      "x": 60.8438,
+      "y": 208.8594,
+      "w": 62.3594,
+      "h": 19,
       "px": 14,
       "text": "Projection"
     },
     {
-      "x": 60.8906,
-      "y": 250.8594,
-      "w": 80.1562,
-      "h": 16,
+      "x": 60.8438,
+      "y": 249.8594,
+      "w": 77.75,
+      "h": 19,
       "px": 14,
       "text": "Linked views"
     },
     {
-      "x": 60.8906,
-      "y": 291.8594,
-      "w": 45.9219,
-      "h": 16,
+      "x": 60.8438,
+      "y": 290.8594,
+      "w": 44.7812,
+      "h": 19,
       "px": 14,
       "text": "Groups"
     },
     {
-      "x": 60.8906,
-      "y": 332.8594,
-      "w": 45.9062,
-      "h": 16,
+      "x": 60.8594,
+      "y": 331.8594,
+      "w": 42.8906,
+      "h": 19,
       "px": 14,
       "text": "Spatial"
     },
     {
-      "x": 60.8906,
-      "y": 373.8594,
-      "w": 105.8438,
-      "h": 16,
+      "x": 60.8438,
+      "y": 372.8594,
+      "w": 101.5781,
+      "h": 19,
       "px": 14,
       "text": "Gene expression"
     },
     {
-      "x": 60.8906,
-      "y": 414.8594,
-      "w": 123.7344,
-      "h": 16,
+      "x": 60.8438,
+      "y": 413.8594,
+      "w": 120.3281,
+      "h": 19,
       "px": 14,
       "text": "Gene ID conversion"
     },
     {
-      "x": 60.8906,
-      "y": 455.8594,
-      "w": 126.8594,
-      "h": 16,
+      "x": 60.8438,
+      "y": 454.8594,
+      "w": 126.9375,
+      "h": 19,
       "px": 14,
       "text": "Colour management"
     },
     {
-      "x": 60.125,
-      "y": 496.8594,
-      "w": 36.5938,
-      "h": 16,
+      "x": 60.8438,
+      "y": 495.8594,
+      "w": 38.1406,
+      "h": 19,
       "px": 14,
       "text": "About"
     },
     {
       "x": 12,
-      "y": 822,
-      "w": 68.7188,
-      "h": 14,
+      "y": 821,
+      "w": 63.1406,
+      "h": 16,
       "px": 12,
       "text": "Preferences"
     },
     {
       "x": 12,
-      "y": 846.625,
-      "w": 97.9688,
-      "h": 14,
+      "y": 845.625,
+      "w": 93.9688,
+      "h": 16,
       "px": 12.5,
       "text": "GPU acceleration"
     },
     {
-      "x": 117.7812,
+      "x": 113.4062,
       "y": 842.375,
-      "w": 2.375,
+      "w": 3.1094,
       "h": 10,
       "px": 8.5,
       "text": "i"
     },
     {
       "x": 12,
-      "y": 874.625,
-      "w": 87.5625,
-      "h": 14,
+      "y": 873.625,
+      "w": 85,
+      "h": 16,
       "px": 12.5,
       "text": "Show all panels"
     },
     {
-      "x": 107.375,
+      "x": 104.4375,
       "y": 870.375,
-      "w": 2.375,
+      "w": 3.1094,
       "h": 10,
       "px": 8.5,
       "text": "i"
     },
     {
       "x": 12,
-      "y": 902.625,
-      "w": 64.625,
-      "h": 14,
+      "y": 901.625,
+      "w": 65.5938,
+      "h": 16,
       "px": 12.5,
       "text": "Cell tooltips"
     },
     {
-      "x": 84.4375,
+      "x": 85.0312,
       "y": 898.375,
-      "w": 2.375,
+      "w": 3.1094,
       "h": 10,
       "px": 8.5,
       "text": "i"
     },
     {
       "x": 12,
-      "y": 930.625,
+      "y": 929.625,
       "w": 144.5312,
-      "h": 14,
+      "h": 16,
       "px": 12.5,
       "text": "Highest expression on top"
     },
     {
-      "x": 164.3438,
+      "x": 163.9688,
       "y": 926.375,
-      "w": 2.375,
+      "w": 3.1094,
       "h": 10,
       "px": 8.5,
       "text": "i"
     },
     {
       "x": 256,
-      "y": 14.75,
-      "w": 57.6406,
-      "h": 20,
+      "y": 12.75,
+      "w": 56.2969,
+      "h": 24,
       "px": 18,
       "text": "Spatial"
     },
     {
-      "x": 322.6406,
-      "y": 17.625,
-      "w": 332.1406,
-      "h": 14,
+      "x": 321.2969,
+      "y": 16.625,
+      "w": 325.8906,
+      "h": 16,
       "px": 12.5,
       "text": "Explore spatial organization, expression, and tissue context"
     },
     {
-      "x": 945.3438,
-      "y": 17,
-      "w": 25.6562,
-      "h": 16,
+      "x": 945.5625,
+      "y": 15,
+      "w": 25.4375,
+      "h": 19,
       "px": 14,
       "text": "Info"
     },
     {
       "x": 256,
-      "y": 57,
-      "w": 66.7344,
-      "h": 14,
+      "y": 56,
+      "w": 64.7812,
+      "h": 16,
       "px": 12,
       "text": "Panel shape"
     },
     {
-      "x": 364.7344,
-      "y": 56.7969,
-      "w": 48.0156,
-      "h": 14,
+      "x": 362.7812,
+      "y": 55.7969,
+      "w": 48,
+      "h": 16,
       "px": 12,
       "text": "Fit tissue"
     },
     {
-      "x": 453.75,
-      "y": 56.7969,
-      "w": 38.7031,
-      "h": 14,
+      "x": 451.7812,
+      "y": 55.7969,
+      "w": 37.75,
+      "h": 16,
       "px": 12,
       "text": "Square"
     },
     {
       "x": 269,
-      "y": 99,
-      "w": 58.3594,
-      "h": 16,
+      "y": 98,
+      "w": 52.9375,
+      "h": 19,
       "px": 14,
       "text": "Sections"
     },
     {
       "x": 291,
-      "y": 132,
-      "w": 17.3438,
-      "h": 15,
+      "y": 130,
+      "w": 17.9219,
+      "h": 17,
       "px": 13,
       "text": "fov"
     },
     {
-      "x": 322.3438,
-      "y": 132,
-      "w": 7.5938,
-      "h": 15,
+      "x": 322.9219,
+      "y": 130,
+      "w": 9.2031,
+      "h": 17,
       "px": 13,
       "text": "×"
     },
     {
       "x": 269,
-      "y": 177,
-      "w": 277.4688,
-      "h": 14,
+      "y": 176,
+      "w": 273.2188,
+      "h": 16,
       "px": 12,
       "text": "No GPU in this browser: showing 2 panels at a time."
     },
     {
-      "x": 555.4688,
-      "y": 177,
-      "w": 86.6719,
-      "h": 14,
+      "x": 551.2188,
+      "y": 176,
+      "w": 81.4219,
+      "h": 16,
       "px": 12,
       "text": "Show all (slow)"
     },
     {
       "x": 269,
-      "y": 219,
-      "w": 91.0312,
-      "h": 16,
+      "y": 218,
+      "w": 86.7344,
+      "h": 19,
       "px": 14,
       "text": "Display mode"
     },
     {
       "x": 282,
-      "y": 253,
-      "w": 105.8438,
-      "h": 16,
+      "y": 251,
+      "w": 101.5781,
+      "h": 19,
       "px": 14,
       "text": "Gene expression"
     },
     {
       "x": 447,
-      "y": 219,
-      "w": 35.0156,
-      "h": 16,
+      "y": 218,
+      "w": 32.8125,
+      "h": 19,
       "px": 14,
       "text": "Gene"
     },
     {
       "x": 460,
-      "y": 253,
-      "w": 50.5938,
-      "h": 16,
+      "y": 251,
+      "w": 47.0625,
+      "h": 19,
       "px": 14,
       "text": "Slc17a7"
     },
     {
       "x": 625,
-      "y": 219,
-      "w": 126.0312,
-      "h": 16,
+      "y": 218,
+      "w": 119.1719,
+      "h": 19,
       "px": 14,
       "text": "Background image"
     },
     {
       "x": 647,
-      "y": 252,
-      "w": 109.3594,
-      "h": 15,
+      "y": 250,
+      "w": 107.5938,
+      "h": 17,
       "px": 13,
       "text": "Tissue background"
     },
     {
-      "x": 770.3594,
-      "y": 252,
-      "w": 7.5938,
-      "h": 15,
+      "x": 768.5938,
+      "y": 250,
+      "w": 9.2031,
+      "h": 17,
       "px": 13,
       "text": "×"
     },
     {
-      "x": 810.5625,
-      "y": 296.5,
-      "w": 36.1406,
-      "h": 15,
+      "x": 813.9688,
+      "y": 295.5,
+      "w": 34.2656,
+      "h": 17,
       "px": 13,
       "text": "Share"
     },
     {
-      "x": 899.7031,
-      "y": 296.25,
-      "w": 51.2969,
-      "h": 15,
+      "x": 901.2344,
+      "y": 295.25,
+      "w": 49.7656,
+      "h": 17,
       "px": 13,
       "text": "Settings"
     },
     {
       "x": 281.0469,
-      "y": 347.125,
-      "w": 140.625,
-      "h": 12,
+      "y": 346.125,
+      "w": 129.8594,
+      "h": 14,
       "px": 10.5,
       "text": "Selection workspace"
     },
     {
-      "x": 429.6719,
-      "y": 347.375,
-      "w": 217.3594,
-      "h": 12,
+      "x": 418.9062,
+      "y": 346.375,
+      "w": 218.875,
+      "h": 15,
       "px": 11.5,
       "text": "Drag on the plot to create an active cohort."
     },
     {
       "x": 258,
-      "y": 395.75,
-      "w": 15.2969,
-      "h": 12,
+      "y": 393.75,
+      "w": 14.25,
+      "h": 15,
       "px": 11,
       "text": "0.0"
     },
     {
-      "x": 529.2969,
-      "y": 395.75,
-      "w": 15.2969,
-      "h": 12,
+      "x": 528.25,
+      "y": 393.75,
+      "w": 14.25,
+      "h": 15,
       "px": 11,
       "text": "7.4"
     },
     {
-      "x": 552.5938,
-      "y": 395.75,
-      "w": 39.7656,
-      "h": 12,
+      "x": 550.5,
+      "y": 393.75,
+      "w": 36.9844,
+      "h": 15,
       "px": 11,
       "text": "Slc17a7"
     },
     {
       "x": 269,
-      "y": 432,
-      "w": 48.4375,
-      "h": 15,
+      "y": 431,
+      "w": 46.6562,
+      "h": 17,
       "px": 13,
       "text": "Slc17a7"
     },
     {
       "x": 264,
-      "y": 929.5,
-      "w": 263.0469,
-      "h": 16,
+      "y": 928.5,
+      "w": 256.7656,
+      "h": 19,
       "px": 14,
       "text": "Slc17a7 view with 2000 points; 0 selected."
     }
@@ -435,47 +435,47 @@
   ],
   "overlays": [
     {
-      "x": 937,
+      "x": 947,
       "y": 463.5,
-      "w": 36,
-      "h": 36
+      "w": 26,
+      "h": 22
     },
     {
-      "x": 937,
-      "y": 503.5,
-      "w": 36,
-      "h": 36
+      "x": 947,
+      "y": 489.5,
+      "w": 26,
+      "h": 22
     },
     {
-      "x": 937,
-      "y": 543.5,
-      "w": 36,
-      "h": 36
+      "x": 947,
+      "y": 515.5,
+      "w": 26,
+      "h": 22
     },
     {
-      "x": 937,
-      "y": 583.5,
-      "w": 36,
-      "h": 36
+      "x": 947,
+      "y": 541.5,
+      "w": 26,
+      "h": 22
     },
     {
-      "x": 937,
-      "y": 623.5,
-      "w": 36,
-      "h": 36
+      "x": 947,
+      "y": 567.5,
+      "w": 26,
+      "h": 22
     },
     {
-      "x": 937,
-      "y": 663.5,
-      "w": 36,
-      "h": 36
+      "x": 947,
+      "y": 593.5,
+      "w": 26,
+      "h": 22
     },
     {
-      "x": 937,
-      "y": 703.5,
-      "w": 36,
-      "h": 36
+      "x": 947,
+      "y": 619.5,
+      "w": 26,
+      "h": 22
     }
   ],
-  "page_text": "Skip to main content\nToggle navigation\nv8.5.7\nDataset\nMouse brain (Xenium)\n Data info\n Projection\n Linked views\n Groups\n Spatial\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\ni\nShow all panels\ni\nCell tooltips\ni\nHighest expression on top\ni\nSpatial\nExplore spatial organization, expression, and tissue context.\nInfo\nPanel shape\nFit tissue\nSquare\nSections\nfov\n×\nNo GPU in this browser: showing 2 panels at a time.\nShow all (slow)\nDisplay mode\nGene expression\nGene\nSlc17a7\nBackground image\nTissue background\n×\nShare\nSettings\nSELECTION WORKSPACE\nDrag on the plot to create an active cohort.\n0.0\n7.4\nSlc17a7\nSlc17a7\nSlc17a7 view with 2000 points; 0 selected.\nSelect…"
+  "page_text": "Skip to main content\nToggle navigation\nv8.5.10\nDataset\nMouse brain (Xenium)\n Data info\n Projection\n Linked views\n Groups\n Spatial\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\ni\nShow all panels\ni\nCell tooltips\ni\nHighest expression on top\ni\nSpatial\nExplore spatial organization, expression, and tissue context.\nInfo\nPanel shape\nFit tissue\nSquare\nSections\nfov\n×\nNo GPU in this browser: showing 2 panels at a time.\nShow all (slow)\nDisplay mode\nGene expression\nGene\nSlc17a7\nBackground image\nTissue background\n×\nShare\nSettings\nSELECTION WORKSPACE\nDrag on the plot to create an active cohort.\n0.0\n7.4\nSlc17a7\nSlc17a7\nSlc17a7 view with 2000 points; 0 selected.\nSelect…"
 }

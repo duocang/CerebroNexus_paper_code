@@ -1,0 +1,62 @@
+key	value
+run_id	20261201-214907_8.5.10_40e939f
+contract	blackbox-v10
+version	8.5.10
+ref	v8.5.10
+sha	40e939f9f4673b2e5719f650055447ee35b720e4
+platform	windows
+rounds	7
+partial	FALSE
+datasets	1m,ren,cosmx,example,demo_trekker
+sessions	140
+failed_sessions	0
+pair_id	
+pair_role	
+pair_with	
+host	NUIOI
+os	Microsoft Windows 11 Pro 10.0.26300
+cpu	12th Gen Intel(R) Core(TM) i9-12900K
+cores	24
+mem_total_mib	130791
+gpu	GameViewer Virtual Display Adapter / Intel(R) UHD Graphics 770 / NVIDIA GeForce RTX 4060
+renderer	ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11); webgpu
+chrome_mode	headless
+chrome_webgpu	on
+capture	screenshot
+memory_measure	private bytes (Windows has no PSS)
+r_version	R version 4.6.1 (2026-06-24 ucrt)
+chrome	Chrome/158.0.8127.38
+chromote	0.5.1
+harness_commit	0ad482f1b81b8eda747df0d57cff4baeb0e7ed04
+cerebro_repo	C:/Users/wangx/Projects/CerebroNexus
+large_examples	C:/Users/wangx/Projects/CerebroNexus_paper_code/data
+plan_md5	ff0d443164dbb9102c5ecb38864b973b
+fixtures_md5	d6f7d17790340886f2845a6852cec1e6,f92cf6dc556d4c3540ebbe27bf639a1b,badceeb954cc232adcb85ddcbffdad5f
+uncovered_pages	
+cache	a directory of this run and revision (R_USER_CACHE_DIR): filled by the warm-up and kept; emptied before every first_start session
+cache_dir	C:/cnxp/1201214907c
+kept_files_after_warmup	22
+tour	1m: coordinated_views,groups,geneExpression,trajectory,color_management,geneIdConversion,about; 15 s on the first page, 1.5 s between pages
+canary_ms	370,380,380,370,370,370,370,370
+canary_ratio	1.027
+host_idle_pct	15
+host_idle_max_s	600
+host_busy_sessions	0
+host_cpu_pct_median	3.5
+started	2026-12-01T21:49:07+0100
+ended	2026-12-01T23:20:38+0100
+fixture.1m.crb	1m/prepared/cerebro_mouse_brain_1m.crb
+fixture.1m.md5	d6f7d17790340886f2845a6852cec1e6
+fixture.1m.h5_bytes	3538902120
+fixture.1m.version_stamp	package: 8.5.10
+fixture.ren.crb	ren/prepared/cerebro_ren_covid_1.46m.crb
+fixture.ren.md5	f92cf6dc556d4c3540ebbe27bf639a1b
+fixture.ren.h5_bytes	3297811439
+fixture.ren.version_stamp	package: 8.5.10
+fixture.cosmx.crb	cosmx/prepared/cerebro_cosmx_nsclc.crb
+fixture.cosmx.md5	badceeb954cc232adcb85ddcbffdad5f
+fixture.cosmx.h5_bytes	745771186
+fixture.cosmx.version_stamp	package: 8.5.10
+fixture.1m.pack	current
+fixture.ren.pack	current
+fixture.cosmx.pack	current

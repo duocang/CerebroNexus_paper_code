@@ -1,0 +1,24 @@
+key	value
+run_id	20261201-232040_8.5.10_40e939f
+contract	viewer-perf-v1
+platform	win32
+started	2026-12-01 23:20:40
+revisions	8.5.10=40e939f9f4673b2e5719f650055447ee35b720e4
+renderer	default
+rounds	5
+warmup_rounds	1
+datasets	allen,cosmx,1m
+dataset_bytes	allen=134210767,cosmx=25376152,1m=36763002
+chrome	158.0.8127.38
+chrome_args	
+failed_sessions	0
+host_busy_sessions	0
+host_idle_pct	15
+idle_gate	psutil
+harness_commit	0ad482f1b81b8eda747df0d57cff4baeb0e7ed04
+host	nuioi
+os	Windows-10-10.0.26300-SP0
+cpu	Intel64 Family 6 Model 151 Stepping 2, GenuineIntel
+cores	24
+mem_total_mib	130791
+python	3.11.15
