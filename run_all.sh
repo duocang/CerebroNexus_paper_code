@@ -8,6 +8,8 @@
 # (topics/_shared/data.sh; fetch_data.sh does only that). Without topics, every topic runs. Git Bash on Windows or
 # bash on Linux.
 #
+# After a topic is measured its figures are drawn from the new results (run.sh figures, or redraw in its own all step).
+#
 # --check runs nothing and downloads nothing: it checks in a few minutes that the software, the packages, this revision,
 # the download addresses, a Viewer in Chrome, the unit tests and the results check are all fine (topics/_shared/check.sh).
 set -euo pipefail
@@ -48,6 +50,7 @@ for t in "${topics[@]}"; do
     viewer_performance)
       bash "$root/topics/viewer_performance/run.sh" run --ref "$CNX_SHA" --large-examples "$data"
       bash "$root/topics/viewer_performance/run.sh" spatial --ref "$CNX_SHA" --data "$data"
+      bash "$root/topics/viewer_performance/run.sh" figures
       ;;
     builder_performance)
       bash "$root/topics/builder_performance/run.sh" run --ref "$CNX_SHA" --fixtures "$data/builder-perf"
@@ -60,6 +63,7 @@ for t in "${topics[@]}"; do
       bash "$root/topics/tool_comparison/run.sh" run --ref "$CNX_SHA"
       bash "$root/topics/tool_comparison/run.sh" capability --ref "$CNX_SHA"
       bash "$root/topics/tool_comparison/run.sh" deploy --ref "$CNX_SHA"
+      bash "$root/topics/tool_comparison/run.sh" figures
       ;;
     builder_formats)
       bash "$root/topics/builder_formats/run.sh" run --ref "$CNX_SHA" "$data/topic-inputs" "$root/topics/builder_formats/results"
@@ -69,6 +73,7 @@ for t in "${topics[@]}"; do
       [ -f "$BV_DATA/inputs/visium_anterior1.rds" ] ||
         bash "$root/topics/builder_validation/run.sh" prepare --ref "$CNX_SHA"
       bash "$root/topics/builder_validation/run.sh" run --ref "$CNX_SHA"
+      bash "$root/topics/builder_validation/run.sh" figures
       ;;
     interface_figures)
       CEREBRO_LARGE_CACHE="$data" bash "$root/topics/interface_figures/run.sh" all --ref "$CNX_SHA"

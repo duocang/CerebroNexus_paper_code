@@ -30,8 +30,8 @@ cd CerebroNexus_paper_code
 bash setup_env.sh  --ref v8.5.10 --cerebro-repo ../CerebroNexus           # once: R and Python packages
 bash run_all.sh    --ref v8.5.10 --cerebro-repo ../CerebroNexus --check   # about a minute: is everything ready?
 bash fetch_data.sh --ref v8.5.10 --cerebro-repo ../CerebroNexus           # optional: download the data first
-bash run_all.sh    --ref v8.5.10 --cerebro-repo ../CerebroNexus           # every topic
-bash redraw_figures.sh
+bash run_all.sh    --ref v8.5.10 --cerebro-repo ../CerebroNexus           # every topic, then its figures
+bash redraw_figures.sh                                                    # optional: all figures again, checked
 ```
 
 - `--ref` is the CerebroNexus revision to measure (a tag, branch or commit); there is no default.
@@ -68,7 +68,7 @@ bash run_all.sh --ref v8.5.10 --cerebro-repo ../CerebroNexus app_export
 bash run_all.sh --ref v8.5.10 --cerebro-repo ../CerebroNexus viewer_performance tool_comparison
 ```
 
-Without topic names, `run_all.sh` runs every topic. `expression_backends` is frozen on an old revision and is not run.
+Without topic names, `run_all.sh` runs every topic; each topic draws its figures from the new results right after it is measured. `expression_backends` is frozen on an old revision and is not run.
 
 ## Tests
 
