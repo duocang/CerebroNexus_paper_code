@@ -946,11 +946,28 @@ run_multisection <- function() {
   Sys.sleep(3)
   for (s in sections) {
     sample <- unique(as.character(o$sample_id[Cells(o[[s]])]))[1L]
-    v$d$set_inputs(spatial_projection_sample = sample, wait_ = FALSE)
+    ## The Sections field (spatial_projection_sections) picks what is drawn:
+    ## one section is the single view. Sample shows only with several samples.
+    v$d$set_inputs(spatial_projection_sections = s, wait_ = FALSE)
+    has_sample <- isTRUE(v$d$get_js(
+      "!!document.getElementById('spatial_projection_sample')"
+    ))
+    if (has_sample) {
+      v$d$set_inputs(spatial_projection_sample = sample, wait_ = FALSE)
+    }
     v$d$wait_for_js(
       sprintf(
-        "document.getElementById('spatial_projection_to_display').value===%s",
-        jsonlite::toJSON(s, auto_unbox = TRUE)
+        paste0(
+          "(function(){var f=document.getElementById('spatial_projection_sections');",
+          "var v=f?Array.from(f.selectedOptions).map(function(o){return o.value;}):[];",
+          "var p=document.getElementById('spatial_projection_sample');",
+          "var e=document.querySelector('#shiny-tab-spatial .cv-pane:not(.cv-hidden)');",
+          "var t=e&&e.querySelector('.cv-ptitle');var c=e&&e.querySelector('canvas.cv-layer-overlay');",
+          "return v.length===1&&v[0]===%1$s&&(!p||p.value===%2$s)&&",
+          "!!(t&&t.textContent.trim()===%1$s&&c&&c.width>0);})()"
+        ),
+        jsonlite::toJSON(s, auto_unbox = TRUE),
+        jsonlite::toJSON(sample, auto_unbox = TRUE)
       ),
       timeout = 60000
     )
@@ -958,7 +975,10 @@ run_multisection <- function() {
     file <- file.path(captures, paste0("multisection_", s, "_spatial.png"))
     unlink(file)
     hide_pane_controls(v$d)
-    v$d$get_screenshot(file, selector = "#shiny-tab-spatial .cv-pane")
+    v$d$get_screenshot(
+      file,
+      selector = "#shiny-tab-spatial .cv-pane:not(.cv-hidden)"
+    )
     pk <- truth[[s]]
     m <- measure(file, legend, paste0("L", seq_along(pk$pick)))
     xy <- GetTissueCoordinates(o[[s]])
