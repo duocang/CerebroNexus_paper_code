@@ -304,7 +304,7 @@ login_app_tests <- function(
   ## E02 direct URLs and path traversal to every private file
   probes <- probe_paths(app, a$app_dir, html)
   pf <- paste0(evidence_name, "/", key, "_http_probes.csv")
-  utils::write.csv(probes, file.path(bv_root, "results", pf), row.names = FALSE)
+  utils::write.csv(probes, file.path(bv_results_dir, pf), row.names = FALSE)
   leaked <- probes[
     probes$equals_private_file | probes$status == 200L,
     ,
@@ -1034,7 +1034,7 @@ local({
   html <- bv_read_text(r$file)
   probes <- probe_paths(app, a$app_dir, html)
   pf <- paste0(evidence_name, "/visium_public_http_probes.csv")
-  utils::write.csv(probes, file.path(bv_root, "results", pf), row.names = FALSE)
+  utils::write.csv(probes, file.path(bv_results_dir, pf), row.names = FALSE)
   p <- bv_browser("public")
   on.exit(bv_close(p), add = TRUE)
   bv_goto(p, app$url)
