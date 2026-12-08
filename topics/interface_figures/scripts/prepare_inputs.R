@@ -264,8 +264,13 @@ checks <- list(
 
 # ---- Ren COVID-19 atlas (Figures 1, 3, S1) -----------------------------------
 prepared <- function(name) {
-  # run-demo.R writes <cache>/<name>/prepared (older revisions: cerebro-v<N>)
-  dirs <- Sys.glob(file.path(cache, name, c("prepared", "cerebro-v*")))
+  # run-demo.R writes <cache>/<name>/prepared (older revisions: cerebro-v<N>;
+  # the Visium demo data sets: viewer-v<N.M>)
+  dirs <- Sys.glob(file.path(
+    cache,
+    name,
+    c("prepared", "cerebro-v*", "viewer-v*")
+  ))
   dirs <- dirs[file.exists(file.path(dirs, "demo-version"))]
   if (!length(dirs)) {
     stop(
@@ -578,6 +583,23 @@ e18_crb <- setdiff(
 stopifnot(length(e18_crb) == 1L)
 x <- readCerebro(e18_crb)
 checks$e18 <- list(data = basename(e18_dir), cells = nrow(x$getMetaData()))
+rm(x)
+
+# ---- Allen whole mouse brain MERFISH (Supplementary Figure S3) ---------------
+# The sections the multi-section grid picks from; the capture waits for the
+# Viewer to list this many sections, and figures.R checks the page.
+allen_dir <- prepared("allen")
+allen_crb <- setdiff(
+  Sys.glob(file.path(allen_dir, "*.crb")),
+  Sys.glob(file.path(allen_dir, "*_compressed.crb"))
+)
+stopifnot(length(allen_crb) == 1L)
+x <- readCerebro(allen_crb)
+checks$allen <- list(
+  data = basename(allen_dir),
+  cells = nrow(x$getMetaData()),
+  sections = length(x$availableSpatial())
+)
 rm(x)
 
 jsonlite::write_json(

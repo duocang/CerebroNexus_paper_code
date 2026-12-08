@@ -1,0 +1,1173 @@
+{
+  "name": "allen-grid-6",
+  "file": "allen-grid-6.png",
+  "sha256": "787842b0902980f5a5290ccf4f0c3c0f8df3cd76e12591f88cc680ceb74ec385",
+  "viewport": {
+    "width": 1024,
+    "height": 1000,
+    "dpr": 3
+  },
+  "text": [
+    {
+      "x": 239.5,
+      "y": 502.5,
+      "w": 172.9688,
+      "h": 14,
+      "px": 14,
+      "text": "Toggle navigation"
+    },
+    {
+      "x": 180.375,
+      "y": 45.8594,
+      "w": 27.625,
+      "h": 12,
+      "px": 9,
+      "text": "v8.5.10"
+    },
+    {
+      "x": 14,
+      "y": 64.8594,
+      "w": 48.25,
+      "h": 19,
+      "px": 14,
+      "text": "Dataset"
+    },
+    {
+      "x": 27,
+      "y": 100.8594,
+      "w": 331.0156,
+      "h": 19,
+      "px": 14,
+      "text": "Allen whole mouse brain MERFISH (59 sections, 3.9M)"
+    },
+    {
+      "x": 60.8438,
+      "y": 167.8594,
+      "w": 56.5469,
+      "h": 19,
+      "px": 14,
+      "text": "Data info"
+    },
+    {
+      "x": 60.8438,
+      "y": 208.8594,
+      "w": 62.3594,
+      "h": 19,
+      "px": 14,
+      "text": "Projection"
+    },
+    {
+      "x": 60.8438,
+      "y": 249.8594,
+      "w": 77.75,
+      "h": 19,
+      "px": 14,
+      "text": "Linked views"
+    },
+    {
+      "x": 60.8438,
+      "y": 290.8594,
+      "w": 44.7812,
+      "h": 19,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 60.8438,
+      "y": 331.8594,
+      "w": 84.1094,
+      "h": 19,
+      "px": 14,
+      "text": "Extra material"
+    },
+    {
+      "x": 60.8594,
+      "y": 372.8594,
+      "w": 42.8906,
+      "h": 19,
+      "px": 14,
+      "text": "Spatial"
+    },
+    {
+      "x": 60.8438,
+      "y": 413.8594,
+      "w": 101.5781,
+      "h": 19,
+      "px": 14,
+      "text": "Gene expression"
+    },
+    {
+      "x": 60.8438,
+      "y": 454.8594,
+      "w": 120.3281,
+      "h": 19,
+      "px": 14,
+      "text": "Gene ID conversion"
+    },
+    {
+      "x": 60.8438,
+      "y": 495.8594,
+      "w": 126.9375,
+      "h": 19,
+      "px": 14,
+      "text": "Colour management"
+    },
+    {
+      "x": 60.8438,
+      "y": 536.8594,
+      "w": 38.1406,
+      "h": 19,
+      "px": 14,
+      "text": "About"
+    },
+    {
+      "x": 12,
+      "y": 861,
+      "w": 63.1406,
+      "h": 16,
+      "px": 12,
+      "text": "Preferences"
+    },
+    {
+      "x": 12,
+      "y": 885.625,
+      "w": 93.9688,
+      "h": 16,
+      "px": 12.5,
+      "text": "GPU acceleration"
+    },
+    {
+      "x": 113.4062,
+      "y": 882.375,
+      "w": 3.1094,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
+    },
+    {
+      "x": 12,
+      "y": 913.625,
+      "w": 85,
+      "h": 16,
+      "px": 12.5,
+      "text": "Show all panels"
+    },
+    {
+      "x": 104.4375,
+      "y": 910.375,
+      "w": 3.1094,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
+    },
+    {
+      "x": 12,
+      "y": 941.625,
+      "w": 65.5938,
+      "h": 16,
+      "px": 12.5,
+      "text": "Cell tooltips"
+    },
+    {
+      "x": 85.0312,
+      "y": 938.375,
+      "w": 3.1094,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
+    },
+    {
+      "x": 12,
+      "y": 969.625,
+      "w": 144.5312,
+      "h": 16,
+      "px": 12.5,
+      "text": "Highest expression on top"
+    },
+    {
+      "x": 163.9688,
+      "y": 966.375,
+      "w": 3.1094,
+      "h": 10,
+      "px": 8.5,
+      "text": "i"
+    },
+    {
+      "x": 256,
+      "y": 12.75,
+      "w": 56.2969,
+      "h": 24,
+      "px": 18,
+      "text": "Spatial"
+    },
+    {
+      "x": 321.2969,
+      "y": 16.625,
+      "w": 325.8906,
+      "h": 16,
+      "px": 12.5,
+      "text": "Explore spatial organization, expression, and tissue context"
+    },
+    {
+      "x": 945.5625,
+      "y": 15,
+      "w": 25.4375,
+      "h": 19,
+      "px": 14,
+      "text": "Info"
+    },
+    {
+      "x": 256,
+      "y": 56,
+      "w": 64.7812,
+      "h": 16,
+      "px": 12,
+      "text": "Panel shape"
+    },
+    {
+      "x": 362.7812,
+      "y": 55.7969,
+      "w": 48,
+      "h": 16,
+      "px": 12,
+      "text": "Fit tissue"
+    },
+    {
+      "x": 451.7812,
+      "y": 55.7969,
+      "w": 37.75,
+      "h": 16,
+      "px": 12,
+      "text": "Square"
+    },
+    {
+      "x": 269,
+      "y": 98,
+      "w": 52.9375,
+      "h": 19,
+      "px": 14,
+      "text": "Sections"
+    },
+    {
+      "x": 329.9375,
+      "y": 100,
+      "w": 36.7812,
+      "h": 16,
+      "px": 12,
+      "text": "6 of 59"
+    },
+    {
+      "x": 378.7188,
+      "y": 99,
+      "w": 14.6875,
+      "h": 17,
+      "px": 13,
+      "text": "All"
+    },
+    {
+      "x": 407.4062,
+      "y": 99,
+      "w": 23.9688,
+      "h": 17,
+      "px": 13,
+      "text": "One"
+    },
+    {
+      "x": 291,
+      "y": 130,
+      "w": 59.8281,
+      "h": 17,
+      "px": 13,
+      "text": "Section 02"
+    },
+    {
+      "x": 364.8281,
+      "y": 130,
+      "w": 9.2031,
+      "h": 17,
+      "px": 13,
+      "text": "×"
+    },
+    {
+      "x": 409.6562,
+      "y": 132,
+      "w": 14.375,
+      "h": 15,
+      "px": 11.5,
+      "text": "6+"
+    },
+    {
+      "x": 269,
+      "y": 168,
+      "w": 55.5,
+      "h": 19,
+      "px": 14,
+      "text": "Columns"
+    },
+    {
+      "x": 282,
+      "y": 201,
+      "w": 7.5469,
+      "h": 19,
+      "px": 14,
+      "text": "3"
+    },
+    {
+      "x": 447,
+      "y": 168,
+      "w": 72.6562,
+      "h": 19,
+      "px": 14,
+      "text": "Embedding"
+    },
+    {
+      "x": 460,
+      "y": 201,
+      "w": 33.9219,
+      "h": 19,
+      "px": 14,
+      "text": "None"
+    },
+    {
+      "x": 625,
+      "y": 198,
+      "w": 66.8281,
+      "h": 19,
+      "px": 14,
+      "text": "Sync zoom"
+    },
+    {
+      "x": 499,
+      "y": 98,
+      "w": 86.7344,
+      "h": 19,
+      "px": 14,
+      "text": "Display mode"
+    },
+    {
+      "x": 512,
+      "y": 131,
+      "w": 44.7812,
+      "h": 19,
+      "px": 14,
+      "text": "Groups"
+    },
+    {
+      "x": 677,
+      "y": 98,
+      "w": 61.8281,
+      "h": 19,
+      "px": 14,
+      "text": "Colour by"
+    },
+    {
+      "x": 690,
+      "y": 131,
+      "w": 103.9688,
+      "h": 19,
+      "px": 14,
+      "text": "neurotransmitter"
+    },
+    {
+      "x": 813.9688,
+      "y": 201.5,
+      "w": 34.2656,
+      "h": 17,
+      "px": 13,
+      "text": "Share"
+    },
+    {
+      "x": 901.2344,
+      "y": 201.25,
+      "w": 49.7656,
+      "h": 17,
+      "px": 13,
+      "text": "Settings"
+    },
+    {
+      "x": 281.0469,
+      "y": 252.125,
+      "w": 129.8594,
+      "h": 14,
+      "px": 10.5,
+      "text": "Selection workspace"
+    },
+    {
+      "x": 418.9062,
+      "y": 252.375,
+      "w": 218.875,
+      "h": 15,
+      "px": 11.5,
+      "text": "Drag on the plot to create an active cohort."
+    },
+    {
+      "x": 276,
+      "y": 291,
+      "w": 23.1562,
+      "h": 15,
+      "px": 11.5,
+      "text": "Chol"
+    },
+    {
+      "x": 304.1562,
+      "y": 291,
+      "w": 31.75,
+      "h": 15,
+      "px": 11.5,
+      "text": "(8877)"
+    },
+    {
+      "x": 371.9062,
+      "y": 291,
+      "w": 27.4219,
+      "h": 15,
+      "px": 11.5,
+      "text": "Dopa"
+    },
+    {
+      "x": 404.3281,
+      "y": 291,
+      "w": 31.75,
+      "h": 15,
+      "px": 11.5,
+      "text": "(9110)"
+    },
+    {
+      "x": 472.0781,
+      "y": 291,
+      "w": 29.3281,
+      "h": 15,
+      "px": 11.5,
+      "text": "GABA"
+    },
+    {
+      "x": 506.4062,
+      "y": 291,
+      "w": 44.1406,
+      "h": 15,
+      "px": 11.5,
+      "text": "(791214)"
+    },
+    {
+      "x": 586.5469,
+      "y": 291,
+      "w": 55.4688,
+      "h": 15,
+      "px": 11.5,
+      "text": "GABA-Glyc"
+    },
+    {
+      "x": 647.0156,
+      "y": 291,
+      "w": 37.9375,
+      "h": 15,
+      "px": 11.5,
+      "text": "(48231)"
+    },
+    {
+      "x": 720.9531,
+      "y": 291,
+      "w": 21.0938,
+      "h": 15,
+      "px": 11.5,
+      "text": "Glut"
+    },
+    {
+      "x": 747.0469,
+      "y": 291,
+      "w": 50.3438,
+      "h": 15,
+      "px": 11.5,
+      "text": "(1388466)"
+    },
+    {
+      "x": 833.3906,
+      "y": 291,
+      "w": 55,
+      "h": 15,
+      "px": 11.5,
+      "text": "Glut-GABA"
+    },
+    {
+      "x": 893.3906,
+      "y": 291,
+      "w": 31.75,
+      "h": 15,
+      "px": 11.5,
+      "text": "(4687)"
+    },
+    {
+      "x": 276,
+      "y": 314.25,
+      "w": 19.7344,
+      "h": 15,
+      "px": 11.5,
+      "text": "Hist"
+    },
+    {
+      "x": 300.7344,
+      "y": 314.25,
+      "w": 25.5469,
+      "h": 15,
+      "px": 11.5,
+      "text": "(221)"
+    },
+    {
+      "x": 362.2812,
+      "y": 314.25,
+      "w": 20.5156,
+      "h": 15,
+      "px": 11.5,
+      "text": "N/A"
+    },
+    {
+      "x": 387.7969,
+      "y": 314.25,
+      "w": 50.3438,
+      "h": 15,
+      "px": 11.5,
+      "text": "(1684596)"
+    },
+    {
+      "x": 474.1406,
+      "y": 314.25,
+      "w": 25.2031,
+      "h": 15,
+      "px": 11.5,
+      "text": "Nora"
+    },
+    {
+      "x": 504.3438,
+      "y": 314.25,
+      "w": 25.5469,
+      "h": 15,
+      "px": 11.5,
+      "text": "(779)"
+    },
+    {
+      "x": 565.8906,
+      "y": 314.25,
+      "w": 22.875,
+      "h": 15,
+      "px": 11.5,
+      "text": "Sero"
+    },
+    {
+      "x": 593.7656,
+      "y": 314.25,
+      "w": 31.75,
+      "h": 15,
+      "px": 11.5,
+      "text": "(2627)"
+    },
+    {
+      "x": 269,
+      "y": 346.75,
+      "w": 63.6719,
+      "h": 17,
+      "px": 13,
+      "text": "Section 02"
+    },
+    {
+      "x": 430.5781,
+      "y": 347.875,
+      "w": 40.4219,
+      "h": 15,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 264,
+      "y": 594.5,
+      "w": 296.7656,
+      "h": 19,
+      "px": 14,
+      "text": "Section 02 view with 3938808 points; 0 selected."
+    },
+    {
+      "x": 515,
+      "y": 346.75,
+      "w": 63.6719,
+      "h": 17,
+      "px": 13,
+      "text": "Section 14"
+    },
+    {
+      "x": 676.5781,
+      "y": 347.875,
+      "w": 40.4219,
+      "h": 15,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 510,
+      "y": 594.5,
+      "w": 296.7656,
+      "h": 19,
+      "px": 14,
+      "text": "Section 14 view with 3938808 points; 0 selected."
+    },
+    {
+      "x": 761,
+      "y": 346.75,
+      "w": 63.6719,
+      "h": 17,
+      "px": 13,
+      "text": "Section 29"
+    },
+    {
+      "x": 922.5781,
+      "y": 347.875,
+      "w": 40.4219,
+      "h": 15,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 756,
+      "y": 594.5,
+      "w": 296.7656,
+      "h": 19,
+      "px": 14,
+      "text": "Section 29 view with 3938808 points; 0 selected."
+    },
+    {
+      "x": 269,
+      "y": 622.75,
+      "w": 63.6719,
+      "h": 17,
+      "px": 13,
+      "text": "Section 42"
+    },
+    {
+      "x": 430.5781,
+      "y": 623.875,
+      "w": 40.4219,
+      "h": 15,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 264,
+      "y": 870.5,
+      "w": 296.7656,
+      "h": 19,
+      "px": 14,
+      "text": "Section 42 view with 3938808 points; 0 selected."
+    },
+    {
+      "x": 515,
+      "y": 622.75,
+      "w": 63.6719,
+      "h": 17,
+      "px": 13,
+      "text": "Section 54"
+    },
+    {
+      "x": 676.5781,
+      "y": 623.875,
+      "w": 40.4219,
+      "h": 15,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 510,
+      "y": 870.5,
+      "w": 296.7656,
+      "h": 19,
+      "px": 14,
+      "text": "Section 54 view with 3938808 points; 0 selected."
+    },
+    {
+      "x": 761,
+      "y": 622.75,
+      "w": 63.6719,
+      "h": 17,
+      "px": 13,
+      "text": "Section 67"
+    },
+    {
+      "x": 922.5781,
+      "y": 623.875,
+      "w": 40.4219,
+      "h": 15,
+      "px": 11.5,
+      "text": "Enlarge"
+    },
+    {
+      "x": 756,
+      "y": 870.5,
+      "w": 296.7656,
+      "h": 19,
+      "px": 14,
+      "text": "Section 67 view with 3938808 points; 0 selected."
+    },
+    {
+      "x": 0,
+      "y": 1000,
+      "w": 45.5,
+      "h": 40,
+      "px": 14,
+      "text": "Section 68"
+    }
+  ],
+  "surfaces": [
+    {
+      "tag": "canvas",
+      "id": "cv-cv-a",
+      "cls": "cv-layer-overlay",
+      "x": 265,
+      "y": 374.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 265,
+      "y": 374.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 265,
+      "y": 374.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-cv-b",
+      "cls": "cv-layer-overlay",
+      "x": 511,
+      "y": 374.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 511,
+      "y": 374.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 511,
+      "y": 374.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-cv-c",
+      "cls": "cv-layer-overlay",
+      "x": 757,
+      "y": 374.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 757,
+      "y": 374.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 757,
+      "y": 374.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-cv-d",
+      "cls": "cv-layer-overlay",
+      "x": 265,
+      "y": 650.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 265,
+      "y": 650.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 265,
+      "y": 650.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-cv-e",
+      "cls": "cv-layer-overlay",
+      "x": 511,
+      "y": 650.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 511,
+      "y": 650.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 511,
+      "y": 650.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 511,
+      "y": 650.5,
+      "w": 344,
+      "h": 288,
+      "pixel_width": 1032
+    },
+    {
+      "tag": "canvas",
+      "id": "cv-cv-f",
+      "cls": "cv-layer-overlay",
+      "x": 757,
+      "y": 650.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-gpu-layer",
+      "x": 757,
+      "y": 650.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 757,
+      "y": 650.5,
+      "w": 220,
+      "h": 220,
+      "pixel_width": 660
+    },
+    {
+      "tag": "canvas",
+      "id": "",
+      "cls": "cv-underlay-layer",
+      "x": 757,
+      "y": 650.5,
+      "w": 344,
+      "h": 288,
+      "pixel_width": 1032
+    }
+  ],
+  "overlays": [
+    {
+      "x": 453,
+      "y": 380.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 453,
+      "y": 406.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 453,
+      "y": 432.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 453,
+      "y": 458.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 423,
+      "y": 380.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 423,
+      "y": 406.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 423,
+      "y": 432.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 699,
+      "y": 380.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 699,
+      "y": 406.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 699,
+      "y": 432.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 699,
+      "y": 458.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 669,
+      "y": 380.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 669,
+      "y": 406.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 669,
+      "y": 432.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 945,
+      "y": 380.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 945,
+      "y": 406.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 945,
+      "y": 432.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 945,
+      "y": 458.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 915,
+      "y": 380.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 915,
+      "y": 406.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 915,
+      "y": 432.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 453,
+      "y": 656.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 453,
+      "y": 682.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 453,
+      "y": 708.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 453,
+      "y": 734.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 423,
+      "y": 656.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 423,
+      "y": 682.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 423,
+      "y": 708.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 699,
+      "y": 656.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 699,
+      "y": 682.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 699,
+      "y": 708.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 699,
+      "y": 734.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 669,
+      "y": 656.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 669,
+      "y": 682.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 669,
+      "y": 708.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 945,
+      "y": 656.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 945,
+      "y": 682.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 945,
+      "y": 708.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 945,
+      "y": 734.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 915,
+      "y": 656.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 915,
+      "y": 682.5,
+      "w": 26,
+      "h": 22
+    },
+    {
+      "x": 915,
+      "y": 708.5,
+      "w": 26,
+      "h": 22
+    }
+  ],
+  "page_text": "Skip to main content\nToggle navigation\nv8.5.10\nDataset\nAllen whole mouse brain MERFISH (59 sections, 3.9M)\n Data info\n Projection\n Linked views\n Groups\n Extra material\n Spatial\n Gene expression\n Gene ID conversion\n Colour management\n About\nPreferences\nGPU acceleration\ni\nShow all panels\ni\nCell tooltips\ni\nHighest expression on top\ni\nSpatial\nExplore spatial organization, expression, and tissue context.\nInfo\nPanel shape\nFit tissue\nSquare\nSections\n6 of 59\nAll\nOne\nSection 02\n×\n6+\nColumns\n3\nEmbedding\nNone\nSync zoom \nDisplay mode\nGroups\nColour by\nneurotransmitter\nShare\nSettings\nSELECTION WORKSPACE\nDrag on the plot to create an active cohort.\nChol\n(8877)\nDopa\n(9110)\nGABA\n(791214)\nGABA-Glyc\n(48231)\nGlut\n(1388466)\nGlut-GABA\n(4687)\nHist\n(221)\nN/A\n(1684596)\nNora\n(779)\nSero\n(2627)\nSection 02\nEnlarge\nSection 02 view with 3938808 points; 0 selected.\nSection 14\nEnlarge\nSection 14 view with 3938808 points; 0 selected.\nSection 29\nEnlarge\nSection 29 view with 3938808 points; 0 selected.\nSection 42\nEnlarge\nSection 42 view with 3938808 points; 0 selected.\nSection 54\nEnlarge\nSection 54 view with 3938808 points; 0 selected.\nSection 67\nEnlarge\nSection 67 view with 3938808 points; 0 selected.\nSelect…\nSection 68"
+}

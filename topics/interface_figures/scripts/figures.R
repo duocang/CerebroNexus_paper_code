@@ -1,4 +1,4 @@
-# Draw the interface figures (Figures 1-7, Supplementary Figures S1-S2) to
+# Draw the interface figures (Figures 1-7, Supplementary Figures S1-S3) to
 # the Genome Biology figure rules.
 #
 #   Rscript scripts/figures.R <inputs-dir> <captures-dir> <out-dir>
@@ -1043,7 +1043,35 @@ figS2 <- function() {
   save_figure("figS02-million-cell-view", a, shot_height(rect, WIDTH))
 }
 
-for (f in list(fig1, fig2, fig3, fig4, fig5, fig6, fig7, figS1, figS2)) {
+# --- Supplementary Figure S3: 6 Allen MERFISH sections in the multi-section grid ---
+
+# The colour legend and the grid of section cards (title, Enlarge button, plot
+# panel), cropped from the capture: the plot panels give the left, right and
+# bottom edges, the legend row (the cell counts in brackets) the top.
+figS3 <- function() {
+  name <- "allen-grid-6"
+  rec <- capture_record(name)
+  plots <- rec$surfaces[rec$surfaces$cls == "cv-layer-overlay", ]
+  stopifnot(
+    nrow(plots) > 1L,
+    grepl(
+      sprintf("%d of %d", nrow(plots), checks$allen$sections),
+      rec$page_text,
+      fixed = TRUE
+    )
+  )
+  t <- rec$text
+  legend_y <- min(t$y[grepl("^\\([0-9,]+\\)$", t$text) & t$x > 250])
+  left <- min(plots$x) - 11
+  right <- max(plots$x + plots$w) + 11
+  top <- legend_y - 8
+  bottom <- max(plots$y + plots$h) + 16
+  rect <- c(left, top, right - left, bottom - top)
+  a <- shot("Supplementary Figure S3", "", name, rect, WIDTH)
+  save_figure("figS03-multi-section-grid", a, shot_height(rect, WIDTH))
+}
+
+for (f in list(fig1, fig2, fig3, fig4, fig5, fig6, fig7, figS1, figS2, figS3)) {
   f()
 }
 

@@ -65,7 +65,7 @@ pids=()
 trap 'for p in "${pids[@]:-}"; do [ -n "$p" ] && { pkill -P "$p" 2>/dev/null; kill "$p" 2>/dev/null; } || true; done' EXIT
 
 if [ "$step" = all ] || [ "$step" = capture ]; then
-  Rscript "$src/run-demo.R" --data=1m,ren --prepare-only
+  Rscript "$src/run-demo.R" --data=1m,ren,allen --prepare-only
 fi
 
 Rscript "$here/scripts/prepare_inputs.R" "$CEREBRO_LARGE_CACHE" "$here/results/inputs"
@@ -76,7 +76,7 @@ if [ -n "$too_big" ]; then
 fi
 
 if [ "$step" = all ] || [ "$step" = capture ]; then
-  serve "$work/viewer.log" Rscript "$src/run-demo.R" --data=1m,ren
+  serve "$work/viewer.log" Rscript "$src/run-demo.R" --data=1m,ren,allen
   # Windows R needs C:/ paths: cygpath under Git Bash, the path as it is elsewhere
   shared_r="$(cygpath -m "$here/../_shared/revision.R" 2>/dev/null || echo "$here/../_shared/revision.R")"
   serve "$work/builder.log" Rscript -e \

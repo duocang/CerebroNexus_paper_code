@@ -6,7 +6,7 @@
 - **Results**: `results/` (one current run, `manifest.tsv`)
 - **Figures**: `figures/`
 
-Figures 1–7 and Supplementary Figures S1–S2 of the manuscript: screenshots of the CerebroNexus Viewer and Builder, and panels redrawn from the same data. Every screenshot is taken by a script from a fresh page, every count the figures quote is computed from the data and checked against the captured pages, and every figure is checked against the Genome Biology figure rules. Nothing is captured or cropped by hand, and no count is typed into a script.
+Figures 1–7 and Supplementary Figures S1–S3 of the manuscript: screenshots of the CerebroNexus Viewer and Builder, and panels redrawn from the same data. Every screenshot is taken by a script from a fresh page, every count the figures quote is computed from the data and checked against the captured pages, and every figure is checked against the Genome Biology figure rules. Nothing is captured or cropped by hand, and no count is typed into a script.
 
 ## Run
 
@@ -18,11 +18,11 @@ CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh
 CEREBRO_LARGE_CACHE=/path/to/large-examples bash topics/interface_figures/run.sh figures  # redraw from the stored captures
 ```
 
-`CEREBRO_LARGE_CACHE` is the folder that `run-demo.R` of the measured revision fills with the Ren COVID-19 and 10x E18 demo data sets (see `data-raw/large-demo/README.md` in CerebroNexus; about 55 GB of prepared files plus 75 GB of sources). `run.sh`:
+`CEREBRO_LARGE_CACHE` is the folder that `run-demo.R` of the measured revision fills with the Ren COVID-19, 10x E18 and Allen whole mouse brain MERFISH demo data sets (see `data-raw/large-demo/README.md` in CerebroNexus; about 55 GB of prepared files plus 75 GB of sources). `run.sh`:
 
 1. makes a source snapshot of the pinned commit with `git archive` into `INTERFACE_WORK` (default `~/.cache/cerebronexus-interface`), from the CerebroNexus checkout, `--cerebro-repo DIR` or `CEREBRONEXUS_REPO` (required, no default), and installs it into a library there; every R step then uses `library(CerebroNexus)` of that installation (no source-tree paths);
-2. runs `run-demo.R --data=1m,ren --prepare-only`, which builds what is missing or out of date (the E18 data set is rebuilt when the recipe version changes) and downloads nothing that is complete;
-3. runs `scripts/prepare_inputs.R` (selections, counts, plot inputs), starts the Viewer (`run-demo.R --data=1m,ren`, with `R_BROWSER=true` because the launcher always opens a browser) and the Builder (`launchCerebroBuilder()`), captures, draws the figures and runs the checks.
+2. runs `run-demo.R --data=1m,ren,allen --prepare-only`, which builds what is missing or out of date (the E18 data set is rebuilt when the recipe version changes) and downloads nothing that is complete;
+3. runs `scripts/prepare_inputs.R` (selections, counts, plot inputs), starts the Viewer (`run-demo.R --data=1m,ren,allen`, with `R_BROWSER=true` because the launcher always opens a browser) and the Builder (`launchCerebroBuilder()`), captures, draws the figures and runs the checks.
 
 It needs R with `chromote`, `rhdf5`, `HDF5Array`, `qs2`, `scRepertoire`, `ggplot2`, `patchwork`, `ggrastr`, `svglite`, `ragg`, `png`, `digest` and what CerebroNexus imports, Chrome or Chromium, poppler (`pdfinfo`, `pdffonts`, `pdfimages`), git and Arial (the Windows font folder is used when the system has none). All steps run with `LC_ALL=en_US.UTF-8`; under the C locale the Viewer prints UTF-8 punctuation as escapes.
 
@@ -32,7 +32,7 @@ The revision is the one `--ref` names (no default): the Viewer and the Builder a
 
 ## Captures
 
-All captures use Chromium through `chromote` at a 1024 × 720 CSS viewport and devicePixelRatio 3 (3072 × 2160 px PNG); the Xenium Spatial page uses 1024 × 960 so the plot fits below its controls. Each capture is preceded by a fresh page load and a wait until Shiny is idle and the page shows the expected count; focus rings are removed and the page is scrolled to the top. For the RGB view, whose gene menus take room from the plot, the viewport is made taller by exactly what the plot lost, so it has the size and extent of the feature plot and Figure 4b,c share one crop. Each `results/captures/<name>.json` records the viewport, the page text, every visible text box with its font size, and the plot canvases' positions. The Builder script waits for the Shiny session before it clicks (a click on the first-paint button is otherwise lost).
+All captures use Chromium through `chromote` at a 1024 × 720 CSS viewport and devicePixelRatio 3 (3072 × 2160 px PNG); the Xenium Spatial page uses 1024 × 960 so the plot fits below its controls, and the 6-section Allen grid 1024 × 1000 so two rows of three cards fit. Each capture is preceded by a fresh page load and a wait until Shiny is idle and the page shows the expected count; focus rings are removed and the page is scrolled to the top. For the RGB view, whose gene menus take room from the plot, the viewport is made taller by exactly what the plot lost, so it has the size and extent of the feature plot and Figure 4b,c share one crop. Each `results/captures/<name>.json` records the viewport, the page text, every visible text box with its font size, and the plot canvases' positions. The Builder script waits for the Shiny session before it clicks (a click on the first-paint button is otherwise lost).
 
 The counts below are those of `results/checks.json`, written by `scripts/prepare_inputs.R` before the captures; the capture scripts read them from there.
 
@@ -49,6 +49,7 @@ The counts below are those of `results/checks.json`, written by `scripts/prepare
 | `hla-motif` | HLA & TCR | HLA & TCR Motifs; Chain TRB; Network scope All cells; Colour by Motif cluster | `view with N points` | Fig. 6a |
 | `hla-associations` | HLA & TCR | same page, HLA Associations tab (opens on one allele and one motif component) | a donor table row | Fig. 6b values |
 | `e18-projection` | 10x E18 mouse brain (1.3M) | Projection page; Projection `umap`; Colour by `seurat_clusters` | `view with <e18.cells> points` | Supp. Fig. S2 |
+| `allen-grid-6` | Allen whole mouse brain MERFISH (59 sections, 3.9M) | Spatial page; "Show all" panels; 6 sections spread evenly along the series (Sections list positions 2 … n−2); Columns 3; Colour by `neurotransmitter`; Panel shape Square | `6 of 59` | Supp. Fig. S3 |
 | `builder-configure` | Builder | Load example datasets (three built-in examples); Configure page of "Complete Viewer demo" | 180 cells, 164 genes | Fig. 2a |
 | `builder-review` | Builder | Finish Checking for each dataset (no setting changed); Continue to Review | All datasets checked | Fig. 2b |
 
@@ -88,6 +89,7 @@ Redrawn panels (Fig. 3a–d, 4d–e, 5, 7, S1) use the original coordinates and 
 | Distinct TRB CDR3 in it; largest | 5; 41 | 10; 227 |
 | Xenium cells / selection / clusters | 2,000 / 197 / 24 | 5,000 / 500 / 24 |
 | E18 cells | 1,306,127 | 1,306,127 |
+| Allen cells / sections | 3,938,808 / 59 | new (Supp. Fig. S3) |
 
 ## Checks
 
@@ -101,3 +103,4 @@ Redrawn panels (Fig. 3a–d, 4d–e, 5, 7, S1) use the original coordinates and 
 - The motif-network canvas of the Viewer clips nodes at its top edge in the capture; the crop shows the Viewer as it draws.
 - The 2026-11-13 validation run used WSL's headless Chrome without a GPU. Captures other than the Xenium ones were taken before `capture_lib.R` recorded the plot-toolbar buttons (`overlays` in the JSON); only Figure 4 uses them, and a full `run.sh all` records them everywhere.
 - The Fig. 2 Review crop ends under the last dataset card: the Review page of this revision keeps its Output section behind a fixed footer bar at the 1024 × 720 viewport.
+- The Supp. Fig. S3 capture has no GPU: the Viewer then draws two section panels until "Show all" is pressed, which the capture script does. The hidden accessibility text of the cards ("<section> view with N points") is recorded as cut text in `screenshot-qa.csv` but is not drawn. The white disc and other white patches in some sections (e.g. in Section 29) are gaps in the Allen data, not a drawing fault. Six of the 59 sections are shown, chosen by position, not by content.

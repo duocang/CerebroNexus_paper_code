@@ -48,7 +48,7 @@ cnx_demos() {
   local topics=" $* " d=""
   [[ "$topics" == *" viewer_performance "* ]] && d="$d,1m,ren,cosmx,allen,eae"
   [[ "$topics" == *" app_export "* ]] && d="$d,1m,cosmx"
-  [[ "$topics" == *" interface_figures "* ]] && d="$d,1m,ren"
+  [[ "$topics" == *" interface_figures "* ]] && d="$d,1m,ren,allen"
   [[ "$topics" == *" tcell_clone_tracking "* ]] && d="$d,tcell"
   echo "$d" | tr ',' '\n' | sed '/^$/d' | sort -u | paste -sd, -
 }

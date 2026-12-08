@@ -87,5 +87,10 @@
         "feature_cells": "0"
       }
     ]
+  },
+  "allen": {
+    "data": "prepared",
+    "cells": 3938808,
+    "sections": 59
   }
 }

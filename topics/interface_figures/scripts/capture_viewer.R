@@ -2,14 +2,15 @@
 #
 #   Rscript scripts/capture_viewer.R <viewer-url> <out-dir> [step ...]
 #
-# Without step names all steps run: ren, xenium, hla10, hla293, motif, e18.
-# The Viewer must already be running with the Ren and E18 demo data sets (see
-# run.sh), and scripts/prepare_inputs.R must have run before it: that script
-# writes the saved selections and results/checks.json, and the counts in
+# Without step names all steps run: ren, xenium, hla10, hla293, motif, e18,
+# allen. The Viewer must already be running with the Ren, E18 and Allen demo
+# data sets (see run.sh), and scripts/prepare_inputs.R must have run before it:
+# that script writes the saved selections and results/checks.json, and the counts in
 # checks.json are what each page must show (no count is typed here). Every
 # state is reached from a fresh page load by the steps below, and every
 # screenshot is taken at a 1024 x 720 CSS viewport and devicePixelRatio 3
-# (3072 x 2160 pixels; the Xenium Spatial page uses a 960 px tall viewport).
+# (3072 x 2160 pixels; the Xenium Spatial page uses a 960 px tall viewport and
+# the 6-section grid a 1000 px tall one).
 # Figures crop these captures; figures.R records the printed size of the
 # smallest interface text in every crop.
 
@@ -25,7 +26,7 @@ out <- args[[2]]
 steps <- if (length(args) > 2L) {
   args[-(1:2)]
 } else {
-  c("ren", "xenium", "hla10", "hla293", "motif", "e18")
+  c("ren", "xenium", "hla10", "hla293", "motif", "e18", "allen")
 }
 topic <- normalizePath(file.path(
   dirname(sub(
@@ -60,10 +61,11 @@ REN <- "Ren et al. COVID-19 atlas (1.46M + TCR/BCR)"
 E18 <- "10x E18 mouse brain (1.3M)"
 XENIUM <- "Mouse brain (Xenium)"
 HLA <- "HLA & TCR"
+ALLEN <- "Allen whole mouse brain MERFISH (59 sections, 3.9M)"
 
 # A fresh page with one data set loaded.
-open_dataset <- function(dataset, height = HEIGHT) {
-  b <- capture_session(url, WIDTH, height)
+open_dataset <- function(dataset, height = HEIGHT, width = WIDTH) {
+  b <- capture_session(url, width, height)
   wait_for(
     b,
     "document.getElementById('crb_file_selector')",
@@ -261,6 +263,59 @@ STEPS$e18 <- function() {
   set_input(b, "overview_projection_point_color", "seurat_clusters")
   wait_idle(b, 6, 600)
   capture(b, "e18-projection", out)
+  b$close()
+}
+
+# Allen whole mouse brain MERFISH, 6 of its 59 sections in the multi-section
+# grid (Supplementary Figure S3): Spatial page, six sections spread evenly
+# along the series (the 2nd to the 2nd from last, by position in the Sections
+# list), three columns, square panels, coloured by neurotransmitter. The page is
+# made tall enough for two rows of three sections.
+GRID_SECTIONS <- 6L
+HEIGHT_GRID <- 1000
+STEPS$allen <- function() {
+  b <- open_dataset(ALLEN, HEIGHT_GRID)
+  show_tab(b, "spatial")
+  wait_idle(b, 6)
+  # The Moran's I readout prints below 6 pt and is not part of the figure.
+  js(
+    b,
+    "(function(){var s=document.createElement('style');s.textContent='.cv-moran-badge,.spatial-moran-overlay{display:none !important}';document.head.appendChild(s);return true;})()"
+  )
+  # Without a GPU the Viewer draws two panels until "Show all" is pressed.
+  click(b, "[data-cerebro-cap-unlock]")
+  wait_idle(b, 4)
+  sections <- jsonlite::fromJSON(js(
+    b,
+    "JSON.stringify(Object.keys(document.getElementById('spatial_projection_sections').selectize.options))"
+  ))
+  if (length(sections) != checks$allen$sections) {
+    stop(
+      "The Viewer lists ",
+      length(sections),
+      " sections, results/checks.json has ",
+      checks$allen$sections,
+      call. = FALSE
+    )
+  }
+  shown <- sections[round(seq(
+    2,
+    length(sections) - 2,
+    length.out = GRID_SECTIONS
+  ))]
+  set_input(b, "spatial_projection_sections", shown)
+  wait_idle(b, 10, 900)
+  set_input(b, "spatial_projection_grid_columns", "3")
+  wait_idle(b, 10, 900)
+  set_input(b, "spatial_projection_point_color", "neurotransmitter")
+  wait_idle(b, 10, 900)
+  click(b, "[data-layout-shape=square]")
+  wait_idle(b, 8, 900)
+  page_has(
+    b,
+    sprintf("/%d of %d/", GRID_SECTIONS, checks$allen$sections)
+  )
+  capture(b, "allen-grid-6", out)
   b$close()
 }
 
