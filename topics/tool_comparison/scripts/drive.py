@@ -129,15 +129,14 @@ def _cellx_set_gene(page, gene):
     page.locator("[data-testid='gene-search']").fill(gene)
     page.locator(f"[data-testid='suggest-menu-item-{gene}']").first.wait_for(timeout=GENE_MS)
     page.locator(f"[data-testid='suggest-menu-item-{gene}']").first.click()
-    page.wait_for_timeout(1500)
-    page.locator(f"[data-testid='colorby-{gene}']").first.wait_for(timeout=GENE_MS)
-    page.locator(f"[data-testid='colorby-{gene}']").first.click()
+    color = page.locator(f"[data-testid='colorby-{gene}']").first
+    color.click(timeout=GENE_MS)
 
 
 def _vitessce_set_gene(page, gene):
     page.locator("input[placeholder='Search']").fill(gene)
-    page.wait_for_timeout(1500)                       # virtualized list filters asynchronously
-    page.locator(".vit-fz28a7-tableRow").filter(has_text=re.compile(f"^{re.escape(gene)}$")).first.click()
+    row = page.locator(".vit-fz28a7-tableRow").filter(has_text=re.compile(f"^{re.escape(gene)}$")).first
+    row.click(timeout=GENE_MS)  # Playwright waits for the matching row to be visible and actionable.
 
 
 SET_GENE = {

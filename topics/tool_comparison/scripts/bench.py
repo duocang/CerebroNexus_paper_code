@@ -19,7 +19,7 @@ TOOLS = {"cerebronexus_embedded": 8811, "cerebronexus_h5": 8812, "shinycell": 88
 LABEL = {"cerebronexus_embedded": "CerebroNexus (embedded)", "cerebronexus_h5": "CerebroNexus (HDF5)", "shinycell": "ShinyCell", "isee": "iSEE",
          "cellxgene": "cellxgene", "vitessce": "Vitessce"}
 # What a user opens, and where the plot is. Nobody clicks: CerebroNexus is opened by its page link, the others show their plot at once.
-CNX = ("/?page=projection", [".cerebro-first-view-canvas", "#cv-cv-a"])
+CNX = ("/?page=projection", ["#cv-cv-a"])
 OPEN = {"cerebronexus_embedded": CNX, "cerebronexus_h5": CNX, "shinycell": ("/", ["#sc1a1oup1"]), "isee": ("/", ["#ReducedDimensionPlot1"]),
         "cellxgene": ("/", ["canvas.graph-canvas"]), "vitessce": ("/", ["canvas#deckgl-overlay-A"])}
 GROUP = ("cluster", "nUMI", "nGene")
@@ -195,7 +195,7 @@ def summary(run):
 
 
 # The contract of this harness (topics/_shared/harness.tsv): a change to what is measured gives it a new name.
-CONTRACT = "tool-timing-v1"
+CONTRACT = "tool-timing-v2"
 
 
 def manifest(run, cnx, started, args):
