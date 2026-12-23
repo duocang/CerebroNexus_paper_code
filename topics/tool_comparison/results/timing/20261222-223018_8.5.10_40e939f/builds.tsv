@@ -34,4 +34,4 @@ tier	tool	status	build_s	build_peak_rss_gb	artifact_gb	note
 1300000	shinycell	skipped				the matrix does not fit a dgCMatrix (2^31-1 non-zeros)
 1300000	isee	skipped				the matrix does not fit a dgCMatrix (2^31-1 non-zeros)
 1300000	cellxgene	n/a			19.913	
-1300000	vitessce	ok	169.6	68.975	10.355	
+1300000	vitessce	ok	128.3	68.966	10.355	

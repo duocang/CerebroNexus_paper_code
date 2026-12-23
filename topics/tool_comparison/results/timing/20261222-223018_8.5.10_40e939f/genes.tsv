@@ -639,23 +639,23 @@ tier	tool	gene_idx	gene	status	t_s	server_rss_gb	browser_peak_gb	error
 1300000	cellxgene	18	Thoc3	ok	11.749			
 1300000	cellxgene	19	Trpc5	ok	11.722			
 1300000	cellxgene	20	Ypel5	ok	11.667	20.246	1.279	
-1300000	vitessce	1	3110045C21Rik	ok	5.981	0.028	2.348	
-1300000	vitessce	2	5730455P16Rik	ok	3.749			
-1300000	vitessce	3	Ccdc71l	ok	3.42			
-1300000	vitessce	4	Ccna2	ok	3.693			
-1300000	vitessce	5	Dnajc6	ok	3.607			
-1300000	vitessce	6	Efcab6	ok	3.643			
-1300000	vitessce	7	Fam212b	ok	3.697			
-1300000	vitessce	8	Haus8	ok	3.631			
-1300000	vitessce	9	Herpud2	ok	3.626			
-1300000	vitessce	10	Kcnh2	ok	3.653			
-1300000	vitessce	11	Lrpprc	ok	3.616			
-1300000	vitessce	12	Mta2	ok	3.609			
-1300000	vitessce	13	Myh9	ok	3.657			
-1300000	vitessce	14	Ncoa3	ok	3.612			
-1300000	vitessce	15	Pcdh15	ok	3.575			
-1300000	vitessce	16	Prdm10	ok	3.565			
-1300000	vitessce	17	Sat1	ok	3.695			
-1300000	vitessce	18	Thoc3	ok	3.502			
-1300000	vitessce	19	Trpc5	ok	3.673			
-1300000	vitessce	20	Ypel5	ok	3.602	0.028	2.399	
+1300000	vitessce	1	3110045C21Rik	ok	5.462	0.028	2.281	
+1300000	vitessce	2	5730455P16Rik	ok	3.622			
+1300000	vitessce	3	Ccdc71l	ok	3.929			
+1300000	vitessce	4	Ccna2	ok	3.669			
+1300000	vitessce	5	Dnajc6	ok	3.701			
+1300000	vitessce	6	Efcab6	ok	3.607			
+1300000	vitessce	7	Fam212b	ok	3.656			
+1300000	vitessce	8	Haus8	ok	3.741			
+1300000	vitessce	9	Herpud2	ok	3.727			
+1300000	vitessce	10	Kcnh2	ok	3.616			
+1300000	vitessce	11	Lrpprc	ok	3.675			
+1300000	vitessce	12	Mta2	ok	3.663			
+1300000	vitessce	13	Myh9	ok	3.661			
+1300000	vitessce	14	Ncoa3	ok	3.641			
+1300000	vitessce	15	Pcdh15	ok	3.597			
+1300000	vitessce	16	Prdm10	ok	3.654			
+1300000	vitessce	17	Sat1	ok	3.673			
+1300000	vitessce	18	Thoc3	ok	3.685			
+1300000	vitessce	19	Trpc5	ok	3.562			
+1300000	vitessce	20	Ypel5	ok	3.697	0.028	2.323	

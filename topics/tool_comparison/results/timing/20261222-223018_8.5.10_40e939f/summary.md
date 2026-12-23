@@ -39,6 +39,6 @@ Medians over the runs that finished. First start = launching the server to the f
 | 1,300,000 | ShinyCell | - | - | - | - | - | - | - | - | 0/0 | 0/0 |
 | 1,300,000 | iSEE | - | - | - | - | - | - | - | - | 0/0 | 0/0 |
 | 1,300,000 | cellxgene | - | 19.91 | 25.65 | 25.66 | 39.55 | 0.87 | 0.50 | 11.72 | 10/10 | 20/20 |
-| 1,300,000 | Vitessce | 169.6 | 10.36 | 18.02 | 17.91 | 0.03 | 2.13 | 5.98 | 3.63 | 10/10 | 20/20 |
+| 1,300,000 | Vitessce | 128.3 | 10.36 | 14.24 | 14.32 | 0.03 | 2.24 | 5.46 | 3.66 | 10/10 | 20/20 |
 
 Not measured: CerebroNexus (embedded) at 1,300,000 cells (the matrix does not fit a dgCMatrix (2^31-1 non-zeros)); ShinyCell at 1,300,000 cells (the matrix does not fit a dgCMatrix (2^31-1 non-zeros)); iSEE at 1,300,000 cells (the matrix does not fit a dgCMatrix (2^31-1 non-zeros)).
