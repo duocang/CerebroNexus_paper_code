@@ -1,6 +1,6 @@
 key	value
 run	20261222-223018_8.5.10_40e939f
-contract	tool-timing-v2
+contract	tool-timing
 cerebronexus_commit	40e939f9f4673b2e5719f650055447ee35b720e4
 cerebronexus_version	8.5.10
 started	2026-12-23T02:23:23+01:00

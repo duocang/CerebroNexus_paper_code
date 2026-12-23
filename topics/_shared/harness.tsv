@@ -11,6 +11,6 @@ viewer_performance	spatial	results/spatial	viewer-perf-v1	run.sh scripts/spatial
 builder_performance	builder	results/builder	builder-perf-v2	run.sh scripts/** !scripts/h5_writer/** !scripts/compare.R	ccd9199f2aad3f3ffe47582788578496
 builder_performance	h5_writer	results/h5_writer	h5_writer-v1	run.sh scripts/h5_writer/**	5c23aba03065def2d3ef958d4dbc33d5
 app_export	export	results	app-export-v2	run.sh scripts/** !scripts/compare.R	9e5315e6c87e8ded10ca0f03260bc502
-tool_comparison	timing	results/timing	tool-timing-v2	run.sh scripts/* scripts/tools/** scripts/setup/** !scripts/plot.R	c1bc6ec689f701facb2ea0060f751527
+tool_comparison	timing	results/timing	tool-timing	run.sh scripts/* scripts/tools/** scripts/setup/** !scripts/plot.R	5d38f04008c4f88b056602905d672c57
 tool_comparison	capability	results/capability	tool-capability-v1	run.sh scripts/tasks/** !scripts/tasks/task4/** scripts/report/aggregate_task1.py scripts/report/aggregate_task2.py scripts/tools/** scripts/setup/**	8fa704cdb77cde9dfcefd7edba87c48f
 tool_comparison	deploy	results/deploy	tool-deploy-v1	run.sh scripts/tasks/task4/** scripts/tools/** scripts/tasks/harness.py scripts/setup/**	ca0a8beeaa4af1e31386638e7b2458fe

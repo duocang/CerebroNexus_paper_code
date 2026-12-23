@@ -195,7 +195,7 @@ def summary(run):
 
 
 # The contract of this harness (topics/_shared/harness.tsv): a change to what is measured gives it a new name.
-CONTRACT = "tool-timing-v2"
+CONTRACT = "tool-timing"
 
 
 def manifest(run, cnx, started, args):
