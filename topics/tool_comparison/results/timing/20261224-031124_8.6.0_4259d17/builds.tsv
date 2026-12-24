@@ -1,0 +1,37 @@
+tier	tool	status	build_s	build_peak_rss_gb	artifact_gb	note
+5000	cerebronexus_embedded	ok	7.4	1.114	0.023	
+5000	cerebronexus_h5	ok	9.1	1.218	0.047	
+5000	shinycell	ok	16.2	1.209	0.046	
+5000	isee	ok	7.9	1.051	0.117	
+5000	cellxgene	n/a			0.079	
+5000	vitessce	ok	2.2	0.289	0.041	
+10000	cerebronexus_embedded	ok	7.8	1.73	0.041	
+10000	cerebronexus_h5	ok	10.4	1.651	0.088	
+10000	shinycell	ok	23.9	1.474	0.089	
+10000	isee	ok	9.3	1.379	0.234	
+10000	cellxgene	n/a			0.157	
+10000	vitessce	ok	2.9	0.452	0.081	
+20000	cerebronexus_embedded	ok	9.8	2.449	0.076	
+20000	cerebronexus_h5	ok	14.5	2.448	0.168	
+20000	shinycell	ok	36.4	2.091	0.17	
+20000	isee	ok	11.3	2.056	0.457	
+20000	cellxgene	n/a			0.305	
+20000	vitessce	ok	3.3	0.745	0.159	
+50000	cerebronexus_embedded	ok	12.6	5.254	0.184	
+50000	cerebronexus_h5	ok	23.7	5.033	0.414	
+50000	shinycell	ok	83.7	4.16	0.423	
+50000	isee	ok	17.8	4.144	1.154	
+50000	cellxgene	n/a			0.768	
+50000	vitessce	ok	5.5	1.668	0.401	
+100000	cerebronexus_embedded	ok	19.1	9.427	0.359	
+100000	cerebronexus_h5	ok	41.2	9.085	0.807	
+100000	shinycell	ok	141.5	7.486	0.824	
+100000	isee	ok	28.7	7.491	2.264	
+100000	cellxgene	n/a			1.505	
+100000	vitessce	ok	9.5	3.13	0.787	
+1300000	cerebronexus_embedded	skipped				the matrix does not fit a dgCMatrix (2^31-1 non-zeros)
+1300000	cerebronexus_h5	ok	541.2	17.541	9.609	
+1300000	shinycell	skipped				the matrix does not fit a dgCMatrix (2^31-1 non-zeros)
+1300000	isee	skipped				the matrix does not fit a dgCMatrix (2^31-1 non-zeros)
+1300000	cellxgene	n/a			19.913	
+1300000	vitessce	ok	113.5	68.952	10.355	

@@ -39,10 +39,10 @@ panel_header <- function(title, tag) {
     annotate("text", x = 0, y = 0.5, label = tag, hjust = 0, vjust = 0.5,
              size = 8 / .pt, fontface = "bold", family = FONT) +
     annotate("text", x = 0.032, y = 0.5, label = title, hjust = 0, vjust = 0.5,
-             size = 7.5 / .pt, fontface = "bold", family = FONT) +
-    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
+             size = 8 / .pt, fontface = "bold", family = FONT) +
+    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE, clip = "off") +
     theme_void() +
-    theme(plot.margin = margin(0, 0, 0, 0, "mm"))
+    theme(plot.margin = margin(0, 0, 0, 1.5, "mm"))
 }
 
 key <- c(
@@ -114,7 +114,9 @@ panel <- function(d_raw, m, show_title = TRUE) {
   pt_size <- if (m == "genes2") 0.85 else 1.25
 
   ggplot() +
-    geom_vline(xintercept = 0, linewidth = 0.25, colour = "grey75") +
+    geom_col(data = sum_df, aes(x = value_med, y = rank, fill = tool),
+             orientation = "y", width = 0.48, alpha = 0.15) +
+    geom_vline(xintercept = 0, linewidth = 0.2, colour = "grey75") +
     geom_boxplot(
       data = raw,
       aes(x = value, y = rank, group = rank, fill = tool, colour = tool),
@@ -139,7 +141,8 @@ panel <- function(d_raw, m, show_title = TRUE) {
     ) +
     scale_fill_manual(values = tcols, guide = "none") +
     scale_colour_manual(values = tcols, guide = "none") +
-    scale_x_continuous(limits = c(0, vmax * 1.44), expand = c(0, 0)) +
+    scale_x_continuous(limits = c(0, vmax * 1.36), expand = c(0, 0),
+                       breaks = scales::breaks_extended(n = 4)) +
     coord_cartesian(clip = "off") +
     scale_y_continuous(
       limits = c(0.4, nrow(sum_df) + 0.6),
@@ -150,6 +153,11 @@ panel <- function(d_raw, m, show_title = TRUE) {
     labs(title = if (show_title) metrics[[m]] else NULL, x = NULL, y = NULL) +
     theme_void(base_family = FONT) +
     theme(
+      panel.grid.major.x = element_line(colour = "grey92", linewidth = 0.2),
+      axis.line.x = element_line(colour = "grey55", linewidth = 0.2),
+      axis.ticks.x = element_line(colour = "grey55", linewidth = 0.2),
+      axis.ticks.length.x = unit(0.7, "mm"),
+      axis.text.x = element_text(size = 5.5, colour = "grey30", margin = margin(t = 2)),
       plot.title = element_text(size = 7, face = "bold", hjust = 0.5, margin = margin(b = 1.5)),
       axis.text.y = element_text(
         size = 6.2, hjust = 1, lineheight = 0.9, margin = margin(r = 1.5),
@@ -164,10 +172,10 @@ d2 <- long_raw(1300000)
 r1 <- wrap_plots(lapply(names(metrics), function(m) panel(d1, m)), nrow = 1)
 r2 <- wrap_plots(lapply(names(metrics), function(m) panel(d2, m)), nrow = 1)
 fig <- wrap_plots(
-  panel_header("100,000 cells", "a"), r1,
-  panel_header("1.3 million cells", "b"), r2,
+  wrap_elements(full = panel_header("100,000 cells", "a")), r1,
+  wrap_elements(full = panel_header("1.3 million cells", "b")), r2,
   ncol = 1,
-  heights = unit(c(5, 1, 5, 1), c("mm", "null", "mm", "null"))
+  heights = unit(c(5, 6, 5, 3), c("mm", "null", "mm", "null"))
 )
-fig <- fig + plot_layout(heights = c(0.11, 6.9, 0.11, 3.6))
-save_figure_to(out_dir, "fig-tool-timing", fig, height = 100, width = WIDTH)
+fig <- fig + plot_annotation(theme = theme(plot.margin = margin(2, 3, 3, 3, "mm")))
+save_figure_to(out_dir, "fig-tool-timing", fig, height = 107, width = WIDTH)

@@ -1,0 +1,14 @@
+{
+ "tool": "iSEE",
+ "set": "S1",
+ "set_definition": "louvain == 'B cells'",
+ "route": "attribute (table column filter)",
+ "export_route": "Export > Download panel output (table CSV)",
+ "route_steps": [
+  "'Column data table 1': column filter on 'louvain' = 'B cells'",
+  "Export > Download panel output > tick 'Column data table 1' > Download (browser download)"
+ ],
+ "repeat": 2,
+ "status": "error",
+ "error": "Error: Page.evaluate: TypeError: $(...).DataTable is not a function\n    at eval (eval at evaluate (:370:30), <anonymous>:1:48)\n    at UtilityScript.evaluate (<anonymous>:377:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+}
