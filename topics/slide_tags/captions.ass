@@ -1,0 +1,17 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1580
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,31,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,4,36,24,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0,0,Default,,0,0,0,,{\pos(36,1040)\c&H85C9FF&\b1}1 / 8     {\c&HFFFFFF&\b0}Slide-tags melanoma   |   Colour the three linked views by tumour compartment.
+Dialogue: 0,0,0,Default,,0,0,0,,{\pos(36,1040)\c&H85C9FF&\b1}2 / 8     {\c&HFFFFFF&\b0}Select the most frequent TCRβ sequence, CASRASNEQFF, to locate all 83 CD8 nuclei.
+Dialogue: 0,0,0,Default,,0,0,0,,{\pos(36,1040)\c&H85C9FF&\b1}3 / 8     {\c&HFFFFFF&\b0}Hover over a line to trace one nucleus across expression, tissue and receptor space.
+Dialogue: 0,0,0,Default,,0,0,0,,{\pos(36,1040)\c&H85C9FF&\b1}4 / 8     {\c&HFFFFFF&\b0}The selected nuclei share a TCRβ sequence. Most lie in Tumour 2.
+Dialogue: 0,0,0,Default,,0,0,0,,{\pos(36,1040)\c&H85C9FF&\b1}5 / 8     {\c&HFFFFFF&\b0}Switch to GZMB expression while retaining the same 83 nuclei.
+Dialogue: 0,0,0,Default,,0,0,0,,{\pos(36,1040)\c&H85C9FF&\b1}6 / 8     {\c&HFFFFFF&\b0}Compare the expression map with the tissue positions of these nuclei.
+Dialogue: 0,0,0,Default,,0,0,0,,{\pos(36,1040)\c&H85C9FF&\b1}7 / 8     {\c&HFFFFFF&\b0}Intersect with CD8 nuclei with GZMB detected and TOX undetected. Save the 40 matches.
+Dialogue: 0,0,0,Default,,0,0,0,,{\pos(36,1040)\c&H85C9FF&\b1}8 / 8     {\c&HFFFFFF&\b0}Clear the selection and restore the saved subset across all three views.

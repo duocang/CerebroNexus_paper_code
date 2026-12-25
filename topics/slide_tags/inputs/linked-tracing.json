@@ -1,0 +1,164 @@
+{
+  "schema": "cerebronexus-linked-view",
+  "version": 2,
+  "created_at": "2026-12-25T13:16:00Z",
+  "dataset": {
+    "cell_count": 2535,
+    "cell_fingerprint": "md5-cell-set-v1:053de754489c61bb6302a197129e5b51"
+  },
+  "selection": {
+    "cells": [
+      "AACCTAATCCTTAAGA-1",
+      "AAGGATCCATAATGAG-1",
+      "AATCTCAAGCCATCAG-1",
+      "AATTGCCAGGGTGAGT-1",
+      "AATTTGCCAGGAAGCC-1",
+      "ACCCGTAAGTAAGGGC-1",
+      "ACGCAAGCAAACTAAG-1",
+      "ACGCTTGAGGTGAAGC-1",
+      "ACGGTTAGTAGCTAGC-1",
+      "ACTCCTCAGATGGACA-1",
+      "ACTCCTCAGTTCCCAC-1",
+      "AGCACAGCATTAGCCA-1",
+      "AGCCTAGTCTCACTCA-1",
+      "AGCTCATAGCTGGCTA-1",
+      "AGGAACCAGGATTTGC-1",
+      "AGGTTACTCCTCCTAA-1",
+      "ATAAGCCTCCTTGAGG-1",
+      "ATCGGCCAGTAAGGGC-1",
+      "ATGGCCCAGCCTGGTA-1",
+      "ATGTTCAAGAGAGCCG-1",
+      "CAGGTGGAGCGAGCGA-1",
+      "CATAGCTAGGCTTAGT-1",
+      "CATTATGAGGGCCATC-1",
+      "CCACAGGGTAATCGCA-1",
+      "CCCTGGACAGCATGTC-1",
+      "CCGCACACAGCTCATA-1",
+      "CGAACAAAGACAAACG-1",
+      "CGAACCGGTGGGTGAA-1",
+      "CGATTCCTCAATCTCT-1",
+      "CGGCTAATCTGTTCAT-1",
+      "CTAGCTGAGTTTGCGG-1",
+      "CTGTACCTCGCCTAAG-1",
+      "CTTATTGGTCCTAACT-1",
+      "CTTTGGTGTTTAACGG-1",
+      "GACTTACAGAAGGTGC-1",
+      "GACTTGGTCCTACCTA-1",
+      "GATAAGCCAGGCTAAG-1",
+      "GATCGAGCATTGACAT-1",
+      "GATGCTTAGTTAGAGG-1",
+      "GATGGACAGCTTAACA-1",
+      "GATTCAATCTCATCAT-1",
+      "GCCCAAATCTAAATCG-1",
+      "GCCTCCATCCTAGTAA-1",
+      "GCCTTACTCTAATCAG-1",
+      "GCCTTTATCACCTGCT-1",
+      "GCGATATTCACGAATC-1",
+      "GCGCGATTCTTAGTGA-1",
+      "GCTATTGCAGCAACCT-1",
+      "GGAAACTCAGTAAAGC-1",
+      "GGACGGATCCACCCTG-1",
+      "GGACTAAAGTAACTCA-1",
+      "GGATGAATCGGCTAGC-1",
+      "GGATGTAAGGCCTAAT-1",
+      "GGATTCAGTCTTTGAC-1",
+      "GGCCTCTGTGGGTACT-1",
+      "GGCTCAATCCAAATCA-1",
+      "GGCTCACAGGACCTTG-1",
+      "GGTGAGCCATCGTTCT-1",
+      "GGTTATGGTGATTACG-1",
+      "GTAAGCGCACTTAGGC-1",
+      "GTACTTCGTGCGCAAT-1",
+      "GTAGCTGTCCTTAGGG-1",
+      "GTCCTCAGTCATGCAA-1",
+      "GTGTAACTCCAGGAAA-1",
+      "GTTACTAAGGTGAAGC-1",
+      "TACCGTTGTTGTTGGA-1",
+      "TACTGCACAGCTAATT-1",
+      "TAGCTAGGTGAAACAA-1",
+      "TAGGAACCACCTGGTG-1",
+      "TATAACCCATTGTTGG-1",
+      "TATATCCTCTAAGGTC-1",
+      "TATTAGCCATCAATCG-1",
+      "TCAAGAACAAGGGTTG-1",
+      "TGACCTTGTTAGGACC-1",
+      "TGTGATCAGCCTGGTA-1",
+      "TGTGGAGCACGAACAG-1",
+      "TTAAGTGTCCCGCAAA-1",
+      "TTAGACTCAATCCTAG-1",
+      "TTCACTGTCAATGACC-1",
+      "TTCGGTACATAGCGAG-1",
+      "TTGACATCAAGTGAAC-1",
+      "TTGTTCCCAGGTTACC-1",
+      "TTTGTGGCATTATGAC-1"
+    ],
+    "source": "CASRASNEQFF",
+    "geometry": null
+  },
+  "view": {
+    "colour": {
+      "mode": "compartment",
+      "genes": [],
+      "gene": null,
+      "rgb_genes": [],
+      "clip": 0.01
+    },
+    "projections": [
+      "UMAP"
+    ],
+    "spatial_sections": [
+      "spatial"
+    ],
+    "active_spatial": "spatial",
+    "split_by": null,
+    "filters": {},
+    "hidden_levels": [],
+    "display": {
+      "percentage_cells": 100,
+      "point_size": 4,
+      "point_opacity": 0.9,
+      "group_labels": false,
+      "cell_borders": false,
+      "background_images": true,
+      "selection_mode": "lasso",
+      "clone_layout": "stack",
+      "keep_square": false
+    },
+    "focus_space": null,
+    "lenses": [
+      {
+        "space": "projection::UMAP",
+        "viewport": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "span": 1
+        },
+        "rotation": null
+      },
+      {
+        "space": "spatial::spatial",
+        "viewport": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "span": 1
+        },
+        "rotation": null
+      },
+      {
+        "space": "clone",
+        "viewport": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "span": 1
+        },
+        "rotation": null
+      }
+    ],
+    "spatial_backgrounds": [],
+    "trekker": {
+      "dissolve_percentage": 0,
+      "evidence": false,
+      "niche_radius": 250
+    }
+  }
+}

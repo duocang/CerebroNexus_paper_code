@@ -1,0 +1,2 @@
+contrast	tumour2_target	tumour2_other	tumour1_target	tumour1_other	odds_ratio	lower	upper	fisher_two_sided
+Tumour 2 vs Tumour 1	72	331	11	347	6.84669960159615	3.528487655064	14.5785458599672	1.14006309035619e-11
